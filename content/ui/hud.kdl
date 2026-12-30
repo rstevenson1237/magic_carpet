@@ -1,3 +1,7 @@
-// What shows over play. Nothing yet.
+// What shows over play.
 hud "play" {
+    item "label" text="hud-flight" anchor="top-left"
+    item "label" text="hud-left-hand" anchor="bottom-left"
+    item "label" text="hud-help" anchor="bottom"
+    item "label" text="hud-right-hand" anchor="bottom-right"
 }

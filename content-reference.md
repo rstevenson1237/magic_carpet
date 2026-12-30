@@ -499,6 +499,32 @@ Written `flow "<id>"`.
 | `sound-accept` | text | "" | config | property |
 | `sound-back` | text | "" | config | property |
 
+### `land-rules`
+
+Written `land-rules "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `lowest` | a number | -12 | config | property |
+| `highest` | a number | 120 | config | property |
+| `flood-every` | a whole number | 2 | config | property |
+| `flood-cells` | a whole number | 512 | config | property |
+
+### `land-tool`
+
+Written `land-tool "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `change` | a number | -4 | config | property |
+| `radius` | a number | 10 | config | property |
+| `flat` | a number | 0.5 | config | property |
+| `length` | a number | 28 | config | property |
+| `across` | #true or #false | #false | config | property |
+| `range` | a number | 90 | config | property |
+| `wait` | a number | 0.5 | config | property |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+
 ## Components
 
 ### `transform` (Transform)
@@ -652,6 +678,87 @@ No fields.
 | `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
 | `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
 
+### `land` (Land)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bands` | a list of a child node | (empty) | config | one `band` child node per item |
+| `band › at` | a number | 0 | config | property, or argument 1 |
+| `band › color` | a colour written "#rrggbb" | "#ffffff" | config | property, or argument 2 |
+| `settle` | a number | 0.35 | config | property |
+
+### `wizard` (Wizard)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+
+### `carpet` (Carpet)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 26 | config | property |
+| `reverse` | a number | 12 | config | property |
+| `slide` | a number | 16 | config | property |
+| `grip` | a number | 2.2 | config | property |
+| `turn-ease` | a number | 5 | config | property |
+| `turn-rate` | an angle in degrees | 160 | config | property |
+| `lowest` | a number | 3 | config | property |
+| `highest` | a number | 70 | config | property |
+| `climb-rate` | a number | 20 | config | property |
+| `follow` | a number | 3 | config | property |
+| `rise` | a number | 45 | config | property |
+| `sink` | a number | 28 | config | property |
+| `ahead` | a number | 1.2 | config | property |
+| `lean` | an angle in degrees | 32 | config | property |
+| `tip` | an angle in degrees | 22 | config | property |
+| `margin` | a number | 24 | config | property |
+| `eye` | a number | 2.4 | config | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `yaw` | a number | 0 | state | property |
+| `bank` | a number | 0 | state | property |
+| `nose` | a number | 0 | state | property |
+| `lift` | a number | 0 | state | property |
+| `flying` | #true or #false | #false | state | property |
+| `want` | a child node | (see fields) | state | child node |
+| `want › yaw` | a number | 0 | config | property |
+| `want › pitch` | a number | 0 | config | property |
+| `want › climb` | a number | 0 | config | property |
+| `want › forward` | a number | 0 | config | property |
+| `want › right` | a number | 0 | config | property |
+| `want › left-hand` | #true or #false | #false | config | property |
+| `want › right-hand` | #true or #false | #false | config | property |
+
+### `hands` (Hands)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `left` | the id of a land-tool | "" | config | property |
+| `right` | the id of a land-tool | "" | config | property |
+| `left-ready` | a whole number | 0 | state | property |
+| `right-ready` | a whole number | 0 | state | property |
+
+### `sea` (Sea)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | a number | 2400 | config | property |
+| `deep` | a colour written "#rrggbb" | "#1f6a70" | config | property |
+| `shallow` | a colour written "#rrggbb" | "#4fa39a" | config | property |
+| `foam` | a colour written "#rrggbb" | "#e6f2ec" | config | property |
+| `clear` | a number | 6 | config | property |
+
+### `carpet-look` (CarpetLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `width` | a number | 2.6 | config | property |
+| `length` | a number | 4 | config | property |
+| `cloth` | a colour written "#rrggbb" | "#a8324a" | config | property |
+| `trim` | a colour written "#rrggbb" | "#e8c169" | config | property |
+| `robe` | a colour written "#rrggbb" | "#2f4a8a" | config | property |
+| `ripple` | a number | 0.16 | config | property |
+
 ## Level blocks
 
 ### `environment`
@@ -761,9 +868,6 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `feature` | a number | 180 | config | property |
 | `octaves` | a whole number | 5 | config | property |
 | `roughness` | a number | 0.5 | config | property |
-| `colors` | a child node | (see fields) | config | child node |
-| `colors › low` | a colour written "#rrggbb" | "#2f6f73" | config | property |
-| `colors › high` | a colour written "#rrggbb" | "#c98f78" | config | property |
 
 ## Events
 
@@ -775,6 +879,15 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 |---|---|---|---|---|
 | `level` | text | "" | config | property |
 | `from` | text | "" | config | property |
+
+### `land-shaped`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `tool` | text | "" | config | property |
+| `by` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+| `posts` | a whole number | 0 | config | property |
 
 ## Actions
 

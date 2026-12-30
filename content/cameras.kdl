@@ -1,4 +1,4 @@
-// A camera that flies on its own, to look round the island until there is a carpet.
-free-camera "scout" look="look" move="move" speed=60 pitch=-14 {
-    start 0 110 400
-}
+// The two views of flight. In both, the mouse turns the view and the carpet follows. In the view from behind, `pitch` is the
+// angle at which the carpet flies level.
+third-person-camera "behind" look="look" distance=9 min-distance=2 height=2.4 pitch=13 pitch-min=-25 pitch-max=65 look-speed=0.12 lag=0.12 probe-radius=0.6 probe-return=0.5
+first-person-camera "eyes" look="look" eye-height=2.4 pitch-min=-70 pitch-max=60 look-speed=0.12

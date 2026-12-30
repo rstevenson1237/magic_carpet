@@ -9,6 +9,19 @@ axis2 "move" context="play" {
 axis2 "look" context="play" mouse="move" {
     pad "RightStick"
 }
+// What each hand does. The keys are for a laptop with no second mouse button.
+action "left-hand" context="play" {
+    keys "Mouse0" "KeyQ"
+    pad "LeftTrigger"
+}
+action "right-hand" context="play" {
+    keys "Mouse2" "KeyE"
+    pad "RightTrigger"
+}
+action "view" context="play" {
+    keys "KeyV"
+    pad "Y"
+}
 action "pause" context="play" {
     keys "Escape" "KeyP"
     pad "Start"

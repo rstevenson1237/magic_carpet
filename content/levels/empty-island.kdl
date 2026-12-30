@@ -1,4 +1,4 @@
-// Phase 0's level: one island in the sea with nothing on it. The haze ends at the view distance, and the
+// The first level: one island in the sea, with nothing on it but its land to shape. The haze ends at the view distance, and the
 // sky below the horizon has its colour, so that the far edge of the sea does not show.
 level "empty-island" {
     environment background="#c4d9da" {
@@ -9,8 +9,11 @@ level "empty-island" {
             direction -0.5 -0.6 -0.4
         }
     }
-    generate "island" seed=7 radius=220 ragged=0.5 height=80 depth=12 feature=140 {
-        colors low="#2f6f73" high="#c98f78"
-    }
+    generate "island" seed=7 radius=220 ragged=0.5 height=80 depth=12 feature=140
+    spawn "land"
     spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 330
+        facing 180
+    }
 }

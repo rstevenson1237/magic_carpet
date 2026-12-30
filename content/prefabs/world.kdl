@@ -1,6 +1,26 @@
-// The sea: a flat sheet at sea level (y = 0), wider than the view. Phase 1 gives it a surface of its own.
-prefab "sea" {
-    shape "plane" color="#1f6a70" {
-        size 2400 0 2400
+// The level's land, coloured by height in metres: sea bed, sand, moss, slate and coral peaks. `generate "island"` makes its shape.
+prefab "land" {
+    land settle=0.35 {
+        band -12 "#27484d"
+        band -1.5 "#8f8a68"
+        band 1.5 "#c9b98c"
+        band 4 "#6f8a5a"
+        band 16 "#56705a"
+        band 30 "#6d7480"
+        band 48 "#c98f78"
+        band 70 "#ead2c0"
     }
+}
+
+// The sea, at height 0.
+prefab "sea" {
+    sea size=2400 deep="#1f6a70" shallow="#4fa39a" foam="#e6f2ec" clear=6
+}
+
+// A wizard on a carpet, flown by player 0.
+prefab "carpet" {
+    wizard player=0
+    carpet speed=26 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    hands left="dig" right="raise"
+    carpet-look width=2.6 length=4 cloth="#a8324a" trim="#e8c169" robe="#2f4a8a" ripple=0.16
 }

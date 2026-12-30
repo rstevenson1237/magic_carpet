@@ -22,11 +22,15 @@ screen "settings" title="settings-title" {
     item "setting" target="quality"
     item "setting" target="interface-scale"
     item "setting" target="reduced-motion"
+    item "setting" target="steering-delay"
     item "button" text="common-back" do="back"
 }
 
 screen "controls" title="controls-title" {
     item "binding" text="action-move" target="move"
+    item "binding" text="action-left-hand" target="left-hand"
+    item "binding" text="action-right-hand" target="right-hand"
+    item "binding" text="action-view" target="view"
     item "binding" text="action-pause" target="pause"
     item "button" text="controls-reset" do="reset-bindings"
     item "button" text="common-back" do="back"
