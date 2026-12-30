@@ -1,0 +1,2 @@
+// What a frame and a tick may cost, from the plan's budgets. `?debug=1` shows the overlay.
+budget "default" calls=400 triangles=500000 textures=64 tick-ms=2 frame-ms=16.7

@@ -1,0 +1,2 @@
+// The game's settings: its title, the level the flow starts, the tick rate and the language.
+game title="The Wind of Wadi Abqar" start-level="empty-island" profile="smooth" tick-rate=30 language="en"

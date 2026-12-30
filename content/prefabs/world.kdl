@@ -1,0 +1,6 @@
+// The sea: a flat sheet at sea level (y = 0), wider than the view. Phase 1 gives it a surface of its own.
+prefab "sea" {
+    shape "plane" color="#1f6a70" {
+        size 2400 0 2400
+    }
+}

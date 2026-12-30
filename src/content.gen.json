@@ -1,0 +1,553 @@
+{
+  "format": 1,
+  "kinds": {
+    "action": {
+      "back": {
+        "context": "menu",
+        "keys": [
+          "Escape"
+        ],
+        "pad": [
+          "B"
+        ]
+      },
+      "pause": {
+        "context": "play",
+        "keys": [
+          "Escape",
+          "KeyP"
+        ],
+        "pad": [
+          "Start"
+        ]
+      },
+      "ui-accept": {
+        "context": "menu",
+        "keys": [
+          "Enter",
+          "Space"
+        ],
+        "pad": [
+          "A"
+        ]
+      },
+      "ui-down": {
+        "context": "menu",
+        "keys": [
+          "ArrowDown",
+          "KeyS"
+        ],
+        "pad": [
+          "DPadDown"
+        ]
+      },
+      "ui-left": {
+        "context": "menu",
+        "keys": [
+          "ArrowLeft",
+          "KeyA"
+        ],
+        "pad": [
+          "DPadLeft"
+        ]
+      },
+      "ui-right": {
+        "context": "menu",
+        "keys": [
+          "ArrowRight",
+          "KeyD"
+        ],
+        "pad": [
+          "DPadRight"
+        ]
+      },
+      "ui-up": {
+        "context": "menu",
+        "keys": [
+          "ArrowUp",
+          "KeyW"
+        ],
+        "pad": [
+          "DPadUp"
+        ]
+      }
+    },
+    "axis2": {
+      "look": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "move",
+        "pad": [
+          "RightStick"
+        ],
+        "scale": 1
+      },
+      "move": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [
+          "KeyW",
+          "KeyS",
+          "KeyA",
+          "KeyD"
+        ],
+        "mouse": "none",
+        "pad": [
+          "LeftStick"
+        ],
+        "scale": 1
+      }
+    },
+    "budget": {
+      "default": {
+        "calls": 400,
+        "frameMs": 16.7,
+        "textures": 64,
+        "tickMs": 2,
+        "triangles": 500000
+      }
+    },
+    "camera-settings": {
+      "default": {
+        "blend": 0.5,
+        "shakeAngle": 0.06981317007977318,
+        "shakeDecay": 1.5,
+        "shakeFrequency": 12,
+        "shakeOffset": 0.08
+      }
+    },
+    "camera-shake": {
+      "heavy": {
+        "trauma": 0.6
+      },
+      "light": {
+        "trauma": 0.25
+      }
+    },
+    "display": {
+      "pixel": {
+        "antialias": false,
+        "internalHeight": 200,
+        "maxPixelRatio": 1
+      },
+      "smooth": {
+        "antialias": true,
+        "internalHeight": 0,
+        "maxPixelRatio": 2
+      }
+    },
+    "flow": {
+      "default": {
+        "accept": "ui-accept",
+        "back": "back",
+        "context": "menu",
+        "down": "ui-down",
+        "hud": "play",
+        "left": "ui-left",
+        "loading": "loading",
+        "menu": "main",
+        "pause": "pause",
+        "pauseAction": "pause",
+        "play": "",
+        "right": "ui-right",
+        "soundAccept": "",
+        "soundBack": "",
+        "soundMove": "",
+        "up": "ui-up",
+        "waiting": "controls-waiting"
+      }
+    },
+    "free-camera": {
+      "scout": {
+        "fov": 70,
+        "look": "look",
+        "lookSpeed": 0.003490658503988659,
+        "move": "move",
+        "near": 0.05,
+        "pitch": -0.24434609527920614,
+        "pitchMax": 1.5533430342749535,
+        "pitchMin": -1.5533430342749535,
+        "speed": 60,
+        "start": [
+          0,
+          110,
+          400
+        ],
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
+    "game": {
+      "": {
+        "kits": [],
+        "language": "en",
+        "profile": "smooth",
+        "startLevel": "empty-island",
+        "theme": "",
+        "tickRate": 30,
+        "title": "The Wind of Wadi Abqar"
+      }
+    },
+    "hud": {
+      "play": {
+        "items": []
+      }
+    },
+    "input-context": {
+      "menu": {
+        "active": false,
+        "blocks": true,
+        "pointerLock": false
+      },
+      "play": {
+        "active": true,
+        "blocks": false,
+        "pointerLock": true
+      }
+    },
+    "language": {
+      "en": {}
+    },
+    "level": {
+      "empty-island": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 12900826,
+            "fog": {
+              "color": 12900826,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 12900826,
+              "horizon": 12900826,
+              "sunSize": 0.06981317007977318,
+              "top": 4886435
+            },
+            "sun": {
+              "color": 16771528,
+              "direction": [
+                -0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "colors": {
+                "high": 13209464,
+                "low": 3108723
+              },
+              "depth": 12,
+              "feature": 140,
+              "height": 80,
+              "radius": 220,
+              "ragged": 0.5,
+              "seed": 7
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "prefab": {
+      "sea": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "color": 2058864,
+            "kind": "plane",
+            "size": [
+              2400,
+              0,
+              2400
+            ]
+          }
+        }
+      }
+    },
+    "quality": {
+      "high": {
+        "drawDistance": 500,
+        "localShadowEvery": 1,
+        "localShadowSize": 512,
+        "localShadows": 4,
+        "resolutionScale": 1,
+        "shadowDistance": 100,
+        "shadowMapSize": 2048
+      },
+      "low": {
+        "drawDistance": 500,
+        "localShadowEvery": 2,
+        "localShadowSize": 256,
+        "localShadows": 0,
+        "resolutionScale": 0.75,
+        "shadowDistance": 30,
+        "shadowMapSize": 0
+      },
+      "medium": {
+        "drawDistance": 500,
+        "localShadowEvery": 1,
+        "localShadowSize": 256,
+        "localShadows": 2,
+        "resolutionScale": 1,
+        "shadowDistance": 60,
+        "shadowMapSize": 1024
+      }
+    },
+    "render-settings": {
+      "default": {
+        "quality": "medium",
+        "snapDistance": 2
+      }
+    },
+    "screen": {
+      "controls": {
+        "items": [
+          {
+            "target": "move",
+            "text": "action-move",
+            "type": "binding"
+          },
+          {
+            "target": "pause",
+            "text": "action-pause",
+            "type": "binding"
+          },
+          {
+            "do": "reset-bindings",
+            "text": "controls-reset",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "controls-title"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "main": {
+        "items": [
+          {
+            "text": "main-story",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-title"
+      },
+      "pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "pause-title"
+      },
+      "settings": {
+        "items": [
+          {
+            "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "interface-scale",
+            "type": "setting"
+          },
+          {
+            "target": "reduced-motion",
+            "type": "setting"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "settings-title"
+      }
+    },
+    "setting": {
+      "interface-scale": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "interface-scale",
+        "max": 1.5,
+        "min": 0.75,
+        "options": [],
+        "step": 0.25,
+        "text": "setting-scale",
+        "type": "range",
+        "value": 1
+      },
+      "quality": {
+        "actions": [],
+        "bus": "",
+        "choice": "medium",
+        "effect": "quality",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "low",
+            "text": "quality-low"
+          },
+          {
+            "id": "medium",
+            "text": "quality-medium"
+          },
+          {
+            "id": "high",
+            "text": "quality-high"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-quality",
+        "type": "choice",
+        "value": 0
+      },
+      "reduced-motion": {
+        "actions": [],
+        "bus": "",
+        "choice": "",
+        "effect": "reduced-motion",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-reduced-motion",
+        "type": "toggle",
+        "value": 0
+      }
+    },
+    "theme": {
+      "default": {
+        "accent": 8176800,
+        "accentText": 793106,
+        "background": 1053720,
+        "colors": [],
+        "focus": 16765562,
+        "font": "system-ui, sans-serif",
+        "light": null,
+        "line": 1709088,
+        "muted": 11844806,
+        "panel": 1844011,
+        "radius": 6,
+        "shade": {
+          "contrast": 1,
+          "highlight": 16774352,
+          "highlightPull": 0.25,
+          "saturation": 1,
+          "shadow": 1710656,
+          "shadowPull": 0.35
+        },
+        "size": 16,
+        "sound": null,
+        "text": 15659250
+      }
+    }
+  },
+  "text": {
+    "en": {
+      "action-move": "Move",
+      "action-pause": "Pause",
+      "common-back": "Back",
+      "controls-reset": "Reset to the defaults",
+      "controls-title": "Controls",
+      "controls-waiting": "Press a key",
+      "loading-title": "Loading",
+      "main-controls": "Controls",
+      "main-play": "Play",
+      "main-settings": "Settings",
+      "main-story": "An empty island, waiting for its wizard.",
+      "main-title": "The Wind of Wadi Abqar",
+      "pause-quit": "Quit to the main menu",
+      "pause-resume": "Resume",
+      "pause-title": "Paused",
+      "quality-high": "High",
+      "quality-low": "Low",
+      "quality-medium": "Medium",
+      "setting-quality": "Graphics quality",
+      "setting-reduced-motion": "Reduce motion",
+      "setting-scale": "Interface size",
+      "settings-title": "Settings"
+    }
+  }
+}
