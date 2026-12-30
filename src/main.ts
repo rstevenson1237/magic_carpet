@@ -1,0 +1,106 @@
+// The page: starts the engine with the game's plugins, boots the menus and reports to checks through a test hook.
+//
+// Address options: `?debug=1` shows the frame budget and the replay panel. `?loop=manual` stops the clock so a check
+// steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`.
+
+import { ENGINE_VERSION } from 'display-engine/core';
+import { type CompiledContent, reloadContent } from 'display-engine/content';
+import { scenePlugin } from 'display-engine/scene';
+import { budgetOverlay, replayPanel } from 'display-engine/debug';
+import { createEngine, type Engine } from 'display-engine/render';
+import { inputPlugin } from 'display-engine/input';
+import { procgenPlugin } from 'display-engine/procgen';
+import { heightAt } from 'display-engine/procgen/gen';
+import { uiPlugin } from 'display-engine/ui';
+import { artgenPlugin } from 'display-engine/artgen';
+import { content, FreeCameras } from './content.gen.ts';
+import { HEADLESS } from './headless.ts';
+import { game } from './sim/game.ts';
+
+/** What browser checks read (see CLAUDE.md, "Checks"). */
+interface TestHook {
+  ready: boolean;
+  error?: string;
+  info: Record<string, unknown>;
+  step?(ticks: number, alpha?: number): void;
+  warnings: string[];
+}
+const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
+(globalThis as { __engineTest?: TestHook }).__engineTest = hook;
+
+const params = new URLSearchParams(location.search);
+const manual = params.get('loop') === 'manual';
+const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
+
+const input = inputPlugin();
+const ui = uiPlugin({ input });
+const procgen = procgenPlugin({
+  worker: () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'generate' }),
+});
+const budgets = budgetOverlay();
+const panel = replayPanel({ game: HEADLESS.id });
+
+const r = (n: number): number => Math.round(n * 1000) / 1000;
+
+function report(engine: Engine): void {
+  const world = engine.world;
+  const eye = engine.camera.position;
+  hook.info = {
+    engine: ENGINE_VERSION,
+    level: engine.level,
+    tick: world.tick,
+    // Hashing the whole state costs time, so only a stepped page does it.
+    ...(manual ? { hash: engine.sim.hash() } : {}),
+    paused: engine.paused,
+    ui: { state: ui.state },
+    camera: [r(eye.x), r(eye.y), r(eye.z)],
+    middle: heightAt(world, 0, 0) ?? null,
+    generated: procgen.last?.stats() ?? null,
+    stats: engine.stats(),
+    budget: budgets.state ?? null,
+  };
+}
+
+async function start(): Promise<void> {
+  if (manual) document.querySelector<HTMLElement>('#view')!.classList.add('fixed');
+  const engine = await createEngine({
+    canvas: document.querySelector<HTMLElement>('#view')!,
+    content,
+    // Order matters: input before what reads it, values for the HUD before the ui.
+    plugins: [scenePlugin, budgets, panel, procgen, game, input, ui, artgenPlugin()],
+    seed: HEADLESS.seed,
+    loop: manual ? 'manual' : 'auto',
+    assetBase: `${import.meta.env.BASE_URL}assets/`,
+    warn: (m) => { hook.warnings.push(m); console.warn(m); },
+  });
+
+  // Until there is a carpet to fly, a free camera looks round the island.
+  engine.cameras.use(FreeCameras.scout, { blend: 0 });
+
+  if (menus) {
+    await ui.boot();
+  } else {
+    await engine.loadLevel();
+    await ui.play();
+  }
+
+  hook.step = (ticks, alpha = 0) => {
+    engine.advance(ticks, alpha);
+    report(engine);
+  };
+  // Saving a KDL file sends the new content to the running game.
+  if (import.meta.hot) {
+    import.meta.hot.on('display-engine:content', (data: CompiledContent) => {
+      if (reloadContent(engine.sim, data).needsPageReload) location.reload();
+    });
+  }
+  engine.advance(0);
+  report(engine);
+  if (!manual) setInterval(() => report(engine), 250);
+  hook.ready = true;
+}
+
+start().catch((err: unknown) => {
+  hook.error = err instanceof Error ? `${err.message}\n${err.stack ?? ''}` : String(err);
+  console.error(err);
+});
