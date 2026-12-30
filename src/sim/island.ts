@@ -1,10 +1,17 @@
 // The island generator: one island from a seed, on a square grid whose edges are always under the sea. Sea level is
-// y = 0. It fills the engine's `Terrain`, which draws it. Phase 1 replaces that with land the game owns and can change.
+// y = 0. It gives the game its starting land, which land.ts then lets spells change.
 
-import { defineGenerator, Origin, t, Transform } from 'display-engine/core';
-import { Generated } from 'display-engine/content';
-import { fbm, Grounds, Terrain, type TerrainResult } from 'display-engine/procgen/gen';
-import { Vector3 } from 'three';
+import { defineComponent, defineGenerator, t } from 'display-engine/core';
+import { fbm } from 'display-engine/procgen/gen';
+import { LandEdits, LandGrid, LandRef, type LandResult } from './land.ts';
+
+/** Draws the level's land: its colours by height. The heights are in `LandRef`, which `generate "island"` fills. */
+export const Land = defineComponent('Land', {
+  /** Colours by metres above the sea, lowest first. Heights between two bands blend them. */
+  bands: t.list(t.struct({ at: t.num(), color: t.color() }, { args: ['at', 'color'] }), { each: 'band' }),
+  /** Seconds for a change to the land to show in full. */
+  settle: t.num(0.35),
+});
 
 export const IslandGen = defineGenerator('island', {
   seed: t.maybe(t.int()),
@@ -23,15 +30,13 @@ export const IslandGen = defineGenerator('island', {
   feature: t.num(180),
   octaves: t.int(5),
   roughness: t.num(0.5),
-  colors: t.struct({ low: t.color('#2f6f73'), high: t.color('#c98f78') }),
 }, {
-  version: 1,
-  /** Heights are metres above the sea bed, as `Terrain` needs, in whole centimetres. */
-  generate(s, seed): TerrainResult {
+  version: 2,
+  generate(s, seed): LandResult {
     const cells = Math.max(1, Math.min(1024, s.cells));
     const n = cells + 1;
     const step = s.size / cells;
-    const heights = new Float32Array(n * n);
+    const heights = new Int16Array(n * n);
     for (let z = 0; z < n; z++) {
       for (let x = 0; x < n; x++) {
         const wx = x * step - s.size / 2, wz = z * step - s.size / 2;
@@ -40,23 +45,20 @@ export const IslandGen = defineGenerator('island', {
         // 1 in the middle, 0 at the shore, and -1 from as far out again.
         const inland = Math.max(-1, 1 - Math.sqrt(wx * wx + wz * wz) / shore);
         const y = inland < 0 ? inland * s.depth : hill * s.height * inland * (2 - inland);
-        heights[z * n + x] = Math.round((y + s.depth) * 100) / 100;
+        heights[z * n + x] = Math.round(y * 100);
       }
     }
     return { cells, size: s.size, heights };
   },
-  place(world, result, s, ctx) {
-    world.spawn(
-      Transform.with({ position: new Vector3(0, -s.depth, 0) }),
-      Origin.with({ spawn: -1, seed: ctx.seed }),
-      Terrain.with({ key: ctx.key, size: result.size, cells: result.cells, low: s.colors.low, high: s.colors.high }),
-    );
+  // Runs when a level starts, not when a save is loaded: the land starts as generated.
+  place(world) {
+    world.resource(LandEdits).chunks = [];
   },
-  // The engine's `heightAt` reads `Grounds`. Drop the last level's, as the engine's own terrain does.
-  publish(world, result, s, ctx) {
-    const grounds = world.resource(Grounds);
-    const store = world.resource(Generated);
-    for (const key of [...grounds.keys()]) if (!store.has(key)) grounds.delete(key);
-    grounds.set(ctx.key, { at: new Vector3(0, -s.depth, 0), result });
+  // Runs for both: after a restore, `LandEdits` already holds the save's chunks.
+  publish(world, result) {
+    const grid = new LandGrid(result);
+    const { chunks } = world.resource(LandEdits);
+    if (chunks.length > 0) grid.restore(chunks);
+    world.resource(LandRef).grid = grid;
   },
 });

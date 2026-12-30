@@ -3,19 +3,21 @@
 // Address options: `?debug=1` shows the frame budget and the replay panel. `?loop=manual` stops the clock so a check
 // steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`.
 
-import { ENGINE_VERSION } from 'display-engine/core';
-import { type CompiledContent, reloadContent } from 'display-engine/content';
+import { ENGINE_VERSION, type ReplayBundle, Transform } from 'display-engine/core';
+import { type CompiledContent, findByName, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { inputPlugin } from 'display-engine/input';
 import { procgenPlugin } from 'display-engine/procgen';
-import { heightAt } from 'display-engine/procgen/gen';
 import { uiPlugin } from 'display-engine/ui';
 import { artgenPlugin } from 'display-engine/artgen';
-import { content, FreeCameras } from './content.gen.ts';
+import { content } from './content.gen.ts';
 import { HEADLESS } from './headless.ts';
+import { playMatch } from './match.ts';
 import { game } from './sim/game.ts';
+import { LandEdits, LandRef } from './sim/land.ts';
+import { flightClient } from './view/flight.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -23,9 +25,16 @@ interface TestHook {
   error?: string;
   info: Record<string, unknown>;
   step?(ticks: number, alpha?: number): void;
+  /** Everything played since the level loaded, to play again elsewhere. */
+  bundle?(): ReplayBundle;
+  /** Loads the level afresh, as an end screen's "again" does. */
+  restart?(): Promise<void>;
+  /** Plays the scripted match in this browser and returns its hashes. */
+  match?(): Promise<string[]>;
   warnings: string[];
 }
-const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [] };
+// The match draws nothing, so it is there from the start, even in a browser with no WebGL.
+const hook: TestHook = { ready: false, info: { engine: ENGINE_VERSION }, warnings: [], match: playMatch };
 (globalThis as { __engineTest?: TestHook }).__engineTest = hook;
 
 const params = new URLSearchParams(location.search);
@@ -34,6 +43,7 @@ const menus = params.get('menus') === null ? !manual : params.get('menus') === '
 
 const input = inputPlugin();
 const ui = uiPlugin({ input });
+const flight = flightClient(input, ui);
 const procgen = procgenPlugin({
   worker: () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'generate' }),
 });
@@ -45,6 +55,8 @@ const r = (n: number): number => Math.round(n * 1000) / 1000;
 function report(engine: Engine): void {
   const world = engine.world;
   const eye = engine.camera.position;
+  const land = world.resource(LandRef).grid;
+  const at = world.get(findByName(world, 'player'), Transform)?.position;
   hook.info = {
     engine: ENGINE_VERSION,
     level: engine.level,
@@ -54,7 +66,11 @@ function report(engine: Engine): void {
     paused: engine.paused,
     ui: { state: ui.state },
     camera: [r(eye.x), r(eye.y), r(eye.z)],
-    middle: heightAt(world, 0, 0) ?? null,
+    view: engine.cameras.active,
+    player: at === undefined ? null : [r(at.x), r(at.y), r(at.z)],
+    middle: land?.groundAt(0, 0) ?? null,
+    edited: world.resource(LandEdits).chunks.length,
+    waiting: flight.waiting,
     generated: procgen.last?.stats() ?? null,
     stats: engine.stats(),
     budget: budgets.state ?? null,
@@ -66,16 +82,13 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    // Order matters: input before what reads it, values for the HUD before the ui.
-    plugins: [scenePlugin, budgets, panel, procgen, game, input, ui, artgenPlugin()],
+    // Order matters: input before what reads it, and flight before the ui, whose HUD shows its values.
+    plugins: [scenePlugin, budgets, panel, procgen, game, input, flight, ui, artgenPlugin()],
     seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
     warn: (m) => { hook.warnings.push(m); console.warn(m); },
   });
-
-  // Until there is a carpet to fly, a free camera looks round the island.
-  engine.cameras.use(FreeCameras.scout, { blend: 0 });
 
   if (menus) {
     await ui.boot();
@@ -88,6 +101,8 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
+  hook.bundle = () => panel.bundle();
+  hook.restart = () => ui.restart();
   // Saving a KDL file sends the new content to the running game.
   if (import.meta.hot) {
     import.meta.hot.on('display-engine:content', (data: CompiledContent) => {

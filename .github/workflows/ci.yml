@@ -27,8 +27,8 @@ jobs:
         run: npm run content:check
       - name: Build
         run: npm run build
-      - name: Install Chromium for the browser checks
-        run: npx playwright install --with-deps chromium
+      - name: Install the browsers for the browser checks
+        run: npx playwright install --with-deps chromium firefox
       - name: Browser checks
         run: npm run accept
       - name: Keep the browser check results

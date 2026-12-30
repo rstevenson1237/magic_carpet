@@ -11,6 +11,16 @@
           "B"
         ]
       },
+      "left-hand": {
+        "context": "play",
+        "keys": [
+          "Mouse0",
+          "KeyQ"
+        ],
+        "pad": [
+          "LeftTrigger"
+        ]
+      },
       "pause": {
         "context": "play",
         "keys": [
@@ -19,6 +29,16 @@
         ],
         "pad": [
           "Start"
+        ]
+      },
+      "right-hand": {
+        "context": "play",
+        "keys": [
+          "Mouse2",
+          "KeyE"
+        ],
+        "pad": [
+          "RightTrigger"
         ]
       },
       "ui-accept": {
@@ -69,6 +89,15 @@
         ],
         "pad": [
           "DPadUp"
+        ]
+      },
+      "view": {
+        "context": "play",
+        "keys": [
+          "KeyV"
+        ],
+        "pad": [
+          "Y"
         ]
       }
     },
@@ -137,6 +166,24 @@
         "maxPixelRatio": 2
       }
     },
+    "first-person-camera": {
+      "eyes": {
+        "eyeHeight": 2.4,
+        "fov": 70,
+        "look": "look",
+        "lookSpeed": 0.0020943951023931952,
+        "move": "",
+        "near": 0.05,
+        "pitchMax": 1.0471975511965976,
+        "pitchMin": -1.2217304763960306,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
+    },
     "flow": {
       "default": {
         "accept": "ui-accept",
@@ -158,30 +205,6 @@
         "waiting": "controls-waiting"
       }
     },
-    "free-camera": {
-      "scout": {
-        "fov": 70,
-        "look": "look",
-        "lookSpeed": 0.003490658503988659,
-        "move": "move",
-        "near": 0.05,
-        "pitch": -0.24434609527920614,
-        "pitchMax": 1.5533430342749535,
-        "pitchMin": -1.5533430342749535,
-        "speed": 60,
-        "start": [
-          0,
-          110,
-          400
-        ],
-        "turn": "",
-        "turnRate": 2.0943951023931953,
-        "viewHeight": 0,
-        "yaw": 0,
-        "zoom": "",
-        "zoomStep": 1
-      }
-    },
     "game": {
       "": {
         "kits": [],
@@ -195,7 +218,28 @@
     },
     "hud": {
       "play": {
-        "items": []
+        "items": [
+          {
+            "anchor": "top-left",
+            "text": "hud-flight",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom-left",
+            "text": "hud-left-hand",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom",
+            "text": "hud-help",
+            "type": "label"
+          },
+          {
+            "anchor": "bottom-right",
+            "text": "hud-right-hand",
+            "type": "label"
+          }
+        ]
       }
     },
     "input-context": {
@@ -208,6 +252,36 @@
         "active": true,
         "blocks": false,
         "pointerLock": true
+      }
+    },
+    "land-rules": {
+      "default": {
+        "floodCells": 512,
+        "floodEvery": 2,
+        "highest": 120,
+        "lowest": -12
+      }
+    },
+    "land-tool": {
+      "dig": {
+        "across": false,
+        "change": -4,
+        "color": 8381408,
+        "flat": 0.5,
+        "length": 28,
+        "radius": 10,
+        "range": 90,
+        "wait": 0.5
+      },
+      "raise": {
+        "across": true,
+        "change": 5,
+        "color": 16761466,
+        "flat": 0.4,
+        "length": 36,
+        "radius": 10,
+        "range": 90,
+        "wait": 0.5
       }
     },
     "language": {
@@ -249,10 +323,6 @@
           {
             "generator": "island",
             "settings": {
-              "colors": {
-                "high": 13209464,
-                "low": 3108723
-              },
               "depth": 12,
               "feature": 140,
               "height": 80,
@@ -270,24 +340,135 @@
             "components": {},
             "count": 1,
             "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
             "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  330
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
             "spacing": 0
           }
         ]
       }
     },
     "prefab": {
+      "carpet": {
+        "children": [],
+        "components": {
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 26,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 11022922,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3099274,
+            "trim": 15253865,
+            "width": 2.6
+          },
+          "Hands": {
+            "left": "dig",
+            "right": "raise"
+          },
+          "Wizard": {
+            "player": 0
+          }
+        }
+      },
+      "land": {
+        "children": [],
+        "components": {
+          "Land": {
+            "bands": [
+              {
+                "at": -12,
+                "color": 2574413
+              },
+              {
+                "at": -1.5,
+                "color": 9407080
+              },
+              {
+                "at": 1.5,
+                "color": 13220236
+              },
+              {
+                "at": 4,
+                "color": 7309914
+              },
+              {
+                "at": 16,
+                "color": 5664858
+              },
+              {
+                "at": 30,
+                "color": 7173248
+              },
+              {
+                "at": 48,
+                "color": 13209464
+              },
+              {
+                "at": 70,
+                "color": 15389376
+              }
+            ],
+            "settle": 0.35
+          }
+        }
+      },
       "sea": {
         "children": [],
         "components": {
-          "Shape": {
-            "color": 2058864,
-            "kind": "plane",
-            "size": [
-              2400,
-              0,
-              2400
-            ]
+          "Sea": {
+            "clear": 6,
+            "deep": 2058864,
+            "foam": 15135468,
+            "shallow": 5219226,
+            "size": 2400
           }
         }
       }
@@ -333,6 +514,21 @@
           {
             "target": "move",
             "text": "action-move",
+            "type": "binding"
+          },
+          {
+            "target": "left-hand",
+            "text": "action-left-hand",
+            "type": "binding"
+          },
+          {
+            "target": "right-hand",
+            "text": "action-right-hand",
+            "type": "binding"
+          },
+          {
+            "target": "view",
+            "text": "action-view",
             "type": "binding"
           },
           {
@@ -434,6 +630,10 @@
             "type": "setting"
           },
           {
+            "target": "steering-delay",
+            "type": "setting"
+          },
+          {
             "do": "back",
             "text": "common-back",
             "type": "button"
@@ -495,6 +695,32 @@
         "text": "setting-reduced-motion",
         "type": "toggle",
         "value": 0
+      },
+      "steering-delay": {
+        "actions": [],
+        "bus": "",
+        "choice": "0",
+        "effect": "none",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "0",
+            "text": "delay-0"
+          },
+          {
+            "id": "3",
+            "text": "delay-3"
+          },
+          {
+            "id": "6",
+            "text": "delay-6"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-delay",
+        "type": "choice",
+        "value": 0
       }
     },
     "theme": {
@@ -522,21 +748,58 @@
         "sound": null,
         "text": 15659250
       }
+    },
+    "third-person-camera": {
+      "behind": {
+        "distance": 9,
+        "fov": 70,
+        "height": 2.4,
+        "lag": 0.12,
+        "lockEase": 0.12,
+        "look": "look",
+        "lookSpeed": 0.0020943951023931952,
+        "maxDistance": 8,
+        "minDistance": 2,
+        "move": "",
+        "near": 0.05,
+        "pitch": 0.22689280275926285,
+        "pitchMax": 1.1344640137963142,
+        "pitchMin": -0.4363323129985824,
+        "probeRadius": 0.6,
+        "probeReturn": 0.5,
+        "shoulder": 0,
+        "turn": "",
+        "turnRate": 2.0943951023931953,
+        "viewHeight": 0,
+        "yaw": 0,
+        "zoom": "",
+        "zoomStep": 1
+      }
     }
   },
   "text": {
     "en": {
-      "action-move": "Move",
+      "action-left-hand": "Left hand",
+      "action-move": "Fly",
       "action-pause": "Pause",
+      "action-right-hand": "Right hand",
+      "action-view": "Change view",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
       "controls-title": "Controls",
       "controls-waiting": "Press a key",
+      "delay-0": "None",
+      "delay-3": "3 ticks (0.1 s)",
+      "delay-6": "6 ticks (0.2 s)",
+      "hud-flight": "Speed {speed} m/s · Height {height} m · Steering delay {delay} ticks",
+      "hud-help": "Mouse steers. W and S fly, A and D slide, V changes the view, P pauses.",
+      "hud-left-hand": "Left button: dig",
+      "hud-right-hand": "Right button: raise",
       "loading-title": "Loading",
       "main-controls": "Controls",
       "main-play": "Play",
       "main-settings": "Settings",
-      "main-story": "An empty island, waiting for its wizard.",
+      "main-story": "Fly round the island, and shape its land.",
       "main-title": "The Wind of Wadi Abqar",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
@@ -544,6 +807,7 @@
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",

@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phase 0 is built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 and 1 are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -18,7 +18,7 @@ npm run content:check   # every KDL file, the generated files, and the copies of
 npm run accept          # opens the built game in headless Chromium: the island loads and matches the same game in Node
 ```
 
-`npm run accept` needs a browser once: `npx playwright install chromium`. After a change that is meant to alter the picture, run it with
+`npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
@@ -44,6 +44,9 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 |---|---|
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
 | `src/sim/` | The game's components, commands and systems |
+| `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
+| `src/view/` | Drawing and controls: land, sea, carpet, aim, and the input that becomes commands |
+| `src/match.ts` | The scripted match that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/worker.ts` | The background worker that makes land. List every generator of the game's own there too |
 | `tests/accept/` | Browser checks and their stored picture |

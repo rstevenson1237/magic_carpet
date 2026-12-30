@@ -6,3 +6,10 @@ setting "quality" type="choice" effect="quality" choice="medium" text="setting-q
 }
 setting "interface-scale" type="range" effect="interface-scale" value=1 min=0.75 max=1.5 step=0.25 text="setting-scale"
 setting "reduced-motion" type="toggle" effect="reduced-motion" text="setting-reduced-motion"
+// Two-player will run each command a few ticks late, so that both computers have it in time. This lets one player feel that
+// delay now (docs/PLAN.md, phase 1). The option's id is the number of ticks.
+setting "steering-delay" type="choice" choice="0" text="setting-delay" {
+    option "0" text="delay-0"
+    option "3" text="delay-3"
+    option "6" text="delay-6"
+}

@@ -7,12 +7,15 @@ export const content = loadContent(data as CompiledContent);
 
 export const Actions = {
   "back": "back",
+  "left-hand": "left-hand",
   "pause": "pause",
+  "right-hand": "right-hand",
   "ui-accept": "ui-accept",
   "ui-down": "ui-down",
   "ui-left": "ui-left",
   "ui-right": "ui-right",
   "ui-up": "ui-up",
+  "view": "view",
 } as const;
 export type ActionId = keyof typeof Actions;
 
@@ -44,15 +47,15 @@ export const Displays = {
 } as const;
 export type DisplayId = keyof typeof Displays;
 
+export const FirstPersonCameras = {
+  "eyes": "eyes",
+} as const;
+export type FirstPersonCameraId = keyof typeof FirstPersonCameras;
+
 export const Flows = {
   "default": "default",
 } as const;
 export type FlowId = keyof typeof Flows;
-
-export const FreeCameras = {
-  "scout": "scout",
-} as const;
-export type FreeCameraId = keyof typeof FreeCameras;
 
 export const Huds = {
   "play": "play",
@@ -65,6 +68,17 @@ export const InputContexts = {
 } as const;
 export type InputContextId = keyof typeof InputContexts;
 
+export const LandRules = {
+  "default": "default",
+} as const;
+export type LandRulesId = keyof typeof LandRules;
+
+export const LandTools = {
+  "dig": "dig",
+  "raise": "raise",
+} as const;
+export type LandToolId = keyof typeof LandTools;
+
 export const Languages = {
   "en": "en",
 } as const;
@@ -76,6 +90,8 @@ export const Levels = {
 export type LevelId = keyof typeof Levels;
 
 export const Prefabs = {
+  "carpet": "carpet",
+  "land": "land",
   "sea": "sea",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
@@ -105,6 +121,7 @@ export const Settings = {
   "interface-scale": "interface-scale",
   "quality": "quality",
   "reduced-motion": "reduced-motion",
+  "steering-delay": "steering-delay",
 } as const;
 export type SettingId = keyof typeof Settings;
 
@@ -113,13 +130,28 @@ export const Themes = {
 } as const;
 export type ThemeId = keyof typeof Themes;
 
+export const ThirdPersonCameras = {
+  "behind": "behind",
+} as const;
+export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
+
 export const Texts = {
+  "action-left-hand": "action-left-hand",
   "action-move": "action-move",
   "action-pause": "action-pause",
+  "action-right-hand": "action-right-hand",
+  "action-view": "action-view",
   "common-back": "common-back",
   "controls-reset": "controls-reset",
   "controls-title": "controls-title",
   "controls-waiting": "controls-waiting",
+  "delay-0": "delay-0",
+  "delay-3": "delay-3",
+  "delay-6": "delay-6",
+  "hud-flight": "hud-flight",
+  "hud-help": "hud-help",
+  "hud-left-hand": "hud-left-hand",
+  "hud-right-hand": "hud-right-hand",
   "loading-title": "loading-title",
   "main-controls": "main-controls",
   "main-play": "main-play",
@@ -132,6 +164,7 @@ export const Texts = {
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "setting-delay": "setting-delay",
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
   "setting-scale": "setting-scale",
