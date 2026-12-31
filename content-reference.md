@@ -596,8 +596,8 @@ Written `castle-rules "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `side` | a number | 40 | config | property |
-| `slope` | a number | 4 | config | property |
-| `skirt` | a number | 8 | config | property |
+| `above-sea` | a number | 2 | config | property |
+| `bank` | a number | 0.8 | config | property |
 | `height` | a number | 14 | config | property |
 | `height-per-level` | a number | 3 | config | property |
 | `approach` | a number | 14 | config | property |
@@ -672,6 +672,7 @@ Written `mind "<id>"`.
 | `steals` | a number | 0 | config | property |
 | `fights` | a number | 0 | config | property |
 | `balloons` | a number | 0 | config | property |
+| `even` | a number | 4 | config | property |
 | `canals` | #true or #false | #false | config | property |
 
 ## Components

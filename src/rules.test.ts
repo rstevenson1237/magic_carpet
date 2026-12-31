@@ -49,7 +49,7 @@ function put(sim: Sim, x: number, z: number, above = 12, player = 0): void {
 /** Makes a castle of a level, holding so much mana, on level ground. */
 function castle(sim: Sim, owner: number, level: number, mana: number, x = 0, z = owner === 0 ? 150 : -150): Entity {
   const { world } = sim;
-  const y = landOf(world).level({ x, z, half: 20 }, 8);
+  const y = landOf(world).level({ x, z, half: 20 }, 2, 0.8);
   const e = world.instantiate('castle', Transform.with({ position: Transform.schema.position.create().set(x, y, z) }),
     Castle.with({ owner, level, raised: -1000, health: levelRecord(world, level).health }), Purse.with({ mana }));
   return e;

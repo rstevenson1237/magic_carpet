@@ -9,7 +9,7 @@ import { contentOf } from 'display-engine/content';
 import { hash2 } from 'display-engine/procgen/gen';
 import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
-import { castleOf, castleRules, Castle, groundOf, hasLevel, keepstoneAt, manaFor, type CastleData } from './castle.ts';
+import { castleOf, castleRules, Castle, groundOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
 import { Carpet, type Fly } from './flight.ts';
 import { canHurt, Creature, Life } from './harm.ts';
 import { landOf } from './land.ts';
@@ -45,6 +45,8 @@ export const MindKind = defineKind('mind', {
   /** Metres at which it shoots at another wizard that it meets, and at a balloon. In a raid it shoots at any balloon near. */
   fights: t.num(0),
   balloons: t.num(0),
+  /** The most metres that the ground may differ in height where it builds its castle. It builds on dry land, unless it finds none so even. */
+  even: t.num(4),
   /** Digs a canal from its castle to the sea, once it has the spell. */
   canals: t.bool(false),
 });
@@ -66,6 +68,8 @@ interface Plan {
   circle?: number;
   /** True when the aim strays: at wizards and castles. */
   strays?: boolean;
+  /** True for a castle's place that is neither even nor dry, when there is no better. */
+  rough?: boolean;
   /** True for a spell that is not aimed. */
   self?: boolean;
 }
@@ -89,20 +93,28 @@ function nearest(world: World, from: Vec, among: Iterable<Entity>, within = Infi
 
 const placeOf = (world: World, e: Entity): Vec => world.need(e, Transform).position;
 
-/** The nearest place, looking outwards ring by ring, where a castle can stand. */
-function site(world: World, player: number, from: Vec): Vec | undefined {
+/** True where a castle would stand on even, dry land. Keepstone can build elsewhere too, but a computer wizard keeps to such land. */
+function isEven(world: World, mind: Mind, at: { x: number; z: number }): boolean {
+  const land = landOf(world), { lowest, highest, wet } = land.survey(siteAt(world, land, at.x, at.z).square);
+  return !wet && lowest >= 0 && highest - lowest <= mind.even;
+}
+
+/** The nearest place, looking outwards ring by ring, where a castle can stand: on even, dry land, or anywhere when there is none. */
+function site(world: World, player: number, from: Vec, mind: Mind): { at: Vec; rough: boolean } | undefined {
   const step = 20;
+  let rough: Vec | undefined;
   for (let ring = 0; ring <= 25; ring++) {
     for (let i = -ring; i <= ring; i++) {
       for (const [dx, dz] of [[i, -ring], [i, ring], [-ring, i], [ring, i]] as const) {
         const x = from.x + dx * step, z = from.z + dz * step;
-        if (Math.max(Math.abs(x), Math.abs(z)) < 400 && keepstoneAt(world, player, x, z).does === 'build') {
-          return { x, y: groundOf(world).surfaceAt(x, z), z };
-        }
+        if (Math.max(Math.abs(x), Math.abs(z)) >= 400 || keepstoneAt(world, player, x, z).does !== 'build') continue;
+        const at = { x, y: groundOf(world).surfaceAt(x, z), z };
+        if (isEven(world, mind, at)) return { at, rough: false };
+        rough ??= at;
       }
     }
   }
-  return undefined;
+  return rough === undefined ? undefined : { at: rough, rough: true };
 }
 
 /** True when a wizard knows a spell, its level is open, it is ready and they can pay. */
@@ -129,8 +141,8 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   }
 
   if (home === undefined) {
-    const place = site(world, player, at);
-    if (place !== undefined) return { to: place, spell: 'keepstone', within: 55 };
+    const place = site(world, player, at, mind);
+    if (place !== undefined) return { to: place.at, spell: 'keepstone', within: 55, rough: place.rough };
   } else {
     const next = home.castle.level + 1;
     if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) {
@@ -257,7 +269,7 @@ export function decide(world: World, e: Entity, mind: Mind): Decision {
 
   const spell = plan.spell;
   let cast = spell !== undefined && (plan.self === true || far < plan.within) && dice(3) < mind.eager && !isFallen(world, e);
-  if (cast && plan.self !== true) cast = lands(world, e, player, at, eye, yaw, pitch, spell!, plan);
+  if (cast && plan.self !== true) cast = lands(world, e, player, at, eye, yaw, pitch, spell!, plan, mind);
   const hand = spell === 'spark' ? 'left' : 'right';
 
   const circle = plan.circle ?? 0;
@@ -280,13 +292,15 @@ export function decide(world: World, e: Entity, mind: Mind): Decision {
 }
 
 /** True when a spell cast along this look does what the plan wants. */
-function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: number, pitch: number, id: string, plan: Plan): boolean {
+function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: number, pitch: number, id: string, plan: Plan, mind: Mind): boolean {
   const spell = contentOf(world).content.get(SpellKind, id);
   if (spell.does === 'bolt') return plan.strays === true || findTarget(world, spell, e, eye, yaw, pitch) !== 0;
   const aim = aimAt(groundOf(world), at, eye.y - at.y, yaw, pitch, spell.range);
   if (spell.does === 'keepstone') {
     const { does } = keepstoneAt(world, player, aim.x, aim.z);
-    return does === 'build' || does === 'grow' || does === 'crush';
+    // On the way to its place, the look may cross a hill or water where a castle could stand but it does not want one.
+    if (does === 'build') return plan.rough === true ? flat(aim, plan.to) < castleRules(world).side / 2 : isEven(world, mind, aim);
+    return does === 'grow' || does === 'crush';
   }
   // Land spells and siege spells: only when the look really lands near where it is meant to, since a hill may be in the way.
   return flat(aim, plan.to) < (spell.does === 'shape' ? 7 : castleRules(world).side / 2 + 6);

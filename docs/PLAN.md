@@ -30,7 +30,7 @@ This plan is for The Wind of Wadi Abqar, a modern take on Magic Carpet. You are 
 | Part | Stays from the original | New in this version |
 | --- | --- | --- |
 | Player | A wizard on a flying carpet, with one spell on each mouse button | A view from behind the carpet, beside the first-person view |
-| Home | A castle on flat ground that grows as mana is banked, heals you, and has archers | Its ground is fixed, and it can crush creatures even after you have built |
+| Home | A castle on ground it levels itself, that grows as mana is banked, heals you, and has archers | Its ground is fixed, and it can crush creatures even after you have built |
 | Mana | Golden globes that you claim, balloons that haul them home, and a share to bank | Canals as a second way home, and a total that never changes during a level |
 | Spells | 18, listed under Spells, including undead soldiers you can raise | 2: Furrow and Upheave |
 | Creatures | 10, listed under Creatures | 1: glimmer shoal. Several others gain a link to land or water |
@@ -81,7 +81,7 @@ Free mana is the one bright gold in the scene. Claimed mana takes its owner’s 
 
 ### The core loop
 
-1. **Scout, then build a castle** on flat, dry ground.
+1. **Scout, then build a castle** on land or water.
 2. **Hunt** creatures. They drop golden globes of mana.
 3. **Claim** the globes to make them yours.
 4. **Bring the mana home.** Balloons haul it, and canals can carry it too.
@@ -124,7 +124,7 @@ Water is a new idea that works beside the balloons. It gives every land change a
 
 ### The castle
 
-- **Building:** cast Keepstone on dry ground where a 40 m square differs in height by 4 m or less. The spell levels the square. Each wizard has one castle.
+- **Building:** cast Keepstone on any land or water. The spell levels a 40 m square at its average height, at least 2 m above the sea, with sloping banks round it. It must be 120 m from another castle and clear of the map’s edge. Each wizard has one castle.
 - **Growing:** when the castle holds enough mana for the next level, cast Keepstone on it again. It grows upward on the same ground.
 - **Archers:** a castle gets 2 at level 2, and 2 more for each level after that. They shoot at the nearest rival wizard, undead soldier or hostile creature within 80 m, so a castle is never undefended while you are away. Each arrow does 2 damage every 2 seconds and flies slowly enough to dodge.
 - **Its ground is fixed.** Land spells cannot move the square under a castle, so digging cannot flood it. A rising tide can, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
