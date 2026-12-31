@@ -227,26 +227,81 @@ describe('the castle', () => {
     expect(land.survey({ x: at.x, z: at.z, half: 20 })).toEqual(survey);
   });
 
-  it('is refused on steep or wet ground, costs nothing then, and there is only one for each wizard', async () => {
+  /** Casts Keepstone at a place, and returns the castle and the land round it before. */
+  async function buildAt(x: number, z: number) {
     const sim = await headlessGame('first-flight');
-    const { world } = sim;
-    expect(keepstoneAt(world, 0, 0, 330).does).toBe('wet');
-    let steep: { x: number; z: number } | undefined;
-    for (let x = -200; x <= 200; x += 20) if (keepstoneAt(world, 0, x, 0).does === 'steep') steep = { x, z: 0 };
-    expect(steep).toBeDefined();
+    const land = landOf(sim.world), before = land.survey({ x, z, half: 20 });
+    sim.tick(1);
+    put(sim, x, z + 45, 30);
+    sim.send(Choose, { hand: 'right', spell: 'keepstone' });
+    castKeepstone(sim, { x, z });
+    const home = castleOf(sim.world, 0)!;
+    expect(home).toBeDefined();
+    return { sim, land, before, home, after: land.survey({ x: home.at.x, z: home.at.z, half: 20 }) };
+  }
+  /** The steepest step between two posts next to each other, in metres for each metre, within 60 m of a place. */
+  function steepest(land: ReturnType<typeof landOf>, at: { x: number; z: number }): number {
+    let most = 0;
+    for (let x = at.x - 60; x < at.x + 60; x += land.step) {
+      for (let z = at.z - 60; z < at.z + 60; z += land.step) {
+        const y = land.groundAt(x, z);
+        most = Math.max(most, Math.abs(land.groundAt(x + land.step, z) - y) / land.step, Math.abs(land.groundAt(x, z + land.step) - y) / land.step);
+      }
+    }
+    return most;
+  }
+
+  it('levels a hillside, with banks and no cliffs', async () => {
+    const probe = landOf((await headlessGame('first-flight')).world);
+    let x = 0, rough = 0;
+    for (let i = -160; i <= 160; i += 20) {
+      const { lowest, highest, wet } = probe.survey({ x: i, z: 0, half: 20 });
+      if (!wet && highest - lowest > rough) { rough = highest - lowest; x = i; }
+    }
+    expect(rough).toBeGreaterThan(8);
+    const { land, before, home, after } = await buildAt(x, 0);
+    expect(after.lowest).toBe(after.highest);
+    expect(home.at.y).toBe(after.highest);
+    expect(after.highest).toBeGreaterThan(before.lowest);
+    expect(after.highest).toBeLessThan(before.highest);
+    expect(steepest(land, home.at)).toBeLessThan(1);
+  });
+
+  it('raises an island for itself in the sea, which stays dry, and claimed mana drifts to it', async () => {
+    const { sim, land, before, home, after } = await buildAt(0, 330);
+    expect(before.wet).toBe(true);
+    expect(after).toEqual({ lowest: 2, highest: 2, wet: false });
+    expect(steepest(land, home.at)).toBeLessThan(1);
+    expect(land.waterAt(home.at.x, home.at.z + 30)).toBe(true);
+    const e = dropGlobe(sim.world, { x: home.at.x, y: 1, z: home.at.z + 70 }, 20);
+    sim.world.need(e, Globe).owner = 0;
+    let by = '';
+    sim.on(Banked, (b) => { by = b.by; });
+    // No balloon in the way: each waits for longer than the test takes.
+    for (const b of sim.world.query(Balloon).entities()) sim.world.despawn(b);
+    home.castle.waiting = [1e9];
+    sim.tick(20 * content.game.tickRate);
+    expect(by).toBe('water');
+    expect(land.survey({ x: home.at.x, z: home.at.z, half: 20 })).toEqual(after);
+  });
+
+  it('is refused at the edge of the map, costs nothing then, and there is only one for each wizard', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim, far = landOf(world).size / 2 - 30;
+    expect(keepstoneAt(world, 0, 0, far).does).toBe('edge');
     const why: string[] = [];
     sim.on(Refused, (r) => { why.push(r.why); });
-    put(sim, steep!.x, 30, 30);
+    put(sim, 0, far - 45, 30);
     sim.send(Choose, { hand: 'right', spell: 'keepstone' });
-    castKeepstone(sim, steep!);
-    expect(why).toEqual(['steep']);
+    castKeepstone(sim, { x: 0, z: far });
+    expect(why).toEqual(['edge']);
     expect(world.need(wizardOf(sim), Caster).mana).toBe(100);
     build(sim);
     expect(keepstoneAt(world, 0, 40, 100).does).toBe('have-castle');
     expect(world.query(Castle).size).toBe(1);
   });
 
-  it('gives the mana back when the land has changed before the keepstone lands', async () => {
+  it('gives the mana back when another castle takes the place before the keepstone lands', async () => {
     const sim = await headlessGame('first-flight');
     const { world } = sim;
     sim.tick(1);
@@ -256,7 +311,7 @@ describe('the castle', () => {
     sim.tick(1);
     expect(world.need(wizardOf(sim), Caster).mana).toBeLessThan(61);
     sim.send(Fly, { yaw: Math.PI });
-    for (let i = 0; i < 4; i++) shapeLand(world, wizardOf(sim), 'raise', FLAT, 0);
+    world.instantiate('castle', Transform.with({ position: Transform.schema.position.create().set(FLAT.x + 60, 5, FLAT.z) }), Castle.with({ owner: 1 }));
     sim.tick(60);
     expect(castleOf(world, 0)).toBeUndefined();
     expect(world.need(wizardOf(sim), Caster).mana).toBe(100);

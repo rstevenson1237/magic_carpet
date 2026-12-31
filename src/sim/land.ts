@@ -181,21 +181,29 @@ export class LandGrid {
     return { lowest: lowest / 100, highest: highest / 100, wet };
   }
 
-  /** Makes a square level at its average height, and eases the land round it over `skirt` metres. Returns that height in metres. */
-  level(square: Square, skirt: number): number {
-    const inner = this.#postsOf(square, 0), outer = this.#postsOf(square, skirt);
+  /**
+   * Makes a square level at its average height, or at `least` metres above the sea when that is higher. The land round it is cut or
+   * filled to banks that rise or fall `bank` metres for each metre, out to where they meet it. Returns the level height in metres.
+   */
+  level(square: Square, least: number, bank: number, fixed: readonly Square[] = []): number {
+    const { posts, heights, step } = this;
+    const inner = this.#postsOf(square, 0);
     let sum = 0, count = 0;
     for (let z = inner.z0; z <= inner.z1; z++) {
-      for (let x = inner.x0; x <= inner.x1; x++) { sum += this.heights[z * this.posts + x]!; count += 1; }
+      for (let x = inner.x0; x <= inner.x1; x++) { sum += heights[z * posts + x]!; count += 1; }
     }
-    const flat = Math.round(sum / count);
+    const flat = Math.max(Math.round(least * 100), Math.round(sum / count));
+    // Banks end where they meet the land, which is no further than the most that any land differs from the square.
+    let most = 0;
+    for (const h of heights) most = Math.max(most, Math.abs(h - flat));
+    const outer = this.#postsOf(square, most / 100 / bank);
     for (let z = outer.z0; z <= outer.z1; z++) {
       for (let x = outer.x0; x <= outer.x1; x++) {
-        const dx = Math.max(0, Math.abs(x * this.step - this.size / 2 - square.x) - square.half);
-        const dz = Math.max(0, Math.abs(z * this.step - this.size / 2 - square.z) - square.half);
-        const f = skirt > 0 ? Math.max(0, 1 - Math.max(dx, dz) / (skirt + this.step)) : 1;
-        const before = this.heights[z * this.posts + x]!;
-        this.#set(x, z, Math.round(before + (flat - before) * f));
+        const px = x * step - this.size / 2, pz = z * step - this.size / 2;
+        if (fixed.some((q) => inSquare(q, px, pz))) continue;
+        const dx = Math.max(0, Math.abs(px - square.x) - square.half), dz = Math.max(0, Math.abs(pz - square.z) - square.half);
+        const slack = Math.round(Math.sqrt(dx * dx + dz * dz) * bank * 100);
+        this.#set(x, z, Math.max(flat - slack, Math.min(flat + slack, heights[z * posts + x]!)));
       }
     }
     this.#moved(outer.x0, outer.z0, outer.x1, outer.z1);

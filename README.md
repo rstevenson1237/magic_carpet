@@ -50,7 +50,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | V | Change between the view from behind and the wizard's own eyes |
 | P or Escape | Pause |
 
-Keepstone raises your castle on flat, dry ground: its outline is green where it can stand. Cast it on the castle again, once enough
+Keepstone levels the land where you aim, or raises it out of the water, and builds your castle there: its outline is green where it can stand. Cast it on the castle again, once enough
 mana is banked, to make it grow. It is also a weapon: it crushes a burrower that is above the ground.
 
 | Spell | Castle level | What it does |

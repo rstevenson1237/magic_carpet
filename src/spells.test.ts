@@ -5,7 +5,7 @@ import { type Sim } from 'display-engine/core';
 import { arena, at, cast, castle, put, SECOND, SPELLS, wizard } from './arena.ts';
 import { content } from './content.gen.ts';
 import { findTarget, Mirrored } from './sim/bolts.ts';
-import { Castle, castleOf, groundOf } from './sim/castle.ts';
+import { Castle, castleOf, groundOf, siteAt } from './sim/castle.ts';
 import { Grappled } from './sim/duel.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { Life } from './sim/harm.ts';
@@ -356,11 +356,31 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
   const SIEGE = ['firemount', 'squall', 'skyfall'];
   const orders = SIEGE.flatMap((a) => SIEGE.filter((b) => b !== a).map((b) => [a, b, SIEGE.find((c) => c !== a && c !== b)!]));
 
-  /** Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. */
-  async function siege(level: number, order: string[], beside = false): Promise<number> {
+  type Place = { x: number; z: number };
+  const LEVEL: Place = { x: 0, z: -150 };
+
+  /** The steepest hillside of the arena, and the deepest water, where a castle can stand. */
+  async function places(): Promise<{ hill: Place; sea: Place }> {
+    const { world } = await arena(), land = landOf(world);
+    let hill = LEVEL, sea = LEVEL, rough = 0, deep = 0;
+    for (let x = -340; x <= 340; x += 20) {
+      for (let z = -340; z <= 340; z += 20) {
+        const { square, wrong } = siteAt(world, land, x, z), { lowest, highest, wet } = land.survey(square);
+        if (wrong !== undefined || Math.hypot(x + 250, z - 400) < 200) continue;
+        if (!wet && highest - lowest > rough) { rough = highest - lowest; hill = { x: square.x, z: square.z }; }
+        if (highest < deep) { deep = highest; sea = { x: square.x, z: square.z }; }
+      }
+    }
+    expect(rough).toBeGreaterThan(8);
+    expect(deep).toBeLessThan(-2);
+    return { hill, sea };
+  }
+
+  /** Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `side` is 1 or -1 along z. */
+  async function siege(level: number, order: string[], beside = false, place = LEVEL, side = 1): Promise<number> {
     const sim = await arena(), { world } = sim;
     castle(sim, 0, level, 0, -250, 400);
-    castle(sim, 1, level, 600);
+    castle(sim, 1, level, 600, place.x, place.z);
     sim.tick(1);
     const start = world.tick, hands = world.need(wizard(sim), Hands);
     manaOf(sim, 0).mana = 100 + 20 * (level - 1);
@@ -368,13 +388,13 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
     sim.on(CastleBroken, () => { broke = (world.tick - start) / SECOND; });
     while (world.tick - start < 60 * SECOND && broke === 60) {
       life(sim, 0).points = 100;
-      put(sim, 0, -90, 20);
+      put(sim, place.x, place.z + side * 60, 20);
       const can = (id: string): boolean => spell(id).level <= level && world.tick >= readyAt(hands, id) && manaOf(sim, 0).mana >= costOf(world, wizard(sim), spell(id));
       const next = [...order, 'arc', 'spark'].find(can);
       // Spark and Arc leave the mana that the next siege spell needs.
       const spare = next === undefined || SIEGE.includes(next) || manaOf(sim, 0).mana > 110;
       // Beside the castle, a firemount's cone throws its rocks over the walls instead.
-      if (next !== undefined && spare) cast(sim, next, { x: 0, z: beside && next === 'firemount' ? -126 : -138 });
+      if (next !== undefined && spare) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? 24 : 12) });
       else sim.tick();
     }
     return broke;
@@ -388,6 +408,17 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
     expect(Math.min(...times)).toBeGreaterThanOrEqual(30);
     // The siege spells do bite: from level 4 a wizard gets there within the minute.
     if (level >= 4) expect(Math.min(...times)).toBeLessThan(60);
+  });
+
+  // The levels that come nearest to 30 seconds on level ground.
+  it.each([4, 5, 6])('takes as long when a castle of level %i stands on a hillside or in the sea, from either side', async (level) => {
+    const at = await places();
+    for (const [name, place] of Object.entries(at)) {
+      const times: number[] = [];
+      for (const side of [1, -1]) for (const order of orders) times.push(await siege(level, order, false, place, side), ...(level >= 5 ? [await siege(level, order, true, place, side)] : []));
+      console.log(`level ${level}, ${name} at ${place.x} ${place.z}: ${Math.min(...times).toFixed(1)} s at the quickest`);
+      expect(Math.min(...times), name).toBeGreaterThanOrEqual(30);
+    }
   });
 });
 
