@@ -3,10 +3,10 @@
 
 import {
   defineCommand, defineComponent, defineSystem, sameAtan2, sameCos, sameSin, setEulerYXZ, t, Transform, wrapAngle,
-  type DataOf,
+  type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { groundOf, type Ground } from './castle.ts';
-import { Wizard } from './wizard.ts';
+import { Body, isFallen, Wizard } from './wizard.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
 
@@ -119,19 +119,49 @@ export const flySystem = defineSystem({
   stage: 'step',
   run(world, dt) {
     const ground = groundOf(world);
-    for (const e of world.query(Wizard, Carpet)) flyOne(ground, world.need(e, Transform), world.need(e, Carpet), dt);
+    for (const e of world.query(Wizard, Carpet)) {
+      const at = world.need(e, Transform), carpet = world.need(e, Carpet);
+      if (isFallen(world, e)) fallOne(ground, at, carpet, dt);
+      else flyOne(ground, at, carpet, paceOf(world, e), dt);
+    }
   },
 });
 
-function flyOne(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetData, dt: number): void {
+/** What spells do to a wizard's flight. */
+interface Pace {
+  /** Times the usual speed, and times the usual rate of turn. */
+  speed: number;
+  turn: number;
+  /** The way a wind carries a carpet that is not told where to go. */
+  drift: number;
+}
+
+function paceOf(world: World, e: Entity): Pace {
+  const body = world.get(e, Body);
+  if (body === undefined) return { speed: 1, turn: 1, drift: 0 };
+  const windy = world.tick < body.windUntil;
+  return { speed: (windy ? body.wind : 1) * (world.tick < body.mendUntil ? 0.5 : 1), turn: windy ? 0.5 : 1, drift: windy ? body.windWay : 0 };
+}
+
+/** A wizard with no health left drops out of the sky. */
+function fallOne(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetData, dt: number): void {
+  c.velocity.set(0, Math.max(-40, c.velocity.y - 20 * dt), 0);
+  at.position.y = Math.max(ground.surfaceAt(at.position.x, at.position.z), at.position.y + c.velocity.y * dt);
+  c.nose += (-1.2 - c.nose) * Math.min(1, 3 * dt);
+  setEulerYXZ(at.rotation, -c.nose, c.yaw, -c.bank);
+}
+
+function flyOne(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetData, pace: Pace, dt: number): void {
   const { position } = at;
   const v = c.velocity;
 
-  const turn = clamp(wrapAngle(c.want.yaw - c.yaw) * Math.min(1, c.turnEase * dt), -c.turnRate * dt, c.turnRate * dt);
+  const turn = clamp(wrapAngle(c.want.yaw - c.yaw) * Math.min(1, c.turnEase * dt * pace.turn), -c.turnRate * dt * pace.turn, c.turnRate * dt * pace.turn);
   c.yaw = wrapAngle(c.yaw + turn);
   const fx = sameSin(c.yaw), fz = sameCos(c.yaw);
 
-  const forward = c.want.forward * (c.want.forward >= 0 ? c.speed : c.reverse), right = c.want.right * c.slide;
+  // A wind blows as hard backwards as forwards.
+  const push = pace.drift !== 0 && Math.abs(c.want.forward) < 0.1 ? pace.drift : c.want.forward;
+  const forward = push * (push >= 0 || pace.drift !== 0 ? c.speed : c.reverse) * pace.speed, right = c.want.right * c.slide * Math.min(1, pace.speed);
   // To the right of +z is -x.
   const grip = Math.min(1, c.grip * dt);
   v.x += (fx * forward - fz * right - v.x) * grip;

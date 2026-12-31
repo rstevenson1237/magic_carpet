@@ -9,18 +9,17 @@ import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { ThirdPersonCameraKind } from 'display-engine/scene';
 import { type UiPlugin } from 'display-engine/ui';
 import { FirstPersonCameras, ThirdPersonCameras } from '../content.gen.ts';
-import { BoltHit } from '../sim/bolts.ts';
-import { CastleRaised, castleOf, groundOf, hasLevel, manaFor, type Ground } from '../sim/castle.ts';
+import { groundOf, type Ground } from '../sim/castle.ts';
 import { Fly } from '../sim/flight.ts';
-import { BalanceRestored, goalOf } from '../sim/goal.ts';
 import { LandRef } from '../sim/land.ts';
 import { Choose, Hands, SpellKind } from '../sim/spells.ts';
-import { Refused, Wizard } from '../sim/wizard.ts';
+import { Caster, spellLevel, Wizard } from '../sim/wizard.ts';
 import { aimView, type Look } from './aim.ts';
 import { carpetView } from './carpet.ts';
-import { fillHud } from './hud.ts';
+import { happenings, type Happenings } from './happenings.ts';
 import { landView } from './land.ts';
 import { balloonView, castleView, globeView } from './owned.ts';
+import { makePanel, type Panel } from './panel.ts';
 import { seaView } from './sea.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
@@ -66,11 +65,10 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   let tapped = { left: false, right: false };
   let wasPlaying = false;
   let wasLocked = false;
-  /** True from a win until its screen opens, at the end of the frame. */
-  let won = false;
   /** How far the wheel has turned since it last chose a spell. */
   let wheel = 0;
-  let listening: (() => void)[] = [];
+  let panel: Panel | undefined;
+  let shows: Happenings | undefined;
 
   const player = (): number => (engine === undefined ? 0 : findByName(engine.world, 'player'));
   const inEyes = (): boolean => engine?.cameras.kind === 'first-person';
@@ -94,7 +92,12 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     let at = 'place' in to ? to.place : knows.indexOf(hands[hand]);
     if ('by' in to) {
       // Past the spell in the other hand, when there is a third: stepping onto it would only swap the hands.
-      do at = (at + to.by + knows.length) % knows.length; while (knows[at] === other && knows.length > 2);
+      // Past those that the castle has not opened yet, too.
+      const open = (id: string): boolean => !e.world.has(player(), Caster) || e.content.get(SpellKind, id).level <= spellLevel(e.world, player());
+      for (let i = 0; i < knows.length; i++) {
+        at = (at + to.by + knows.length) % knows.length;
+        if ((knows[at] !== other || knows.length === 2) && open(knows[at]!)) break;
+      }
     }
     const spell = knows[at];
     if (spell !== undefined) queue.push({ tick: e.world.tick + delay(), wish: { hand, spell } });
@@ -109,33 +112,10 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     }
     if (input.justPressed('next-left')) choose(e, 'left', { by: 1 });
     if (input.justPressed('next-right')) choose(e, 'right', { by: 1 });
-    ['spell-1', 'spell-2', 'spell-3'].forEach((action, place) => { if (input.justPressed(action)) choose(e, 'right', { place }); });
+    for (let place = 0; place < 10; place++) {
+      if (input.justPressed(`spell-${place + 1}`)) choose(e, input.pressed('other-hand') ? 'left' : 'right', { place });
+    }
   };
-
-  /** Shows and says what happened in the last ticks. */
-  const listen = (e: Engine): (() => void)[] => [
-    e.sim.on(BoltHit, (hit) => {
-      const { effect } = e.content.get(SpellKind, hit.spell);
-      if (effect !== '') effects.play(effect, 0, hit.at);
-    }),
-    e.sim.on(CastleRaised, (raised) => {
-      const { effect } = e.content.get(SpellKind, 'keepstone');
-      if (effect !== '') effects.play(effect, 0, raised.at);
-      if (raised.owner === playerNumber()) ui.caption(raised.level === 1 ? 'castle-built' : 'castle-grew', 4, { level: raised.level });
-    }),
-    e.sim.on(Refused, ({ player: who, why }) => {
-      if (who !== playerNumber()) return;
-      const next = (castleOf(e.world, who)?.castle.level ?? 0) + 1;
-      ui.caption(`refused-${why}`, 3, { needs: hasLevel(e.world, next) ? manaFor(e.world, next) : 0 });
-    }),
-    e.sim.on(BalanceRestored, ({ player: who }) => {
-      if (who !== playerNumber()) return;
-      const seconds = Math.round(goalOf(e.world).wonAt * e.world.dt);
-      ui.values.set('minutes', Math.floor(seconds / 60));
-      ui.values.set('seconds', seconds % 60);
-      won = true;
-    }),
-  ];
 
   const useCamera = (id: string, blend?: number): void => {
     if (engine === undefined) return;
@@ -148,7 +128,12 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     queue = [];
     last = '';
     read = -1;
-    won = false;
+    // Made with the first level: the ui, which it draws in, starts after this plugin.
+    if (engine !== undefined && panel === undefined) {
+      panel = makePanel(engine, ui);
+      shows = happenings(engine, ui, effects, panel, playerNumber);
+    }
+    shows?.startAfresh();
     tapped = { left: false, right: false };
     if (player() !== 0) useCamera(ThirdPersonCameras.behind, 0);
   };
@@ -189,7 +174,6 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     client(e) {
       engine = e;
       e.cameras.probe = (from, to, radius = 0) => clearance(e.world.resource(LandRef).grid === undefined ? undefined : groundOf(e.world), from, to, radius);
-      listening = listen(e);
       return {
         frameStart() {
           mindTheMouse(e);
@@ -215,14 +199,14 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
           }
         },
         frameEnd() {
-          if (player() !== 0) fillHud(e, ui, player(), look(), delay());
-          if (won) ui.open('won');
-          won = false;
+          if (player() !== 0) panel?.fill(player(), look(), delay());
+          shows?.frame();
         },
         levelLoaded: startAfresh,
         restored: startAfresh,
         dispose() {
-          for (const stop of listening) stop();
+          shows?.dispose();
+          panel?.dispose();
           engine = undefined;
         },
       };

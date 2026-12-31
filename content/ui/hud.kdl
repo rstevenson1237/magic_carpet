@@ -1,10 +1,4 @@
-// What shows over play. The page fills each text's values (src/view/hud.ts).
+// What the engine draws over play. The rest is src/view/panel.ts: health, spell mana, the mana meter, the map, the spells and the hint.
 hud "play" {
-    item "label" text="hud-status" anchor="top-left"
-    item "label" text="hud-balance" anchor="top"
-    item "label" text="hud-way" anchor="top-right"
     item "label" text="hud-aim" anchor="center"
-    item "label" text="hud-left-hand" anchor="bottom-left"
-    item "label" text="hud-hint" anchor="bottom"
-    item "label" text="hud-right-hand" anchor="bottom-right"
 }

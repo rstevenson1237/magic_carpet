@@ -1,10 +1,11 @@
 // Draws a carpet that ripples as it flies, and its wizard. Plain shapes: the art comes in phase 8.
 
 import {
-  BufferAttribute, Color, ConeGeometry, DoubleSide, Mesh, MeshLambertMaterial, Object3D, PlaneGeometry, SphereGeometry,
+  BufferAttribute, Color, ConeGeometry, DoubleSide, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, PlaneGeometry, SphereGeometry,
 } from 'three';
 import { type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { Carpet } from '../sim/flight.ts';
+import { Body } from '../sim/wizard.ts';
 import { CarpetLook } from '../sim/looks.ts';
 
 const ACROSS = 8, ALONG = 14;
@@ -18,6 +19,8 @@ class CarpetView implements View {
   readonly #ripple: number;
   readonly #length: number;
   readonly #hideFigure: () => boolean;
+  /** The ward: a pale ball round the wizard while it holds. */
+  readonly #ward = new Mesh(new SphereGeometry(3.2, 18, 12), new MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.22, depthWrite: false }));
 
   constructor(ctx: ViewContext, e: number, hideFigure: () => boolean) {
     this.#hideFigure = hideFigure;
@@ -51,6 +54,9 @@ class CarpetView implements View {
     this.object.name = 'carpet';
     this.object.add(this.#cloth, this.#figure);
     this.object.traverse((o) => { o.castShadow = true; });
+    this.#ward.position.y = 0.8;
+    this.#ward.visible = false;
+    this.object.add(this.#ward);
   }
 
   update(ctx: ViewContext, e: number, frame: FrameInfo): void {
@@ -67,10 +73,11 @@ class CarpetView implements View {
     position.needsUpdate = true;
     this.#cloth.geometry.computeVertexNormals();
     this.#figure.visible = !this.#hideFigure();
+    this.#ward.visible = frame.tick < (ctx.world.get(e, Body)?.wardUntil ?? 0);
   }
 
   dispose(): void {
-    for (const mesh of [this.#cloth, ...this.#parts]) {
+    for (const mesh of [this.#cloth, this.#ward, ...this.#parts]) {
       mesh.geometry.dispose();
       mesh.material.dispose();
     }

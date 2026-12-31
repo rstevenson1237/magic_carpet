@@ -1,0 +1,51 @@
+// Level 2, Slack Water: dig canals, and crush burrowers (docs/PLAN.md, "The 8 levels"). The flat ground lies back from the sea, and most of
+// the mana is over water, where a canal can bring it home. It holds 1,420 mana: 14 shoals of 80, 6 burrowers of 40 and six loose globes.
+level "slack-water" {
+    environment background="#c4d9da" {
+        fog "#c4d9da" near=250 far=500
+        ambient "#b4c8cc" intensity=1.1
+        sky top="#4a8fa3" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
+        sun "#ffe9c8" intensity=1.6 {
+            direction -0.5 -0.6 -0.4
+        }
+    }
+    generate "island" seed=36 radius=270 ragged=1.1 height=52 depth=9 feature=190
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 130 12 440
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "furrow" "upheave"
+        }
+    }
+    spawn "balance" {
+        goal 800
+    }
+    spawn "globe" { at 112 0 385; }
+    spawn "globe" { at 134 0 376; }
+    spawn "globe" { at 154 0 386; }
+    spawn "globe" { at 124 0 360; }
+    spawn "globe" { at 146 0 352; }
+    spawn "globe" { at 104 0 366; }
+    spawn "glimmer-shoal" { at 90 0 400; }
+    spawn "glimmer-shoal" { at 220 0 410; }
+    spawn "glimmer-shoal" { at -20 0 370; }
+    spawn "glimmer-shoal" { at 360 0 330; }
+    spawn "glimmer-shoal" { at -140 0 350; }
+    spawn "glimmer-shoal" { at 400 0 200; }
+    spawn "glimmer-shoal" { at 330 0 60; }
+    spawn "glimmer-shoal" { at 270 0 -20; }
+    spawn "glimmer-shoal" { at 340 0 -60; }
+    spawn "glimmer-shoal" { at -300 0 320; }
+    spawn "glimmer-shoal" { at -60 0 440; }
+    spawn "glimmer-shoal" { at -420 0 120; }
+    spawn "glimmer-shoal" { at -260 0 -90; }
+    spawn "glimmer-shoal" { at 380 0 -200; }
+    spawn "burrower" { at 200 0 220; }
+    spawn "burrower" { at 90 0 190; }
+    spawn "burrower" { at 0 0 60; }
+    spawn "burrower" { at -120 0 0; }
+    spawn "burrower" { at 250 0 150; }
+    spawn "burrower" { at -310 0 160; }
+}

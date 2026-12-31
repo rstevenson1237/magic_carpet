@@ -1,0 +1,76 @@
+// Harm: what has life, whose side it is on, and what a blow does to it. Every spell, shot and creature hurts through `harm`, so that a
+// ward or a fallen wizard is looked at in one place. Castles have rules of their own, in siege.ts.
+
+import { defineComponent, defineEvent, t, Transform, type Entity, type World } from 'display-engine/core';
+import { Balloon } from './balloons.ts';
+import { castleRules, Castle } from './castle.ts';
+import { NOBODY } from './mana.ts';
+import { harmCastle } from './siege.ts';
+import { Body, isFallen, Wizard } from './wizard.ts';
+
+/** Something that shots can hurt: a creature, a balloon or a wizard. */
+export const Life = defineComponent('Life', {
+  points: t.num(5).state(),
+  /** The most points it can have, when it can heal. */
+  most: t.num(5),
+  /** Metres from its middle that count as a hit. */
+  size: t.num(0.8),
+});
+
+/** A creature of the level, which belongs to nobody. */
+export const Creature = defineComponent('Creature', {
+  /** True when it attacks, so that a castle's archers shoot at it. */
+  hostile: t.bool(false),
+  /** True when a keepstone crushes it. */
+  crushable: t.bool(false),
+  /** Its name on the screen. */
+  name: t.ref('text', ''),
+  /** True while nothing can reach it, such as a burrower underground. */
+  hidden: t.bool(false).state(),
+});
+
+/** Raised when something loses life. `by` is the player who did it, or -1 for a creature. */
+export const Hurt = defineEvent('hurt', { target: t.entity(), by: t.int(), amount: t.num(), at: t.vec3() });
+
+/** The player that a thing belongs to, or `NOBODY`. */
+export const sideOf = (world: World, e: Entity): number =>
+  world.get(e, Wizard)?.player ?? world.get(e, Balloon)?.owner ?? world.get(e, Castle)?.owner ?? NOBODY;
+
+/** True when a player's shots can hurt a thing now. */
+export function canHurt(world: World, e: Entity, by: number): boolean {
+  return world.need(e, Life).points > 0 && sideOf(world, e) !== by && world.get(e, Creature)?.hidden !== true && !isFallen(world, e);
+}
+
+/** Takes life from a thing. A ward takes the harm first. Whoever owns the thing sees to its end when no life is left. */
+export function harm(world: World, target: Entity, amount: number, by: number): void {
+  const life = world.need(target, Life), body = world.get(target, Body);
+  let left = amount;
+  if (body !== undefined && world.tick < body.wardUntil) {
+    const kept = Math.min(body.ward, left);
+    body.ward -= kept;
+    left -= kept;
+    if (body.ward <= 0) body.wardUntil = 0;
+  }
+  if (left > 0) life.points = Math.max(0, life.points - left);
+  world.emit(Hurt, { target, by, amount: left, at: world.need(target, Transform).position.clone() });
+}
+
+/** Harms every enemy within `radius` metres of a place: in full in the inner 40%, then less and less. Castles count from their walls. */
+export function blast(world: World, at: { x: number; y: number; z: number }, radius: number, amount: number, by: number): void {
+  const share = (far: number): number => Math.min(1, Math.max(0, (1 - far / radius) / 0.6));
+  for (const e of world.query(Life, Transform)) {
+    if (!canHurt(world, e, by)) continue;
+    const p = world.need(e, Transform).position;
+    const x = p.x - at.x, y = p.y - at.y, z = p.z - at.z;
+    const part = share(Math.max(0, Math.sqrt(x * x + y * y + z * z) - world.need(e, Life).size));
+    if (part > 0) harm(world, e, amount * part, by);
+  }
+  const half = castleRules(world).side / 2;
+  for (const e of world.query(Castle)) {
+    if (sideOf(world, e) === by) continue;
+    const p = world.need(e, Transform).position;
+    const x = Math.max(0, Math.abs(at.x - p.x) - half), z = Math.max(0, Math.abs(at.z - p.z) - half);
+    const part = share(Math.sqrt(x * x + z * z));
+    if (part > 0) harmCastle(world, e, amount * part, by);
+  }
+}

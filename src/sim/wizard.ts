@@ -2,7 +2,9 @@
 // total, and it comes back by itself, faster near the wizard's own castle.
 
 import { defineComponent, defineEvent, defineSystem, t, Transform, type Entity, type World } from 'display-engine/core';
-import { castleOf, levelRecord } from './castle.ts';
+import { castleOf, groundOf, levelRecord } from './castle.ts';
+import { Carpet } from './flight.ts';
+import { Life } from './harm.ts';
 
 /** Who flies this carpet: the player number that its commands carry, and that what it owns carries. */
 export const Wizard = defineComponent('Wizard', { player: t.int(0) });
@@ -17,7 +19,45 @@ export const Caster = defineComponent('Caster', {
   refillPerLevel: t.num(1),
   refillAtHome: t.num(8),
   mana: t.num(100).state(),
+  /** After their castle broke, the level whose spells they keep, and until which tick. */
+  keptLevel: t.int(0).state(),
+  keptUntil: t.int(0).state(),
 });
+
+/** What can happen to a wizard: harm, and the spells they cast on themselves. Without this, nothing can hurt them. */
+export const Body = defineComponent('Body', {
+  /** Health that comes back in a second near their castle, and the seconds from a fall until they are back. */
+  healAtHome: t.num(10),
+  back: t.num(5),
+  /** Where they started, for a wizard who falls with no castle. */
+  started: t.bool(false).state(),
+  start: t.vec3().state(),
+  /** Until this tick they are out of play, after a fall. */
+  fallenUntil: t.int(0).state(),
+  /** Harm that the ward still takes, and until when. */
+  ward: t.num(0).state(),
+  wardUntil: t.int(0).state(),
+  /** Tailwind: until when, how many times the speed, and which way it blows: 1 forwards, -1 backwards. */
+  windUntil: t.int(0).state(),
+  wind: t.num(1).state(),
+  windWay: t.int(1).state(),
+  /** Mend: until when, and the health it gives in a second. */
+  mendUntil: t.int(0).state(),
+  mend: t.num(0).state(),
+});
+
+/** Raised when a wizard falls, and when they are back. */
+export const WizardFell = defineEvent('wizard-fell', { player: t.int(), at: t.vec3() });
+export const WizardBack = defineEvent('wizard-back', { player: t.int(), at: t.vec3() });
+
+export const isFallen = (world: World, e: Entity): boolean => world.tick < (world.get(e, Body)?.fallenUntil ?? 0);
+
+/** The castle level whose spells a wizard can cast: their castle's, or for a while the one they lost. */
+export function spellLevel(world: World, e: Entity): number {
+  const level = castleOf(world, world.need(e, Wizard).player)?.castle.level ?? 0;
+  const caster = world.get(e, Caster);
+  return caster !== undefined && world.tick < caster.keptUntil ? Math.max(level, caster.keptLevel) : level;
+}
 
 /** Raised when a spell could not be cast, so that the page can say why. */
 export const Refused = defineEvent('spell-refused', { player: t.int(), spell: t.str(), why: t.str() });
@@ -38,6 +78,41 @@ export function atHome(world: World, e: Entity): boolean {
   const reach = levelRecord(world, home.castle.level).reach;
   return dx * dx + dz * dz <= reach * reach;
 }
+
+/** Heals wizards, and takes those with no health left out of play for a while. */
+export const bodySystem = defineSystem({
+  name: 'bodies',
+  stage: 'after',
+  run(world, dt) {
+    for (const e of world.query(Wizard, Body, Life, Carpet)) {
+      const { player } = world.need(e, Wizard), body = world.need(e, Body), life = world.need(e, Life), at = world.need(e, Transform).position;
+      if (!body.started) {
+        body.started = true;
+        body.start.copy(at);
+      }
+      if (body.fallenUntil > 0) {
+        if (world.tick + 1 < body.fallenUntil) continue;
+        body.fallenUntil = 0;
+        const home = castleOf(world, player)?.at ?? body.start;
+        const carpet = world.need(e, Carpet);
+        carpet.lift = 12;
+        carpet.velocity.set(0, 0, 0);
+        at.set(home.x, groundOf(world).surfaceAt(home.x, home.z) + carpet.lift, home.z);
+        life.points = life.most;
+        world.emit(WizardBack, { player, at: at.clone() });
+        continue;
+      }
+      if (life.points <= 0) {
+        body.fallenUntil = world.tick + Math.max(2, Math.round(body.back / dt));
+        body.wardUntil = body.windUntil = body.mendUntil = 0;
+        world.emit(WizardFell, { player, at: at.clone() });
+        continue;
+      }
+      const heals = (atHome(world, e) ? body.healAtHome : 0) + (world.tick < body.mendUntil ? body.mend : 0);
+      life.points = Math.min(life.most, life.points + heals * dt);
+    }
+  },
+});
 
 export const refillSystem = defineSystem({
   name: 'refill',

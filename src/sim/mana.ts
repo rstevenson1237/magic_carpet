@@ -21,6 +21,13 @@ export const Globe = defineComponent('Globe', {
   owner: t.int(NOBODY).state(),
   /** Metres a second that it falls now. */
   fall: t.num(0).state(),
+  /** True while the water carries it to its owner's castle. Balloons fetch the others first. */
+  drifting: t.bool(false).state(),
+  /** Ticks that it has lain in water with no way home. */
+  adrift: t.int(0).state(),
+  /** Where it washes ashore, once it has lain there long enough. */
+  ashore: t.bool(false).state(),
+  shore: t.vec3().state(),
 });
 
 /** Raised when a wizard makes a globe theirs. */

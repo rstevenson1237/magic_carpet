@@ -3,19 +3,26 @@
 
 import { type Plugin } from 'display-engine/core';
 import { Balloon, balloonSystem, Banked, launchSystem } from './balloons.ts';
-import { Bolt, BoltHit, boltSystem, Life } from './bolts.ts';
-import { Castle, CastleLevelKind, CastleRaised, CastleRulesKind, Keepstone, KeepstoneLost, keepstoneSystem } from './castle.ts';
-import { deathSystem, Slain } from './death.ts';
+import { Bolt, BoltHit, boltSystem } from './bolts.ts';
+import { Burrower, burrowerSystem, Surfaced } from './burrower.ts';
+import { Castle, CastleLevelKind, CastleRaised, CastleRulesKind, Crushed, Keepstone, KeepstoneLost, keepstoneSystem } from './castle.ts';
+import { BalloonLost, deathSystem, Slain } from './death.ts';
 import { Carpet, Fly, flySystem, steerSystem } from './flight.ts';
-import { BalanceRestored, Goal, goalSystem } from './goal.ts';
+import { BalanceNear, BalanceRestored, Goal, goalSystem } from './goal.ts';
+import { Creature, Hurt, Life } from './harm.ts';
 import { IslandGen, Land } from './island.ts';
 import { LandEdits, LandRef, LandRulesKind } from './land.ts';
 import { BalloonLook, CarpetLook, CastleLook, GlobeLook, Sea } from './looks.ts';
 import { Claimed, Globe, globeSystem, Purse } from './mana.ts';
+import { MindKind, Rival, rivalSystem } from './mind.ts';
 import { LandShaped, LandToolKind, waterSystem } from './shaping.ts';
 import { Fish, fishSystem, Shoal, shoalSystem } from './shoal.ts';
+import { Shot, ShotHit, ShotKind, shotSystem } from './shots.ts';
+import { archerSystem, CastleBroken, CastleHurt, siegeSystem } from './siege.ts';
+import { Rock, RockLanded, skyfallSystem, squallSystem, Storm, StormStruck } from './sky.ts';
 import { castSystem, Choose, chooseSystem, Hands, SpellCast, SpellKind } from './spells.ts';
-import { Caster, refillSystem, Refused, Wizard } from './wizard.ts';
+import { DriftFields, driftSystem, WaterRulesKind } from './water.ts';
+import { Body, bodySystem, Caster, refillSystem, Refused, Wizard, WizardBack, WizardFell } from './wizard.ts';
 
 /** The game's plugin: every component, command, generator and system it adds. content.config.ts and the page both list it. */
 export const game: Plugin = {
@@ -23,16 +30,19 @@ export const game: Plugin = {
   requires: ['scene', 'procgen', 'effects'],
   components: [
     Land, Wizard, Caster, Carpet, Hands, Purse, Globe, Life, Bolt, Keepstone, Castle, Balloon, Shoal, Fish, Goal,
+    Body, Creature, Burrower, Shot, Rock, Storm, Rival,
     Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook,
   ],
   commands: [Fly, Choose],
-  events: [LandShaped, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored],
-  resources: [LandRef, LandEdits],
-  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind],
+  events: [LandShaped, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
+    Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced],
+  resources: [LandRef, LandEdits, DriftFields],
+  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, ShotKind, WaterRulesKind, MindKind],
   generators: [IslandGen],
   systems: [
-    steerSystem, chooseSystem, launchSystem,
-    flySystem, castSystem, keepstoneSystem, boltSystem, deathSystem, shoalSystem, fishSystem,
-    globeSystem, balloonSystem, goalSystem, refillSystem, waterSystem,
+    steerSystem, chooseSystem, rivalSystem, launchSystem,
+    flySystem, castSystem, keepstoneSystem, boltSystem, burrowerSystem, archerSystem, shotSystem, skyfallSystem, squallSystem, siegeSystem,
+    deathSystem, shoalSystem, fishSystem,
+    globeSystem, balloonSystem, driftSystem, goalSystem, bodySystem, refillSystem, waterSystem,
   ],
 };

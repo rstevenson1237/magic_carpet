@@ -1,7 +1,17 @@
-// The land that players shape: its limits, how fast water runs, and the two tools of the practice island.
+// The land that players shape: its limits, how fast water runs, and the tools that change it.
 land-rules "default" lowest=-12 highest=120 flood-every=2 flood-cells=512
 
 // A trench that runs away from the wizard. It floods once it meets the sea.
 land-tool "dig" change=-4 radius=10 flat=0.5 length=28
 // A ridge across the wizard's way.
 land-tool "raise" change=5 radius=10 flat=0.4 length=36 across=#true
+
+// Furrow's trench and Upheave's ridge.
+land-tool "furrow" change=-6 radius=10 flat=0.5 length=36
+land-tool "upheave" change=9 radius=10 flat=0.4 length=44 across=#true
+// The hole that Skyfall leaves, and the tunnel that sinks behind a burrower. A tunnel near the shore floods, but never deeply.
+land-tool "crater" change=-4 radius=11 flat=0.4 length=0
+land-tool "tunnel" change=-0.8 radius=6 flat=0.4 length=8 floor=-1.5
+
+// How mana moves on water (docs/PLAN.md, "Water").
+water-rules "default" speed=4 reach=300 intake=20 ashore=60

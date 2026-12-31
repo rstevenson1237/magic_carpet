@@ -7,7 +7,6 @@ import { playAsBot } from './bot.ts';
 import { content } from './content.gen.ts';
 import { createGameSim, headlessGame } from './headless.ts';
 import { Balloon, Banked } from './sim/balloons.ts';
-import { Life } from './sim/bolts.ts';
 import { Castle, CastleRaised, castleOf, groundOf, keepstoneAt, manaFor } from './sim/castle.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { Goal, goalOf } from './sim/goal.ts';
@@ -364,5 +363,5 @@ it('only a player’s own commands move their wizard and choose their spells', a
   const e = sim.world.query(Wizard).first();
   expect(sim.world.need(e, Hands).right).toBe('claim');
   expect(sim.world.need(e, Caster).mana).toBe(100);
-  expect(sim.world.query(Life).size).toBe(80);
+  expect(sim.world.query(Fish).size).toBe(80);
 });

@@ -20,6 +20,7 @@ import { playMatch } from './match.ts';
 import { game } from './sim/game.ts';
 import { castleOf } from './sim/castle.ts';
 import { goalOf } from './sim/goal.ts';
+import { Life } from './sim/harm.ts';
 import { LandEdits, LandRef } from './sim/land.ts';
 import { Purse, totalMana } from './sim/mana.ts';
 import { Hands } from './sim/spells.ts';
@@ -35,8 +36,8 @@ interface TestHook {
   bundle?(): ReplayBundle;
   /** Loads the level afresh, as an end screen's "again" does. */
   restart?(): Promise<void>;
-  /** Lets the scripted player play for so many ticks, then draws a frame. */
-  bot?(ticks: number): void;
+  /** Lets the scripted player play for so many ticks, then draws a frame. `mind` names how it plays. */
+  bot?(ticks: number, mind?: string): void;
   /** Plays the scripted match in this browser and returns its hashes. */
   match?(): Promise<string[]>;
   warnings: string[];
@@ -84,6 +85,7 @@ function report(engine: Engine): void {
     mana: totalMana(world),
     castle: home === undefined ? null : { level: home.castle.level, banked: world.need(home.e, Purse).mana },
     winner: goalOf(world).winner,
+    health: world.get(findByName(world, 'player'), Life)?.points ?? null,
     hands: hands === undefined ? null : [hands.left, hands.right],
     waiting: flight.waiting,
     generated: procgen.last?.stats() ?? null,
@@ -115,9 +117,9 @@ async function start(): Promise<void> {
     engine.advance(ticks, alpha);
     report(engine);
   };
-  hook.bot = (ticks) => {
+  hook.bot = (ticks, mind) => {
     for (let i = 0; i < ticks && !engine.paused; i++) {
-      playAsBot(engine.sim);
+      playAsBot(engine.sim, 0, mind);
       engine.sim.tick();
     }
     engine.advance(0);

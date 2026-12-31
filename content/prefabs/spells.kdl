@@ -54,6 +54,46 @@ shape-form "glimmer-fish" {
     }
 }
 
+// The burning rock of Skyfall and the cloud of Squall.
+prefab "skyfall-rock" {
+    rock
+    shape "icosahedron" color="#ff7a3a" cast-shadow=#false {
+        size 4.5 4.5 4.5
+    }
+    effects {
+        always "skyfall-trail"
+    }
+}
+prefab "squall-storm" {
+    storm speed=3 every=1 climbs=6 height=34
+    shape "box" form="storm" {
+        size 40 9 40
+    }
+}
+shape-form "storm" {
+    size 40 9 40
+    part "icosahedron" color="#4a4f63" {
+        size 26 8 24
+        at 0 0.5 0
+    }
+    part "icosahedron" color="#5b6178" {
+        size 18 7 18
+        at 11 1.5 6
+    }
+    part "icosahedron" color="#3f4456" {
+        size 20 6 18
+        at -10 1 -7
+    }
+    part "icosahedron" color="#555a70" {
+        size 16 6 16
+        at -8 2 9
+    }
+    part "icosahedron" color="#474c60" {
+        size 16 6 15
+        at 9 1 -10
+    }
+}
+
 effect "spark-trail" particles="spark-trail" every=0.03
 effect "claim-trail" particles="claim-trail" every=0.03
 effect "spark-hit" particles="spark-hit"
@@ -65,3 +105,19 @@ particles "claim-trail" count=2 life=0.35 speed=0.6 spread=180 gravity=0 size=0.
 particles "spark-hit" count=26 life=0.6 speed=9 spread=180 gravity=-12 size=0.55 size-end=0.08 color="#ffe0a0" color-end="#ff6a2a" blend="add"
 particles "claim-hit" count=30 life=0.8 speed=5 spread=180 gravity=2 size=0.5 size-end=0.05 color="#f0e4ff" color-end="#8a5cff" blend="add"
 particles "keepstone-lands" count=140 life=1.6 speed=16 spread=80 radius=16 gravity=-9 size=2.2 size-end=0.6 color="#d8cbb0" color-end="#8f8272" opacity=0.8 blend="normal"
+
+effect "skyfall-trail" particles="skyfall-trail" every=0.03
+effect "skyfall-lands" particles="skyfall-lands"
+effect "squall-strikes" particles="squall-strikes"
+effect "castle-breaks" particles="castle-breaks"
+effect "wizard-falls" particles="wizard-falls"
+effect "wind-trail" particles="wind-trail"
+effect "mend-glow" particles="mend-glow"
+
+particles "skyfall-trail" count=5 life=0.9 speed=3 spread=180 gravity=4 radius=1.5 size=2.4 size-end=0.4 color="#ffd08a" color-end="#a8381a" blend="add"
+particles "skyfall-lands" count=170 life=1.5 speed=24 spread=85 radius=4 gravity=-16 size=2.4 size-end=0.4 color="#ffc070" color-end="#8a3a1c" blend="add"
+particles "squall-strikes" count=40 life=0.6 speed=14 spread=180 gravity=-10 size=1.1 size-end=0.1 color="#ffffff" color-end="#8f8aff" blend="add"
+particles "castle-breaks" count=220 life=2.4 speed=20 spread=85 radius=14 gravity=-10 size=2.8 size-end=0.8 color="#d8cbb0" color-end="#6d6458" opacity=0.9 blend="normal"
+particles "wizard-falls" count=60 life=1.2 speed=8 spread=180 gravity=-3 size=1.0 size-end=0.1 color="#ffffff" color-end="#8a8fa0" blend="normal"
+particles "wind-trail" count=3 life=0.5 speed=2 spread=180 gravity=0 radius=1.4 size=0.5 size-end=0.05 color="#eaffff" color-end="#9fd8e8" blend="add"
+particles "mend-glow" count=3 life=0.7 speed=1.5 spread=180 gravity=3 radius=1.2 size=0.5 size-end=0.05 color="#c8ffd2" color-end="#3fbf6a" blend="add"

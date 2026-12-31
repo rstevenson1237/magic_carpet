@@ -1,0 +1,58 @@
+// Level 3, Two Banners: a small island, one rival, and a first raid (docs/PLAN.md, "The 8 levels"). It holds 1,400 mana: 14 shoals of 80, 4
+// burrowers of 40 and twelve loose globes. One castle must hold 720 of it, so there is not enough for two.
+level "two-banners" {
+    environment background="#c4d9da" {
+        fog "#c4d9da" near=250 far=500
+        ambient "#b4c8cc" intensity=1.1
+        sky top="#6a7fa8" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
+        sun "#ffdcb0" intensity=1.6 {
+            direction -0.5 -0.6 -0.4
+        }
+    }
+    generate "island" seed=24 radius=200 ragged=0.7 height=34 depth=12 feature=150
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 400
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "rival-carpet" name="rival" {
+        at 40 12 -430
+    }
+    spawn "balance" {
+        goal 720
+    }
+    spawn "globe" { at -24 0 310; }
+    spawn "globe" { at 0 0 300; }
+    spawn "globe" { at 26 0 306; }
+    spawn "globe" { at -14 0 276; }
+    spawn "globe" { at 18 0 270; }
+    spawn "globe" { at 40 0 284; }
+    spawn "globe" { at 20 0 -330; }
+    spawn "globe" { at 44 0 -322; }
+    spawn "globe" { at 70 0 -330; }
+    spawn "globe" { at 26 0 -300; }
+    spawn "globe" { at 58 0 -296; }
+    spawn "globe" { at 84 0 -306; }
+    spawn "glimmer-shoal" { at -120 0 230; }
+    spawn "glimmer-shoal" { at 130 0 200; }
+    spawn "glimmer-shoal" { at -170 0 60; }
+    spawn "glimmer-shoal" { at 190 0 90; }
+    spawn "glimmer-shoal" { at 0 0 60; }
+    spawn "glimmer-shoal" { at 20 0 -60; }
+    spawn "glimmer-shoal" { at -180 0 -90; }
+    spawn "glimmer-shoal" { at 220 0 -80; }
+    spawn "glimmer-shoal" { at -110 0 -240; }
+    spawn "glimmer-shoal" { at 160 0 -230; }
+    spawn "glimmer-shoal" { at -250 0 0; }
+    spawn "glimmer-shoal" { at 280 0 20; }
+    spawn "glimmer-shoal" { at -60 0 -330; }
+    spawn "glimmer-shoal" { at 60 0 360; }
+    spawn "burrower" { at -90 0 60; }
+    spawn "burrower" { at 100 0 80; }
+    spawn "burrower" { at -70 0 -90; }
+    spawn "burrower" { at 100 0 -90; }
+}

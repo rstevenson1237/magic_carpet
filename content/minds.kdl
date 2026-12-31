@@ -1,0 +1,14 @@
+// How computer wizards play (src/sim/mind.ts). `every` is seconds between decisions, `wobble` the degrees that their aim strays at wizards
+// and castles, and `eager` the share of the time in which they are ready to press a button.
+
+// `busy` is the share of the time in which one hunts and claims: it sets how fast it grows.
+
+// The scripted player that proves a level can be won.
+mind "scripted" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 raid-level=4 raid-after=240 raid-every=180 raid-for=120 steals=60 fights=70 balloons=30
+// The same, digging a canal from its castle to the sea.
+mind "scripted-canal" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 raid-level=4 raid-after=240 raid-every=180 raid-for=120 steals=60 fights=70 balloons=30 canals=#true
+
+// The rival of level 3. It hunts and builds like the player, and raids once its castle is at level 4.
+mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25
+// A player at about a person's pace, for matches against a rival.
+mind "duelist" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=1 lift=12 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25

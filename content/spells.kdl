@@ -3,6 +3,15 @@ spell "spark" name="spell-spark" does="bolt" cost=2 wait=0.3 range=90 bolt="spar
 spell "claim" name="spell-claim" does="bolt" cost=2 wait=0.5 range=110 bolt="claim-bolt" speed=95 radius=1.5 assist=5 claims=#true color="#c9a4ff" effect="claim-hit"
 spell "keepstone" name="spell-keepstone" does="keepstone" cost=40 wait=3 range=90 delay=1.5 drop=60 color="#8fe39a" effect="keepstone-lands"
 
+spell "tailwind" name="spell-tailwind" does="wind" level=1 cost=10 wait=8 lasts=5 amount=2 color="#d6f2ff"
+spell "mend" name="spell-mend" does="mend" level=2 cost=30 wait=10 lasts=2 amount=40 color="#8ff0a8"
+spell "ward" name="spell-ward" does="ward" level=2 cost=35 wait=20 lasts=10 amount=60 color="#9fd0ff"
+spell "furrow" name="spell-furrow" does="shape" level=2 tool="furrow" cost=15 wait=2 range=90 harm=20 color="#7fe3e0"
+spell "upheave" name="spell-upheave" does="shape" level=2 tool="upheave" cost=20 wait=3 range=90 harm=0 color="#ffc27a"
+// The two siege spells. Casting one makes the other wait 15 seconds.
+spell "skyfall" name="spell-skyfall" does="rock" level=3 group="siege" group-wait=15 cost=40 wait=20 range=60 radius=10 harm=100 delay=2.5 drop=75 tool="crater" color="#ff6a3a" effect="skyfall-lands"
+spell "squall" name="spell-squall" does="storm" level=4 group="siege" group-wait=15 cost=50 wait=30 range=60 radius=22 harm=20 lasts=10 drop=34 color="#b9b4ff" effect="squall-strikes"
+
 // The practice island's two tools.
 spell "dig" name="spell-dig" does="shape" tool="dig" wait=0.5 range=90 color="#7fe3e0"
 spell "raise" name="spell-raise" does="shape" tool="raise" wait=0.5 range=90 color="#ffc27a"

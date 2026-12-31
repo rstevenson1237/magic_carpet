@@ -6,14 +6,15 @@ import {
 } from 'three';
 import { type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { Transform, type Entity } from 'display-engine/core';
-import { findTarget, Life } from '../sim/bolts.ts';
-import { groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
+import { findTarget } from '../sim/bolts.ts';
+import { Life } from '../sim/harm.ts';
+import { castleRules, groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
 import { LandRef, type Square } from '../sim/land.ts';
 import { Globe, globeRadius, Purse } from '../sim/mana.ts';
 import { LandToolKind, strokeOf, type LandTool } from '../sim/shaping.ts';
 import { aimAt, Hands, readyAt, SpellKind, type Spell } from '../sim/spells.ts';
-import { Wizard } from '../sim/wizard.ts';
+import { Caster, spellLevel, Wizard } from '../sim/wizard.ts';
 
 /** Where the player looks now, in the same angles as the `fly` command. */
 export interface Look { yaw: number; pitch: number }
@@ -71,6 +72,14 @@ class Outline {
       const side = Math.floor(part * 4), along = (part * 4 - side) * 2 - 1, r = half - inset * 2;
       const [u, v] = side === 0 ? [along, -1] : side === 1 ? [1, along] : side === 2 ? [-along, 1] : [-1, -along];
       return [x + u! * r, z + v! * r];
+    });
+  }
+
+  /** Outlines a circle: where a rock bursts, a storm starts or a tower falls. */
+  circle(ground: Ground, { x, z }: { x: number; z: number }, radius: number, color: number, ready: boolean): void {
+    this.#draw(ground, color, ready, (part, inset) => {
+      const a = part * Math.PI * 2, r = radius - inset * 2;
+      return [x + Math.sin(a) * r, z + Math.cos(a) * r];
     });
   }
 
@@ -143,6 +152,8 @@ class AimView implements View {
   #mark(ctx: ViewContext, e: Entity, spell: Spell, hand: 0 | 1, from: Vector3, eye: number, ready: boolean, frame: FrameInfo): void {
     const { world, content } = ctx;
     const { yaw, pitch } = this.#look();
+    // A spell that the castle has not opened marks nothing.
+    if (world.has(e, Caster) && spell.level > spellLevel(world, e)) return;
     const player = world.get(e, Wizard)?.player ?? 0;
     if (spell.does === 'bolt') {
       const target = findTarget(world, spell, player, { x: from.x, y: from.y + eye, z: from.z }, yaw, pitch);
@@ -154,13 +165,22 @@ class AimView implements View {
       this.#rings[hand].show(at, radius, spell.color, ready, frame.camera);
       return;
     }
+    if (spell.does === 'wind' || spell.does === 'mend' || spell.does === 'ward') return;
     const ground = groundOf(world);
     const at = aimAt(ground, from, eye, yaw, pitch, spell.range);
     if (spell.does === 'shape') {
       this.#outlines[hand].stroke(ground, content.get(LandToolKind, spell.tool), at, yaw, spell.color, ready);
       return;
     }
+    if (spell.does === 'rock' || spell.does === 'storm') {
+      this.#outlines[hand].circle(ground, at, spell.radius, spell.color, ready);
+      return;
+    }
     const { square, does } = keepstoneAt(world, player, at.x, at.z);
+    if (does === 'crush') {
+      this.#outlines[hand].circle(ground, at, castleRules(world).crush, spell.color, ready);
+      return;
+    }
     // Its square would only be in the way while the wizard hunts with a castle already built.
     if (does === 'have-castle') return;
     this.#outlines[hand].square(ground, square, does === 'build' || does === 'grow' ? spell.color : REFUSED, ready);

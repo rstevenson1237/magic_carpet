@@ -14,7 +14,7 @@ import { Globe, globeRadius, NOBODY, Purse } from '../sim/mana.ts';
 import { Wizard } from '../sim/wizard.ts';
 
 /** A player's colour: their carpet's cloth. */
-function colorOf(world: World, player: number): number {
+export function colorOf(world: World, player: number): number {
   for (const e of world.query(Wizard, CarpetLook)) if (world.need(e, Wizard).player === player) return world.need(e, CarpetLook).cloth;
   return 0xffffff;
 }

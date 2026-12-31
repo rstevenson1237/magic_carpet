@@ -6,15 +6,11 @@ import {
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { groundOf } from './castle.ts';
+import { Carpet } from './flight.ts';
+import { canHurt, harm, Life } from './harm.ts';
 import { Claimed, Globe, globeRadius, Purse } from './mana.ts';
+import { leadTo, passes } from './shots.ts';
 import { SpellKind, type Spell } from './spells.ts';
-
-/** A creature that shots can hurt. */
-export const Life = defineComponent('Life', {
-  points: t.num(5).state(),
-  /** Metres from its middle that count as a hit. */
-  size: t.num(0.8),
-});
 
 export const Bolt = defineComponent('Bolt', {
   spell: t.ref('spell').state(),
@@ -38,9 +34,8 @@ function* targetsOf(world: World, spell: Spell, player: number): Generator<[Enti
       if (globe.owner !== player && mana > 0) yield [e, world.need(e, Transform).position, globeRadius(globe, mana)];
     }
   } else {
-    for (const e of world.query(Life)) {
-      const life = world.need(e, Life);
-      if (life.points > 0) yield [e, world.need(e, Transform).position, life.size];
+    for (const e of world.query(Life, Transform)) {
+      if (canHurt(world, e, player)) yield [e, world.need(e, Transform).position, world.need(e, Life).size];
     }
   }
 }
@@ -65,19 +60,11 @@ export function findTarget(world: World, spell: Spell, player: number, eye: Vec,
 export function launchBolt(world: World, id: string, spell: Spell, owner: number, eye: Vec, yaw: number, pitch: number, target: Entity): void {
   const level = sameCos(pitch) * spell.speed;
   const velocity = Bolt.schema.velocity.create().set(sameSin(yaw) * level, sameSin(pitch) * spell.speed, sameCos(yaw) * level);
+  // A bolt does not turn after a wizard: it goes where they will be if they fly on as they are, so a turn dodges it.
+  if (world.has(target, Carpet)) velocity.copy(leadTo(world, eye, target, spell.speed) as typeof velocity);
   // From the wizard's hands, just below the eyes.
   const position = Transform.schema.position.create().set(eye.x, eye.y - 0.6, eye.z);
   world.instantiate(spell.bolt, Transform.with({ position }), Bolt.with({ spell: id, owner, target, velocity, left: spell.range * 1.2 }));
-}
-
-/** The nearest that a step from `at` along `v` passes to a point, and how far along the step that is, from 0 to 1. */
-function passes(at: Vec, v: Vec, dt: number, to: Vec): [number, number] {
-  const sx = v.x * dt, sy = v.y * dt, sz = v.z * dt;
-  const x = to.x - at.x, y = to.y - at.y, z = to.z - at.z;
-  const length2 = sx * sx + sy * sy + sz * sz;
-  const k = length2 > 0 ? Math.max(0, Math.min(1, (x * sx + y * sy + z * sz) / length2)) : 0;
-  const ox = x - sx * k, oy = y - sy * k, oz = z - sz * k;
-  return [Math.sqrt(ox * ox + oy * oy + oz * oz), k];
 }
 
 export const boltSystem = defineSystem({
@@ -92,7 +79,7 @@ export const boltSystem = defineSystem({
       const spell = content.get(SpellKind, bolt.spell);
       const v = bolt.velocity;
       const goal = world.get(bolt.target, Transform)?.position;
-      if (goal !== undefined) {
+      if (goal !== undefined && !world.has(bolt.target, Carpet)) {
         const x = goal.x - at.x, y = goal.y - at.y, z = goal.z - at.z;
         const far = Math.sqrt(x * x + y * y + z * z);
         if (far > 0.01) v.set((x / far) * spell.speed, (y / far) * spell.speed, (z / far) * spell.speed);
@@ -116,9 +103,13 @@ export const boltSystem = defineSystem({
 function strike(world: World, bolt: DataOf<typeof Bolt.schema>, spell: Spell, target: Entity): void {
   if (!spell.claims) {
     // What dies here is taken away by the system that owns it, which reads its points.
-    world.need(target, Life).points -= spell.harm;
+    harm(world, target, spell.harm, bolt.owner);
     return;
   }
-  world.need(target, Globe).owner = bolt.owner;
+  const globe = world.need(target, Globe);
+  globe.owner = bolt.owner;
+  // It may have a way home now.
+  globe.ashore = globe.drifting = false;
+  globe.adrift = 0;
   world.emit(Claimed, { player: bolt.owner, mana: world.need(target, Purse).mana, at: world.need(target, Transform).position.clone() });
 }
