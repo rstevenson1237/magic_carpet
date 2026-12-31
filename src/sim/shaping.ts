@@ -1,5 +1,4 @@
-// Shaping land: the tools that raise it or dig it, and the water that runs into what they dig. Phase 1's two plain tools are spells
-// of the practice island. The spells that dig and raise in a match, with their costs, come in phase 3.
+// Shaping land: the tools that raise it or dig it, and the water that runs into what they dig.
 
 import {
   defineEvent, defineKind, defineSystem, sameCos, sameSin, t, type DataOf, type Entity, type World,
@@ -19,6 +18,8 @@ export const LandToolKind = defineKind('land-tool', {
   length: t.num(28),
   /** False: the line runs away from the wizard. True: it lies across their way. */
   across: t.bool(false),
+  /** Metres from sea level that it does not dig below, when that is higher than the land's own limit. */
+  floor: t.num(-1000),
 });
 export type LandTool = DataOf<typeof LandToolKind.schema>;
 
@@ -36,8 +37,9 @@ export function strokeOf(tool: LandTool, at: { x: number; z: number }, yaw: numb
 export function shapeLand(world: World, by: Entity, tool: string, at: { x: number; z: number }, yaw: number): void {
   const land = landOf(world);
   const { lowest, highest } = landRules(world);
-  const stroke = strokeOf(contentOf(world).content.get(LandToolKind, tool), at, yaw);
-  const posts = land.shape({ ...stroke, lowest, highest, fixed: fixedSquares(world) });
+  const record = contentOf(world).content.get(LandToolKind, tool);
+  const stroke = strokeOf(record, at, yaw);
+  const posts = land.shape({ ...stroke, lowest: Math.max(lowest, record.floor), highest, fixed: fixedSquares(world) });
   if (posts === 0) return;
   const place = LandShaped.schema.at.create().set(at.x, land.groundAt(at.x, at.z), at.z);
   world.emit(LandShaped, { tool, by, at: place, posts });

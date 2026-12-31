@@ -6,6 +6,7 @@ import {
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { goalOf } from './goal.ts';
+import { Creature, Life } from './harm.ts';
 import { landOf, type LandGrid, type Square } from './land.ts';
 import { Purse } from './mana.ts';
 
@@ -22,6 +23,25 @@ export const CastleRulesKind = defineKind('castle-rules', {
   approach: t.num(14),
   /** Seconds that a new level takes to rise. */
   rise: t.num(1.5),
+  /** Metres that the middles of two castles must be apart. */
+  apart: t.num(120),
+  /** Seconds without a hit after which a castle mends itself, and the health it gets back in a second. */
+  repairAfter: t.num(10),
+  repair: t.num(5),
+  /** The share of the level's target that a broken castle spills, and the most mana in each globe of it. */
+  spill: t.num(0.2),
+  spillGlobe: t.int(20),
+  /** Seconds after a spill in which the castle cannot be hurt, and in which its wizard keeps the spells of the lost level. */
+  guard: t.num(30),
+  keepSpells: t.num(60),
+  /** Seconds until the castle sends a new balloon for one that was shot down. */
+  newBalloon: t.num(30),
+  /** Archers: seconds between two arrows of one archer, the metres they reach, and what they shoot. */
+  archerEvery: t.num(2),
+  archerReach: t.num(80),
+  archerShot: t.ref('shot', ''),
+  /** Metres from where a falling keepstone lands within which it crushes a creature. */
+  crush: t.num(9),
 });
 
 /** One castle level, by its number: "1" to "6". */
@@ -31,6 +51,8 @@ export const CastleLevelKind = defineKind('castle-level', {
   balloons: t.int(1),
   /** Metres from its middle within which its wizard recovers faster. */
   reach: t.num(30),
+  health: t.num(200),
+  archers: t.int(0),
 });
 
 export const Castle = defineComponent('Castle', {
@@ -38,6 +60,13 @@ export const Castle = defineComponent('Castle', {
   level: t.int(1).state(),
   /** The tick in which it was built or last grew. */
   raised: t.int(0).state(),
+  health: t.num(200).state(),
+  /** The tick of the last hit. */
+  hurtAt: t.int(-100000).state(),
+  /** Until this tick it cannot be hurt. */
+  guardUntil: t.int(0).state(),
+  /** For each balloon that was shot down, the tick in which a new one can go. */
+  waiting: t.list(t.int()).state(),
 });
 export type CastleData = DataOf<typeof Castle.schema>;
 
@@ -48,6 +77,8 @@ export const Keepstone = defineComponent('Keepstone', {
   cost: t.num(0).state(),
   /** Metres a second. */
   speed: t.num(40).state(),
+  /** True when it was cast to crush a creature, not to build. */
+  crushes: t.bool(false).state(),
 });
 
 /** Raised when a castle is built or grows. */
@@ -56,7 +87,10 @@ export const CastleRaised = defineEvent('castle-raised', { owner: t.int(), level
 /** Raised when a keepstone could not land, for `why`: see `KeepstoneRefusal`. */
 export const KeepstoneLost = defineEvent('keepstone-lost', { owner: t.int(), cost: t.num(), why: t.str() });
 
-export type KeepstoneRefusal = 'steep' | 'wet' | 'have-castle' | 'needs-mana' | 'full-grown';
+/** Raised when a keepstone crushes a creature. */
+export const Crushed = defineEvent('creature-crushed', { owner: t.int(), at: t.vec3() });
+
+export type KeepstoneRefusal = 'steep' | 'wet' | 'near-castle' | 'have-castle' | 'needs-mana' | 'full-grown';
 
 export const castleRules = (world: World) => contentOf(world).content.get(CastleRulesKind, 'default');
 
@@ -128,20 +162,37 @@ export function siteAt(world: World, land: LandGrid, x: number, z: number): { sq
   const rules = castleRules(world);
   const square = land.snap(x, z, rules.side / 2);
   const { lowest, highest, wet } = land.survey(square);
-  return { square, wrong: wet || lowest < 0 ? 'wet' : highest - lowest > rules.slope ? 'steep' : undefined };
+  const near = world.query(Castle).entities().some((e) => {
+    const { position } = world.need(e, Transform);
+    return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.apart;
+  });
+  return { square, wrong: near ? 'near-castle' : wet || lowest < 0 ? 'wet' : highest - lowest > rules.slope ? 'steep' : undefined };
 }
 
-/** What a keepstone aimed at a place would do for a player: build, grow, or nothing and why. */
+/** The creatures on the ground that a keepstone landing at a place would crush. */
+export function* underKeepstone(world: World, x: number, z: number, within = castleRules(world).crush): Generator<Entity> {
+  for (const e of world.query(Creature, Life)) {
+    const creature = world.need(e, Creature);
+    if (!creature.crushable || creature.hidden || world.need(e, Life).points <= 0) continue;
+    const { position } = world.need(e, Transform);
+    const dx = position.x - x, dz = position.z - z;
+    if (dx * dx + dz * dz <= within * within) yield e;
+  }
+}
+
+/** What a keepstone aimed at a place would do for a player: build, grow, crush, or nothing and why. */
 export function keepstoneAt(world: World, player: number, x: number, z: number):
-{ square: Square; does: 'build' | 'grow' | KeepstoneRefusal } {
+{ square: Square; does: 'build' | 'grow' | 'crush' | KeepstoneRefusal } {
   const home = castleOf(world, player);
   if (home === undefined) {
     const { square, wrong } = siteAt(world, landOf(world), x, z);
-    return { square, does: wrong ?? 'build' };
+    const crush = wrong !== undefined && underKeepstone(world, x, z).next().done !== true;
+    return { square, does: crush ? 'crush' : wrong ?? 'build' };
   }
   const half = castleRules(world).side / 2;
   if (Math.max(Math.abs(x - home.at.x), Math.abs(z - home.at.z)) > half) {
-    return { square: landOf(world).snap(x, z, half), does: 'have-castle' };
+    const crush = underKeepstone(world, x, z).next().done !== true;
+    return { square: landOf(world).snap(x, z, half), does: crush ? 'crush' : 'have-castle' };
   }
   const next = home.castle.level + 1;
   const does = !hasLevel(world, next) ? 'full-grown' : world.need(home.e, Purse).mana < manaFor(world, next) ? 'needs-mana' : 'grow';
@@ -162,16 +213,31 @@ export const keepstoneSystem = defineSystem({
       if (position.y > land.surfaceAt(position.x, position.z) + 1e-6) continue;
       world.despawn(e);
       const { square, does } = keepstoneAt(world, stone.owner, position.x, position.z);
+      // What it lands on is crushed, whatever else it does. A new castle crushes everything under its square.
+      const { side, crush } = castleRules(world);
+      const crushed = [...underKeepstone(world, position.x, position.z, does === 'build' ? side / 2 : crush)];
+      for (const under of crushed) {
+        world.need(under, Life).points = 0;
+        world.emit(Crushed, { owner: stone.owner, at: world.need(under, Transform).position.clone() });
+      }
+      if (stone.crushes) {
+        // It costs the same whether it hits or not.
+        if (crushed.length === 0) world.emit(KeepstoneLost, { owner: stone.owner, cost: 0, why: 'missed' });
+        continue;
+      }
       const at = Transform.schema.position.create().set(square.x, 0, square.z);
       if (does === 'build' && !built.has(stone.owner)) {
         // The castle appears when this system ends, so a second stone in the same tick would not see it.
         built.add(stone.owner);
         const { skirt } = castleRules(world);
         at.y = land.level(square, skirt);
-        world.instantiate('castle', Transform.with({ position: at }), Castle.with({ owner: stone.owner, level: 1, raised: world.tick }));
+        world.instantiate('castle', Transform.with({ position: at }), Castle.with({
+          owner: stone.owner, level: 1, raised: world.tick, health: levelRecord(world, 1).health,
+        }));
         world.emit(CastleRaised, { owner: stone.owner, level: 1, at });
       } else if (does === 'grow') {
         const { castle } = castleOf(world, stone.owner)!;
+        castle.health += levelRecord(world, castle.level + 1).health - levelRecord(world, castle.level).health;
         castle.level += 1;
         castle.raised = world.tick;
         at.y = land.surfaceAt(at.x, at.z);

@@ -10,11 +10,17 @@ export const Goal = defineComponent('Goal', {
   /** The player who won, and the tick in which they did. -1 until then. */
   winner: t.int(-1).state(),
   wonAt: t.int(-1).state(),
+  /** The share of the target at which everyone is warned about a castle, and the players it was given for. */
+  warnAt: t.num(0.75),
+  warned: t.list(t.int()).state(),
 }, { args: ['target'] });
 
 export const BalanceRestored = defineEvent('balance-restored', { player: t.int(), mana: t.int() });
 
-const NONE: Readonly<DataOf<typeof Goal.schema>> = { target: 0, winner: -1, wonAt: -1 };
+/** Raised once for each player whose castle comes near the target. */
+export const BalanceNear = defineEvent('balance-near', { player: t.int(), mana: t.int() });
+
+const NONE: Readonly<DataOf<typeof Goal.schema>> = { target: 0, winner: -1, wonAt: -1, warnAt: 1, warned: [] };
 
 /** The level's goal. A level with none, such as the practice island, has a target of 0 and cannot be won. */
 export function goalOf(world: World): Readonly<DataOf<typeof Goal.schema>> {
@@ -25,13 +31,17 @@ export function goalOf(world: World): Readonly<DataOf<typeof Goal.schema>> {
 export const goalSystem = defineSystem({
   name: 'goal',
   stage: 'after',
-  after: ['balloons'],
+  after: ['balloons', 'drift'],
   run(world) {
     for (const e of world.query(Goal)) {
       const goal = world.need(e, Goal);
       if (goal.winner >= 0) continue;
       for (const c of world.query(Castle, Purse)) {
-        const { mana } = world.need(c, Purse);
+        const { mana } = world.need(c, Purse), { owner } = world.need(c, Castle);
+        if (mana >= goal.target * goal.warnAt && !goal.warned.includes(owner)) {
+          goal.warned.push(owner);
+          world.emit(BalanceNear, { player: owner, mana });
+        }
         if (mana < goal.target) continue;
         goal.winner = world.need(c, Castle).owner;
         goal.wonAt = world.tick;

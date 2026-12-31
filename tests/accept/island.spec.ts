@@ -25,7 +25,7 @@ test('the keys and mouse fly the carpet and dig a canal that floods', async ({ p
   await open(page, PRACTICE);
   await step(page, 1);
   await page.keyboard.down('KeyW');
-  await step(page, 205);
+  await step(page, 144);
   await look(page, 0, 60);
   await step(page, 15);
   await page.keyboard.up('KeyW');
@@ -40,7 +40,7 @@ test('the keys and mouse fly the carpet and dig a canal that floods', async ({ p
   expect(info.stats.calls).toBeLessThan(content.get(BudgetKind, 'default').calls);
   expect(warnings).toEqual([]);
   await expectNodeAgrees(page);
-  await expect(page.getByText('Left: Dig')).toBeVisible();
+  await expect(page.locator('.spell', { hasText: 'Dig' }).locator('.hand')).toHaveText('L');
   await expect(page.locator('#view')).toHaveScreenshot('canal.png');
 
   await page.keyboard.press('KeyV');

@@ -39,6 +39,14 @@
           "RightBumper"
         ]
       },
+      "other-hand": {
+        "context": "play",
+        "keys": [
+          "ShiftLeft",
+          "ShiftRight"
+        ],
+        "pad": []
+      },
       "pause": {
         "context": "play",
         "keys": [
@@ -66,6 +74,13 @@
         ],
         "pad": []
       },
+      "spell-10": {
+        "context": "play",
+        "keys": [
+          "Digit0"
+        ],
+        "pad": []
+      },
       "spell-2": {
         "context": "play",
         "keys": [
@@ -77,6 +92,48 @@
         "context": "play",
         "keys": [
           "Digit3"
+        ],
+        "pad": []
+      },
+      "spell-4": {
+        "context": "play",
+        "keys": [
+          "Digit4"
+        ],
+        "pad": []
+      },
+      "spell-5": {
+        "context": "play",
+        "keys": [
+          "Digit5"
+        ],
+        "pad": []
+      },
+      "spell-6": {
+        "context": "play",
+        "keys": [
+          "Digit6"
+        ],
+        "pad": []
+      },
+      "spell-7": {
+        "context": "play",
+        "keys": [
+          "Digit7"
+        ],
+        "pad": []
+      },
+      "spell-8": {
+        "context": "play",
+        "keys": [
+          "Digit8"
+        ],
+        "pad": []
+      },
+      "spell-9": {
+        "context": "play",
+        "keys": [
+          "Digit9"
         ],
         "pad": []
       },
@@ -205,45 +262,69 @@
     },
     "castle-level": {
       "1": {
+        "archers": 0,
         "balloons": 1,
+        "health": 200,
         "reach": 30,
         "share": 0
       },
       "2": {
+        "archers": 2,
         "balloons": 2,
+        "health": 300,
         "reach": 40,
         "share": 0.05
       },
       "3": {
+        "archers": 4,
         "balloons": 3,
+        "health": 400,
         "reach": 50,
         "share": 0.15
       },
       "4": {
+        "archers": 6,
         "balloons": 4,
+        "health": 500,
         "reach": 60,
         "share": 0.3
       },
       "5": {
+        "archers": 8,
         "balloons": 5,
+        "health": 600,
         "reach": 70,
         "share": 0.5
       },
       "6": {
+        "archers": 10,
         "balloons": 6,
+        "health": 700,
         "reach": 80,
         "share": 0.7
       }
     },
     "castle-rules": {
       "default": {
+        "apart": 120,
         "approach": 14,
+        "archerEvery": 2,
+        "archerReach": 80,
+        "archerShot": "arrow",
+        "crush": 9,
+        "guard": 30,
         "height": 14,
         "heightPerLevel": 3,
+        "keepSpells": 60,
+        "newBalloon": 30,
+        "repair": 5,
+        "repairAfter": 10,
         "rise": 1.5,
         "side": 40,
         "skirt": 8,
-        "slope": 4
+        "slope": 4,
+        "spill": 0.2,
+        "spillGlobe": 20
       }
     },
     "display": {
@@ -259,6 +340,58 @@
       }
     },
     "effect": {
+      "arrow-hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "arrow-hit",
+        "scale": 1,
+        "sprite": ""
+      },
+      "burrower-dust": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "burrower-dust",
+        "scale": 1,
+        "sprite": ""
+      },
+      "burrower-surfaces": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "burrower-surfaces",
+        "scale": 1,
+        "sprite": ""
+      },
+      "castle-breaks": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "castle-breaks",
+        "scale": 1,
+        "sprite": ""
+      },
       "claim-hit": {
         "anchor": "",
         "every": 0,
@@ -285,6 +418,32 @@
         "scale": 1,
         "sprite": ""
       },
+      "crushed": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "keepstone-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "fire-hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "fire-hit",
+        "scale": 1,
+        "sprite": ""
+      },
       "keepstone-lands": {
         "anchor": "",
         "every": 0,
@@ -295,6 +454,45 @@
           0
         ],
         "particles": "keepstone-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "mend-glow": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "mend-glow",
+        "scale": 1,
+        "sprite": ""
+      },
+      "skyfall-lands": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "skyfall-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "skyfall-trail": {
+        "anchor": "",
+        "every": 0.03,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "skyfall-trail",
         "scale": 1,
         "sprite": ""
       },
@@ -321,6 +519,45 @@
           0
         ],
         "particles": "spark-trail",
+        "scale": 1,
+        "sprite": ""
+      },
+      "squall-strikes": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "squall-strikes",
+        "scale": 1,
+        "sprite": ""
+      },
+      "wind-trail": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "wind-trail",
+        "scale": 1,
+        "sprite": ""
+      },
+      "wizard-falls": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "wizard-falls",
         "scale": 1,
         "sprite": ""
       }
@@ -379,38 +616,8 @@
       "play": {
         "items": [
           {
-            "anchor": "top-left",
-            "text": "hud-status",
-            "type": "label"
-          },
-          {
-            "anchor": "top",
-            "text": "hud-balance",
-            "type": "label"
-          },
-          {
-            "anchor": "top-right",
-            "text": "hud-way",
-            "type": "label"
-          },
-          {
             "anchor": "center",
             "text": "hud-aim",
-            "type": "label"
-          },
-          {
-            "anchor": "bottom-left",
-            "text": "hud-left-hand",
-            "type": "label"
-          },
-          {
-            "anchor": "bottom",
-            "text": "hud-hint",
-            "type": "label"
-          },
-          {
-            "anchor": "bottom-right",
-            "text": "hud-right-hand",
             "type": "label"
           }
         ]
@@ -437,18 +644,52 @@
       }
     },
     "land-tool": {
+      "crater": {
+        "across": false,
+        "change": -4,
+        "flat": 0.4,
+        "floor": -1000,
+        "length": 0,
+        "radius": 11
+      },
       "dig": {
         "across": false,
         "change": -4,
         "flat": 0.5,
+        "floor": -1000,
         "length": 28,
+        "radius": 10
+      },
+      "furrow": {
+        "across": false,
+        "change": -6,
+        "flat": 0.5,
+        "floor": -1000,
+        "length": 36,
         "radius": 10
       },
       "raise": {
         "across": true,
         "change": 5,
         "flat": 0.4,
+        "floor": -1000,
         "length": 36,
+        "radius": 10
+      },
+      "tunnel": {
+        "across": false,
+        "change": -0.8,
+        "flat": 0.4,
+        "floor": -1.5,
+        "length": 8,
+        "radius": 6
+      },
+      "upheave": {
+        "across": true,
+        "change": 9,
+        "flat": 0.4,
+        "floor": -1000,
+        "length": 44,
         "radius": 10
       }
     },
@@ -918,9 +1159,1369 @@
             "spacing": 0
           }
         ]
+      },
+      "slack-water": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 12900826,
+            "fog": {
+              "color": 12900826,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 12900826,
+              "horizon": 12900826,
+              "sunSize": 0.06981317007977318,
+              "top": 4886435
+            },
+            "sun": {
+              "color": 16771528,
+              "direction": [
+                -0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 9,
+              "feature": 190,
+              "height": 52,
+              "radius": 270,
+              "ragged": 1.1,
+              "seed": 36
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "furrow",
+                  "upheave"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  130,
+                  12,
+                  440
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 800
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  112,
+                  0,
+                  385
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  134,
+                  0,
+                  376
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  154,
+                  0,
+                  386
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  124,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  146,
+                  0,
+                  352
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  104,
+                  0,
+                  366
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  400
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  220,
+                  0,
+                  410
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  370
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  360,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  350
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  400,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  330,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  270,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  340,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -300,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  440
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -420,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -260,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  380,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  200,
+                  0,
+                  220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  250,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -310,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
+      },
+      "two-banners": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 12900826,
+            "fog": {
+              "color": 12900826,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 12900826,
+              "horizon": 12900826,
+              "sunSize": 0.06981317007977318,
+              "top": 6979496
+            },
+            "sun": {
+              "color": 16768176,
+              "direction": [
+                -0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 12,
+              "feature": 150,
+              "height": 34,
+              "radius": 200,
+              "ragged": 0.7,
+              "seed": 24
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  400
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  12,
+                  -430
+                ]
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "rival-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 720
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -24,
+                  0,
+                  310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  26,
+                  0,
+                  306
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -14,
+                  0,
+                  276
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  18,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  284
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  44,
+                  0,
+                  -322
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  70,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  26,
+                  0,
+                  -300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  58,
+                  0,
+                  -296
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  84,
+                  0,
+                  -306
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  220,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  -240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  160,
+                  0,
+                  -230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -250,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  280,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -70,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
+      }
+    },
+    "mind": {
+      "duelist": {
+        "balloons": 25,
+        "busy": 0.3,
+        "canals": false,
+        "careful": 40,
+        "eager": 0.35,
+        "every": 0.1,
+        "fights": 55,
+        "lift": 12,
+        "raidAfter": 300,
+        "raidEvery": 240,
+        "raidFor": 80,
+        "raidLevel": 4,
+        "speed": 1,
+        "steals": 30,
+        "wobble": 0.10471975511965977
+      },
+      "raider": {
+        "balloons": 25,
+        "busy": 0.3,
+        "canals": false,
+        "careful": 40,
+        "eager": 0.35,
+        "every": 0.1,
+        "fights": 55,
+        "lift": 13,
+        "raidAfter": 300,
+        "raidEvery": 240,
+        "raidFor": 80,
+        "raidLevel": 4,
+        "speed": 0.85,
+        "steals": 30,
+        "wobble": 0.10471975511965977
+      },
+      "scripted": {
+        "balloons": 30,
+        "busy": 1,
+        "canals": false,
+        "careful": 35,
+        "eager": 0.8,
+        "every": 0.1,
+        "fights": 70,
+        "lift": 12,
+        "raidAfter": 240,
+        "raidEvery": 180,
+        "raidFor": 120,
+        "raidLevel": 4,
+        "speed": 1,
+        "steals": 60,
+        "wobble": 0.05235987755982988
+      },
+      "scripted-canal": {
+        "balloons": 30,
+        "busy": 1,
+        "canals": true,
+        "careful": 35,
+        "eager": 0.8,
+        "every": 0.1,
+        "fights": 70,
+        "lift": 12,
+        "raidAfter": 240,
+        "raidEvery": 180,
+        "raidFor": 120,
+        "raidLevel": 4,
+        "speed": 1,
+        "steals": 60,
+        "wobble": 0.05235987755982988
       }
     },
     "particles": {
+      "arrow-hit": {
+        "blend": "normal",
+        "color": 16774095,
+        "colorEnd": 11049592,
+        "count": 6,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -6,
+        "life": 0.3,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.3,
+        "sizeEnd": 0.05,
+        "speed": 4,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "burrower-dust": {
+        "blend": "normal",
+        "color": 13220236,
+        "colorEnd": 9402968,
+        "count": 5,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -5,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.85,
+        "radius": 1.6,
+        "size": 1.3,
+        "sizeEnd": 0.5,
+        "speed": 3,
+        "speedSpread": 0.3,
+        "spread": 1.2217304763960306
+      },
+      "burrower-surfaces": {
+        "blend": "normal",
+        "color": 13220236,
+        "colorEnd": 8021064,
+        "count": 60,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -16,
+        "life": 1.1,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.9,
+        "radius": 2,
+        "size": 1.6,
+        "sizeEnd": 0.5,
+        "speed": 12,
+        "speedSpread": 0.3,
+        "spread": 1.0471975511965976
+      },
+      "castle-breaks": {
+        "blend": "normal",
+        "color": 14207920,
+        "colorEnd": 7169112,
+        "count": 220,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -10,
+        "life": 2.4,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.9,
+        "radius": 14,
+        "size": 2.8,
+        "sizeEnd": 0.8,
+        "speed": 20,
+        "speedSpread": 0.3,
+        "spread": 1.4835298641951802
+      },
       "claim-hit": {
         "blend": "add",
         "color": 15787263,
@@ -965,6 +2566,28 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "fire-hit": {
+        "blend": "add",
+        "color": 16765066,
+        "colorEnd": 14172186,
+        "count": 24,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -10,
+        "life": 0.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.8,
+        "sizeEnd": 0.1,
+        "speed": 9,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "keepstone-lands": {
         "blend": "normal",
         "color": 14207920,
@@ -986,6 +2609,72 @@
         "speed": 16,
         "speedSpread": 0.3,
         "spread": 1.3962634015954636
+      },
+      "mend-glow": {
+        "blend": "add",
+        "color": 13172690,
+        "colorEnd": 4177770,
+        "count": 3,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 3,
+        "life": 0.7,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.2,
+        "size": 0.5,
+        "sizeEnd": 0.05,
+        "speed": 1.5,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "skyfall-lands": {
+        "blend": "add",
+        "color": 16760944,
+        "colorEnd": 9058844,
+        "count": 170,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -16,
+        "life": 1.5,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 4,
+        "size": 2.4,
+        "sizeEnd": 0.4,
+        "speed": 24,
+        "speedSpread": 0.3,
+        "spread": 1.4835298641951802
+      },
+      "skyfall-trail": {
+        "blend": "add",
+        "color": 16765066,
+        "colorEnd": 11024410,
+        "count": 5,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 4,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.5,
+        "size": 2.4,
+        "sizeEnd": 0.4,
+        "speed": 3,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
       },
       "spark-hit": {
         "blend": "add",
@@ -1030,9 +2719,92 @@
         "speed": 0.6,
         "speedSpread": 0.3,
         "spread": 3.141592653589793
+      },
+      "squall-strikes": {
+        "blend": "add",
+        "color": 16777215,
+        "colorEnd": 9407231,
+        "count": 40,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -10,
+        "life": 0.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 1.1,
+        "sizeEnd": 0.1,
+        "speed": 14,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "wind-trail": {
+        "blend": "add",
+        "color": 15400959,
+        "colorEnd": 10475752,
+        "count": 3,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "life": 0.5,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.4,
+        "size": 0.5,
+        "sizeEnd": 0.05,
+        "speed": 2,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "wizard-falls": {
+        "blend": "normal",
+        "color": 16777215,
+        "colorEnd": 9080736,
+        "count": 60,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -3,
+        "life": 1.2,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 1,
+        "sizeEnd": 0.1,
+        "speed": 8,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
       }
     },
     "prefab": {
+      "arrow": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 16774095,
+            "kind": "icosahedron",
+            "size": [
+              0.4,
+              0.4,
+              0.4
+            ]
+          },
+          "Shot": {}
+        }
+      },
       "balance": {
         "children": [],
         "components": {
@@ -1055,14 +2827,88 @@
             "basket": 8017462,
             "cargo": 16763187
           },
+          "Life": {
+            "most": 20,
+            "points": 20,
+            "size": 2.6
+          },
           "Purse": {
             "mana": 0
           }
         }
       },
+      "burrower": {
+        "children": [],
+        "components": {
+          "Burrower": {
+            "depth": 9,
+            "every": 1,
+            "mouth": 5,
+            "rise": 0.5,
+            "roams": 110,
+            "senses": 80,
+            "shot": "burrower-fire",
+            "speed": 7,
+            "tunnel": "tunnel",
+            "tunnelEvery": 8,
+            "underLeast": 4,
+            "underMost": 8,
+            "up": 4
+          },
+          "Creature": {
+            "crushable": true,
+            "hidden": true,
+            "hostile": true,
+            "name": "creature-burrower"
+          },
+          "Life": {
+            "most": 30,
+            "points": 30,
+            "size": 3
+          },
+          "Purse": {
+            "mana": 40
+          },
+          "Shape": {
+            "form": "burrower",
+            "kind": "box",
+            "size": [
+              3.6,
+              7,
+              3.6
+            ]
+          }
+        }
+      },
+      "burrower-fire": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "spark-trail"
+            ]
+          },
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 16747082,
+            "kind": "icosahedron",
+            "size": [
+              1.2,
+              1.2,
+              1.2
+            ]
+          },
+          "Shot": {}
+        }
+      },
       "carpet": {
         "children": [],
         "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
           "Carpet": {
             "ahead": 1.2,
             "climbRate": 20,
@@ -1077,7 +2923,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 26,
+            "speed": 37,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -1102,10 +2948,16 @@
             "knows": [
               "spark",
               "claim",
-              "keepstone"
+              "keepstone",
+              "tailwind"
             ],
             "left": "spark",
             "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
           },
           "Wizard": {
             "player": 0
@@ -1151,6 +3003,10 @@
       "glimmer-fish": {
         "children": [],
         "components": {
+          "Creature": {
+            "hostile": false,
+            "name": "creature-fish"
+          },
           "Fish": {
             "circle": 7,
             "climb": 4,
@@ -1162,6 +3018,7 @@
             "turn": 0.7
           },
           "Life": {
+            "most": 5,
             "points": 5,
             "size": 0.9
           },
@@ -1287,7 +3144,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 26,
+            "speed": 37,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -1313,6 +3170,77 @@
           }
         }
       },
+      "rival-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 3112912,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3817292,
+            "trim": 14673646,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "skyfall",
+              "squall"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "raider",
+            "name": "rival-raider"
+          },
+          "Wizard": {
+            "player": 1
+          }
+        }
+      },
       "sea": {
         "children": [],
         "components": {
@@ -1322,6 +3250,27 @@
             "foam": 15135468,
             "shallow": 5219226,
             "size": 2400
+          }
+        }
+      },
+      "skyfall-rock": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "skyfall-trail"
+            ]
+          },
+          "Rock": {},
+          "Shape": {
+            "castShadow": false,
+            "color": 16742970,
+            "kind": "icosahedron",
+            "size": [
+              4.5,
+              4.5,
+              4.5
+            ]
           }
         }
       },
@@ -1344,6 +3293,26 @@
               0.5,
               0.5
             ]
+          }
+        }
+      },
+      "squall-storm": {
+        "children": [],
+        "components": {
+          "Shape": {
+            "form": "storm",
+            "kind": "box",
+            "size": [
+              40,
+              9,
+              40
+            ]
+          },
+          "Storm": {
+            "climbs": 6,
+            "every": 1,
+            "height": 34,
+            "speed": 3
           }
         }
       }
@@ -1412,6 +3381,11 @@
             "type": "binding"
           },
           {
+            "target": "other-hand",
+            "text": "action-other-hand",
+            "type": "binding"
+          },
+          {
             "target": "view",
             "text": "action-view",
             "type": "binding"
@@ -1445,6 +3419,30 @@
         "layer": "menu",
         "title": "loading-title"
       },
+      "lost": {
+        "items": [
+          {
+            "text": "lost-story",
+            "type": "label"
+          },
+          {
+            "text": "lost-time",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "lost-title"
+      },
       "main": {
         "items": [
           {
@@ -1454,7 +3452,19 @@
           {
             "do": "play",
             "target": "first-flight",
-            "text": "main-play",
+            "text": "main-level-1",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "slack-water",
+            "text": "main-level-2",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "two-banners",
+            "text": "main-level-3",
             "type": "button"
           },
           {
@@ -1567,6 +3577,105 @@
         ],
         "layer": "menu",
         "title": "won-title"
+      },
+      "won-first-flight": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "slack-water",
+            "text": "won-next-2",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
+      "won-slack-water": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "two-banners",
+            "text": "won-next-3",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
+      "won-two-banners": {
+        "items": [
+          {
+            "text": "won-story-3",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
       }
     },
     "setting": {
@@ -1650,6 +3759,137 @@
       }
     },
     "shape-form": {
+      "burrower": {
+        "parts": [
+          {
+            "at": [
+              0,
+              -2.4,
+              0
+            ],
+            "color": 11036490,
+            "detail": 8,
+            "kind": "cylinder",
+            "size": [
+              3.4,
+              2.6,
+              3.4
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.4,
+              0.1
+            ],
+            "color": 12614229,
+            "detail": 8,
+            "kind": "cylinder",
+            "size": [
+              3,
+              2.4,
+              3
+            ]
+          },
+          {
+            "at": [
+              0,
+              1.4,
+              0.4
+            ],
+            "color": 11036490,
+            "detail": 8,
+            "kind": "cylinder",
+            "size": [
+              2.6,
+              2,
+              2.6
+            ]
+          },
+          {
+            "at": [
+              0,
+              2.6,
+              0.9
+            ],
+            "color": 13666912,
+            "kind": "icosahedron",
+            "size": [
+              3,
+              2.4,
+              3.2
+            ]
+          },
+          {
+            "at": [
+              0,
+              2.6,
+              2.3
+            ],
+            "color": 3806482,
+            "detail": 8,
+            "kind": "cylinder",
+            "size": [
+              1.5,
+              0.5,
+              1.5
+            ],
+            "turn": [
+              0.7071067811865475,
+              0,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "at": [
+              0.9,
+              2.9,
+              2.2
+            ],
+            "color": 15785152,
+            "detail": 5,
+            "kind": "cone",
+            "size": [
+              0.4,
+              1.1,
+              0.4
+            ],
+            "turn": [
+              0.573576436351046,
+              0,
+              0,
+              0.8191520442889918
+            ]
+          },
+          {
+            "at": [
+              -0.9,
+              2.9,
+              2.2
+            ],
+            "color": 15785152,
+            "detail": 5,
+            "kind": "cone",
+            "size": [
+              0.4,
+              1.1,
+              0.4
+            ],
+            "turn": [
+              0.573576436351046,
+              0,
+              0,
+              0.8191520442889918
+            ]
+          }
+        ],
+        "size": [
+          3.6,
+          7,
+          3.6
+        ]
+      },
       "glimmer-fish": {
         "parts": [
           {
@@ -1752,29 +3992,136 @@
           9,
           6
         ]
+      },
+      "storm": {
+        "parts": [
+          {
+            "at": [
+              0,
+              0.5,
+              0
+            ],
+            "color": 4869987,
+            "kind": "icosahedron",
+            "size": [
+              26,
+              8,
+              24
+            ]
+          },
+          {
+            "at": [
+              11,
+              1.5,
+              6
+            ],
+            "color": 5988728,
+            "kind": "icosahedron",
+            "size": [
+              18,
+              7,
+              18
+            ]
+          },
+          {
+            "at": [
+              -10,
+              1,
+              -7
+            ],
+            "color": 4146262,
+            "kind": "icosahedron",
+            "size": [
+              20,
+              6,
+              18
+            ]
+          },
+          {
+            "at": [
+              -8,
+              2,
+              9
+            ],
+            "color": 5593712,
+            "kind": "icosahedron",
+            "size": [
+              16,
+              6,
+              16
+            ]
+          },
+          {
+            "at": [
+              9,
+              1,
+              -10
+            ],
+            "color": 4672608,
+            "kind": "icosahedron",
+            "size": [
+              16,
+              6,
+              15
+            ]
+          }
+        ],
+        "size": [
+          40,
+          9,
+          40
+        ]
+      }
+    },
+    "shot": {
+      "arrow": {
+        "effect": "arrow-hit",
+        "harm": 2,
+        "prefab": "arrow",
+        "radius": 0.4,
+        "range": 110,
+        "speed": 45,
+        "spread": 3
+      },
+      "burrower-fire": {
+        "effect": "fire-hit",
+        "harm": 8,
+        "prefab": "burrower-fire",
+        "radius": 0.8,
+        "range": 75,
+        "speed": 38,
+        "spread": 4
       }
     },
     "spell": {
       "claim": {
+        "amount": 0,
         "assist": 0.08726646259971647,
+        "assistNear": 0.5235987755982988,
         "bolt": "claim-bolt",
         "claims": true,
         "color": 13214975,
-        "cost": 2,
+        "cost": 1,
         "delay": 1.5,
         "does": "bolt",
         "drop": 60,
         "effect": "claim-hit",
+        "group": "",
+        "groupWait": 0,
         "harm": 0,
+        "lasts": 0,
+        "level": 0,
         "name": "spell-claim",
         "radius": 1.5,
         "range": 110,
         "speed": 95,
         "tool": "",
-        "wait": 0.5
+        "wait": 0.165
       },
       "dig": {
+        "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 8381408,
@@ -1783,7 +4130,11 @@
         "does": "shape",
         "drop": 60,
         "effect": "",
+        "group": "",
+        "groupWait": 0,
         "harm": 0,
+        "lasts": 0,
+        "level": 0,
         "name": "spell-dig",
         "radius": 1,
         "range": 90,
@@ -1791,8 +4142,34 @@
         "tool": "dig",
         "wait": 0.5
       },
-      "keepstone": {
+      "furrow": {
+        "amount": 0,
         "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 8381408,
+        "cost": 15,
+        "delay": 1.5,
+        "does": "shape",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 20,
+        "lasts": 0,
+        "level": 2,
+        "name": "spell-furrow",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "furrow",
+        "wait": 2
+      },
+      "keepstone": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 9429914,
@@ -1801,7 +4178,11 @@
         "does": "keepstone",
         "drop": 60,
         "effect": "keepstone-lands",
+        "group": "",
+        "groupWait": 0,
         "harm": 0,
+        "lasts": 0,
+        "level": 0,
         "name": "spell-keepstone",
         "radius": 1,
         "range": 90,
@@ -1809,8 +4190,34 @@
         "tool": "",
         "wait": 3
       },
-      "raise": {
+      "mend": {
+        "amount": 40,
         "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 9433256,
+        "cost": 30,
+        "delay": 1.5,
+        "does": "mend",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 2,
+        "level": 2,
+        "name": "spell-mend",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "",
+        "wait": 10
+      },
+      "raise": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 16761466,
@@ -1819,7 +4226,11 @@
         "does": "shape",
         "drop": 60,
         "effect": "",
+        "group": "",
+        "groupWait": 0,
         "harm": 0,
+        "lasts": 0,
+        "level": 0,
         "name": "spell-raise",
         "radius": 1,
         "range": 90,
@@ -1827,23 +4238,149 @@
         "tool": "raise",
         "wait": 0.5
       },
+      "skyfall": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 16738874,
+        "cost": 40,
+        "delay": 2.5,
+        "does": "rock",
+        "drop": 75,
+        "effect": "skyfall-lands",
+        "group": "siege",
+        "groupWait": 15,
+        "harm": 100,
+        "lasts": 0,
+        "level": 3,
+        "name": "spell-skyfall",
+        "radius": 10,
+        "range": 60,
+        "speed": 90,
+        "tool": "crater",
+        "wait": 20
+      },
       "spark": {
+        "amount": 0,
         "assist": 0.06981317007977318,
+        "assistNear": 0.5235987755982988,
         "bolt": "spark-bolt",
         "claims": false,
         "color": 16751181,
-        "cost": 2,
+        "cost": 1,
         "delay": 1.5,
         "does": "bolt",
         "drop": 60,
         "effect": "spark-hit",
+        "group": "",
+        "groupWait": 0,
         "harm": 5,
+        "lasts": 0,
+        "level": 0,
         "name": "spell-spark",
         "radius": 1,
         "range": 90,
         "speed": 95,
         "tool": "",
-        "wait": 0.3
+        "wait": 0.15
+      },
+      "squall": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 12170495,
+        "cost": 50,
+        "delay": 1.5,
+        "does": "storm",
+        "drop": 34,
+        "effect": "squall-strikes",
+        "group": "siege",
+        "groupWait": 15,
+        "harm": 20,
+        "lasts": 10,
+        "level": 4,
+        "name": "spell-squall",
+        "radius": 22,
+        "range": 60,
+        "speed": 90,
+        "tool": "",
+        "wait": 30
+      },
+      "tailwind": {
+        "amount": 2,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 14086911,
+        "cost": 10,
+        "delay": 1.5,
+        "does": "wind",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 5,
+        "level": 1,
+        "name": "spell-tailwind",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "",
+        "wait": 8
+      },
+      "upheave": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 16761466,
+        "cost": 20,
+        "delay": 1.5,
+        "does": "shape",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 0,
+        "level": 2,
+        "name": "spell-upheave",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "upheave",
+        "wait": 3
+      },
+      "ward": {
+        "amount": 60,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 10473727,
+        "cost": 35,
+        "delay": 1.5,
+        "does": "ward",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 10,
+        "level": 2,
+        "name": "spell-ward",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "",
+        "wait": 20
       }
     },
     "theme": {
@@ -1898,6 +4435,14 @@
         "zoom": "",
         "zoomStep": 1
       }
+    },
+    "water-rules": {
+      "default": {
+        "ashore": 60,
+        "intake": 20,
+        "reach": 300,
+        "speed": 4
+      }
     }
   },
   "text": {
@@ -1906,42 +4451,60 @@
       "action-move": "Fly",
       "action-next-left": "Next spell, left hand",
       "action-next-right": "Next spell, right hand",
+      "action-other-hand": "Hold with a number: left hand",
       "action-pause": "Pause",
       "action-right-hand": "Right hand",
       "action-view": "Change view",
-      "balance-castle": "Castle level {level} · {banked} of {target} mana",
-      "balance-none": "No castle yet · 0 of {target} mana",
-      "balance-practice": "Practice island",
+      "balloon-lost": "One of your balloons was shot down. A new one leaves in 30 seconds.",
+      "balloon-lost-cargo": "A balloon was shot down and dropped {mana} mana.",
+      "castle-broke": "Your castle broke and spilled {spilled} mana. It is level {level} now. Claim the mana before your rival does!",
       "castle-built": "Your castle stands. Balloons will bring home the mana you claim.",
+      "castle-fell": "Your castle has fallen and spilled {spilled} mana. Build again!",
       "castle-grew": "Your castle has grown to level {level}.",
+      "castle-hurt": "Your castle is under attack!",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
       "controls-title": "Controls",
       "controls-waiting": "Press a key",
+      "creature-burrower": "Burrower",
+      "creature-crushed": "Crushed! Claim its mana.",
+      "creature-fish": "Glimmer fish",
       "delay-0": "None",
       "delay-3": "3 ticks (0.1 s)",
       "delay-6": "6 ticks (0.2 s)",
+      "hand-left": "L",
+      "hand-right": "R",
       "hint-build": "Find flat, dry ground. Press 3, then right-click to build",
       "hint-claim": "Press 2, then right-click gold globes to claim them",
+      "hint-crush": "A burrower is near. Aim Keepstone (3) at it while it is up, or shoot it",
       "hint-grow": "Your castle can grow. Press 3, then right-click it",
       "hint-hunt": "Hunt the golden fish: left-click casts Spark",
+      "hint-lost": "The rival has won this one.",
       "hint-practice": "W and S fly, A and D slide, V changes the view, P pauses",
+      "hint-raid": "Nothing left to hunt. Break the rival castle with Squall and Skyfall, then claim what it spills",
+      "hint-raided": "The rival is at your castle! Drive them off with Spark",
       "hint-wait": "Your balloons are bringing the mana home",
       "hint-won": "The balance is restored.",
       "hud-aim": "+",
-      "hud-balance": "{balance}",
-      "hud-hint": "{hint}",
-      "hud-left-hand": "Left: {left}",
-      "hud-right-hand": "Right: {right}",
-      "hud-status": "{status}",
-      "hud-way": "{way}",
+      "hud-health": "Health",
+      "hud-mana": "Spell mana",
+      "hud-of": "{now} of {most}",
       "loading-title": "Loading",
+      "lost-story": "Their castle holds the mana, and the tide answers to them.",
+      "lost-time": "It took them {minutes} min {seconds} s.",
+      "lost-title": "Your rival restored the balance",
       "main-controls": "Controls",
-      "main-play": "Play",
+      "main-level-1": "1. First Flight: hunt, claim, build",
+      "main-level-2": "2. Slack Water: canals and burrowers",
+      "main-level-3": "3. Two Banners: a rival wizard",
       "main-practice": "Practice island: shape land",
       "main-settings": "Settings",
       "main-story": "Raise a castle, hunt for mana, and bring home enough to restore the balance.",
       "main-title": "The Wind of Wadi Abqar",
+      "meter-castle": "castle level {level}",
+      "meter-mana": "{banked} of {target} mana",
+      "meter-no-castle": "no castle",
+      "meter-you": "You",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
       "pause-title": "Paused",
@@ -1949,31 +4512,56 @@
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "raid-warning": "The rival is near your castle!",
       "refused-full-grown": "Your castle is as tall as it can be.",
       "refused-have-castle": "You have a castle already. Cast Keepstone on it to make it grow.",
+      "refused-missed": "The tower missed. A burrower must be up when it lands, 1.5 seconds after you cast.",
+      "refused-near-castle": "Too close to another castle.",
+      "refused-needs-level": "This spell needs a castle of level {level}.",
       "refused-needs-mana": "Your castle needs {needs} mana banked to grow.",
       "refused-no-mana": "Not enough spell mana. It comes back by itself, faster near your castle.",
       "refused-steep": "Too steep here for a castle. Look for flatter ground.",
       "refused-wet": "A castle needs dry ground.",
+      "rival-broke": "The rival castle broke and spilled {spilled} mana. Claim it!",
+      "rival-fell": "The rival castle has fallen and spilled {spilled} mana. Claim it!",
+      "rival-fell-down": "The rival wizard fell!",
+      "rival-near": "Hurry: the rival holds {mana} of the {target} mana they need!",
+      "rival-raider": "The blue wizard",
       "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
       "settings-title": "Settings",
       "spell-claim": "Claim",
-      "spell-cost": "{spell} ({cost} mana)",
+      "spell-cost": "{cost} mana",
       "spell-dig": "Dig",
+      "spell-furrow": "Furrow",
       "spell-keepstone": "Keepstone",
+      "spell-locked": "Castle {level}",
+      "spell-mend": "Mend",
       "spell-raise": "Raise",
+      "spell-skyfall": "Skyfall",
       "spell-spark": "Spark",
-      "status-caster": "Spell mana {mana} of {most}",
+      "spell-squall": "Squall",
+      "spell-tailwind": "Tailwind",
+      "spell-upheave": "Upheave",
+      "spell-ward": "Ward",
+      "state-fallen": "You fell. Back in {seconds} s",
+      "state-mend": "Mending",
+      "state-ward": "Ward takes {left} more, {seconds} s",
+      "state-wind": "Tailwind {seconds} s",
       "status-flight": "Speed {speed} m/s · Height {height} m · Steering delay {delay} ticks",
       "way-castle": "Castle {metres} m {arrow}",
-      "way-shoal": "Fish {metres} m {arrow}",
+      "way-prey": "{name} {metres} m {arrow}",
+      "way-rival": "Rival castle {metres} m {arrow}",
+      "won-next-2": "Next: Slack Water",
+      "won-next-3": "Next: Two Banners",
       "won-stay": "Keep flying",
       "won-story": "Your castle holds {banked} mana. The tide begins to turn.",
+      "won-story-3": "Your castle holds {banked} mana, and your rival's banner comes down.",
       "won-time": "It took you {minutes} min {seconds} s.",
-      "won-title": "The balance is restored"
+      "won-title": "The balance is restored",
+      "you-fell": "You fell. You will be back in a moment."
     }
   }
 }

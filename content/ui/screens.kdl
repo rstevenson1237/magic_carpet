@@ -6,7 +6,9 @@ screen "loading" title="loading-title" {
 
 screen "main" title="main-title" {
     item "label" text="main-story"
-    item "button" text="main-play" do="play" target="first-flight"
+    item "button" text="main-level-1" do="play" target="first-flight"
+    item "button" text="main-level-2" do="play" target="slack-water"
+    item "button" text="main-level-3" do="play" target="two-banners"
     item "button" text="main-practice" do="play" target="empty-island"
     item "button" text="main-settings" do="open" target="settings"
     item "button" text="main-controls" do="open" target="controls"
@@ -20,12 +22,42 @@ screen "pause" title="pause-title" {
     item "button" text="pause-quit" do="menu"
 }
 
-// Shown when the player's castle holds the level's target.
+// Shown when the player's castle holds the level's target: `won-<level>` where there is one, and else `won`.
 screen "won" title="won-title" {
     item "label" text="won-story"
     item "label" text="won-time"
     item "button" text="play-again" do="restart"
     item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-first-flight" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-2" do="play" target="slack-water"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-slack-water" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-3" do="play" target="two-banners"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-two-banners" title="won-title" {
+    item "label" text="won-story-3"
+    item "label" text="won-time"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+// Shown when a rival's castle holds it first.
+screen "lost" title="lost-title" {
+    item "label" text="lost-story"
+    item "label" text="lost-time"
+    item "button" text="play-again" do="restart"
     item "button" text="pause-quit" do="menu"
 }
 
@@ -43,6 +75,7 @@ screen "controls" title="controls-title" {
     item "binding" text="action-right-hand" target="right-hand"
     item "binding" text="action-next-left" target="next-left"
     item "binding" text="action-next-right" target="next-right"
+    item "binding" text="action-other-hand" target="other-hand"
     item "binding" text="action-view" target="view"
     item "binding" text="action-pause" target="pause"
     item "button" text="controls-reset" do="reset-bindings"

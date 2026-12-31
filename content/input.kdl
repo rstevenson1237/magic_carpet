@@ -37,6 +37,31 @@ action "spell-2" context="play" {
 action "spell-3" context="play" {
     keys "Digit3"
 }
+action "spell-4" context="play" {
+    keys "Digit4"
+}
+action "spell-5" context="play" {
+    keys "Digit5"
+}
+action "spell-6" context="play" {
+    keys "Digit6"
+}
+action "spell-7" context="play" {
+    keys "Digit7"
+}
+action "spell-8" context="play" {
+    keys "Digit8"
+}
+action "spell-9" context="play" {
+    keys "Digit9"
+}
+action "spell-10" context="play" {
+    keys "Digit0"
+}
+// Held while a number is pressed, it chooses for the left hand.
+action "other-hand" context="play" {
+    keys "ShiftLeft" "ShiftRight"
+}
 action "view" context="play" {
     keys "KeyV"
     pad "Y"

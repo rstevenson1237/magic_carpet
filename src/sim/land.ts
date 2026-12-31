@@ -119,6 +119,11 @@ export class LandGrid {
     return this.cellHasWater(cx, cz) && this.groundAt(x, z) < 0;
   }
 
+  /** True where the generated land lay under the sea, whatever has been dug or raised since. */
+  isSea(x: number, z: number): boolean {
+    return this.#baseWet[Math.round(this.#along(z)) * this.posts + Math.round(this.#along(x))] === 1;
+  }
+
   /** True when water stands on any corner of a cell. */
   cellHasWater(cx: number, cz: number): boolean {
     const i = cz * this.posts + cx, { wet, posts } = this;

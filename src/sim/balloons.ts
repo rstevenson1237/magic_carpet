@@ -4,7 +4,8 @@ import {
   defineComponent, defineEvent, defineSystem, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { Castle, groundOf, levelRecord, type Ground } from './castle.ts';
-import { Globe, globeRadius, Purse, takeMana } from './mana.ts';
+import { Life } from './harm.ts';
+import { dropGlobe, Globe, globeRadius, Purse, takeMana } from './mana.ts';
 
 export const Balloon = defineComponent('Balloon', {
   /** Metres a second along the ground, and up or down. */
@@ -18,10 +19,12 @@ export const Balloon = defineComponent('Balloon', {
   /** Its castle, and the globe it is flying to. */
   home: t.entity(),
   target: t.entity(),
+  /** The player whose it is. */
+  owner: t.int(0).state(),
 });
 
-/** Raised when a balloon brings mana to its castle. */
-export const Banked = defineEvent('mana-banked', { owner: t.int(), mana: t.int(), at: t.vec3() });
+/** Raised when mana reaches a castle, in a balloon or on the water. */
+export const Banked = defineEvent('mana-banked', { owner: t.int(), mana: t.int(), by: t.oneOf('balloon', 'water'), at: t.vec3() });
 
 /** Sends out a balloon for each that a castle's level allows and that is not in the air. */
 export const launchSystem = defineSystem({
@@ -29,11 +32,13 @@ export const launchSystem = defineSystem({
   stage: 'before',
   run(world) {
     for (const c of world.query(Castle)) {
-      const { balloons } = levelRecord(world, world.need(c, Castle).level);
+      const castle = world.need(c, Castle);
+      if (castle.waiting.some((tick) => tick <= world.tick)) castle.waiting = castle.waiting.filter((tick) => tick > world.tick);
+      const balloons = levelRecord(world, castle.level).balloons - castle.waiting.length;
       const out = world.query(Balloon).entities().filter((e) => world.need(e, Balloon).home === c).length;
       const { x, z } = world.need(c, Transform).position;
       const position = Transform.schema.position.create().set(x, groundOf(world).surfaceAt(x, z) + 2, z);
-      for (let i = out; i < balloons; i++) world.instantiate('balloon', Transform.with({ position }), Balloon.with({ home: c }));
+      for (let i = out; i < balloons; i++) world.instantiate('balloon', Transform.with({ position }), Balloon.with({ home: c, owner: castle.owner }));
     }
   },
 });
@@ -53,7 +58,13 @@ export const balloonSystem = defineSystem({
     for (const e of world.query(Balloon, Purse)) {
       const b = world.need(e, Balloon), hold = world.need(e, Purse), at = world.need(e, Transform).position;
       const castle = world.get(b.home, Castle);
-      if (castle === undefined) continue;
+      if (castle === undefined) {
+        // Its castle has fallen: it goes too, and drops what it carried.
+        const cargo = takeMana(world, e, Infinity);
+        if (cargo > 0) dropGlobe(world, at, cargo);
+        world.despawn(e);
+        continue;
+      }
       const home = world.need(b.home, Transform).position;
       if (!canLoad(world, b.target, castle.owner)) b.target = 0;
       if (b.target === 0 && hold.mana < b.carries) {
@@ -67,10 +78,16 @@ export const balloonSystem = defineSystem({
         hold.mana += takeMana(world, b.target, b.carries - hold.mana);
         if (world.need(b.target, Purse).mana === 0) world.despawn(b.target);
         b.target = 0;
-      } else if (flyTo(ground, b, at, home.x, home.z, ground.surfaceAt(home.x, home.z) + b.hang, dt) && hold.mana > 0) {
+      } else if (flyTo(ground, b, at, home.x, home.z, ground.surfaceAt(home.x, home.z) + b.hang, dt)) {
+        const life = world.get(e, Life);
+        if (life !== undefined) life.points = life.most;
+        // A castle that lost a level has more balloons than it can keep.
+        const { balloons } = levelRecord(world, castle.level);
+        if (hold.mana === 0 && world.query(Balloon).entities().filter((o) => world.need(o, Balloon).home === b.home).length > balloons) world.despawn(e);
+        if (hold.mana === 0) continue;
         const mana = takeMana(world, e, hold.mana);
         world.need(b.home, Purse).mana += mana;
-        world.emit(Banked, { owner: castle.owner, mana, at: at.clone() });
+        world.emit(Banked, { owner: castle.owner, mana, by: 'balloon', at: at.clone() });
       }
     }
   },
@@ -85,15 +102,17 @@ const distance = (a: { x: number; z: number }, b: { x: number; z: number }): num
   return Math.sqrt(x * x + z * z);
 };
 
-/** The nearest globe of a player's that no other balloon will empty, nearer than `within` metres, or 0. */
+/** The nearest globe of a player's that no other balloon will empty, nearer than `within` metres, or 0. One that the water brings home comes last. */
 function nearestGlobe(world: World, owner: number, at: { x: number; z: number }, taken: ReadonlySet<Entity>, within: number): Entity {
-  let best = 0, least = within;
+  let best = 0, least = within, drifting = 0, leastDrifting = within;
   for (const e of world.query(Globe, Purse)) {
     if (taken.has(e) || !canLoad(world, e, owner)) continue;
     const d = distance(at, world.need(e, Transform).position);
-    if (d < least) { best = e; least = d; }
+    if (world.need(e, Globe).drifting) {
+      if (d < leastDrifting) { drifting = e; leastDrifting = d; }
+    } else if (d < least) { best = e; least = d; }
   }
-  return best;
+  return best !== 0 ? best : drifting;
 }
 
 /** Flies one tick toward a place, high until it is near. Returns true once there. */

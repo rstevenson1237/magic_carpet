@@ -1,5 +1,6 @@
 // A match played from a script, so that every browser and Node can play the same one and compare (docs/PLAN.md, "Early network
-// check"). First it flies all over the practice island, digging and raising as it goes. Then the scripted player plays level 1. Two-player
+// check"). First it flies all over the practice island, digging and raising as it goes. Then the scripted player plays level 1,
+// and level 3 against its rival for long enough that they raid each other's castles. Two-player
 // needs every computer to agree exactly.
 
 import { type CommandRecord } from 'display-engine/core';
@@ -7,8 +8,8 @@ import { hash2 } from 'display-engine/procgen/gen';
 import { playAsBot } from './bot.ts';
 import { headlessGame } from './headless.ts';
 
-/** One minute of play on each island. */
-export const MATCH_TICKS = 1800;
+/** One minute of play on the first two islands, and five on level 3: the first raid comes after four. */
+export const MATCH_TICKS = 1800, DUEL_TICKS = 9000;
 /** Ticks between two changes of mind, and between two hashes. */
 const EVERY = 9, CHECK_EVERY = 300;
 
@@ -41,11 +42,13 @@ export async function playMatch(): Promise<string[]> {
     sim.tick(CHECK_EVERY);
     hashes.push(sim.hash());
   }
-  const loop = await headlessGame('first-flight');
-  while (loop.world.tick < MATCH_TICKS) {
-    playAsBot(loop);
-    loop.tick();
-    if (loop.world.tick % CHECK_EVERY === 0) hashes.push(loop.hash());
+  for (const [level, ticks] of [['first-flight', MATCH_TICKS], ['two-banners', DUEL_TICKS]] as const) {
+    const loop = await headlessGame(level);
+    while (loop.world.tick < ticks) {
+      playAsBot(loop);
+      loop.tick();
+      if (loop.world.tick % CHECK_EVERY === 0) hashes.push(loop.hash());
+    }
   }
   return hashes;
 }

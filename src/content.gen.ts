@@ -10,11 +10,19 @@ export const Actions = {
   "left-hand": "left-hand",
   "next-left": "next-left",
   "next-right": "next-right",
+  "other-hand": "other-hand",
   "pause": "pause",
   "right-hand": "right-hand",
   "spell-1": "spell-1",
+  "spell-10": "spell-10",
   "spell-2": "spell-2",
   "spell-3": "spell-3",
+  "spell-4": "spell-4",
+  "spell-5": "spell-5",
+  "spell-6": "spell-6",
+  "spell-7": "spell-7",
+  "spell-8": "spell-8",
+  "spell-9": "spell-9",
   "ui-accept": "ui-accept",
   "ui-down": "ui-down",
   "ui-left": "ui-left",
@@ -73,11 +81,23 @@ export const Displays = {
 export type DisplayId = keyof typeof Displays;
 
 export const Effects = {
+  "arrow-hit": "arrow-hit",
+  "burrower-dust": "burrower-dust",
+  "burrower-surfaces": "burrower-surfaces",
+  "castle-breaks": "castle-breaks",
   "claim-hit": "claim-hit",
   "claim-trail": "claim-trail",
+  "crushed": "crushed",
+  "fire-hit": "fire-hit",
   "keepstone-lands": "keepstone-lands",
+  "mend-glow": "mend-glow",
+  "skyfall-lands": "skyfall-lands",
+  "skyfall-trail": "skyfall-trail",
   "spark-hit": "spark-hit",
   "spark-trail": "spark-trail",
+  "squall-strikes": "squall-strikes",
+  "wind-trail": "wind-trail",
+  "wizard-falls": "wizard-falls",
 } as const;
 export type EffectId = keyof typeof Effects;
 
@@ -108,8 +128,12 @@ export const LandRules = {
 export type LandRulesId = keyof typeof LandRules;
 
 export const LandTools = {
+  "crater": "crater",
   "dig": "dig",
+  "furrow": "furrow",
   "raise": "raise",
+  "tunnel": "tunnel",
+  "upheave": "upheave",
 } as const;
 export type LandToolId = keyof typeof LandTools;
 
@@ -121,21 +145,45 @@ export type LanguageId = keyof typeof Languages;
 export const Levels = {
   "empty-island": "empty-island",
   "first-flight": "first-flight",
+  "slack-water": "slack-water",
+  "two-banners": "two-banners",
 } as const;
 export type LevelId = keyof typeof Levels;
 
+export const Minds = {
+  "duelist": "duelist",
+  "raider": "raider",
+  "scripted": "scripted",
+  "scripted-canal": "scripted-canal",
+} as const;
+export type MindId = keyof typeof Minds;
+
 export const Particles = {
+  "arrow-hit": "arrow-hit",
+  "burrower-dust": "burrower-dust",
+  "burrower-surfaces": "burrower-surfaces",
+  "castle-breaks": "castle-breaks",
   "claim-hit": "claim-hit",
   "claim-trail": "claim-trail",
+  "fire-hit": "fire-hit",
   "keepstone-lands": "keepstone-lands",
+  "mend-glow": "mend-glow",
+  "skyfall-lands": "skyfall-lands",
+  "skyfall-trail": "skyfall-trail",
   "spark-hit": "spark-hit",
   "spark-trail": "spark-trail",
+  "squall-strikes": "squall-strikes",
+  "wind-trail": "wind-trail",
+  "wizard-falls": "wizard-falls",
 } as const;
 export type ParticlesId = keyof typeof Particles;
 
 export const Prefabs = {
+  "arrow": "arrow",
   "balance": "balance",
   "balloon": "balloon",
+  "burrower": "burrower",
+  "burrower-fire": "burrower-fire",
   "carpet": "carpet",
   "castle": "castle",
   "claim-bolt": "claim-bolt",
@@ -145,8 +193,11 @@ export const Prefabs = {
   "keepstone": "keepstone",
   "land": "land",
   "practice-carpet": "practice-carpet",
+  "rival-carpet": "rival-carpet",
   "sea": "sea",
+  "skyfall-rock": "skyfall-rock",
   "spark-bolt": "spark-bolt",
+  "squall-storm": "squall-storm",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
@@ -165,10 +216,14 @@ export type RenderSettingsId = keyof typeof RenderSettings;
 export const Screens = {
   "controls": "controls",
   "loading": "loading",
+  "lost": "lost",
   "main": "main",
   "pause": "pause",
   "settings": "settings",
   "won": "won",
+  "won-first-flight": "won-first-flight",
+  "won-slack-water": "won-slack-water",
+  "won-two-banners": "won-two-banners",
 } as const;
 export type ScreenId = keyof typeof Screens;
 
@@ -181,17 +236,32 @@ export const Settings = {
 export type SettingId = keyof typeof Settings;
 
 export const ShapeForms = {
+  "burrower": "burrower",
   "glimmer-fish": "glimmer-fish",
   "keepstone": "keepstone",
+  "storm": "storm",
 } as const;
 export type ShapeFormId = keyof typeof ShapeForms;
+
+export const Shots = {
+  "arrow": "arrow",
+  "burrower-fire": "burrower-fire",
+} as const;
+export type ShotId = keyof typeof Shots;
 
 export const Spells = {
   "claim": "claim",
   "dig": "dig",
+  "furrow": "furrow",
   "keepstone": "keepstone",
+  "mend": "mend",
   "raise": "raise",
+  "skyfall": "skyfall",
   "spark": "spark",
+  "squall": "squall",
+  "tailwind": "tailwind",
+  "upheave": "upheave",
+  "ward": "ward",
 } as const;
 export type SpellId = keyof typeof Spells;
 
@@ -205,47 +275,70 @@ export const ThirdPersonCameras = {
 } as const;
 export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
 
+export const WaterRules = {
+  "default": "default",
+} as const;
+export type WaterRulesId = keyof typeof WaterRules;
+
 export const Texts = {
   "action-left-hand": "action-left-hand",
   "action-move": "action-move",
   "action-next-left": "action-next-left",
   "action-next-right": "action-next-right",
+  "action-other-hand": "action-other-hand",
   "action-pause": "action-pause",
   "action-right-hand": "action-right-hand",
   "action-view": "action-view",
-  "balance-castle": "balance-castle",
-  "balance-none": "balance-none",
-  "balance-practice": "balance-practice",
+  "balloon-lost": "balloon-lost",
+  "balloon-lost-cargo": "balloon-lost-cargo",
+  "castle-broke": "castle-broke",
   "castle-built": "castle-built",
+  "castle-fell": "castle-fell",
   "castle-grew": "castle-grew",
+  "castle-hurt": "castle-hurt",
   "common-back": "common-back",
   "controls-reset": "controls-reset",
   "controls-title": "controls-title",
   "controls-waiting": "controls-waiting",
+  "creature-burrower": "creature-burrower",
+  "creature-crushed": "creature-crushed",
+  "creature-fish": "creature-fish",
   "delay-0": "delay-0",
   "delay-3": "delay-3",
   "delay-6": "delay-6",
+  "hand-left": "hand-left",
+  "hand-right": "hand-right",
   "hint-build": "hint-build",
   "hint-claim": "hint-claim",
+  "hint-crush": "hint-crush",
   "hint-grow": "hint-grow",
   "hint-hunt": "hint-hunt",
+  "hint-lost": "hint-lost",
   "hint-practice": "hint-practice",
+  "hint-raid": "hint-raid",
+  "hint-raided": "hint-raided",
   "hint-wait": "hint-wait",
   "hint-won": "hint-won",
   "hud-aim": "hud-aim",
-  "hud-balance": "hud-balance",
-  "hud-hint": "hud-hint",
-  "hud-left-hand": "hud-left-hand",
-  "hud-right-hand": "hud-right-hand",
-  "hud-status": "hud-status",
-  "hud-way": "hud-way",
+  "hud-health": "hud-health",
+  "hud-mana": "hud-mana",
+  "hud-of": "hud-of",
   "loading-title": "loading-title",
+  "lost-story": "lost-story",
+  "lost-time": "lost-time",
+  "lost-title": "lost-title",
   "main-controls": "main-controls",
-  "main-play": "main-play",
+  "main-level-1": "main-level-1",
+  "main-level-2": "main-level-2",
+  "main-level-3": "main-level-3",
   "main-practice": "main-practice",
   "main-settings": "main-settings",
   "main-story": "main-story",
   "main-title": "main-title",
+  "meter-castle": "meter-castle",
+  "meter-mana": "meter-mana",
+  "meter-no-castle": "meter-no-castle",
+  "meter-you": "meter-you",
   "pause-quit": "pause-quit",
   "pause-resume": "pause-resume",
   "pause-title": "pause-title",
@@ -253,12 +346,21 @@ export const Texts = {
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "raid-warning": "raid-warning",
   "refused-full-grown": "refused-full-grown",
   "refused-have-castle": "refused-have-castle",
+  "refused-missed": "refused-missed",
+  "refused-near-castle": "refused-near-castle",
+  "refused-needs-level": "refused-needs-level",
   "refused-needs-mana": "refused-needs-mana",
   "refused-no-mana": "refused-no-mana",
   "refused-steep": "refused-steep",
   "refused-wet": "refused-wet",
+  "rival-broke": "rival-broke",
+  "rival-fell": "rival-fell",
+  "rival-fell-down": "rival-fell-down",
+  "rival-near": "rival-near",
+  "rival-raider": "rival-raider",
   "setting-delay": "setting-delay",
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
@@ -267,16 +369,32 @@ export const Texts = {
   "spell-claim": "spell-claim",
   "spell-cost": "spell-cost",
   "spell-dig": "spell-dig",
+  "spell-furrow": "spell-furrow",
   "spell-keepstone": "spell-keepstone",
+  "spell-locked": "spell-locked",
+  "spell-mend": "spell-mend",
   "spell-raise": "spell-raise",
+  "spell-skyfall": "spell-skyfall",
   "spell-spark": "spell-spark",
-  "status-caster": "status-caster",
+  "spell-squall": "spell-squall",
+  "spell-tailwind": "spell-tailwind",
+  "spell-upheave": "spell-upheave",
+  "spell-ward": "spell-ward",
+  "state-fallen": "state-fallen",
+  "state-mend": "state-mend",
+  "state-ward": "state-ward",
+  "state-wind": "state-wind",
   "status-flight": "status-flight",
   "way-castle": "way-castle",
-  "way-shoal": "way-shoal",
+  "way-prey": "way-prey",
+  "way-rival": "way-rival",
+  "won-next-2": "won-next-2",
+  "won-next-3": "won-next-3",
   "won-stay": "won-stay",
   "won-story": "won-story",
+  "won-story-3": "won-story-3",
   "won-time": "won-time",
   "won-title": "won-title",
+  "you-fell": "you-fell",
 } as const;
 export type TextId = keyof typeof Texts;

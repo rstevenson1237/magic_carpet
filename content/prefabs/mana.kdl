@@ -14,7 +14,8 @@ prefab "glimmer-shoal" {
 }
 prefab "glimmer-fish" {
     purse 0
-    life points=5 size=0.9
+    life points=5 most=5 size=0.9
+    creature hostile=#false name="creature-fish"
     fish circle=7 turn=0.7 speed=9 dart=17 grip=3 climb=4 startle=22 scatter=3
     shape "box" form="glimmer-fish" batch=#true {
         size 0.7 1 2.4
@@ -28,6 +29,7 @@ prefab "castle" {
 }
 prefab "balloon" {
     purse 0
+    life points=20 most=20 size=2.6
     balloon speed=8 climb=6 carries=40 cruise=14 hang=4
     balloon-look basket="#7a5636" cargo="#ffc933"
 }

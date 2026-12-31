@@ -1,9 +1,11 @@
 // Castles (docs/PLAN.md, "The castle"). `share` is the part of the level's target that a castle must hold to reach a level.
-castle-rules "default" side=40 slope=4 skirt=8 height=14 height-per-level=3 approach=14 rise=1.5
+castle-rules "default" side=40 slope=4 skirt=8 height=14 height-per-level=3 approach=14 rise=1.5 apart=120 \
+    repair-after=10 repair=5 spill=0.2 spill-globe=20 guard=30 keep-spells=60 new-balloon=30 \
+    archer-every=2 archer-reach=80 archer-shot="arrow" crush=9
 
-castle-level "1" share=0 balloons=1 reach=30
-castle-level "2" share=0.05 balloons=2 reach=40
-castle-level "3" share=0.15 balloons=3 reach=50
-castle-level "4" share=0.3 balloons=4 reach=60
-castle-level "5" share=0.5 balloons=5 reach=70
-castle-level "6" share=0.7 balloons=6 reach=80
+castle-level "1" share=0 balloons=1 reach=30 health=200 archers=0
+castle-level "2" share=0.05 balloons=2 reach=40 health=300 archers=2
+castle-level "3" share=0.15 balloons=3 reach=50 health=400 archers=4
+castle-level "4" share=0.3 balloons=4 reach=60 health=500 archers=6
+castle-level "5" share=0.5 balloons=5 reach=70 health=600 archers=8
+castle-level "6" share=0.7 balloons=6 reach=80 health=700 archers=10

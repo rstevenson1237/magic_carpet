@@ -3,8 +3,14 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 2 are built: on the
-first level you hunt, claim mana, raise a castle, let balloons bring the mana home and win. A practice island has land to dig and raise.
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 3 are built, which is
+the first version to judge for fun. A practice island has land to dig and raise, and there are three levels:
+
+1. **First Flight.** Hunt fish, claim their mana, raise a castle and let balloons bring the mana home.
+2. **Slack Water.** Dig canals so that the sea carries mana home, and beware the burrowers under the ground.
+3. **Two Banners.** A rival wizard hunts, builds and raids you. You can lose.
+
+There is no sound yet: that is phase 8.
 
 A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.4.0.
 
@@ -21,6 +27,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run build` | Builds the game into `dist/` |
 | `npm run check` | Type checks under strict TypeScript |
 | `npm test` | Plays the game in Node and checks it repeats |
+| `npm run balance` | Plays 20 matches against the rival and 20 pairs of runs with and without a canal, and prints the figures (about 80 seconds) |
 | `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |
 | `npm run content:check` | Checks every KDL file, that the generated files are current, and the copies of the engine's contracts |
 | `npm run content:build` | Writes the generated content files |
@@ -38,13 +45,25 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | A, D | Slide left and right |
 | Left button, or Q | Cast the left hand's spell. It starts as Spark, which hunts |
 | Right button, or E | Cast the right hand's spell. It starts as Claim, which makes a mana globe yours |
-| 1, 2, 3 | Put Spark, Claim or Keepstone in the right hand. The mouse wheel and F step through them |
+| 1 to 9, and 0 | Put that spell of the bar at the bottom in the right hand. Hold Shift for the left hand. The mouse wheel and F step through them |
 | R | Next spell for the left hand |
 | V | Change between the view from behind and the wizard's own eyes |
 | P or Escape | Pause |
 
 Keepstone raises your castle on flat, dry ground: its outline is green where it can stand. Cast it on the castle again, once enough
-mana is banked, to make it grow. On the practice island, the left hand digs and the right hand raises land.
+mana is banked, to make it grow. It is also a weapon: it crushes a burrower that is above the ground.
+
+| Spell | Castle level | What it does |
+|---|---|---|
+| Tailwind | 1 | Flies you faster for a while |
+| Mend | 2 | Heals you |
+| Ward | 2 | Takes the harm meant for you |
+| Furrow | 2 | Cuts a trench, which floods where it meets the sea. Your globes drift home on water that reaches your castle |
+| Upheave | 2 | Raises a ridge, which stops water and castles' arrows |
+| Skyfall | 3 | Drops a burning rock |
+| Squall | 4 | Sends a storm that strikes castles and enemies |
+
+`content/minds.kdl` sets how the rival plays, and each level's file in `content/levels/` sets its mana, its target and its creatures. On the practice island, the left hand digs and the right hand raises land.
 
 Settings has a steering delay of 0, 3 or 6 ticks, to feel how two-player will fly.
 

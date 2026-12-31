@@ -13,15 +13,15 @@ import { game } from './sim/game.ts';
 export const SEED = 1;
 
 /** A sim with the page's simulation plugins and no level loaded. */
-export async function createGameSim(): Promise<Sim> {
-  return createSim({ content, plugins: [scenePlugin, procgenContent, effectsContent, game], seed: SEED, tickRate: content.game.tickRate });
+export async function createGameSim(seed = SEED): Promise<Sim> {
+  return createSim({ content, plugins: [scenePlugin, procgenContent, effectsContent, game], seed, tickRate: content.game.tickRate });
 }
 
 /** A sim with a level loaded: the start level when none is named. */
-export async function headlessGame(level = content.game.startLevel!): Promise<Sim> {
-  const sim = await createGameSim();
+export async function headlessGame(level = content.game.startLevel!, seed = SEED): Promise<Sim> {
+  const sim = await createGameSim(seed);
   loadLevel(sim.world, level);
   return sim;
 }
 
-export const HEADLESS: HeadlessGame = { id: 'magic_carpet', seed: SEED, create: createGameSim };
+export const HEADLESS: HeadlessGame = { id: 'magic_carpet', seed: SEED, create: () => createGameSim() };

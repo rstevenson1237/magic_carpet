@@ -1,0 +1,74 @@
+// Creatures that fight, and what they and the castles' archers shoot.
+
+// A worm of 40 mana. It can be hurt or crushed only in the 4 seconds that it is up.
+prefab "burrower" {
+    purse 40
+    life points=30 most=30 size=3
+    creature hostile=#true crushable=#true hidden=#true name="creature-burrower"
+    burrower speed=7 depth=9 roams=110 senses=80 under-least=4 under-most=8 up=4 rise=0.5 shot="burrower-fire" every=1 mouth=5 tunnel="tunnel" tunnel-every=8
+    shape "box" form="burrower" {
+        size 3.6 7 3.6
+    }
+}
+shape-form "burrower" {
+    size 3.6 7 3.6
+    part "cylinder" detail=8 color="#a8674a" {
+        size 3.4 2.6 3.4
+        at 0 -2.4 0
+    }
+    part "cylinder" detail=8 color="#c07a55" {
+        size 3 2.4 3
+        at 0 -0.4 0.1
+    }
+    part "cylinder" detail=8 color="#a8674a" {
+        size 2.6 2 2.6
+        at 0 1.4 0.4
+    }
+    part "icosahedron" color="#d08a60" {
+        size 3 2.4 3.2
+        at 0 2.6 0.9
+    }
+    part "cylinder" detail=8 color="#3a1512" {
+        size 1.5 0.5 1.5
+        at 0 2.6 2.3
+        turn 90 0 0
+    }
+    part "cone" detail=5 color="#f0dcc0" {
+        size 0.4 1.1 0.4
+        at 0.9 2.9 2.2
+        turn 70 0 0
+    }
+    part "cone" detail=5 color="#f0dcc0" {
+        size 0.4 1.1 0.4
+        at -0.9 2.9 2.2
+        turn 70 0 0
+    }
+}
+
+shot "arrow" prefab="arrow" speed=45 range=110 radius=0.4 harm=2 spread=3 effect="arrow-hit"
+shot "burrower-fire" prefab="burrower-fire" speed=38 range=75 radius=0.8 harm=8 spread=4 effect="fire-hit"
+
+prefab "arrow" {
+    shot
+    shape "icosahedron" color="#fff3cf" cast-shadow=#false batch=#true {
+        size 0.4 0.4 0.4
+    }
+}
+prefab "burrower-fire" {
+    shot
+    shape "icosahedron" color="#ff8a4a" cast-shadow=#false batch=#true {
+        size 1.2 1.2 1.2
+    }
+    effects {
+        always "spark-trail"
+    }
+}
+effect "arrow-hit" particles="arrow-hit"
+effect "fire-hit" particles="fire-hit"
+effect "burrower-dust" particles="burrower-dust"
+effect "burrower-surfaces" particles="burrower-surfaces"
+effect "crushed" particles="keepstone-lands"
+particles "arrow-hit" count=6 life=0.3 speed=4 spread=180 gravity=-6 size=0.3 size-end=0.05 color="#fff3cf" color-end="#a89a78" blend="normal"
+particles "fire-hit" count=24 life=0.6 speed=9 spread=180 gravity=-10 size=0.8 size-end=0.1 color="#ffd08a" color-end="#d8401a" blend="add"
+particles "burrower-dust" count=5 life=0.9 speed=3 spread=70 radius=1.6 gravity=-5 size=1.3 size-end=0.5 color="#c9b98c" color-end="#8f7a58" opacity=0.85 blend="normal"
+particles "burrower-surfaces" count=60 life=1.1 speed=12 spread=60 radius=2 gravity=-16 size=1.6 size-end=0.5 color="#c9b98c" color-end="#7a6448" opacity=0.9 blend="normal"

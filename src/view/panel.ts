@@ -1,0 +1,372 @@
+// What shows over play: health and spell mana, the mana meter, the map, the ten spells, and a hint for what to do next. The engine's HUD
+// record cannot draw a map, a mark on a bar or a list that changes (see feedback/), so this builds its own elements in the engine's
+// overlay, in the colours of the theme. Every text is a text id.
+
+import { Transform, type Entity, type World } from 'display-engine/core';
+import { type Engine } from 'display-engine/render';
+import { type UiPlugin } from 'display-engine/ui';
+import { Balloon } from '../sim/balloons.ts';
+import { Castle, castleOf, groundOf, hasLevel, levelRecord, manaFor, underKeepstone } from '../sim/castle.ts';
+import { Carpet } from '../sim/flight.ts';
+import { goalOf } from '../sim/goal.ts';
+import { Creature, Life } from '../sim/harm.ts';
+import { Land } from '../sim/island.ts';
+import { LandRef, type LandGrid } from '../sim/land.ts';
+import { Globe, Purse } from '../sim/mana.ts';
+import { Rival } from '../sim/mind.ts';
+import { Hands, readyAt, SpellKind } from '../sim/spells.ts';
+import { Body, Caster, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
+import { type Look } from './aim.ts';
+import { colorOf } from './owned.ts';
+
+const CSS = `
+.game-hud { position: absolute; inset: 0; pointer-events: none; font-size: 0.92em; }
+.game-hud[hidden], .game-hud [hidden] { display: none !important; }
+.game-hud > div { position: absolute; }
+.game-hud .box { background: color-mix(in srgb, var(--ui-panel) 82%, transparent); border-radius: var(--ui-radius); padding: 0.45em 0.7em; }
+.game-hud .bar { position: relative; height: 0.7em; background: var(--ui-background); border-radius: 0.35em; margin: 0.15em 0 0.4em; }
+.game-hud .bar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0.35em; }
+.game-hud .bar > b { position: absolute; top: -0.25em; bottom: -0.25em; width: 0.22em; background: #fff; animation: game-mark 1s steps(2, jump-none) infinite; }
+.game-hud .bar.thin { height: 0.3em; margin-top: -0.2em; }
+.game-hud .row { display: flex; justify-content: space-between; gap: 1em; }
+.game-hud .body { left: 0.6em; top: 0.6em; width: 13em; }
+.game-hud .meter { top: 0.6em; left: 50%; transform: translateX(-50%); width: 24em; max-width: 42%; }
+.game-hud .map { right: 0.6em; top: 0.6em; width: 12.6em; }
+.game-hud .map canvas { width: 100%; display: block; border-radius: 0.3em; }
+.game-hud .map p { margin: 0.3em 0 0; font-size: 0.9em; }
+.game-hud .spells { bottom: 0.6em; left: 50%; transform: translateX(-50%); display: flex; gap: 0.3em; max-width: 98%; }
+.game-hud .spell { position: relative; width: 6.1em; height: 3.2em; box-sizing: border-box; padding: 0.25em 0.4em; overflow: hidden; border: 2px solid transparent; font-size: 0.88em; }
+.game-hud .spell small { display: block; color: var(--ui-muted); }
+.game-hud .spell small b { color: var(--ui-text); margin-right: 0.5em; }
+.game-hud .spell.locked { opacity: 0.45; }
+.game-hud .spell.held { border-color: var(--ui-focus); }
+.game-hud .spell .wait { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(0 0 0 / 0.55); }
+.game-hud .spell .hand { position: absolute; right: 0.25em; bottom: 0.2em; background: var(--ui-focus); color: var(--ui-background); border-radius: 0.25em; padding: 0 0.3em; font-weight: 700; }
+.game-hud .hint { bottom: 4.6em; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+.game-hud .hurt { inset: 0; opacity: 0; box-shadow: inset 0 0 7em 1.5em #d02a1c; }
+.game-hud .warn { color: #ffb3a0; font-weight: 700; }
+.de-ui .de-layer-captions { padding-bottom: 7.4em; }
+@keyframes game-mark { 0% { opacity: 1; } 100% { opacity: 0.25; } }
+.de-reduced-motion .game-hud .bar > b { animation: none; }
+`;
+
+/** Arrows by eighths of a turn to the right from straight ahead. */
+const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
+/** Pixels along the side of the map's picture. */
+const MAP = 256;
+/** Metres at which another wizard shows on the map, and metres from a castle at which one is a raid. */
+const SEEN = 160, RAID = 130;
+
+interface Place { x: number; z: number }
+
+const css = (color: number): string => `#${color.toString(16).padStart(6, '0')}`;
+const far = (a: Place, b: Place): number => Math.hypot(a.x - b.x, a.z - b.z);
+
+/** How far a place is, and an arrow toward it from the way the player looks. */
+function wayTo(from: Place, to: Place, yaw: number): { metres: number; arrow: string } {
+  // Yaw grows to the left, seen from above.
+  const right = yaw - Math.atan2(to.x - from.x, to.z - from.z);
+  const eighth = ((Math.round(right / (Math.PI / 4)) % 8) + 8) % 8;
+  return { metres: Math.round(far(from, to)), arrow: ARROWS[eighth]! };
+}
+
+function nearest(world: World, from: Place, among: Iterable<Entity>): Entity {
+  let best = 0, least = Infinity;
+  for (const e of among) {
+    const d = far(from, world.need(e, Transform).position);
+    if (d < least) { best = e; least = d; }
+  }
+  return best;
+}
+
+/** The first rival wizard who is near a player's castle, or 0. */
+export function raiderAt(world: World, player: number): Entity {
+  const home = castleOf(world, player);
+  if (home === undefined) return 0;
+  return world.query(Wizard, Rival).entities().find((e) =>
+    world.need(e, Wizard).player !== player && far(world.need(e, Transform).position, home.at) < RAID) ?? 0;
+}
+
+function hintFor(world: World, e: Entity, player: number): string {
+  const goal = goalOf(world);
+  if (goal.target === 0) return 'hint-practice';
+  if (goal.winner >= 0) return goal.winner === player ? 'hint-won' : 'hint-lost';
+  const home = castleOf(world, player);
+  if (home === undefined) return 'hint-build';
+  if (raiderAt(world, player) !== 0) return 'hint-raided';
+  const next = home.castle.level + 1;
+  if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return 'hint-grow';
+  const at = world.need(e, Transform).position;
+  if (underKeepstone(world, at.x, at.z, 90).next().done !== true) return 'hint-crush';
+  if (world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player)) return 'hint-claim';
+  if (world.query(Creature, Life).size > 0) return 'hint-hunt';
+  return world.query(Castle).size > 1 ? 'hint-raid' : 'hint-wait';
+}
+
+export interface Panel {
+  fill(e: Entity, look: Look, delay: number): void;
+  /** Reddens the edges of the view for a moment. */
+  hurt(share: number): void;
+  dispose(): void;
+}
+
+export function makePanel(engine: Engine, ui: UiPlugin): Panel {
+  const { world, content } = engine;
+  const doc = ui.root.ownerDocument;
+  const add = <K extends keyof HTMLElementTagNameMap>(to: HTMLElement, tag: K, name = ''): HTMLElementTagNameMap[K] => {
+    const made = doc.createElement(tag);
+    if (name !== '') made.className = name;
+    to.appendChild(made);
+    return made;
+  };
+  const style = add(doc.head, 'style');
+  style.textContent = CSS;
+  const root = doc.createElement('div');
+  root.className = 'game-hud';
+  root.hidden = true;
+  // Over the engine's HUD and under its captions and menus.
+  const hud = ui.root.querySelector('.de-layer-hud');
+  ui.root.insertBefore(root, hud?.nextSibling ?? null);
+
+  const red = add(root, 'div', 'hurt');
+  const body = add(root, 'div', 'body box'), meter = add(root, 'div', 'meter box'), map = add(root, 'div', 'map box');
+  const hint = add(root, 'div', 'hint box'), spells = add(root, 'div', 'spells');
+  const canvas = add(map, 'canvas'), ways = add(map, 'p');
+  canvas.width = canvas.height = MAP;
+  const pen = canvas.getContext('2d')!;
+
+  /** Writes a text only when it changed, since the page would lay it out again. */
+  const write = (to: HTMLElement, text: string): void => { if (to.textContent !== text) to.textContent = text; };
+  const line = (to: HTMLElement): { name: HTMLElement; value: HTMLElement } => {
+    const row = add(to, 'div', 'row');
+    return { name: add(row, 'span'), value: add(row, 'span') };
+  };
+  const bar = (to: HTMLElement, color: string, name = 'bar'): HTMLElement => {
+    const fill = add(add(to, 'div', name), 'i');
+    fill.style.background = color;
+    return fill;
+  };
+  const share = (fill: HTMLElement, part: number): void => { fill.style.width = `${Math.round(Math.max(0, Math.min(1, part)) * 1000) / 10}%`; };
+
+  const health = line(body), healthBar = bar(body, '#e0604a');
+  const mana = line(body), manaBar = bar(body, '#6fb7e8');
+  const state = add(body, 'div');
+
+  interface Store { player: number; box: HTMLElement; name: HTMLElement; value: HTMLElement; fill: HTMLElement; walls: HTMLElement }
+  let stores: Store[] = [];
+  interface Slot { id: string; box: HTMLElement; sub: HTMLElement; wait: HTMLElement; hand: HTMLElement }
+  let slots: Slot[] = [];
+  let landPicture: { land: LandGrid; revision: number; at: number; image: HTMLCanvasElement } | undefined;
+  let glow = 0;
+
+  /** One row of the mana meter for each wizard in the level. The mark stands at the target. */
+  const fillMeter = (player: number): void => {
+    const wizards = world.query(Wizard, Caster).entities().map((e) => world.need(e, Wizard).player).sort((a, b) => (a === player ? -1 : b === player ? 1 : a - b));
+    if (stores.map((s) => s.player).join() !== wizards.join()) {
+      meter.replaceChildren();
+      stores = wizards.map((p) => {
+        const box = add(meter, 'div'), { name, value } = line(box);
+        const fill = bar(box, css(colorOf(world, p)));
+        add(fill.parentElement!, 'b').style.left = '92%';
+        return { player: p, box, name, value, fill, walls: bar(box, '#d8cbb0', 'bar thin') };
+      });
+    }
+    const { target } = goalOf(world);
+    meter.hidden = target === 0;
+    for (const s of stores) {
+      const home = castleOf(world, s.player);
+      const banked = home === undefined ? 0 : world.need(home.e, Purse).mana;
+      const rival = world.query(Wizard, Rival).entities().find((e) => world.need(e, Wizard).player === s.player);
+      const who = rival === undefined ? 'meter-you' : world.need(rival, Rival).name;
+      write(s.name, `${ui.text(who)} · ${home === undefined ? ui.text('meter-no-castle') : ui.text('meter-castle', { level: home.castle.level })}`);
+      write(s.value, ui.text('meter-mana', { banked, target }));
+      share(s.fill, (banked / Math.max(1, target)) * 0.92);
+      s.walls.parentElement!.hidden = home === undefined;
+      if (home !== undefined) share(s.walls, home.castle.health / levelRecord(world, home.castle.level).health);
+      if (s.player === player) ui.values.set('banked', banked);
+    }
+  };
+
+  const fillSpells = (e: Entity): void => {
+    const hands = world.need(e, Hands), caster = world.get(e, Caster), level = spellLevel(world, e);
+    if (slots.map((s) => s.id).join() !== hands.knows.join()) {
+      spells.replaceChildren();
+      slots = hands.knows.map((id, i) => {
+        const box = add(spells, 'div', 'spell box'), spell = content.get(SpellKind, id);
+        box.style.boxShadow = `inset 0 0.22em 0 ${css(spell.color)}`;
+        const wait = add(box, 'div', 'wait');
+        add(box, 'span').textContent = ui.text(spell.name);
+        const under = add(box, 'small');
+        add(under, 'b').textContent = String((i + 1) % 10);
+        return { id, box, wait, sub: add(under, 'span'), hand: add(box, 'span', 'hand') };
+      });
+    }
+    for (const s of slots) {
+      const spell = content.get(SpellKind, s.id);
+      const locked = caster !== undefined && spell.level > level;
+      const held = s.id === hands.left ? 'left' : s.id === hands.right ? 'right' : '';
+      s.box.classList.toggle('locked', locked || (caster !== undefined && caster.mana < spell.cost));
+      s.box.classList.toggle('held', held !== '');
+      s.hand.hidden = held === '';
+      if (held !== '') write(s.hand, ui.text(`hand-${held}`));
+      write(s.sub, locked ? ui.text('spell-locked', { level: spell.level }) : caster === undefined ? '' : ui.text('spell-cost', { cost: spell.cost }));
+      const left = (readyAt(hands, s.id) - world.tick) * world.dt;
+      // Not for the short waits of quick spells, which would only flicker.
+      s.wait.style.height = `${left > 0 && spell.wait > 1 ? Math.min(1, left / spell.wait) * 100 : 0}%`;
+    }
+  };
+
+  /** The land from above, painted again when it changed, a few times a second at most. */
+  const landFrom = (land: LandGrid): HTMLCanvasElement => {
+    const now = world.tick;
+    if (landPicture !== undefined && landPicture.land === land && (landPicture.revision === land.revision || Math.abs(now - landPicture.at) < 12)) return landPicture.image;
+    const image = landPicture?.image ?? doc.createElement('canvas');
+    image.width = image.height = land.cells;
+    const ground = world.query(Land).first();
+    const bands = ground === 0 ? [] : world.need(ground, Land).bands;
+    const paint = image.getContext('2d')!, picture = paint.createImageData(land.cells, land.cells);
+    for (let z = 0; z < land.cells; z++) {
+      for (let x = 0; x < land.cells; x++) {
+        const i = z * land.posts + x, height = land.heights[i]! / 100;
+        let color = 0x2b7a80;
+        if (land.wet[i] === 0) {
+          color = 0x8f8a68;
+          for (const band of bands) if (height >= band.at) color = band.color;
+        } else if (height < -5) {
+          color = 0x1f5a63;
+        }
+        picture.data.set([color >> 16, (color >> 8) & 255, color & 255, 255], (z * land.cells + x) * 4);
+      }
+    }
+    paint.putImageData(picture, 0, 0);
+    landPicture = { land, revision: land.revision, at: now, image };
+    return image;
+  };
+
+  const fillMap = (e: Entity, player: number, yaw: number): void => {
+    const land = world.resource(LandRef).grid!;
+    pen.drawImage(landFrom(land), 0, 0, MAP, MAP);
+    const to = (v: number): number => ((v + land.size / 2) / land.size) * MAP;
+    const dot = (at: Place, r: number, color: string, ring = ''): void => {
+      pen.beginPath();
+      pen.arc(to(at.x), to(at.z), r, 0, Math.PI * 2);
+      pen.fillStyle = color;
+      pen.fill();
+      if (ring !== '') { pen.strokeStyle = ring; pen.lineWidth = 1; pen.stroke(); }
+    };
+    const placeOf = (o: Entity): Place => world.need(o, Transform).position;
+    for (const c of world.query(Creature, Life)) {
+      const { hostile, hidden } = world.need(c, Creature);
+      if (!hidden) dot(placeOf(c), hostile ? 4 : 1.8, hostile ? '#ff6a3a' : '#fff6c0', hostile ? '#3a1008' : '');
+    }
+    for (const g of world.query(Globe)) {
+      const { owner } = world.need(g, Globe);
+      dot(placeOf(g), 2.4, owner < 0 ? '#ffc933' : css(colorOf(world, owner)), '#241a00');
+    }
+    for (const b of world.query(Balloon)) dot(placeOf(b), 3, css(colorOf(world, world.need(b, Balloon).owner)), '#ffffff');
+    for (const c of world.query(Castle)) {
+      const at = placeOf(c), { owner } = world.need(c, Castle), half = 6;
+      pen.fillStyle = css(colorOf(world, owner));
+      pen.strokeStyle = '#ffffff';
+      pen.lineWidth = 2;
+      pen.fillRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
+      pen.strokeRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
+    }
+    const here = placeOf(e), raider = raiderAt(world, player);
+    const arrow = (at: Place, way: number, color: string, size: number): void => {
+      pen.save();
+      pen.translate(to(at.x), to(at.z));
+      // Yaw 0 looks along +z, which is down on the map.
+      pen.rotate(Math.PI - way);
+      pen.beginPath();
+      pen.moveTo(0, -size);
+      pen.lineTo(size * 0.7, size * 0.8);
+      pen.lineTo(0, size * 0.4);
+      pen.lineTo(-size * 0.7, size * 0.8);
+      pen.closePath();
+      pen.fillStyle = color;
+      pen.strokeStyle = '#ffffff';
+      pen.lineWidth = 1.5;
+      pen.fill();
+      pen.stroke();
+      pen.restore();
+    };
+    for (const o of world.query(Wizard, Carpet)) {
+      const { player: who } = world.need(o, Wizard);
+      if (o !== e && (o === raider || far(placeOf(o), here) < SEEN)) arrow(placeOf(o), world.need(o, Carpet).yaw, css(colorOf(world, who)), 8);
+    }
+    arrow(here, yaw, css(colorOf(world, player)), 9);
+    const home = castleOf(world, player);
+    if (raider !== 0 && home !== undefined) {
+      const beat = (world.tick % 24) / 24;
+      pen.beginPath();
+      pen.arc(to(home.at.x), to(home.at.z), 10 + beat * 16, 0, Math.PI * 2);
+      pen.strokeStyle = `rgba(255, 70, 40, ${1 - beat})`;
+      pen.lineWidth = 3;
+      pen.stroke();
+    }
+  };
+
+  /** The ways to what matters, which a map alone does not give at a glance. */
+  const fillWays = (at: Place, player: number, yaw: number): void => {
+    const out: string[] = [];
+    const home = castleOf(world, player);
+    if (home !== undefined) out.push(ui.text('way-castle', wayTo(at, home.at, yaw)));
+    const prey = nearest(world, at, world.query(Creature, Life).entities().filter((c) => !world.need(c, Creature).hidden));
+    if (prey !== 0) out.push(ui.text('way-prey', { ...wayTo(at, world.need(prey, Transform).position, yaw), name: ui.text(world.need(prey, Creature).name) }));
+    const other = world.query(Castle).entities().find((c) => world.need(c, Castle).owner !== player);
+    if (other !== undefined) out.push(ui.text('way-rival', wayTo(at, world.need(other, Transform).position, yaw)));
+    ways.style.whiteSpace = 'pre-line';
+    write(ways, out.join('\n'));
+  };
+
+  return {
+    fill(e, look, delay) {
+      root.hidden = world.resource(LandRef).grid === undefined || !world.has(e, Carpet) || (ui.state !== 'play' && ui.state !== 'pause');
+      if (root.hidden) return;
+      const { player } = world.need(e, Wizard), at = world.need(e, Transform).position, carpet = world.need(e, Carpet);
+      const life = world.get(e, Life), caster = world.get(e, Caster), state3 = world.get(e, Body);
+      health.name.parentElement!.hidden = healthBar.parentElement!.hidden = life === undefined;
+      mana.name.parentElement!.hidden = manaBar.parentElement!.hidden = caster === undefined;
+      if (life !== undefined) {
+        write(health.name, ui.text('hud-health'));
+        write(health.value, String(Math.ceil(life.points)));
+        share(healthBar, life.points / life.most);
+      }
+      if (caster !== undefined) {
+        const most = mostMana(world, e);
+        write(mana.name, ui.text('hud-mana'));
+        write(mana.value, ui.text('hud-of', { now: Math.floor(caster.mana), most }));
+        share(manaBar, caster.mana / most);
+      }
+      const seconds = (until: number): number => Math.ceil((until - world.tick) * world.dt);
+      const states: string[] = [];
+      if (state3 !== undefined) {
+        if (world.tick < state3.fallenUntil) states.push(ui.text('state-fallen', { seconds: seconds(state3.fallenUntil) }));
+        if (world.tick < state3.wardUntil) states.push(ui.text('state-ward', { seconds: seconds(state3.wardUntil), left: Math.ceil(state3.ward) }));
+        if (world.tick < state3.windUntil) states.push(ui.text('state-wind', { seconds: seconds(state3.windUntil) }));
+        if (world.tick < state3.mendUntil) states.push(ui.text('state-mend'));
+      }
+      if (caster === undefined) {
+        states.push(ui.text('status-flight', {
+          speed: Math.round(Math.hypot(carpet.velocity.x, carpet.velocity.z)), height: Math.round(at.y - groundOf(world).surfaceAt(at.x, at.z)), delay,
+        }));
+      }
+      write(state, states.join(' · '));
+      fillMeter(player);
+      fillSpells(e);
+      fillMap(e, player, look.yaw);
+      fillWays(at, player, look.yaw);
+      const id = hintFor(world, e, player);
+      write(hint, ui.text(id));
+      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-lost');
+      glow *= 0.9;
+      red.style.opacity = glow < 0.02 ? '0' : glow.toFixed(2);
+    },
+    hurt(part) { glow = Math.min(0.6, glow + part); },
+    dispose() {
+      root.remove();
+      style.remove();
+    },
+  };
+}
