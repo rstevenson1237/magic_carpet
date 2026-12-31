@@ -257,7 +257,7 @@ export function decide(world: World, e: Entity, mind: Mind): Decision {
 
   const spell = plan.spell;
   let cast = spell !== undefined && (plan.self === true || far < plan.within) && dice(3) < mind.eager && !isFallen(world, e);
-  if (cast && plan.self !== true) cast = lands(world, player, at, eye, yaw, pitch, spell!, plan);
+  if (cast && plan.self !== true) cast = lands(world, e, player, at, eye, yaw, pitch, spell!, plan);
   const hand = spell === 'spark' ? 'left' : 'right';
 
   const circle = plan.circle ?? 0;
@@ -280,9 +280,9 @@ export function decide(world: World, e: Entity, mind: Mind): Decision {
 }
 
 /** True when a spell cast along this look does what the plan wants. */
-function lands(world: World, player: number, at: Vec, eye: Vec, yaw: number, pitch: number, id: string, plan: Plan): boolean {
+function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: number, pitch: number, id: string, plan: Plan): boolean {
   const spell = contentOf(world).content.get(SpellKind, id);
-  if (spell.does === 'bolt') return plan.strays === true || findTarget(world, spell, player, eye, yaw, pitch) !== 0;
+  if (spell.does === 'bolt') return plan.strays === true || findTarget(world, spell, e, eye, yaw, pitch) !== 0;
   const aim = aimAt(groundOf(world), at, eye.y - at.y, yaw, pitch, spell.range);
   if (spell.does === 'keepstone') {
     const { does } = keepstoneAt(world, player, aim.x, aim.z);

@@ -40,8 +40,9 @@ export const SpellKind = defineKind('spell', {
   bolt: t.ref('prefab', ''),
   speed: t.num(90),
   radius: t.num(1),
-  /** How far off the aim something may be for the bolt to turn to it. */
+  /** How far off the aim something may be for the bolt to turn to it: at the end of its range, and right in front of the wizard. */
   assist: t.angle(0),
+  assistNear: t.angle(0),
   /** The harm it does: a bolt's hit, a rock's burst, one strike of a storm, or land that moves under a creature. */
   harm: t.num(0),
   claims: t.bool(false),
@@ -64,6 +65,8 @@ export const Hands = defineComponent('Hands', {
   right: t.ref('spell').state(),
   /** The spells this wizard can choose from, in order. */
   knows: t.list(t.ref('spell')).state(),
+  /** How much of a spell's extra help with near targets this wizard gets, from 0 to 1. */
+  aimHelp: t.num(1),
   /** The first tick in which each spell that was cast can be cast again. */
   ready: t.list(t.struct({ spell: t.str(), tick: t.int() })).state(),
 });
@@ -181,7 +184,7 @@ function cast(world: World, e: Entity, id: string, spell: Spell): string | undef
   const { player } = world.need(e, Wizard);
   if (spell.does === 'bolt') {
     const eye = { x: from.x, y: from.y + carpet.eye, z: from.z };
-    launchBolt(world, id, spell, player, eye, yaw, pitch, findTarget(world, spell, player, eye, yaw, pitch));
+    launchBolt(world, id, spell, player, eye, yaw, pitch, findTarget(world, spell, e, eye, yaw, pitch));
     return undefined;
   }
   const body = world.get(e, Body);

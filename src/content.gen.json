@@ -2923,7 +2923,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 26,
+            "speed": 31,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -3144,7 +3144,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 26,
+            "speed": 31,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -3191,7 +3191,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 26,
+            "speed": 31,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -3213,6 +3213,7 @@
             "refillPerLevel": 1
           },
           "Hands": {
+            "aimHelp": 0,
             "knows": [
               "spark",
               "claim",
@@ -4096,6 +4097,7 @@
       "claim": {
         "amount": 0,
         "assist": 0.08726646259971647,
+        "assistNear": 0.3490658503988659,
         "bolt": "claim-bolt",
         "claims": true,
         "color": 13214975,
@@ -4119,6 +4121,7 @@
       "dig": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 8381408,
@@ -4142,6 +4145,7 @@
       "furrow": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 8381408,
@@ -4165,6 +4169,7 @@
       "keepstone": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 9429914,
@@ -4188,6 +4193,7 @@
       "mend": {
         "amount": 40,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 9433256,
@@ -4211,6 +4217,7 @@
       "raise": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 16761466,
@@ -4234,6 +4241,7 @@
       "skyfall": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 16738874,
@@ -4257,6 +4265,7 @@
       "spark": {
         "amount": 0,
         "assist": 0.06981317007977318,
+        "assistNear": 0.3490658503988659,
         "bolt": "spark-bolt",
         "claims": false,
         "color": 16751181,
@@ -4280,6 +4289,7 @@
       "squall": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 12170495,
@@ -4303,6 +4313,7 @@
       "tailwind": {
         "amount": 2,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 14086911,
@@ -4326,6 +4337,7 @@
       "upheave": {
         "amount": 0,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 16761466,
@@ -4349,6 +4361,7 @@
       "ward": {
         "amount": 60,
         "assist": 0,
+        "assistNear": 0,
         "bolt": "",
         "claims": false,
         "color": 10473727,

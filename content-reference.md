@@ -579,6 +579,7 @@ Written `spell "<id>"`.
 | `speed` | a number | 90 | config | property |
 | `radius` | a number | 1 | config | property |
 | `assist` | an angle in degrees | 0 | config | property |
+| `assist-near` | an angle in degrees | 0 | config | property |
 | `harm` | a number | 0 | config | property |
 | `claims` | #true or #false | #false | config | property |
 | `lasts` | a number | 0 | config | property |
@@ -908,6 +909,7 @@ No fields.
 | `left` | the id of a spell | "" | state | property |
 | `right` | the id of a spell | "" | state | property |
 | `knows` | a list of the id of a spell | (empty) | state | child node |
+| `aim-help` | a number | 1 | config | property |
 | `ready` | a list of a child node | (empty) | state | child node |
 | `ready › spell` | text | "" | config | property |
 | `ready › tick` | a whole number | 0 | config | property |

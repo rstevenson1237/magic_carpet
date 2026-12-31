@@ -2,7 +2,7 @@
 // until it hits something, meets the ground or has gone its range.
 
 import {
-  defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World,
+  defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { groundOf } from './castle.ts';
@@ -10,7 +10,8 @@ import { Carpet } from './flight.ts';
 import { canHurt, harm, Life } from './harm.ts';
 import { Claimed, Globe, globeRadius, Purse } from './mana.ts';
 import { leadTo, passes } from './shots.ts';
-import { SpellKind, type Spell } from './spells.ts';
+import { Hands, SpellKind, type Spell } from './spells.ts';
+import { Wizard } from './wizard.ts';
 
 export const Bolt = defineComponent('Bolt', {
   spell: t.ref('spell').state(),
@@ -40,19 +41,26 @@ function* targetsOf(world: World, spell: Spell, player: number): Generator<[Enti
   }
 }
 
-/** What a bolt cast now would turn to: the thing nearest to the line of sight, or 0. */
-export function findTarget(world: World, spell: Spell, player: number, eye: Vec, yaw: number, pitch: number): Entity {
+/**
+ * What a bolt that wizard `e` casts now would turn to, or 0: of the things near enough to the line of sight, the one nearest to it. How near
+ * is near enough narrows with distance, from the spell's `assistNear` to its `assist` at the end of its range.
+ */
+export function findTarget(world: World, spell: Spell, e: Entity, eye: Vec, yaw: number, pitch: number): Entity {
   const level = sameCos(pitch);
   const dx = sameSin(yaw) * level, dy = sameSin(pitch), dz = sameCos(yaw) * level;
-  // The tangent of a small angle is near enough the angle.
-  let best = 0, least = spell.assist;
-  for (const [e, at, size] of targetsOf(world, spell, player)) {
+  const extra = Math.max(0, spell.assistNear - spell.assist) * (world.get(e, Hands)?.aimHelp ?? 0);
+  let best = 0, least = Infinity, leastMiddle = Infinity;
+  for (const [other, at, size] of targetsOf(world, spell, world.get(e, Wizard)?.player ?? 0)) {
     const x = at.x - eye.x, y = at.y - eye.y, z = at.z - eye.z;
     const along = x * dx + y * dy + z * dz;
     if (along <= 0 || along > spell.range) continue;
     const ox = x - dx * along, oy = y - dy * along, oz = z - dz * along;
-    const off = Math.max(0, Math.sqrt(ox * ox + oy * oy + oz * oz) - size) / along;
-    if (off < least) { best = e; least = off; }
+    const middle = Math.sqrt(ox * ox + oy * oy + oz * oz);
+    const off = sameAtan2(Math.max(0, middle - size), along);
+    if (off > spell.assist + extra * (1 - along / spell.range)) continue;
+    // Two things under the aim at once are told apart by their middles.
+    const offMiddle = sameAtan2(middle, along);
+    if (off < least || (off === least && offMiddle < leastMiddle)) { best = other; least = off; leastMiddle = offMiddle; }
   }
   return best;
 }

@@ -156,7 +156,7 @@ class AimView implements View {
     if (world.has(e, Caster) && spell.level > spellLevel(world, e)) return;
     const player = world.get(e, Wizard)?.player ?? 0;
     if (spell.does === 'bolt') {
-      const target = findTarget(world, spell, player, { x: from.x, y: from.y + eye, z: from.z }, yaw, pitch);
+      const target = findTarget(world, spell, e, { x: from.x, y: from.y + eye, z: from.z }, yaw, pitch);
       if (target === 0) return;
       const globe = world.get(target, Globe);
       const radius = globe === undefined ? world.need(target, Life).size : globeRadius(globe, world.need(target, Purse).mana);

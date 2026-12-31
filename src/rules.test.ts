@@ -6,6 +6,7 @@ import { findByName } from 'display-engine/content';
 import { content } from './content.gen.ts';
 import { createGameSim, headlessGame } from './headless.ts';
 import { Balloon, Banked } from './sim/balloons.ts';
+import { findTarget } from './sim/bolts.ts';
 import { Burrower } from './sim/burrower.ts';
 import { Castle, castleOf, Crushed, groundOf, keepstoneAt, levelRecord, manaFor } from './sim/castle.ts';
 import { BalloonLost } from './sim/death.ts';
@@ -19,7 +20,7 @@ import { shapeLand } from './sim/shaping.ts';
 import { Shot } from './sim/shots.ts';
 import { CastleBroken, harmCastle } from './sim/siege.ts';
 import { Storm } from './sim/sky.ts';
-import { Choose, Hands, readyAt, SpellCast } from './sim/spells.ts';
+import { Choose, Hands, readyAt, SpellCast, SpellKind } from './sim/spells.ts';
 import { fieldOf, wayHome } from './sim/water.ts';
 import { Body, Caster, Refused, spellLevel, WizardFell, Wizard } from './sim/wizard.ts';
 
@@ -187,7 +188,7 @@ describe('the new spells', () => {
     sim.tick(90);
     cast(sim, 'mend', undefined, { forward: 1 });
     sim.tick(50);
-    expect(Math.abs(world.need(wizard(sim), Carpet).velocity.z)).toBeLessThan(15);
+    expect(Math.abs(world.need(wizard(sim), Carpet).velocity.z)).toBeLessThan(17);
     sim.tick(30);
     expect(world.need(wizard(sim), Life).points).toBeCloseTo(70, 0);
   });
@@ -513,4 +514,32 @@ it('a match in progress plays on the same from a save, with drifting mana, storm
   expect(play(loaded, 1800)).toBe(end);
   expect(first.world.query(Wizard).size).toBe(2);
   expect(struck).toBeGreaterThanOrEqual(0);
+});
+
+describe('help with aiming', () => {
+  /** What Claim would turn to, looking level toward +z from (0, 0), with a globe of 1 mana at each angle (to the side) and distance. */
+  async function aimed(globes: [angle: number, distance: number][], player = 0): Promise<number> {
+    const sim = await arena();
+    put(sim, 0, 0, 30, player);
+    const e = wizard(sim, player), from = at(sim, e), eye = { x: from.x, y: from.y + sim.world.need(e, Carpet).eye, z: from.z };
+    const made = globes.map(([angle, far]) => {
+      const a = (angle * Math.PI) / 180;
+      return dropGlobe(sim.world, { x: eye.x + Math.sin(a) * far, y: eye.y, z: eye.z + Math.cos(a) * far }, 1);
+    });
+    return made.indexOf(findTarget(sim.world, content.get(SpellKind, 'claim'), e, eye, 0, 0));
+  }
+
+  it('reaches wide up close, narrows with distance, and ends with the range', async () => {
+    expect(await aimed([[17, 12]])).toBe(0);
+    expect(await aimed([[17, 90]])).toBe(-1);
+    expect(await aimed([[4, 100]])).toBe(0);
+    expect(await aimed([[0, 115]])).toBe(-1);
+  });
+  it('takes what is nearest to the middle of the screen, even when something else is closer', async () => {
+    expect(await aimed([[15, 12], [3, 70]])).toBe(1);
+    expect(await aimed([[5, 60], [-9, 20]])).toBe(0);
+  });
+  it('helps the rival less, so that its shots can stray', async () => {
+    expect(await aimed([[17, 12]], 1)).toBe(-1);
+  });
 });
