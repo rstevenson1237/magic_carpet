@@ -7,7 +7,7 @@ The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 
 island has land to dig and raise, the Stone Ring is a place to try every spell, and there are three levels:
 
 1. **First Flight.** Hunt fish, claim their mana, raise a castle and let balloons bring the mana home.
-2. **Slack Water.** Dig canals so that the sea carries mana home, and beware the burrowers under the ground.
+2. **Slack Water.** Shape the land with trenches and ridges, and beware the burrowers under the ground.
 3. **Two Banners.** A rival wizard hunts, builds and raids you. You can lose.
 
 There is no sound yet: that is phase 8.
@@ -27,7 +27,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run build` | Builds the game into `dist/` |
 | `npm run check` | Type checks under strict TypeScript |
 | `npm test` | Plays the game in Node and checks it repeats |
-| `npm run balance` | Plays 20 matches against the rival and 20 pairs of runs with and without a canal, and prints the figures (about 80 seconds) |
+| `npm run balance` | Plays 20 matches against the rival and 20 runs of level 2, and prints the figures (about 80 seconds) |
 | `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |
 | `npm run content:check` | Checks every KDL file, that the generated files are current, and the copies of the engine's contracts |
 | `npm run content:build` | Writes the generated content files |
@@ -51,14 +51,15 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | P or Escape | Pause |
 
 Keepstone levels the land where you aim, or raises it out of the water, and builds your castle there: its outline is green where it can stand. Cast it on the castle again, once enough
-mana is banked, to make it grow. It is also a weapon: it crushes a burrower that is above the ground.
+mana is banked, to make it grow. A castle draws in mana that you have claimed within 20 m of its walls, on land or water. Balloons fetch the rest.
+Keepstone is also a weapon: it crushes a burrower that is above the ground.
 
 | Spell | Castle level | What it does |
 |---|---|---|
 | Tailwind | 1 | Flies you faster for a while |
 | Mend | 2 | Heals you |
 | Ward | 2 | Takes the harm meant for you |
-| Furrow | 2 | Cuts a trench, which floods where it meets the sea. Your globes drift home on water that reaches your castle |
+| Furrow | 2 | Cuts a trench, which floods where it meets the sea. It hurts what stands on it, and burrowers cannot cross the water |
 | Upheave | 2 | Raises a ridge, which stops water and castles' arrows |
 | Skyfall | 3 | Drops a burning rock |
 | Squall | 4 | Sends a storm that strikes castles and enemies |

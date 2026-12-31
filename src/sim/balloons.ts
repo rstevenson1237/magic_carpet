@@ -23,8 +23,8 @@ export const Balloon = defineComponent('Balloon', {
   owner: t.int(0).state(),
 });
 
-/** Raised when mana reaches a castle, in a balloon or on the water. */
-export const Banked = defineEvent('mana-banked', { owner: t.int(), mana: t.int(), by: t.oneOf('balloon', 'water'), at: t.vec3() });
+/** Raised when mana reaches a castle, in a balloon or drawn in by the castle itself. */
+export const Banked = defineEvent('mana-banked', { owner: t.int(), mana: t.int(), by: t.oneOf('balloon', 'castle'), at: t.vec3() });
 
 /** Sends out a balloon for each that a castle's level allows and that is not in the air. */
 export const launchSystem = defineSystem({
@@ -93,8 +93,10 @@ export const balloonSystem = defineSystem({
   },
 });
 
+/** True for a globe that a player's balloon can fetch. What their castle draws in needs none. */
 function canLoad(world: World, globe: Entity, owner: number): boolean {
-  return world.get(globe, Globe)?.owner === owner && world.need(globe, Purse).mana > 0;
+  const found = world.get(globe, Globe);
+  return found !== undefined && found.owner === owner && !found.drawn && world.need(globe, Purse).mana > 0;
 }
 
 const distance = (a: { x: number; z: number }, b: { x: number; z: number }): number => {
@@ -102,17 +104,15 @@ const distance = (a: { x: number; z: number }, b: { x: number; z: number }): num
   return Math.sqrt(x * x + z * z);
 };
 
-/** The nearest globe of a player's that no other balloon will empty, nearer than `within` metres, or 0. One that the water brings home comes last. */
+/** The nearest globe of a player's that no other balloon will empty, nearer than `within` metres, or 0. */
 function nearestGlobe(world: World, owner: number, at: { x: number; z: number }, taken: ReadonlySet<Entity>, within: number): Entity {
-  let best = 0, least = within, drifting = 0, leastDrifting = within;
+  let best = 0, least = within;
   for (const e of world.query(Globe, Purse)) {
     if (taken.has(e) || !canLoad(world, e, owner)) continue;
     const d = distance(at, world.need(e, Transform).position);
-    if (world.need(e, Globe).drifting) {
-      if (d < leastDrifting) { drifting = e; leastDrifting = d; }
-    } else if (d < least) { best = e; least = d; }
+    if (d < least) { best = e; least = d; }
   }
-  return best !== 0 ? best : drifting;
+  return best;
 }
 
 /** Flies one tick toward a place, high until it is near. Returns true once there. */

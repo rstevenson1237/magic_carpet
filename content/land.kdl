@@ -16,5 +16,5 @@ land-tool "pit" change=-1.5 radius=7 flat=0.3 length=0
 land-tool "cone" change=3 radius=26 flat=0.1 length=0
 land-tool "tunnel" change=-0.8 radius=6 flat=0.4 length=8 floor=-1.5
 
-// How mana moves on water (docs/PLAN.md, "Water").
-water-rules "default" speed=4 reach=300 intake=20 ashore=60
+// Mana that lies at sea for `ashore` seconds washes to the nearest land at `speed` metres a second.
+water-rules "default" speed=4 ashore=60

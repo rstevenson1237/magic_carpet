@@ -24,6 +24,7 @@ This plan is for The Wind of Wadi Abqar, a modern take on Magic Carpet. You are 
 - Two-player is for computers first. Phone play comes later as its own phase.
 - The title is The Wind of Wadi Abqar.
 - Cloak and Raise the Dead are in, and undead soldiers are a key mechanic.
+- Shaping land, trenches included, is part of the strategy. Trenches are too much work just for collecting mana (2026-12-31).
 
 ## What returns, what is new, what is left out
 
@@ -31,7 +32,7 @@ This plan is for The Wind of Wadi Abqar, a modern take on Magic Carpet. You are 
 | --- | --- | --- |
 | Player | A wizard on a flying carpet, with one spell on each mouse button | A view from behind the carpet, beside the first-person view |
 | Home | A castle on ground it levels itself, that grows as mana is banked, heals you, and has archers | Its ground is fixed, and it can crush creatures even after you have built |
-| Mana | Golden globes that you claim, balloons that haul them home, and a share to bank | Canals as a second way home, and a total that never changes during a level |
+| Mana | Golden globes that you claim, balloons that haul them home, a castle that draws in those nearby, and a share to bank | A total that never changes during a level |
 | Spells | 18, listed under Spells, including undead soldiers you can raise | 2: Furrow and Upheave |
 | Creatures | 10, listed under Creatures | 1: glimmer shoal. Several others gain a link to land or water |
 | World | Village houses that pay you steadily, and standing stones that give spells or spring ambushes | Drowned islands whose tides have stopped |
@@ -84,7 +85,7 @@ Free mana is the one bright gold in the scene. Claimed mana takes its owner’s 
 1. **Scout, then build a castle** on land or water.
 2. **Hunt** creatures. They drop golden globes of mana.
 3. **Claim** the globes to make them yours.
-4. **Bring the mana home.** Balloons haul it, and canals can carry it too.
+4. **Bring the mana home.** Balloons haul it, and your castle draws in what lies near its walls.
 5. **Grow the castle.** Each level adds health, a balloon and stronger spells.
 6. **Visit standing stones** for new spells, ready to flee an ambush.
 7. **Shape land** to steer water, block shots and strand creatures.
@@ -99,16 +100,17 @@ Balloons are the main way mana gets home, on every level.
 - **Number:** you have one at castle level 1, and one more for each level after that.
 - **Danger:** rivals and cinderwings shoot them down. A destroyed balloon drops its cargo as free globes, and the castle sends a new one after 30 seconds.
 - **Screen:** each balloon shows on the map, with its health and cargo.
-- **Balance:** every level can be won with balloons alone. Canals are a faster choice, never a requirement.
+- **Near the castle:** claimed globes within 20 m of its walls need no balloon. They roll into the castle at 8 m a second, over land or water.
+- **Balance:** every level can be won with balloons alone.
 
 ### Water
 
-Water is a new idea that works beside the balloons. It gives every land change a second use.
+Water is a new idea that gives every land change a second use. It is for defence, combat and moving through a level, and it carries no mana home.
 
 - **Flooding:** land below sea level floods when it connects to the sea.
-- **Drift:** a claimed globe floating in water moves at 4 m a second to its owner’s castle, by the shortest water path of up to 300 m. A castle takes in globes from water within 20 m of its walls. Free globes stay where they are, so claiming always matters.
-- **Interception:** a rival can claim a drifting globe, and it then turns toward the rival’s castle. A long canal is quick but needs guarding.
-- **Cut-off water:** a raised ridge can turn a bay into a lake. The lake stays full, and globes in it drift only if the lake comes within 20 m of their owner’s castle. Balloons can still collect the rest.
+- **Trenches:** a flooded trench stops burrowers and undead soldiers, and floods a rival’s village houses.
+- **Ridges:** a raised ridge stops shots, storms, soldiers and a rising tide.
+- **Cut-off water:** a raised ridge can turn a bay into a lake. The lake stays full.
 - **Tide:** the sea rises in one level only, as a set event.
 - **Wind** is left out of the first release. It is an idea to try later if water alone is not enough.
 
@@ -119,7 +121,7 @@ Water is a new idea that works beside the balloons. It gives every land change a
 - **Health:** you have 100. It returns at 10 a second near your castle, or by casting Mend anywhere.
 - **Winning:** your castle holds the level’s target, which is at most 60% of the total. That proves enough mana exists. A scripted player finishing the level is the proof that it can be won.
 - **Losing:** a rival’s castle reaches the same target first. You can then load any save or start again. A warning sounds when a rival passes 75% of the target.
-- **Lost mana:** a globe at sea washes ashore after 60 seconds only if it is not drifting home. One that is drifting never washes ashore.
+- **Lost mana:** a globe at sea washes ashore after 60 seconds.
 - **Falling:** you return at your castle after 5 seconds, or at the start point if you have none.
 
 ### The castle
@@ -160,7 +162,7 @@ You hold two spells at once, one per mouse button, and swap from a wheel. You st
 | Tailwind | Accelerate, both ways | 10 | 8 | Doubles speed for 5 seconds, forwards or backwards, and breaks Grapple | Wide turns |
 | Mend | Heal | 30 | 10 | Turns personal mana into 40 health over 2 seconds | You fly at half speed while it works |
 | Arc | Lightning Bolt | 8 | 1 | Instant hit, and the way to hurt ridge wardens | Short range |
-| Furrow | New | 15 | 2 | Cuts a trench, which floods if it meets the sea. Does 20 damage to anything standing on it | Rivals can use your canal |
+| Furrow | New | 15 | 2 | Cuts a trench, which floods if it meets the sea. Does 20 damage to anything standing on it | The water stops your own soldiers too |
 | Upheave | New | 20 | 3 | Raises a ridge that blocks shots, walkers and water | Gives rivals cover too |
 | Gather | Mana Magnet | 20 | 10 | Pulls free globes and your own within 60 m into one large globe | One hit of Claim takes it all |
 | Homeward | Teleport | 25 | 20 | Takes you to your castle after 1 second | Grapple blocks it |
@@ -236,7 +238,7 @@ Five levels add a rule. The other three mix rules the player knows. Later levels
 | # | Level | What it is about | Spells taught | New rule | Rivals |
 | --- | --- | --- | --- | --- | --- |
 | 1 | First Flight | Fly, hunt, claim, build a castle | Tailwind | Yes | 0 |
-| 2 | Slack Water | Digging canals, and crushing burrowers | Mend, Furrow, Upheave | Yes | 0 |
+| 2 | Slack Water | Shaping land with trenches and ridges, and crushing burrowers | Mend, Furrow, Upheave | Yes | 0 |
 | 3 | Two Banners | A small island, one rival and a first raid | Ward, Skyfall, Squall | Yes | 1 |
 | 4 | Stilt Town | Villages, hoarders, stingers, and stones that ambush | Gather, Homeward, Lookout | Yes | 1 |
 | 5 | The Narrows | A maw in the only harbour, mirages in the hills, and the Drowned marching on a village | Arc, Siphon, Raise the Dead | No | 1 |
@@ -263,7 +265,7 @@ The engine already covers most of what this game needs. The gaps are land that c
 | Repeatable simulation | Built, with exact maths | Use as is |
 | Starting islands | `terrain` generator, up to 1,024 cells a side | Add an island generator in the game |
 | Changing land | Heights are made once and are not saved. Mesh is built once | Game code first, then the engine |
-| Sea and drift | None | Game code |
+| Sea | None | Game code |
 | Long views | A game sets its own distance in KDL | Set 500 m at every quality |
 | Flight, shots and creature movement over land | Physics can do it, but saves the whole land in every snapshot | Read the height grid directly, and keep land out of physics |
 | Rival wizards | State machines, senses and steering exist | Game module on top |
@@ -275,7 +277,7 @@ The engine already covers most of what this game needs. The gaps are land that c
 - **Edits:** heights are whole centimetres in the simulation. Spells and burrowers change them only inside ticks.
 - **Chunks:** 64 chunks of 32 by 32 cells. An edit redraws only the chunks it touches, and their neighbours’ edges.
 - **Saves:** store the changed chunks only, as differences from the generated land. This works because the land is not in the physics engine.
-- **Water:** flooding and drift paths are worked out again in a changed area, with a fixed limit of cells per tick.
+- **Water:** flooding is worked out again in a changed area, with a fixed limit of cells per tick.
 
 Measured in this cloud container with Node 22, as medians. They are a guide, not player hardware.
 
@@ -325,7 +327,7 @@ Each phase ends with a test that a machine can run, and three also need you to p
 | 0. Start | Game repository from the engine’s scaffold, checks, this plan | All checks pass in CI, and an empty island loads | S |
 | 1. Fly and dig | Carpet flight, land edits, chunk drawing, sea | 1,000 random edits, saved and loaded, give the same hash and the same heights. The hash takes under 8 ms. You fly it with 0, 3 and 6 ticks of added delay | M |
 | 2. The loop | Mana globes, Spark, Claim, Keepstone and castle levels, balloons, glimmer shoal, winning | A scripted player wins level 1 in under 20 minutes. Total mana is the same on every tick | M |
-| 3. First playable | Water drift, Furrow, Upheave, Tailwind, Mend, Ward, Skyfall, Squall, the burrower, HUD, castle archers, one rival, losing | The scripted player and the rival each win some of 20 seeded matches. In 20 paired runs, digging a canal banks more mana in 10 minutes than not digging, and runs with balloons alone can still win. The test reports mana banked by balloon and by water. With no canals dug, balloons bring at least half. You play levels 1 to 3, with a raid in level 3, and say go or rethink | L |
+| 3. First playable | Castles that draw in mana, Furrow, Upheave, Tailwind, Mend, Ward, Skyfall, Squall, the burrower, HUD, castle archers, one rival, losing | The scripted player and the rival each win some of 20 seeded matches. Level 2 is won in each of 20 runs. The test reports mana banked by balloon and drawn in by the castle, and balloons bring at least half. You play levels 1 to 3, with a raid in level 3, and say go or rethink | L |
 | 4. All spells | 9 more spells, including Cloak, rapid Spark, and standing stones with their ambushes and meteors. Until then, levels hand out their spells at the start | Each spell has a test of its effect and its weakness. At every castle level, a lone wizard with full mana, firing Spark and Arc between siege spells, takes at least 30 seconds to break a castle of that level or higher. Every stone event replays the same | L |
 | 5a. Land creatures and villages | Gulls, stingers, hoarder, mirage, ridge warden, and villages | Each creature has a test of its good answer. Hoarders eat, grow, lay eggs and stop at their limit. Ridge wardens see through Cloak. Total mana still holds | L |
 | 5b. The undead | The Drowned and Raise the Dead, which share their soldiers | The Drowned have a test of their good answer, and Raise the Dead of its effect and weakness. Both kinds multiply and stop at their limits, and total mana still holds. The 30-second castle test passes again with 12 soldiers helping | M |
@@ -401,7 +403,7 @@ Cloudflare fits, though any host with the same parts would do.
 | Risk | Sign | What we do |
 | --- | --- | --- |
 | Steering delay spoils two-player | It feels bad in a real match (3 and 6 ticks seemed fine in phase 1) | Draw the local carpet ahead. If that fails, one computer runs the match |
-| Digging canals is not fun or clear | Your phase 3 play test | Show drift paths on the water, then simplify the rule |
+| Trenches have too little use | Your play tests, once villages and undead soldiers are in | Give them a use against a rival’s castle |
 | Water costs too much | Over 1 ms a tick in phase 1 | Spread the work over several ticks |
 | Large views run slowly | Budgets missed on your computer | Simpler distant land, then closer fog for everyone |
 | Browsers disagree on a result | Early network check fails | Fix it that week |

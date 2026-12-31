@@ -21,8 +21,8 @@ npm run accept          # opens the built game in headless Chromium: every level
 `npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
 
-After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 pairs of runs
-with and without a canal, in about 80 seconds. `npm test` plays only a few of each.
+After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs of
+level 2. `npm test` plays only a few of each.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -55,10 +55,11 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/stones.ts` | Standing stones: spells, ambushes and meteor showers. A level's `knows` holds what earlier levels teach |
 | `src/sim/wizard.ts` | Wizards, their personal mana, and what spells do to them. Whatever looks for a wizard must ask `isUnseen`, for Cloak |
 | `src/arena.ts` | What the rules' tests share: two wizards who know every spell and do only what a test says |
-| `src/sim/water.ts` | Which way globes drift, for each wizard, and washing ashore |
+| `src/sim/intake.ts` | How a castle draws in its owner's globes near its walls |
+| `src/sim/water.ts` | Globes at sea washing ashore |
 | `src/sim/mind.ts` | How a computer wizard decides. It keeps no state, so that saves repeat; `content/minds.kdl` sets how well it plays |
 | `src/bot.ts` | The scripted player: the same mind, sent as commands. Teach the mind each new skill that a level needs |
-| `src/balance.*.test.ts`, `tools/balance.ts` | The matches and pairs that show the balance |
+| `src/balance.*.test.ts`, `tools/balance.ts` | The matches and runs that show the balance |
 | `src/view/` | Drawing and controls: land, sea, carpet, aim, the input that becomes commands, `panel.ts` (everything on the screen) and `happenings.ts` (effects, captions, end screens) |
 | `src/match.ts` | The scripted match, on several levels, that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |

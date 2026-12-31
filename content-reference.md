@@ -617,6 +617,8 @@ Written `castle-rules "<id>"`.
 | `archer-every` | a number | 2 | config | property |
 | `archer-reach` | a number | 80 | config | property |
 | `archer-shot` | the id of a shot | "" | config | property |
+| `intake` | a number | 20 | config | property |
+| `intake-speed` | a number | 8 | config | property |
 | `crush` | a number | 9 | config | property |
 
 ### `castle-level`
@@ -654,8 +656,6 @@ Written `water-rules "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `speed` | a number | 4 | config | property |
-| `reach` | a number | 300 | config | property |
-| `intake` | a number | 20 | config | property |
 | `ashore` | a number | 60 | config | property |
 
 ### `mind`
@@ -679,7 +679,6 @@ Written `mind "<id>"`.
 | `fights` | a number | 0 | config | property |
 | `balloons` | a number | 0 | config | property |
 | `even` | a number | 4 | config | property |
-| `canals` | #true or #false | #false | config | property |
 
 ## Components
 
@@ -935,7 +934,7 @@ No fields.
 | `gravity` | a number | 12 | config | property |
 | `owner` | a whole number | -1 | state | property |
 | `fall` | a number | 0 | state | property |
-| `drifting` | #true or #false | #false | state | property |
+| `drawn` | #true or #false | #false | state | property |
 | `adrift` | a whole number | 0 | state | property |
 | `ashore` | #true or #false | #false | state | property |
 | `shore` | 3 numbers | 0 0 0 | state | child node |
@@ -1419,7 +1418,7 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 |---|---|---|---|---|
 | `owner` | a whole number | 0 | config | property |
 | `mana` | a whole number | 0 | config | property |
-| `by` | one of "balloon", "water" | "balloon" | config | property |
+| `by` | one of "balloon", "castle" | "balloon" | config | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ### `balance-restored`

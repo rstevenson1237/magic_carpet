@@ -31,7 +31,7 @@ export function goalOf(world: World): Readonly<DataOf<typeof Goal.schema>> {
 export const goalSystem = defineSystem({
   name: 'goal',
   stage: 'after',
-  after: ['balloons', 'drift'],
+  after: ['balloons', 'intake'],
   run(world) {
     for (const e of world.query(Goal)) {
       const goal = world.need(e, Goal);

@@ -21,7 +21,7 @@ export function gather(world: World, spell: Spell, e: Entity): string | undefine
     globe.pulledUntil = world.tick + Math.round(spell.lasts / world.dt);
     globe.pulledBy = player;
     globe.pullTo.set(middle.x, 0, middle.z);
-    globe.drifting = globe.ashore = false;
+    globe.drawn = globe.ashore = false;
     globe.adrift = 0;
   }
   return found === 0 ? 'nothing-near' : undefined;
@@ -30,7 +30,7 @@ export function gather(world: World, spell: Spell, e: Entity): string | undefine
 export const gatherSystem = defineSystem({
   name: 'gather',
   stage: 'after',
-  after: ['balloons', 'drift'],
+  after: ['balloons', 'intake', 'wash'],
   run(world, dt) {
     /** The first globe to reach each middle. The others go into it. */
     const heaps: Entity[] = [];

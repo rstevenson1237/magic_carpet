@@ -165,7 +165,6 @@ export const Minds = {
   "duelist": "duelist",
   "raider": "raider",
   "scripted": "scripted",
-  "scripted-canal": "scripted-canal",
   "sparring": "sparring",
 } as const;
 export type MindId = keyof typeof Minds;

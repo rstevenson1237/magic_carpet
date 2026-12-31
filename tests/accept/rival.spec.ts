@@ -1,4 +1,4 @@
-// Levels 2 and 3 in a real browser: a canal is dug and the rival raids, within the budgets, and Node agrees with all of it.
+// Levels 2 and 3 in a real browser: burrowers hunt and the rival raids, within the budgets, and Node agrees with all of it.
 
 import { expect, test } from '@playwright/test';
 import { BudgetKind } from 'display-engine/scene';
@@ -7,14 +7,14 @@ import { bot, expectNodeAgrees, expectNothingLeft, open, read, step, type Hook, 
 
 const limit = content.get(BudgetKind, 'default');
 
-test('level 2: the scripted player digs a canal, and the screen shows a level with burrowers', async ({ page }) => {
+test('level 2: the scripted player grows a castle, and the screen shows a level with burrowers', async ({ page }) => {
   await open(page, '/?loop=manual&level=slack-water');
   const { info: before } = await step(page, 2);
   await expect(page.locator('.spell')).toHaveCount(4);
   await expect(page.locator('.spell.locked', { hasText: 'Tailwind' })).toBeVisible();
   let now = before;
-  for (let i = 0; i < 14; i++) {
-    now = (await bot(page, 300, 'scripted-canal')).info;
+  for (let i = 0; i < 18; i++) {
+    now = (await bot(page, 300)).info;
     expect(now.mana).toBe(before.mana);
     expect(now.stats.calls).toBeLessThan(limit.calls);
     expect(now.stats.triangles).toBeLessThan(limit.triangles);
