@@ -379,6 +379,43 @@ Written `kit "<id>"`.
 | `colors › wall` | a colour written "#rrggbb" | "#4a4640" | config | property |
 | `colors › door` | a colour written "#rrggbb" | "#5a3d24" | config | property |
 
+### `particles`
+
+Written `particles "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `count` | a whole number | 16 | config | property |
+| `max` | a whole number | 1024 | config | property |
+| `life` | a number | 0.6 | config | property |
+| `life-spread` | a number | 0.25 | config | property |
+| `speed` | a number | 3 | config | property |
+| `speed-spread` | a number | 0.3 | config | property |
+| `direction` | 3 numbers | 0 1 0 | config | child node |
+| `spread` | an angle in degrees | 45 | config | property |
+| `radius` | a number | 0 | config | property |
+| `gravity` | a number | -9.8 | config | property |
+| `size` | a number | 0.1 | config | property |
+| `size-end` | a number | 0.02 | config | property |
+| `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `color-end` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `opacity` | a number | 1 | config | property |
+| `blend` | one of "add", "normal" | "add" | config | property |
+
+### `effect`
+
+Written `effect "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `particles` | the id of a particles | "" | config | property |
+| `sprite` | the id of a sprite | "" | config | property |
+| `anchor` | text | "" | config | property |
+| `offset` | 3 numbers | 0 0 0 | config | child node |
+| `loop` | #true or #false | #false | config | property |
+| `every` | a number | 0 | config | property |
+| `scale` | a number | 1 | config | property |
+
 ### `input-context`
 
 Written `input-context "<id>"`.
@@ -521,9 +558,53 @@ Written `land-tool "<id>"`.
 | `flat` | a number | 0.5 | config | property |
 | `length` | a number | 28 | config | property |
 | `across` | #true or #false | #false | config | property |
-| `range` | a number | 90 | config | property |
+
+### `spell`
+
+Written `spell "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `name` | the id of a text | "" | config | property |
+| `does` | one of "bolt", "keepstone", "shape" | "bolt" | config | property |
+| `cost` | a number | 0 | config | property |
 | `wait` | a number | 0.5 | config | property |
+| `range` | a number | 90 | config | property |
 | `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `bolt` | the id of a prefab | "" | config | property |
+| `speed` | a number | 90 | config | property |
+| `radius` | a number | 1 | config | property |
+| `assist` | an angle in degrees | 0 | config | property |
+| `harm` | a number | 0 | config | property |
+| `claims` | #true or #false | #false | config | property |
+| `delay` | a number | 1.5 | config | property |
+| `drop` | a number | 60 | config | property |
+| `tool` | the id of a land-tool | "" | config | property |
+| `effect` | the id of a effect | "" | config | property |
+
+### `castle-rules`
+
+Written `castle-rules "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `side` | a number | 40 | config | property |
+| `slope` | a number | 4 | config | property |
+| `skirt` | a number | 8 | config | property |
+| `height` | a number | 14 | config | property |
+| `height-per-level` | a number | 3 | config | property |
+| `approach` | a number | 14 | config | property |
+| `rise` | a number | 1.5 | config | property |
+
+### `castle-level`
+
+Written `castle-level "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `share` | a number | 0 | config | property |
+| `balloons` | a whole number | 1 | config | property |
+| `reach` | a number | 30 | config | property |
 
 ## Components
 
@@ -678,6 +759,17 @@ No fields.
 | `tile › color` | a colour written "#rrggbb" or #null | #null | config | property |
 | `outside` | a colour written "#rrggbb" | "#3a5e7a" | config | property |
 
+### `effects` (Effects)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › effect` | the id of a effect | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
+
 ### `land` (Land)
 
 | Name | Type | Default | Kind | Written as |
@@ -692,6 +784,17 @@ No fields.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `player` | a whole number | 0 | config | property |
+
+### `caster` (Caster)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `most` | a number | 100 | config | property |
+| `most-per-level` | a number | 20 | config | property |
+| `refill` | a number | 2 | config | property |
+| `refill-per-level` | a number | 1 | config | property |
+| `refill-at-home` | a number | 8 | config | property |
+| `mana` | a number | 100 | state | property |
 
 ### `carpet` (Carpet)
 
@@ -733,10 +836,113 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `left` | the id of a land-tool | "" | config | property |
-| `right` | the id of a land-tool | "" | config | property |
-| `left-ready` | a whole number | 0 | state | property |
-| `right-ready` | a whole number | 0 | state | property |
+| `left` | the id of a spell | "" | state | property |
+| `right` | the id of a spell | "" | state | property |
+| `knows` | a list of the id of a spell | (empty) | state | child node |
+| `ready` | a list of a child node | (empty) | state | child node |
+| `ready › spell` | text | "" | config | property |
+| `ready › tick` | a whole number | 0 | config | property |
+
+### `purse` (Purse)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `mana` | a whole number | 0 | state | property, or argument 1 |
+
+### `globe` (Globe)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | a number | 0.25 | config | property |
+| `gravity` | a number | 12 | config | property |
+| `owner` | a whole number | -1 | state | property |
+| `fall` | a number | 0 | state | property |
+
+### `life` (Life)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `points` | a number | 5 | state | property |
+| `size` | a number | 0.8 | config | property |
+
+### `bolt` (Bolt)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `spell` | the id of a spell | "" | state | property |
+| `owner` | a whole number | 0 | state | property |
+| `target` | an entity's name | (none) | state | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `left` | a number | 0 | state | property |
+
+### `keepstone` (Keepstone)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | state | property |
+| `cost` | a number | 0 | state | property |
+| `speed` | a number | 40 | state | property |
+
+### `castle` (Castle)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | state | property |
+| `level` | a whole number | 1 | state | property |
+| `raised` | a whole number | 0 | state | property |
+
+### `balloon` (Balloon)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 8 | config | property |
+| `climb` | a number | 6 | config | property |
+| `carries` | a whole number | 40 | config | property |
+| `cruise` | a number | 14 | config | property |
+| `hang` | a number | 4 | config | property |
+| `home` | an entity's name | (none) | state | property |
+| `target` | an entity's name | (none) | state | property |
+
+### `shoal` (Shoal)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fish` | a whole number | 8 | config | property |
+| `roams` | a number | 60 | config | property |
+| `speed` | a number | 5 | config | property |
+| `flee` | a number | 11 | config | property |
+| `wary` | a number | 32 | config | property |
+| `height` | a number | 8 | config | property |
+| `climb` | a number | 4 | config | property |
+| `released` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `goal` | 3 numbers | 0 0 0 | state | child node |
+
+### `fish` (Fish)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `circle` | a number | 7 | config | property |
+| `turn` | a number | 0.7 | config | property |
+| `speed` | a number | 9 | config | property |
+| `dart` | a number | 17 | config | property |
+| `grip` | a number | 3 | config | property |
+| `climb` | a number | 4 | config | property |
+| `startle` | a number | 22 | config | property |
+| `scatter` | a number | 3 | config | property |
+| `shoal` | an entity's name | (none) | state | property |
+| `place` | a whole number | 0 | state | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `scared-until` | a whole number | 0 | state | property |
+| `scare` | 3 numbers | 0 0 0 | state | child node |
+
+### `goal` (Goal)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `target` | a whole number | 100 | config | property, or argument 1 |
+| `winner` | a whole number | -1 | state | property |
+| `won-at` | a whole number | -1 | state | property |
 
 ### `sea` (Sea)
 
@@ -758,6 +964,28 @@ No fields.
 | `trim` | a colour written "#rrggbb" | "#e8c169" | config | property |
 | `robe` | a colour written "#rrggbb" | "#2f4a8a" | config | property |
 | `ripple` | a number | 0.16 | config | property |
+
+### `globe-look` (GlobeLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `free` | a colour written "#rrggbb" | "#ffc933" | config | property |
+| `bands` | a colour written "#rrggbb" | "#fff6df" | config | property |
+
+### `castle-look` (CastleLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `stone` | a colour written "#rrggbb" | "#b9ab93" | config | property |
+| `shade` | a colour written "#rrggbb" | "#8f8272" | config | property |
+| `roof` | a colour written "#rrggbb" | "#3f6f74" | config | property |
+
+### `balloon-look` (BalloonLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `basket` | a colour written "#rrggbb" | "#7a5636" | config | property |
+| `cargo` | a colour written "#rrggbb" | "#ffc933" | config | property |
 
 ## Level blocks
 
@@ -880,6 +1108,14 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `level` | text | "" | config | property |
 | `from` | text | "" | config | property |
 
+### `effect-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | text | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
 ### `land-shaped`
 
 | Name | Type | Default | Kind | Written as |
@@ -888,6 +1124,76 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `by` | an entity's name | (none) | state | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 | `posts` | a whole number | 0 | config | property |
+
+### `spell-cast`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `spell` | text | "" | config | property |
+
+### `spell-refused`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `spell` | text | "" | config | property |
+| `why` | text | "" | config | property |
+
+### `bolt-hit`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `spell` | text | "" | config | property |
+| `owner` | a whole number | 0 | config | property |
+| `target` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `mana-claimed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `mana` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `creature-slain`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `mana` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `castle-raised`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `level` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `keepstone-lost`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `cost` | a number | 0 | config | property |
+| `why` | text | "" | config | property |
+
+### `mana-banked`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `mana` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `balance-restored`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `mana` | a whole number | 0 | config | property |
 
 ## Actions
 
@@ -959,3 +1265,11 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 |---|---|---|---|---|
 | `level` | the id of a level | "" | config | property, or argument 1 |
 | `at` | text | "" | config | property |
+
+### `spawn-effect`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `effect` | the id of a effect | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |

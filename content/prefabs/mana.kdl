@@ -1,0 +1,38 @@
+// What holds the mana of a level. Every `purse` counts toward the total, which never changes during play.
+
+// Loose mana, free until someone claims it.
+prefab "globe" {
+    purse 10
+    globe size=0.25 gravity=12
+    globe-look free="#ffc933" bands="#fff6df"
+}
+
+// Eight flying fish of 10 mana each. They leave the shoal's own purse as the level starts.
+prefab "glimmer-shoal" {
+    purse 80
+    shoal fish=8 roams=60 speed=5 flee=11 wary=32 height=8 climb=4
+}
+prefab "glimmer-fish" {
+    purse 0
+    life points=5 size=0.9
+    fish circle=7 turn=0.7 speed=9 dart=17 grip=3 climb=4 startle=22 scatter=3
+    shape "box" form="glimmer-fish" batch=#true {
+        size 0.7 1 2.4
+    }
+}
+
+prefab "castle" {
+    purse 0
+    castle
+    castle-look stone="#b9ab93" shade="#8f8272" roof="#3f6f74"
+}
+prefab "balloon" {
+    purse 0
+    balloon speed=8 climb=6 carries=40 cruise=14 hang=4
+    balloon-look basket="#7a5636" cargo="#ffc933"
+}
+
+// What a level is won by: the mana that one castle must hold.
+prefab "balance" {
+    goal 100
+}

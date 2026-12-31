@@ -1,7 +1,8 @@
 // What the browser checks share: opening the game with its clock stopped, and stepping it.
 
 import { expect, type Page } from '@playwright/test';
-import { type ReplayBundle } from 'display-engine/core';
+import { playBundle, type ReplayBundle } from 'display-engine/core';
+import { createGameSim } from '../../src/headless.ts';
 
 export interface Hook {
   ready: boolean;
@@ -9,10 +10,12 @@ export interface Hook {
   warnings: string[];
   info: {
     level: string; tick: number; hash?: string; middle: number; edited: number; view: string; player: [number, number, number] | null;
+    mana: number; castle: { level: number; banked: number } | null; winner: number; hands: [string, string] | null;
     ui: { state: string }; generated: { generated: number; failed: number };
     stats: { geometries: number; textures: number; views: number; calls: number; triangles: number };
   };
   step(ticks: number): void;
+  bot(ticks: number): void;
   bundle(): ReplayBundle;
   match(): Promise<string[]>;
   restart(): Promise<void>;
@@ -45,3 +48,16 @@ export const look = (page: Page, x: number, y: number): Promise<void> =>
   page.evaluate(([movementX, movementY]) => {
     window.dispatchEvent(new MouseEvent('mousemove', { movementX: movementX!, movementY: movementY! }));
   }, [x, y]);
+
+/** Lets the scripted player play, then draws one frame. */
+export async function bot(page: Page, ticks: number): Promise<Hook> {
+  await page.evaluate((n) => (globalThis as Hooked).__engineTest!.bot(n), ticks);
+  return read(page);
+}
+
+/** Plays the page's session again in Node and expects the same game at every check. */
+export async function expectNodeAgrees(page: Page): Promise<void> {
+  const bundle = await page.evaluate(() => (globalThis as Hooked).__engineTest!.bundle());
+  const result = playBundle(await createGameSim(), bundle);
+  expect(result).toMatchObject({ matches: true, tick: (await read(page)).info.tick });
+}

@@ -21,6 +21,24 @@
           "LeftTrigger"
         ]
       },
+      "next-left": {
+        "context": "play",
+        "keys": [
+          "KeyR"
+        ],
+        "pad": [
+          "LeftBumper"
+        ]
+      },
+      "next-right": {
+        "context": "play",
+        "keys": [
+          "KeyF"
+        ],
+        "pad": [
+          "RightBumper"
+        ]
+      },
       "pause": {
         "context": "play",
         "keys": [
@@ -40,6 +58,27 @@
         "pad": [
           "RightTrigger"
         ]
+      },
+      "spell-1": {
+        "context": "play",
+        "keys": [
+          "Digit1"
+        ],
+        "pad": []
+      },
+      "spell-2": {
+        "context": "play",
+        "keys": [
+          "Digit2"
+        ],
+        "pad": []
+      },
+      "spell-3": {
+        "context": "play",
+        "keys": [
+          "Digit3"
+        ],
+        "pad": []
       },
       "ui-accept": {
         "context": "menu",
@@ -101,6 +140,16 @@
         ]
       }
     },
+    "axis": {
+      "right-spell": {
+        "context": "play",
+        "deadzone": 0.15,
+        "keys": [],
+        "mouse": "wheel",
+        "pad": [],
+        "scale": 0.01
+      }
+    },
     "axis2": {
       "look": {
         "context": "play",
@@ -154,6 +203,49 @@
         "trauma": 0.25
       }
     },
+    "castle-level": {
+      "1": {
+        "balloons": 1,
+        "reach": 30,
+        "share": 0
+      },
+      "2": {
+        "balloons": 2,
+        "reach": 40,
+        "share": 0.05
+      },
+      "3": {
+        "balloons": 3,
+        "reach": 50,
+        "share": 0.15
+      },
+      "4": {
+        "balloons": 4,
+        "reach": 60,
+        "share": 0.3
+      },
+      "5": {
+        "balloons": 5,
+        "reach": 70,
+        "share": 0.5
+      },
+      "6": {
+        "balloons": 6,
+        "reach": 80,
+        "share": 0.7
+      }
+    },
+    "castle-rules": {
+      "default": {
+        "approach": 14,
+        "height": 14,
+        "heightPerLevel": 3,
+        "rise": 1.5,
+        "side": 40,
+        "skirt": 8,
+        "slope": 4
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -164,6 +256,73 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "effect": {
+      "claim-hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "claim-hit",
+        "scale": 1,
+        "sprite": ""
+      },
+      "claim-trail": {
+        "anchor": "",
+        "every": 0.03,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "claim-trail",
+        "scale": 1,
+        "sprite": ""
+      },
+      "keepstone-lands": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "keepstone-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "spark-hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "spark-hit",
+        "scale": 1,
+        "sprite": ""
+      },
+      "spark-trail": {
+        "anchor": "",
+        "every": 0.03,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "spark-trail",
+        "scale": 1,
+        "sprite": ""
       }
     },
     "first-person-camera": {
@@ -210,7 +369,7 @@
         "kits": [],
         "language": "en",
         "profile": "smooth",
-        "startLevel": "empty-island",
+        "startLevel": "first-flight",
         "theme": "",
         "tickRate": 30,
         "title": "The Wind of Wadi Abqar"
@@ -221,7 +380,22 @@
         "items": [
           {
             "anchor": "top-left",
-            "text": "hud-flight",
+            "text": "hud-status",
+            "type": "label"
+          },
+          {
+            "anchor": "top",
+            "text": "hud-balance",
+            "type": "label"
+          },
+          {
+            "anchor": "top-right",
+            "text": "hud-way",
+            "type": "label"
+          },
+          {
+            "anchor": "center",
+            "text": "hud-aim",
             "type": "label"
           },
           {
@@ -231,7 +405,7 @@
           },
           {
             "anchor": "bottom",
-            "text": "hud-help",
+            "text": "hud-hint",
             "type": "label"
           },
           {
@@ -266,22 +440,16 @@
       "dig": {
         "across": false,
         "change": -4,
-        "color": 8381408,
         "flat": 0.5,
         "length": 28,
-        "radius": 10,
-        "range": 90,
-        "wait": 0.5
+        "radius": 10
       },
       "raise": {
         "across": true,
         "change": 5,
-        "color": 16761466,
         "flat": 0.4,
         "length": 36,
-        "radius": 10,
-        "range": 90,
-        "wait": 0.5
+        "radius": 10
       }
     },
     "language": {
@@ -372,13 +540,526 @@
             },
             "count": 1,
             "name": "player",
+            "prefab": "practice-carpet",
+            "spacing": 0
+          }
+        ]
+      },
+      "first-flight": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 12900826,
+            "fog": {
+              "color": 12900826,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 12900826,
+              "horizon": 12900826,
+              "sunSize": 0.06981317007977318,
+              "top": 4886435
+            },
+            "sun": {
+              "color": 16771528,
+              "direction": [
+                -0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 12,
+              "feature": 150,
+              "height": 40,
+              "radius": 200,
+              "ragged": 0.5,
+              "seed": 1
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  330
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
             "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 500
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -16,
+                  0,
+                  268
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  6,
+                  0,
+                  262
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  236
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  236
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  50,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -80,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  10,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  -70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
             "spacing": 0
           }
         ]
       }
     },
+    "particles": {
+      "claim-hit": {
+        "blend": "add",
+        "color": 15787263,
+        "colorEnd": 9067775,
+        "count": 30,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2,
+        "life": 0.8,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.5,
+        "sizeEnd": 0.05,
+        "speed": 5,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "claim-trail": {
+        "blend": "add",
+        "color": 15127295,
+        "colorEnd": 9067775,
+        "count": 2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "life": 0.35,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.4,
+        "sizeEnd": 0.05,
+        "speed": 0.6,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "keepstone-lands": {
+        "blend": "normal",
+        "color": 14207920,
+        "colorEnd": 9405042,
+        "count": 140,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -9,
+        "life": 1.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.8,
+        "radius": 16,
+        "size": 2.2,
+        "sizeEnd": 0.6,
+        "speed": 16,
+        "speedSpread": 0.3,
+        "spread": 1.3962634015954636
+      },
+      "spark-hit": {
+        "blend": "add",
+        "color": 16769184,
+        "colorEnd": 16738858,
+        "count": 26,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -12,
+        "life": 0.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.55,
+        "sizeEnd": 0.08,
+        "speed": 9,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "spark-trail": {
+        "blend": "add",
+        "color": 16764810,
+        "colorEnd": 16738858,
+        "count": 2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "life": 0.25,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.35,
+        "sizeEnd": 0.05,
+        "speed": 0.6,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      }
+    },
     "prefab": {
+      "balance": {
+        "children": [],
+        "components": {
+          "Goal": {
+            "target": 100
+          }
+        }
+      },
+      "balloon": {
+        "children": [],
+        "components": {
+          "Balloon": {
+            "carries": 40,
+            "climb": 6,
+            "cruise": 14,
+            "hang": 4,
+            "speed": 8
+          },
+          "BalloonLook": {
+            "basket": 8017462,
+            "cargo": 16763187
+          },
+          "Purse": {
+            "mana": 0
+          }
+        }
+      },
       "carpet": {
         "children": [],
         "components": {
@@ -409,12 +1090,141 @@
             "trim": 15253865,
             "width": 2.6
           },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
           "Hands": {
-            "left": "dig",
-            "right": "raise"
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone"
+            ],
+            "left": "spark",
+            "right": "claim"
           },
           "Wizard": {
             "player": 0
+          }
+        }
+      },
+      "castle": {
+        "children": [],
+        "components": {
+          "Castle": {},
+          "CastleLook": {
+            "roof": 4157300,
+            "shade": 9405042,
+            "stone": 12168083
+          },
+          "Purse": {
+            "mana": 0
+          }
+        }
+      },
+      "claim-bolt": {
+        "children": [],
+        "components": {
+          "Bolt": {},
+          "Effects": {
+            "always": [
+              "claim-trail"
+            ]
+          },
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 14204159,
+            "kind": "icosahedron",
+            "size": [
+              0.6,
+              0.6,
+              0.6
+            ]
+          }
+        }
+      },
+      "glimmer-fish": {
+        "children": [],
+        "components": {
+          "Fish": {
+            "circle": 7,
+            "climb": 4,
+            "dart": 17,
+            "grip": 3,
+            "scatter": 3,
+            "speed": 9,
+            "startle": 22,
+            "turn": 0.7
+          },
+          "Life": {
+            "points": 5,
+            "size": 0.9
+          },
+          "Purse": {
+            "mana": 0
+          },
+          "Shape": {
+            "batch": true,
+            "form": "glimmer-fish",
+            "kind": "box",
+            "size": [
+              0.7,
+              1,
+              2.4
+            ]
+          }
+        }
+      },
+      "glimmer-shoal": {
+        "children": [],
+        "components": {
+          "Purse": {
+            "mana": 80
+          },
+          "Shoal": {
+            "climb": 4,
+            "fish": 8,
+            "flee": 11,
+            "height": 8,
+            "roams": 60,
+            "speed": 5,
+            "wary": 32
+          }
+        }
+      },
+      "globe": {
+        "children": [],
+        "components": {
+          "Globe": {
+            "gravity": 12,
+            "size": 0.25
+          },
+          "GlobeLook": {
+            "bands": 16774879,
+            "free": 16763187
+          },
+          "Purse": {
+            "mana": 10
+          }
+        }
+      },
+      "keepstone": {
+        "children": [],
+        "components": {
+          "Keepstone": {},
+          "Shape": {
+            "form": "keepstone",
+            "kind": "box",
+            "size": [
+              6,
+              9,
+              6
+            ]
           }
         }
       },
@@ -460,6 +1270,49 @@
           }
         }
       },
+      "practice-carpet": {
+        "children": [],
+        "components": {
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 26,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 11022922,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3099274,
+            "trim": 15253865,
+            "width": 2.6
+          },
+          "Hands": {
+            "knows": [
+              "dig",
+              "raise"
+            ],
+            "left": "dig",
+            "right": "raise"
+          },
+          "Wizard": {
+            "player": 0
+          }
+        }
+      },
       "sea": {
         "children": [],
         "components": {
@@ -469,6 +1322,28 @@
             "foam": 15135468,
             "shallow": 5219226,
             "size": 2400
+          }
+        }
+      },
+      "spark-bolt": {
+        "children": [],
+        "components": {
+          "Bolt": {},
+          "Effects": {
+            "always": [
+              "spark-trail"
+            ]
+          },
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 16756838,
+            "kind": "icosahedron",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ]
           }
         }
       }
@@ -527,6 +1402,16 @@
             "type": "binding"
           },
           {
+            "target": "next-left",
+            "text": "action-next-left",
+            "type": "binding"
+          },
+          {
+            "target": "next-right",
+            "text": "action-next-right",
+            "type": "binding"
+          },
+          {
             "target": "view",
             "text": "action-view",
             "type": "binding"
@@ -568,7 +1453,14 @@
           },
           {
             "do": "play",
+            "target": "first-flight",
             "text": "main-play",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "empty-island",
+            "text": "main-practice",
             "type": "button"
           },
           {
@@ -592,6 +1484,11 @@
           {
             "do": "resume",
             "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
             "type": "button"
           },
           {
@@ -641,6 +1538,35 @@
         ],
         "layer": "menu",
         "title": "settings-title"
+      },
+      "won": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
       }
     },
     "setting": {
@@ -723,6 +1649,203 @@
         "value": 0
       }
     },
+    "shape-form": {
+      "glimmer-fish": {
+        "parts": [
+          {
+            "at": [
+              0,
+              0.1,
+              0.3
+            ],
+            "color": 16766810,
+            "kind": "icosahedron",
+            "size": [
+              0.6,
+              0.8,
+              1.6
+            ]
+          },
+          {
+            "at": [
+              0,
+              0.5,
+              -0.6
+            ],
+            "color": 16773296,
+            "detail": 4,
+            "kind": "cone",
+            "size": [
+              0.2,
+              0.9,
+              0.9
+            ],
+            "turn": [
+              0.7071067811865475,
+              0,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "at": [
+              0,
+              0.55,
+              0.35
+            ],
+            "color": 8380632,
+            "kind": "box",
+            "size": [
+              1.5,
+              0.06,
+              0.5
+            ]
+          }
+        ],
+        "size": [
+          0.7,
+          1,
+          2.4
+        ]
+      },
+      "keepstone": {
+        "parts": [
+          {
+            "at": [
+              0,
+              5,
+              0
+            ],
+            "color": 9405042,
+            "detail": 6,
+            "kind": "cone",
+            "size": [
+              6,
+              5,
+              6
+            ],
+            "turn": [
+              1,
+              0,
+              0,
+              6.12323399538461e-17
+            ]
+          },
+          {
+            "at": [
+              0,
+              5,
+              0
+            ],
+            "color": 12168083,
+            "detail": 6,
+            "kind": "cylinder",
+            "size": [
+              6,
+              4,
+              6
+            ]
+          }
+        ],
+        "size": [
+          6,
+          9,
+          6
+        ]
+      }
+    },
+    "spell": {
+      "claim": {
+        "assist": 0.08726646259971647,
+        "bolt": "claim-bolt",
+        "claims": true,
+        "color": 13214975,
+        "cost": 2,
+        "delay": 1.5,
+        "does": "bolt",
+        "drop": 60,
+        "effect": "claim-hit",
+        "harm": 0,
+        "name": "spell-claim",
+        "radius": 1.5,
+        "range": 110,
+        "speed": 95,
+        "tool": "",
+        "wait": 0.5
+      },
+      "dig": {
+        "assist": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 8381408,
+        "cost": 0,
+        "delay": 1.5,
+        "does": "shape",
+        "drop": 60,
+        "effect": "",
+        "harm": 0,
+        "name": "spell-dig",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "dig",
+        "wait": 0.5
+      },
+      "keepstone": {
+        "assist": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 9429914,
+        "cost": 40,
+        "delay": 1.5,
+        "does": "keepstone",
+        "drop": 60,
+        "effect": "keepstone-lands",
+        "harm": 0,
+        "name": "spell-keepstone",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "",
+        "wait": 3
+      },
+      "raise": {
+        "assist": 0,
+        "bolt": "",
+        "claims": false,
+        "color": 16761466,
+        "cost": 0,
+        "delay": 1.5,
+        "does": "shape",
+        "drop": 60,
+        "effect": "",
+        "harm": 0,
+        "name": "spell-raise",
+        "radius": 1,
+        "range": 90,
+        "speed": 90,
+        "tool": "raise",
+        "wait": 0.5
+      },
+      "spark": {
+        "assist": 0.06981317007977318,
+        "bolt": "spark-bolt",
+        "claims": false,
+        "color": 16751181,
+        "cost": 2,
+        "delay": 1.5,
+        "does": "bolt",
+        "drop": 60,
+        "effect": "spark-hit",
+        "harm": 5,
+        "name": "spell-spark",
+        "radius": 1,
+        "range": 90,
+        "speed": 95,
+        "tool": "",
+        "wait": 0.3
+      }
+    },
     "theme": {
       "default": {
         "accent": 8176800,
@@ -781,9 +1904,16 @@
     "en": {
       "action-left-hand": "Left hand",
       "action-move": "Fly",
+      "action-next-left": "Next spell, left hand",
+      "action-next-right": "Next spell, right hand",
       "action-pause": "Pause",
       "action-right-hand": "Right hand",
       "action-view": "Change view",
+      "balance-castle": "Castle level {level} · {banked} of {target} mana",
+      "balance-none": "No castle yet · 0 of {target} mana",
+      "balance-practice": "Practice island",
+      "castle-built": "Your castle stands. Balloons will bring home the mana you claim.",
+      "castle-grew": "Your castle has grown to level {level}.",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
       "controls-title": "Controls",
@@ -791,27 +1921,59 @@
       "delay-0": "None",
       "delay-3": "3 ticks (0.1 s)",
       "delay-6": "6 ticks (0.2 s)",
-      "hud-flight": "Speed {speed} m/s · Height {height} m · Steering delay {delay} ticks",
-      "hud-help": "Mouse steers. W and S fly, A and D slide, V changes the view, P pauses.",
-      "hud-left-hand": "Left button: dig",
-      "hud-right-hand": "Right button: raise",
+      "hint-build": "Find flat, dry ground. Press 3, then right-click to build",
+      "hint-claim": "Press 2, then right-click gold globes to claim them",
+      "hint-grow": "Your castle can grow. Press 3, then right-click it",
+      "hint-hunt": "Hunt the golden fish: left-click casts Spark",
+      "hint-practice": "W and S fly, A and D slide, V changes the view, P pauses",
+      "hint-wait": "Your balloons are bringing the mana home",
+      "hint-won": "The balance is restored.",
+      "hud-aim": "+",
+      "hud-balance": "{balance}",
+      "hud-hint": "{hint}",
+      "hud-left-hand": "Left: {left}",
+      "hud-right-hand": "Right: {right}",
+      "hud-status": "{status}",
+      "hud-way": "{way}",
       "loading-title": "Loading",
       "main-controls": "Controls",
       "main-play": "Play",
+      "main-practice": "Practice island: shape land",
       "main-settings": "Settings",
-      "main-story": "Fly round the island, and shape its land.",
+      "main-story": "Raise a castle, hunt for mana, and bring home enough to restore the balance.",
       "main-title": "The Wind of Wadi Abqar",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
       "pause-title": "Paused",
+      "play-again": "Start again",
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
+      "refused-full-grown": "Your castle is as tall as it can be.",
+      "refused-have-castle": "You have a castle already. Cast Keepstone on it to make it grow.",
+      "refused-needs-mana": "Your castle needs {needs} mana banked to grow.",
+      "refused-no-mana": "Not enough spell mana. It comes back by itself, faster near your castle.",
+      "refused-steep": "Too steep here for a castle. Look for flatter ground.",
+      "refused-wet": "A castle needs dry ground.",
       "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
-      "settings-title": "Settings"
+      "settings-title": "Settings",
+      "spell-claim": "Claim",
+      "spell-cost": "{spell} ({cost} mana)",
+      "spell-dig": "Dig",
+      "spell-keepstone": "Keepstone",
+      "spell-raise": "Raise",
+      "spell-spark": "Spark",
+      "status-caster": "Spell mana {mana} of {most}",
+      "status-flight": "Speed {speed} m/s · Height {height} m · Steering delay {delay} ticks",
+      "way-castle": "Castle {metres} m {arrow}",
+      "way-shoal": "Fish {metres} m {arrow}",
+      "won-stay": "Keep flying",
+      "won-story": "Your castle holds {banked} mana. The tide begins to turn.",
+      "won-time": "It took you {minutes} min {seconds} s.",
+      "won-title": "The balance is restored"
     }
   }
 }

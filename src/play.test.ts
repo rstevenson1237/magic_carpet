@@ -8,7 +8,8 @@ import { headlessGame } from './headless.ts';
 import { playMatch } from './match.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { landOf } from './sim/land.ts';
-import { aimAt, LandShaped } from './sim/shaping.ts';
+import { LandShaped } from './sim/shaping.ts';
+import { aimAt } from './sim/spells.ts';
 
 const HALF = 512;
 
@@ -20,9 +21,9 @@ function carpetOf(sim: Sim) {
 /** Level, still and looking toward -z, where the island is, with some of it changed. */
 const wish = (over: Partial<DataOf<typeof Fly.schema>> = {}) => ({ yaw: Math.PI, pitch: 0, ...over });
 
-describe('the empty island', () => {
+describe('the practice island', () => {
   it('has land in the middle and sea all round', async () => {
-    const land = landOf((await headlessGame()).world);
+    const land = landOf((await headlessGame('empty-island')).world);
     expect(land.groundAt(0, 0)).toBeGreaterThan(5);
     let above = 0, points = 0;
     for (let d = -HALF; d <= HALF; d += 16) {
@@ -43,7 +44,7 @@ describe('the empty island', () => {
 
 describe('flying', () => {
   it('goes where the player looks, up to its speed, and stops when they let go', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const z = carpetOf(sim).at.z;
     sim.send(Fly, wish({ forward: 1 }));
     sim.tick(90);
@@ -58,12 +59,12 @@ describe('flying', () => {
   });
 
   it('turns and slides to the side it is told', async () => {
-    const right = await headlessGame();
+    const right = await headlessGame('empty-island');
     right.send(Fly, wish({ right: 1 }));
     right.tick(60);
     // Facing -z, right is +x.
     expect(carpetOf(right).at.x).toBeGreaterThan(10);
-    const turned = await headlessGame();
+    const turned = await headlessGame('empty-island');
     turned.send(Fly, wish({ yaw: Math.PI / 2, forward: 1 }));
     turned.tick(90);
     expect(carpetOf(turned).at.x).toBeGreaterThan(30);
@@ -71,7 +72,7 @@ describe('flying', () => {
   });
 
   it('crosses the whole island at full speed, nose down, and never touches it or leaves the map', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const land = landOf(sim.world);
     sim.send(Fly, wish({ forward: 1, climb: -1, pitch: -0.6 }));
     let highest = 0;
@@ -88,7 +89,7 @@ describe('flying', () => {
   });
 
   it('climbs only while it moves', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     sim.send(Fly, wish({ climb: 1 }));
     sim.tick(60);
     expect(carpetOf(sim).at.y).toBeCloseTo(12, 1);
@@ -98,7 +99,7 @@ describe('flying', () => {
   });
 
   it('listens only to its own player', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     sim.send(Fly, wish({ forward: 1 }), { player: 1 });
     sim.tick(30);
     expect(carpetOf(sim).at.z).toBe(330);
@@ -107,7 +108,7 @@ describe('flying', () => {
 
 describe('shaping land', () => {
   it('digs and raises where the wizard looks, and waits between the two uses of a hand', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const land = landOf(sim.world);
     const shaped: { tool: string; x: number; z: number }[] = [];
     sim.on(LandShaped, (e) => { shaped.push({ tool: e.tool, x: e.at.x, z: e.at.z }); });

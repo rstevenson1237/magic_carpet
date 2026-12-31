@@ -1,0 +1,368 @@
+// The loop of the game, played in Node: hunt, claim, build, bank, grow and win (docs/PLAN.md, phase 2).
+
+import { describe, expect, it } from 'vitest';
+import { type DataOf, type Sim, Transform } from 'display-engine/core';
+import { findByName } from 'display-engine/content';
+import { playAsBot } from './bot.ts';
+import { content } from './content.gen.ts';
+import { createGameSim, headlessGame } from './headless.ts';
+import { Balloon, Banked } from './sim/balloons.ts';
+import { Life } from './sim/bolts.ts';
+import { Castle, CastleRaised, castleOf, groundOf, keepstoneAt, manaFor } from './sim/castle.ts';
+import { Carpet, Fly } from './sim/flight.ts';
+import { Goal, goalOf } from './sim/goal.ts';
+import { landOf } from './sim/land.ts';
+import { Claimed, dropGlobe, Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
+import { shapeLand } from './sim/shaping.ts';
+import { Fish, Shoal } from './sim/shoal.ts';
+import { Choose, Hands } from './sim/spells.ts';
+import { atHome, Caster, mostMana, Refused, Wizard } from './sim/wizard.ts';
+
+const MINUTE = 60 * content.game.tickRate;
+/** Flat, dry ground on the first level. */
+const FLAT = { x: 40, z: 200 };
+
+const wizardOf = (sim: Sim): number => findByName(sim.world, 'player');
+const eyeOf = (sim: Sim) => {
+  const { position } = sim.world.need(wizardOf(sim), Transform);
+  return { x: position.x, y: position.y + sim.world.need(wizardOf(sim), Carpet).eye, z: position.z };
+};
+
+/** Puts the wizard somewhere, still, so that a test can start in the middle. */
+function put(sim: Sim, x: number, z: number, above = 12): void {
+  const e = wizardOf(sim);
+  sim.world.need(e, Transform).position.set(x, groundOf(sim.world).surfaceAt(x, z) + above, z);
+  sim.world.need(e, Carpet).lift = above;
+  sim.world.need(e, Carpet).velocity.set(0, 0, 0);
+}
+
+/** Looks at a point, with either button held. */
+function lookAt(sim: Sim, to: { x: number; y: number; z: number }, over: Partial<DataOf<typeof Fly.schema>> = {}): void {
+  const eye = eyeOf(sim);
+  const flat = Math.hypot(to.x - eye.x, to.z - eye.z);
+  sim.send(Fly, { yaw: Math.atan2(to.x - eye.x, to.z - eye.z), pitch: Math.atan2(to.y - eye.y, flat), ...over });
+}
+
+/** Builds a castle on the flat ground, as a player does. */
+function build(sim: Sim): NonNullable<ReturnType<typeof castleOf>> {
+  sim.tick(1);
+  put(sim, FLAT.x, FLAT.z + 45);
+  sim.send(Choose, { hand: 'right', spell: 'keepstone' });
+  castKeepstone(sim, FLAT);
+  return castleOf(sim.world, 0)!;
+}
+function castKeepstone(sim: Sim, at: { x: number; z: number }): void {
+  lookAt(sim, { ...at, y: groundOf(sim.world).surfaceAt(at.x, at.z) }, { rightHand: true });
+  sim.tick(1);
+  sim.send(Fly, { yaw: Math.PI });
+  sim.tick(60);
+}
+const globes = (sim: Sim) => sim.world.query(Globe).entities().map((e) => ({
+  e, at: sim.world.need(e, Transform).position, mana: sim.world.need(e, Purse).mana, owner: sim.world.need(e, Globe).owner,
+}));
+
+describe('level 1', () => {
+  it('is won by a scripted player in under 20 minutes, with the same mana on every tick', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    const total = totalMana(world);
+    const seen = { levels: [] as number[], claimed: 0, banked: 0 };
+    sim.on(CastleRaised, ({ level }) => { seen.levels.push(level); });
+    sim.on(Claimed, ({ mana }) => { seen.claimed += mana; });
+    sim.on(Banked, ({ mana }) => { seen.banked += mana; });
+    while (goalOf(world).winner < 0 && world.tick < 20 * MINUTE) {
+      playAsBot(sim);
+      sim.tick();
+      if (totalMana(world) !== total) throw new Error(`tick ${world.tick}: ${totalMana(world)} mana, not ${total}`);
+    }
+    const goal = goalOf(world);
+    console.log(`won after ${(goal.wonAt / MINUTE).toFixed(1)} minutes; castle levels ${seen.levels.join(', ')}`);
+    expect(goal.winner).toBe(0);
+    expect(goal.wonAt).toBeLessThan(20 * MINUTE);
+    expect(world.need(castleOf(world, 0)!.e, Purse).mana).toBe(seen.banked);
+    expect(seen.banked).toBeGreaterThanOrEqual(goal.target);
+    expect(seen.claimed).toBeGreaterThanOrEqual(seen.banked);
+    expect(seen.levels.slice(0, 5)).toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('repeats exactly, also from a save made on the way', async () => {
+    const play = (sim: Sim, ticks: number): string => {
+      for (let i = 0; i < ticks; i++) { playAsBot(sim); sim.tick(); }
+      return sim.hash();
+    };
+    const first = await headlessGame('first-flight');
+    play(first, 2 * MINUTE);
+    const save = JSON.parse(JSON.stringify(first.snapshot()));
+    const end = play(first, MINUTE);
+    const again = await headlessGame('first-flight');
+    expect(play(again, 3 * MINUTE)).toBe(end);
+    const loaded = await createGameSim();
+    loaded.restore(save);
+    expect(play(loaded, MINUTE)).toBe(end);
+  });
+
+  it('asks for at most 60% of its mana, as every level that has a goal must', async () => {
+    for (const id of content.ids('level')) {
+      const { world } = await headlessGame(id);
+      if (world.query(Goal).size > 0) expect(goalOf(world).target / totalMana(world)).toBeLessThanOrEqual(0.6);
+    }
+  });
+
+  it('keeps a tick under 2 ms on average', async () => {
+    const sim = await headlessGame('first-flight');
+    for (let i = 0; i < MINUTE; i++) { playAsBot(sim); sim.tick(); }
+    const start = performance.now();
+    sim.tick(MINUTE);
+    const mean = (performance.now() - start) / MINUTE;
+    console.log(`a tick of the loop: ${mean.toFixed(3)} ms`);
+    expect(mean).toBeLessThan(2);
+  });
+});
+
+describe('spells', () => {
+  it('Spark kills a fish, whose mana falls as a globe that nobody owns', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    sim.tick(1);
+    const fish = world.query(Fish).first();
+    const { position } = world.need(fish, Transform);
+    put(sim, position.x, position.z + 40);
+    const before = globes(sim).length, mana = world.need(wizardOf(sim), Caster).mana;
+    lookAt(sim, position, { leftHand: true });
+    sim.tick(1);
+    expect(world.need(wizardOf(sim), Caster).mana).toBeCloseTo(mana - 2 + 2 / 30, 5);
+    sim.send(Fly, { yaw: Math.PI });
+    sim.tick(30);
+    expect(world.query(Fish).size).toBe(79);
+    expect(globes(sim).length).toBe(before + 1);
+    const dropped = globes(sim).at(-1)!;
+    expect(dropped).toMatchObject({ mana: 10, owner: NOBODY });
+    sim.tick(60);
+    expect(dropped.at.y).toBeCloseTo(groundOf(world).surfaceAt(dropped.at.x, dropped.at.z) + 0.25 * Math.sqrt(10), 5);
+  });
+
+  it('Claim makes a globe its own, and leaves it alone after that', async () => {
+    const sim = await headlessGame('first-flight');
+    sim.tick(30);
+    const { e, at } = globes(sim)[0]!;
+    put(sim, at.x, at.z + 40);
+    let claims = 0;
+    sim.on(Claimed, () => { claims += 1; });
+    lookAt(sim, at, { rightHand: true });
+    sim.tick(60);
+    expect(sim.world.need(e, Globe).owner).toBe(0);
+    expect(claims).toBeGreaterThan(0);
+    const after = globes(sim).filter((g) => g.owner === 0).length;
+    expect(claims).toBe(after);
+  });
+
+  it('needs mana to cast, and says so', async () => {
+    const sim = await headlessGame('first-flight');
+    const why: string[] = [];
+    sim.on(Refused, (r) => { why.push(r.why); });
+    sim.world.need(wizardOf(sim), Caster).mana = 1;
+    sim.send(Fly, { yaw: Math.PI, leftHand: true });
+    sim.tick(2);
+    expect(why).toEqual(['no-mana']);
+    expect(sim.world.need(wizardOf(sim), Caster).mana).toBeGreaterThan(1);
+  });
+
+  it('waits as long as each spell says, whichever hand casts it', async () => {
+    const sim = await headlessGame('first-flight');
+    const caster = sim.world.need(wizardOf(sim), Caster);
+    sim.send(Fly, { yaw: 0, pitch: 0.8, leftHand: true });
+    sim.tick(27);
+    // Three in 27 ticks, at 0, 9 and 18, while 2 a second came back.
+    expect(caster.mana).toBeCloseTo(100 - 3 * 2 + (27 * 2) / 30, 5);
+  });
+
+  it('changes hands: a spell from the other hand swaps, and one the wizard does not know is refused', async () => {
+    const sim = await headlessGame('first-flight');
+    const hands = sim.world.need(wizardOf(sim), Hands);
+    sim.send(Choose, { hand: 'right', spell: 'keepstone' });
+    sim.tick(1);
+    expect([hands.left, hands.right]).toEqual(['spark', 'keepstone']);
+    sim.send(Choose, { hand: 'left', spell: 'keepstone' });
+    sim.tick(1);
+    expect([hands.left, hands.right]).toEqual(['keepstone', 'spark']);
+    sim.send(Choose, { hand: 'left', spell: 'dig' });
+    sim.tick(1);
+    expect(hands.left).toBe('keepstone');
+  });
+});
+
+describe('the castle', () => {
+  it('levels its square, and no spell moves that ground', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim, land = landOf(world);
+    const { at, castle } = build(sim);
+    expect(castle.level).toBe(1);
+    const survey = land.survey({ x: at.x, z: at.z, half: 20 });
+    expect(survey.lowest).toBe(survey.highest);
+    expect(survey.highest).toBe(at.y);
+    shapeLand(world, wizardOf(sim), 'dig', { x: at.x + 22, z: at.z }, 0);
+    expect(land.groundAt(at.x + 28, at.z)).toBeLessThan(at.y - 1);
+    expect(land.survey({ x: at.x, z: at.z, half: 20 })).toEqual(survey);
+  });
+
+  it('is refused on steep or wet ground, costs nothing then, and there is only one for each wizard', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    expect(keepstoneAt(world, 0, 0, 330).does).toBe('wet');
+    let steep: { x: number; z: number } | undefined;
+    for (let x = -200; x <= 200; x += 20) if (keepstoneAt(world, 0, x, 0).does === 'steep') steep = { x, z: 0 };
+    expect(steep).toBeDefined();
+    const why: string[] = [];
+    sim.on(Refused, (r) => { why.push(r.why); });
+    put(sim, steep!.x, 30, 30);
+    sim.send(Choose, { hand: 'right', spell: 'keepstone' });
+    castKeepstone(sim, steep!);
+    expect(why).toEqual(['steep']);
+    expect(world.need(wizardOf(sim), Caster).mana).toBe(100);
+    build(sim);
+    expect(keepstoneAt(world, 0, 40, 100).does).toBe('have-castle');
+    expect(world.query(Castle).size).toBe(1);
+  });
+
+  it('gives the mana back when the land has changed before the keepstone lands', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    sim.tick(1);
+    put(sim, FLAT.x, FLAT.z + 45);
+    sim.send(Choose, { hand: 'right', spell: 'keepstone' });
+    lookAt(sim, { ...FLAT, y: groundOf(world).surfaceAt(FLAT.x, FLAT.z) }, { rightHand: true });
+    sim.tick(1);
+    expect(world.need(wizardOf(sim), Caster).mana).toBeLessThan(61);
+    sim.send(Fly, { yaw: Math.PI });
+    for (let i = 0; i < 4; i++) shapeLand(world, wizardOf(sim), 'raise', FLAT, 0);
+    sim.tick(60);
+    expect(castleOf(world, 0)).toBeUndefined();
+    expect(world.need(wizardOf(sim), Caster).mana).toBe(100);
+  });
+
+  it('grows once it holds enough, and gives a balloon and more spell mana for each level', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    const home = build(sim);
+    expect(keepstoneAt(world, 0, home.at.x, home.at.z).does).toBe('needs-mana');
+    world.need(home.e, Purse).mana = manaFor(world, 2);
+    sim.tick(200);
+    castKeepstone(sim, FLAT);
+    expect(home.castle.level).toBe(2);
+    expect(world.query(Balloon).size).toBe(2);
+    expect(mostMana(world, wizardOf(sim))).toBe(120);
+  });
+
+  it('refills its wizard faster when they are near', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    const { at } = build(sim);
+    const caster = world.need(wizardOf(sim), Caster);
+    const gain = (x: number, z: number): number => {
+      put(sim, x, z);
+      caster.mana = 0;
+      sim.tick(30);
+      return caster.mana;
+    };
+    expect(gain(at.x + 200, at.z)).toBeCloseTo(2, 5);
+    expect(atHome(world, wizardOf(sim))).toBe(false);
+    expect(gain(at.x, at.z)).toBeCloseTo(10, 5);
+  });
+
+  it('lifts carpets over it', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    const { at } = build(sim);
+    put(sim, at.x, at.z + 80, 4);
+    sim.send(Fly, { yaw: Math.PI, forward: 1 });
+    const { position } = world.need(wizardOf(sim), Transform);
+    let over = 0;
+    for (let i = 0; i < 180; i++) {
+      sim.tick();
+      if (Math.abs(position.z - at.z) < 5) over = position.y - at.y;
+    }
+    expect(over).toBeGreaterThan(14);
+    expect(position.z).toBeLessThan(at.z - 20);
+  });
+});
+
+describe('balloons', () => {
+  it('fill up from small globes, take 40 at a time from a large one, and leave free globes alone', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    const { at, e } = build(sim);
+    const place = (dx: number, dz: number, mana: number, owner: number): void => {
+      world.need(dropGlobe(world, { x: at.x + dx, y: 60, z: at.z + dz }, mana), Globe).owner = owner;
+    };
+    for (const g of globes(sim)) world.despawn(g.e);
+    place(0, 40, 90, 0);
+    place(40, 0, 10, NOBODY);
+    const loads: number[] = [];
+    sim.on(Banked, ({ mana }) => { loads.push(mana); });
+    sim.tick(2 * MINUTE);
+    expect(loads).toEqual([40, 40, 10]);
+    expect(world.need(e, Purse).mana).toBe(90);
+    place(36, 0, 10, 0);
+    place(38, 6, 10, 0);
+    place(40, 12, 10, 0);
+    sim.tick(MINUTE);
+    expect(loads.at(-1)).toBe(30);
+    expect(globes(sim).map((g) => g.owner)).toEqual([NOBODY]);
+  });
+});
+
+describe('the glimmer shoal', () => {
+  it('scatters when a shot lands near it, then gathers again', async () => {
+    const sim = await headlessGame('first-flight');
+    const { world } = sim;
+    sim.tick(90);
+    const shoal = world.query(Shoal).first();
+    const middle = world.need(shoal, Transform).position;
+    const spread = (): number => {
+      const far = world.query(Fish).entities().filter((e) => world.need(e, Fish).shoal === shoal)
+        .map((e) => world.need(e, Transform).position).map((p) => Math.hypot(p.x - middle.x, p.z - middle.z));
+      return far.reduce((a, b) => a + b, 0) / far.length;
+    };
+    const calm = spread();
+    put(sim, middle.x, middle.z + 45);
+    lookAt(sim, middle, { leftHand: true });
+    sim.tick(1);
+    sim.send(Fly, { yaw: Math.PI });
+    sim.tick(75);
+    expect(spread()).toBeGreaterThan(calm * 2);
+    put(sim, 0, 400);
+    sim.tick(450);
+    expect(spread()).toBeLessThan(calm * 1.6);
+  });
+
+  it('keeps away from a wizard, and a ridge in its way holds it', async () => {
+    /** How far a shoal gets in 8 seconds from a wizard who follows it, over level land with a ridge across it or without. */
+    const flight = async (ridge: boolean): Promise<number> => {
+      const sim = await headlessGame('empty-island');
+      const { world } = sim, land = landOf(world);
+      land.shape({ ax: 0, az: 0, bx: 0, bz: 0, radius: 320, flat: 0.9, change: 200, lowest: -12, highest: 80 });
+      if (ridge) land.shape({ ax: -150, az: -40, bx: 150, bz: -40, radius: 16, flat: 0.5, change: 30, lowest: -12, highest: 120 });
+      const shoal = world.instantiate('glimmer-shoal', Transform.with({}));
+      sim.tick(1);
+      const at = world.need(shoal, Transform).position;
+      for (let i = 0; i < 240; i++) {
+        put(sim, at.x, at.z + 20);
+        sim.tick();
+      }
+      return -at.z;
+    };
+    expect(await flight(false)).toBeGreaterThan(70);
+    expect(await flight(true)).toBeLessThan(40);
+  });
+});
+
+it('only a player’s own commands move their wizard and choose their spells', async () => {
+  const sim = await headlessGame('first-flight');
+  sim.send(Choose, { hand: 'right', spell: 'keepstone' }, { player: 1 });
+  sim.send(Fly, { yaw: Math.PI, leftHand: true }, { player: 1 });
+  sim.tick(5);
+  const e = sim.world.query(Wizard).first();
+  expect(sim.world.need(e, Hands).right).toBe('claim');
+  expect(sim.world.need(e, Caster).mana).toBe(100);
+  expect(sim.world.query(Life).size).toBe(80);
+});

@@ -1,7 +1,10 @@
-// What shows over play.
+// What shows over play. The page fills each text's values (src/view/hud.ts).
 hud "play" {
-    item "label" text="hud-flight" anchor="top-left"
+    item "label" text="hud-status" anchor="top-left"
+    item "label" text="hud-balance" anchor="top"
+    item "label" text="hud-way" anchor="top-right"
+    item "label" text="hud-aim" anchor="center"
     item "label" text="hud-left-hand" anchor="bottom-left"
-    item "label" text="hud-help" anchor="bottom"
+    item "label" text="hud-hint" anchor="bottom"
     item "label" text="hud-right-hand" anchor="bottom-right"
 }

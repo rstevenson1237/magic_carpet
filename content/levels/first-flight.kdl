@@ -1,0 +1,38 @@
+// Level 1, First Flight: fly, hunt, claim and build a castle, with no rival (docs/PLAN.md, "The 8 levels"). It holds 860 mana: 10 shoals
+// of 80 and six loose globes near the start.
+level "first-flight" {
+    environment background="#c4d9da" {
+        fog "#c4d9da" near=250 far=500
+        ambient "#b4c8cc" intensity=1.1
+        sky top="#4a8fa3" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
+        sun "#ffe9c8" intensity=1.6 {
+            direction -0.5 -0.6 -0.4
+        }
+    }
+    generate "island" seed=1 radius=200 ragged=0.5 height=40 depth=12 feature=150
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 330
+        facing 180
+    }
+    spawn "balance" {
+        goal 500
+    }
+    spawn "globe" { at -16 0 268; }
+    spawn "globe" { at 6 0 262; }
+    spawn "globe" { at 24 0 250; }
+    spawn "globe" { at -30 0 240; }
+    spawn "globe" { at 60 0 236; }
+    spawn "globe" { at 0 0 236; }
+    spawn "glimmer-shoal" { at 50 0 150; }
+    spawn "glimmer-shoal" { at -80 0 170; }
+    spawn "glimmer-shoal" { at 150 0 130; }
+    spawn "glimmer-shoal" { at -170 0 90; }
+    spawn "glimmer-shoal" { at 10 0 60; }
+    spawn "glimmer-shoal" { at 190 0 10; }
+    spawn "glimmer-shoal" { at -110 0 -10; }
+    spawn "glimmer-shoal" { at 60 0 -70; }
+    spawn "glimmer-shoal" { at -60 0 -140; }
+    spawn "glimmer-shoal" { at 130 0 -160; }
+}

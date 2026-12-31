@@ -1,22 +1,28 @@
 // The page: starts the engine with the game's plugins, boots the menus and reports to checks through a test hook.
 //
 // Address options: `?debug=1` shows the frame budget and the replay panel. `?loop=manual` stops the clock so a check
-// steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`.
+// steps the game itself through `__engineTest.step`; menus are then off unless `&menus=1`, and `&level=` names the level.
 
 import { ENGINE_VERSION, type ReplayBundle, Transform } from 'display-engine/core';
 import { type CompiledContent, findByName, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
 import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
+import { effectsPlugin } from 'display-engine/effects';
 import { inputPlugin } from 'display-engine/input';
 import { procgenPlugin } from 'display-engine/procgen';
 import { uiPlugin } from 'display-engine/ui';
 import { artgenPlugin } from 'display-engine/artgen';
+import { playAsBot } from './bot.ts';
 import { content } from './content.gen.ts';
 import { HEADLESS } from './headless.ts';
 import { playMatch } from './match.ts';
 import { game } from './sim/game.ts';
+import { castleOf } from './sim/castle.ts';
+import { goalOf } from './sim/goal.ts';
 import { LandEdits, LandRef } from './sim/land.ts';
+import { Purse, totalMana } from './sim/mana.ts';
+import { Hands } from './sim/spells.ts';
 import { flightClient } from './view/flight.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
@@ -29,6 +35,8 @@ interface TestHook {
   bundle?(): ReplayBundle;
   /** Loads the level afresh, as an end screen's "again" does. */
   restart?(): Promise<void>;
+  /** Lets the scripted player play for so many ticks, then draws a frame. */
+  bot?(ticks: number): void;
   /** Plays the scripted match in this browser and returns its hashes. */
   match?(): Promise<string[]>;
   warnings: string[];
@@ -43,7 +51,8 @@ const menus = params.get('menus') === null ? !manual : params.get('menus') === '
 
 const input = inputPlugin();
 const ui = uiPlugin({ input });
-const flight = flightClient(input, ui);
+const effects = effectsPlugin();
+const flight = flightClient(input, ui, effects);
 const procgen = procgenPlugin({
   worker: () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'generate' }),
 });
@@ -56,6 +65,8 @@ function report(engine: Engine): void {
   const world = engine.world;
   const eye = engine.camera.position;
   const land = world.resource(LandRef).grid;
+  const home = castleOf(world, 0);
+  const hands = world.get(findByName(world, 'player'), Hands);
   const at = world.get(findByName(world, 'player'), Transform)?.position;
   hook.info = {
     engine: ENGINE_VERSION,
@@ -70,6 +81,10 @@ function report(engine: Engine): void {
     player: at === undefined ? null : [r(at.x), r(at.y), r(at.z)],
     middle: land?.groundAt(0, 0) ?? null,
     edited: world.resource(LandEdits).chunks.length,
+    mana: totalMana(world),
+    castle: home === undefined ? null : { level: home.castle.level, banked: world.need(home.e, Purse).mana },
+    winner: goalOf(world).winner,
+    hands: hands === undefined ? null : [hands.left, hands.right],
     waiting: flight.waiting,
     generated: procgen.last?.stats() ?? null,
     stats: engine.stats(),
@@ -83,7 +98,7 @@ async function start(): Promise<void> {
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
     // Order matters: input before what reads it, and flight before the ui, whose HUD shows its values.
-    plugins: [scenePlugin, budgets, panel, procgen, game, input, flight, ui, artgenPlugin()],
+    plugins: [scenePlugin, budgets, panel, procgen, effects, game, input, flight, ui, artgenPlugin()],
     seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
@@ -93,12 +108,19 @@ async function start(): Promise<void> {
   if (menus) {
     await ui.boot();
   } else {
-    await engine.loadLevel();
-    await ui.play();
+    await ui.play(params.get('level') ?? undefined);
   }
 
   hook.step = (ticks, alpha = 0) => {
     engine.advance(ticks, alpha);
+    report(engine);
+  };
+  hook.bot = (ticks) => {
+    for (let i = 0; i < ticks && !engine.paused; i++) {
+      playAsBot(engine.sim);
+      engine.sim.tick();
+    }
+    engine.advance(0);
     report(engine);
   };
   hook.bundle = () => panel.bundle();

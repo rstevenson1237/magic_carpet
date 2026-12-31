@@ -41,7 +41,7 @@ function shoreAlongZ(land: LandGrid): number {
 
 describe('saving changed land', () => {
   it('gives the same hash, heights and water after 1,000 random edits, a save and a load, and plays on the same', async () => {
-    const a = await headlessGame();
+    const a = await headlessGame('empty-island');
     editAtRandom(a);
     const b = await createGameSim();
     b.restore(written(a.snapshot()));
@@ -64,7 +64,7 @@ describe('saving changed land', () => {
   });
 
   it('keeps nothing for land that is back as it was generated, and starts a level afresh', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const before = sim.world.resource(LandEdits).chunks.length;
     expect(before).toBe(0);
     const land = landOf(sim.world);
@@ -79,7 +79,7 @@ describe('saving changed land', () => {
 
 describe('water', () => {
   it('fills a trench from the shore, and leaves a pit inland dry', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const land = landOf(sim.world);
     const shore = shoreAlongZ(land);
     land.shape(stroke(0, 0, { change: -200 }));
@@ -101,7 +101,7 @@ describe('water', () => {
   });
 
   it('stays in a bay that a ridge cuts off, and leaves ground that is raised above it', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const land = landOf(sim.world);
     const shore = shoreAlongZ(land);
     land.shape(stroke(0, 0, { bz: shore + 20, change: -200 }));
@@ -113,7 +113,7 @@ describe('water', () => {
   });
 
   it('never reaches past the rim, which never changes', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     const land = landOf(sim.world);
     const rim = (): number[] => Array.from({ length: land.posts }, (_, k) => land.heights[k]!);
     const before = rim();
@@ -124,7 +124,7 @@ describe('water', () => {
 
 describe('what it costs', () => {
   it('hashes in under 8 ms with every chunk changed and 800 things alive', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     editAtRandom(sim, 4000);
     expect(sim.world.resource(LandEdits).chunks.length).toBe(64);
     for (let i = 0; i < 800; i++) sim.world.spawn(Transform);
@@ -135,7 +135,7 @@ describe('what it costs', () => {
   });
 
   it('floods and saves in under 1 ms a tick', async () => {
-    const sim = await headlessGame();
+    const sim = await headlessGame('empty-island');
     editAtRandom(sim, 400);
     const land = landOf(sim.world);
     // The whole island dug below the sea: the largest flood there can be.

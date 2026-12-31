@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 and 1 are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 2 are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -15,7 +15,7 @@ Every change ends with all of these green, locally and in CI:
 npm run check           # strict TypeScript
 npm test                # the game played in Node, and its state hash repeats
 npm run content:check   # every KDL file, the generated files, and the copies of the engine's contracts are current
-npm run accept          # opens the built game in headless Chromium: the island loads and matches the same game in Node
+npm run accept          # opens the built game in headless Chromium: both levels load, level 1 is played to a win, and all of it matches the same game in Node
 ```
 
 `npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
@@ -45,8 +45,11 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `content/` | Levels, prefabs, input, cameras, menus, text and the frame budget, in KDL |
 | `src/sim/` | The game's components, commands and systems |
 | `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
+| `src/sim/mana.ts` | The level's mana: whole numbers that only move from `Purse` to `Purse`. Never make or destroy any |
+| `src/sim/castle.ts` | Castles, and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
+| `src/bot.ts` | The scripted player, which wins a level by commands alone. Teach it each new skill that a level needs |
 | `src/view/` | Drawing and controls: land, sea, carpet, aim, and the input that becomes commands |
-| `src/match.ts` | The scripted match that Node, Chromium and Firefox play to compare hashes |
+| `src/match.ts` | The scripted match, on both levels, that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/worker.ts` | The background worker that makes land. List every generator of the game's own there too |
 | `tests/accept/` | Browser checks and their stored picture |

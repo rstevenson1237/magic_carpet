@@ -43,6 +43,15 @@ export interface Stroke {
   change: number;
   lowest: number;
   highest: number;
+  /** Squares whose ground stays as it is: the ones under castles. */
+  fixed?: readonly Square[];
+}
+
+/** A square of ground, `half` metres from its middle to each side. */
+export interface Square {
+  x: number;
+  z: number;
+  half: number;
 }
 
 /** One level's land: the generated heights, the present ones, and where water stands. */
@@ -134,27 +143,58 @@ export class LandGrid {
         const k = length2 > 0 ? Math.max(0, Math.min(1, (px * lx + pz * lz) / length2)) : 0;
         const dx = px - lx * k, dz = pz - lz * k;
         const off = Math.sqrt(dx * dx + dz * dz) / s.radius;
-        if (off >= 1) continue;
+        if (off >= 1 || s.fixed?.some((q) => inSquare(q, x * step - half, z * step - half))) continue;
         const f = off <= s.flat ? 1 : (1 - off) / (1 - s.flat);
         const change = Math.round(s.change * 100 * f * f * (3 - 2 * f));
-        const i = z * posts + x;
-        const before = heights[i]!;
+        const before = heights[z * posts + x]!;
         const after = change < 0 ? Math.min(before, Math.max(lowest, before + change)) : Math.max(before, Math.min(highest, before + change));
-        if (after === before) continue;
-        heights[i] = after;
-        this.#touch(x, z);
-        if (after >= 0) this.wet[i] = 0;
-        moved += 1;
+        if (this.#set(x, z, after)) moved += 1;
       }
     }
-    if (moved > 0) {
-      this.revision += 1;
-      // One post past the stroke on each side, whose neighbours may have changed.
-      for (let z = Math.max(0, z0 - 1); z <= Math.min(posts - 1, z1 + 1); z++) {
-        for (let x = Math.max(0, x0 - 1); x <= Math.min(posts - 1, x1 + 1); x++) this.#checkShore(x, z);
-      }
-    }
+    if (moved > 0) this.#moved(x0, z0, x1, z1);
     return moved;
+  }
+
+  /** The square nearest a place whose middle is on a post. */
+  snap(x: number, z: number, half: number): Square {
+    const to = (v: number): number => Math.round((v + this.size / 2) / this.step) * this.step - this.size / 2;
+    return { x: to(x), z: to(z), half };
+  }
+
+  /** The lowest and highest ground of a square, in metres, and whether water stands on any of it. */
+  survey(square: Square): { lowest: number; highest: number; wet: boolean } {
+    let lowest = Infinity, highest = -Infinity, wet = false;
+    const { x0, z0, x1, z1 } = this.#postsOf(square, 0);
+    for (let z = z0; z <= z1; z++) {
+      for (let x = x0; x <= x1; x++) {
+        const i = z * this.posts + x;
+        lowest = Math.min(lowest, this.heights[i]!);
+        highest = Math.max(highest, this.heights[i]!);
+        wet ||= this.wet[i] === 1;
+      }
+    }
+    return { lowest: lowest / 100, highest: highest / 100, wet };
+  }
+
+  /** Makes a square level at its average height, and eases the land round it over `skirt` metres. Returns that height in metres. */
+  level(square: Square, skirt: number): number {
+    const inner = this.#postsOf(square, 0), outer = this.#postsOf(square, skirt);
+    let sum = 0, count = 0;
+    for (let z = inner.z0; z <= inner.z1; z++) {
+      for (let x = inner.x0; x <= inner.x1; x++) { sum += this.heights[z * this.posts + x]!; count += 1; }
+    }
+    const flat = Math.round(sum / count);
+    for (let z = outer.z0; z <= outer.z1; z++) {
+      for (let x = outer.x0; x <= outer.x1; x++) {
+        const dx = Math.max(0, Math.abs(x * this.step - this.size / 2 - square.x) - square.half);
+        const dz = Math.max(0, Math.abs(z * this.step - this.size / 2 - square.z) - square.half);
+        const f = skirt > 0 ? Math.max(0, 1 - Math.max(dx, dz) / (skirt + this.step)) : 1;
+        const before = this.heights[z * this.posts + x]!;
+        this.#set(x, z, Math.round(before + (flat - before) * f));
+      }
+    }
+    this.#moved(outer.x0, outer.z0, outer.x1, outer.z1);
+    return flat / 100;
   }
 
   /** Posts that water is about to run into. */
@@ -194,6 +234,32 @@ export class LandGrid {
     for (let z = 0; z < this.posts; z++) for (let x = 0; x < this.posts; x++) this.#checkShore(x, z);
     this.revision += 1;
     for (let c = 0; c < this.drawn.length; c++) this.drawn[c]! += 1;
+  }
+
+  /** Moves one post, in centimetres. Returns false when it was there already. */
+  #set(x: number, z: number, height: number): boolean {
+    const i = z * this.posts + x;
+    if (this.heights[i] === height) return false;
+    this.heights[i] = height;
+    this.#touch(x, z);
+    if (height >= 0) this.wet[i] = 0;
+    return true;
+  }
+
+  /** After posts in a box moved: looks again at where water runs, one post past the box on each side. */
+  #moved(x0: number, z0: number, x1: number, z1: number): void {
+    this.revision += 1;
+    for (let z = Math.max(0, z0 - 1); z <= Math.min(this.posts - 1, z1 + 1); z++) {
+      for (let x = Math.max(0, x0 - 1); x <= Math.min(this.posts - 1, x1 + 1); x++) this.#checkShore(x, z);
+    }
+  }
+
+  /** The posts in a square and `past` metres round it, leaving out the rim of the map, which never changes. */
+  #postsOf(square: Square, past: number): { x0: number; z0: number; x1: number; z1: number } {
+    const reach = square.half + past, half = this.size / 2;
+    const first = (v: number): number => Math.max(1, Math.ceil((v - reach + half) / this.step));
+    const last = (v: number): number => Math.min(this.posts - 2, Math.floor((v + reach + half) / this.step));
+    return { x0: first(square.x), z0: first(square.z), x1: last(square.x), z1: last(square.z) };
   }
 
   /** Grid units from the edge, held inside the map. */
@@ -283,6 +349,8 @@ export class LandGrid {
     });
   }
 }
+
+const inSquare = (q: Square, x: number, z: number): boolean => Math.max(Math.abs(x - q.x), Math.abs(z - q.z)) <= q.half;
 
 const PACKED = CHUNK * CHUNK * 2 + (CHUNK * CHUNK) / 8;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
