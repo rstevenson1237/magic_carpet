@@ -18,6 +18,14 @@ its own land (`src/sim/land.ts`, `src/view/land.ts`). What worked, for when the 
 - **One mesh for each chunk**, with flat shading from the material, so there are no normals to work out. Two spells settling at once cost 0.3 ms a frame of processor time.
 - **Water needs state.** Whether low ground is wet depends on what happened before, so it is saved with the heights.
 
+Phase 3 (2026-12-31) added these:
+
+- **A flow field over the water** for each wizard, from the castle's shore outwards. It is worked out again only when land or a castle changes, and it is not
+  saved: it follows from the land. The game's cells are its own, so the engine's `FlowField` was not used.
+- **Which way things drift is a question about land and buildings together.** An "area changed" event needs a revision number that both can raise.
+- **Things that stand on the land** (castles, creatures, loose globes) must be told to settle when it moves. Each kind here does so by itself, by asking for the
+  height every tick, which was simple and cheap enough.
+
 ## What was expected
 
 An edit call on the engine's terrain, saved edits, chunked drawing, and an event that says which area changed, so that pathfinding and a minimap can follow. The

@@ -100,6 +100,18 @@ describe('level 1', () => {
     expect(play(loaded, MINUTE)).toBe(end);
   });
 
+  it.each(['slack-water', 'two-banners'])('is followed by %s, which the scripted player also wins in under 20 minutes', async (level) => {
+    const sim = await headlessGame(level);
+    const { world } = sim, total = totalMana(world);
+    while (goalOf(world).winner < 0 && world.tick < 20 * MINUTE) {
+      playAsBot(sim);
+      sim.tick();
+      if (totalMana(world) !== total) throw new Error(`tick ${world.tick}: ${totalMana(world)} mana, not ${total}`);
+    }
+    console.log(`${level}: won after ${(goalOf(world).wonAt / MINUTE).toFixed(1)} minutes`);
+    expect(goalOf(world).winner).toBe(0);
+  });
+
   it('asks for at most 60% of its mana, as every level that has a goal must', async () => {
     for (const id of content.ids('level')) {
       const { world } = await headlessGame(id);

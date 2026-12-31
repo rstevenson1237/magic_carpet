@@ -10,12 +10,12 @@ export interface Hook {
   warnings: string[];
   info: {
     level: string; tick: number; hash?: string; middle: number; edited: number; view: string; player: [number, number, number] | null;
-    mana: number; castle: { level: number; banked: number } | null; winner: number; hands: [string, string] | null;
+    mana: number; health: number | null; castle: { level: number; banked: number } | null; winner: number; hands: [string, string] | null;
     ui: { state: string }; generated: { generated: number; failed: number };
     stats: { geometries: number; textures: number; views: number; calls: number; triangles: number };
   };
   step(ticks: number): void;
-  bot(ticks: number): void;
+  bot(ticks: number, mind?: string): void;
   bundle(): ReplayBundle;
   match(): Promise<string[]>;
   restart(): Promise<void>;
@@ -50,8 +50,8 @@ export const look = (page: Page, x: number, y: number): Promise<void> =>
   }, [x, y]);
 
 /** Lets the scripted player play, then draws one frame. */
-export async function bot(page: Page, ticks: number): Promise<Hook> {
-  await page.evaluate((n) => (globalThis as Hooked).__engineTest!.bot(n), ticks);
+export async function bot(page: Page, ticks: number, mind?: string): Promise<Hook> {
+  await page.evaluate(([n, m]) => (globalThis as Hooked).__engineTest!.bot(n!, m), [ticks, mind] as const);
   return read(page);
 }
 

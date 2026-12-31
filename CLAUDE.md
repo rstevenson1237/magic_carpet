@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 2 are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 3 are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -15,11 +15,14 @@ Every change ends with all of these green, locally and in CI:
 npm run check           # strict TypeScript
 npm test                # the game played in Node, and its state hash repeats
 npm run content:check   # every KDL file, the generated files, and the copies of the engine's contracts are current
-npm run accept          # opens the built game in headless Chromium: both levels load, level 1 is played to a win, and all of it matches the same game in Node
+npm run accept          # opens the built game in headless Chromium: every level is played, one to a win and one to a loss, and it matches the same game in Node
 ```
 
 `npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
+
+After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 pairs of runs
+with and without a canal, in about 80 seconds. `npm test` plays only a few of each.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -47,9 +50,13 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
 | `src/sim/mana.ts` | The level's mana: whole numbers that only move from `Purse` to `Purse`. Never make or destroy any |
 | `src/sim/castle.ts` | Castles, and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
-| `src/bot.ts` | The scripted player, which wins a level by commands alone. Teach it each new skill that a level needs |
-| `src/view/` | Drawing and controls: land, sea, carpet, aim, and the input that becomes commands |
-| `src/match.ts` | The scripted match, on both levels, that Node, Chromium and Firefox play to compare hashes |
+| `src/sim/harm.ts` | `Life` and `harm`: the one way to hurt a wizard, balloon or creature. Castles take theirs in `siege.ts` |
+| `src/sim/water.ts` | Which way globes drift, for each wizard, and washing ashore |
+| `src/sim/mind.ts` | How a computer wizard decides. It keeps no state, so that saves repeat; `content/minds.kdl` sets how well it plays |
+| `src/bot.ts` | The scripted player: the same mind, sent as commands. Teach the mind each new skill that a level needs |
+| `src/balance.*.test.ts`, `tools/balance.ts` | The matches and pairs that show the balance |
+| `src/view/` | Drawing and controls: land, sea, carpet, aim, the input that becomes commands, `panel.ts` (everything on the screen) and `happenings.ts` (effects, captions, end screens) |
+| `src/match.ts` | The scripted match, on several levels, that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/worker.ts` | The background worker that makes land. List every generator of the game's own there too |
 | `tests/accept/` | Browser checks and their stored picture |

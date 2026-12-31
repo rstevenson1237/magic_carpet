@@ -29,8 +29,9 @@ test('the keys choose spells, and casting them hunts, claims and builds', async 
   const { info, warnings } = await step(page, 100);
   expect(info.castle).toEqual({ level: 1, banked: 0 });
   expect(warnings).toEqual([]);
-  await expect(page.getByText('Castle level 1 · 0 of 500 mana')).toBeVisible();
-  await expect(page.getByText('Right: Keepstone (40 mana)')).toBeVisible();
+  await expect(page.getByText('You · castle level 1')).toBeVisible();
+  await expect(page.getByText('0 of 500 mana')).toBeVisible();
+  await expect(page.locator('.spell', { hasText: 'Keepstone' }).locator('.hand')).toHaveText('R');
   await expectNodeAgrees(page);
   await expect(page.locator('#view')).toHaveScreenshot('castle.png');
 });
@@ -47,7 +48,7 @@ test('a win shows its screen, with the budgets kept on the way, and starting aga
     expect(now.stats.triangles).toBeLessThan(limit.triangles);
   }
   expect(now.winner).toBe(0);
-  await expect(page.getByText('The balance is restored')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'The balance is restored' })).toBeVisible();
   expect((await read(page)).warnings).toEqual([]);
   await expectNodeAgrees(page);
   await page.evaluate(() => (globalThis as Hooked).__engineTest!.restart());
@@ -56,13 +57,14 @@ test('a win shows its screen, with the budgets kept on the way, and starting aga
   for (const what of ['geometries', 'textures', 'views'] as const) expect(after.stats[what]).toBe(before.stats[what]);
 });
 
-test('Play on the main menu starts level 1', async ({ page }) => {
+test('the main menu starts level 1', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByText(content.game.title)).toBeVisible();
   // In two steps, as a hand does it: a pointer that jumps and clicks within one frame would turn the camera by the jump.
-  await page.getByText('Play', { exact: true }).hover();
+  const play = page.getByText('1. First Flight: hunt, claim, build');
+  await play.hover();
   await page.waitForTimeout(200);
-  await page.getByText('Play', { exact: true }).click();
+  await play.click();
   await page.waitForFunction(() => {
     const { info } = (globalThis as Hooked).__engineTest!;
     return info.level === 'first-flight' && info.ui.state === 'play' && info.tick > 5;
