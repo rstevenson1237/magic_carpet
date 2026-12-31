@@ -29,6 +29,8 @@ test('the keys choose spells, and casting them hunts, claims and builds', async 
   const { info, warnings } = await step(page, 100);
   expect(info.castle).toEqual({ level: 1, banked: 0 });
   expect(warnings).toEqual([]);
+  await expect(page.getByText('Castle level 1 · 0 of 500 mana')).toBeVisible();
+  await expect(page.getByText('Right: Keepstone (40 mana)')).toBeVisible();
   await expectNodeAgrees(page);
   await expect(page.locator('#view')).toHaveScreenshot('castle.png');
 });
