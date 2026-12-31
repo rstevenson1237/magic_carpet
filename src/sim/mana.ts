@@ -28,6 +28,10 @@ export const Globe = defineComponent('Globe', {
   /** Where it washes ashore, once it has lain there long enough. */
   ashore: t.bool(false).state(),
   shore: t.vec3().state(),
+  /** Gather: until this tick it flies to `pullTo`, for player `pulledBy`. */
+  pulledUntil: t.int(0).state(),
+  pulledBy: t.int(NOBODY).state(),
+  pullTo: t.vec3().state(),
 });
 
 /** Raised when a wizard makes a globe theirs. */

@@ -567,12 +567,16 @@ Written `spell "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `name` | the id of a text | "" | config | property |
-| `does` | one of "bolt", "keepstone", "shape", "rock", "storm", "wind", "mend", "ward" | "bolt" | config | property |
+| `does` | one of "bolt", "keepstone", "shape", "rock", "storm", "eruption", "arc", "grapple", "siphon", "wind", "mend", "ward", "mirror", "cloak", "lookout", "home", "gather" | "bolt" | config | property |
 | `level` | a whole number | 0 | config | property |
 | `group` | text | "" | config | property |
 | `group-wait` | a number | 0 | config | property |
 | `cost` | a number | 0 | config | property |
 | `wait` | a number | 0.5 | config | property |
+| `rapid-level` | a whole number | 0 | config | property |
+| `rapid-wait` | a number | 0 | config | property |
+| `cheap-level` | a whole number | 0 | config | property |
+| `cheaper` | a number | 0 | config | property |
 | `range` | a number | 90 | config | property |
 | `color` | a colour written "#rrggbb" | "#ffffff" | config | property |
 | `bolt` | the id of a prefab | "" | config | property |
@@ -639,6 +643,8 @@ Written `shot "<id>"`.
 | `radius` | a number | 0.8 | config | property |
 | `harm` | a number | 2 | config | property |
 | `spread` | a number | 0 | config | property |
+| `gravity` | a number | 0 | config | property |
+| `burst` | a number | 0 | config | property |
 | `effect` | the id of a effect | "" | config | property |
 
 ### `water-rules`
@@ -932,6 +938,9 @@ No fields.
 | `adrift` | a whole number | 0 | state | property |
 | `ashore` | #true or #false | #false | state | property |
 | `shore` | 3 numbers | 0 0 0 | state | child node |
+| `pulled-until` | a whole number | 0 | state | property |
+| `pulled-by` | a whole number | -1 | state | property |
+| `pull-to` | 3 numbers | 0 0 0 | state | child node |
 
 ### `life` (Life)
 
@@ -1044,6 +1053,13 @@ No fields.
 | `wind-way` | a whole number | 1 | state | property |
 | `mend-until` | a whole number | 0 | state | property |
 | `mend` | a number | 0 | state | property |
+| `cloak-until` | a whole number | 0 | state | property |
+| `look-until` | a whole number | 0 | state | property |
+| `mirror-until` | a whole number | 0 | state | property |
+| `home-at` | a whole number | 0 | state | property |
+| `held-by` | an entity's name | (none) | state | property |
+| `held-until` | a whole number | 0 | state | property |
+| `held-pull` | a number | 0 | state | property |
 
 ### `creature` (Creature)
 
@@ -1065,6 +1081,7 @@ No fields.
 | `under-least` | a number | 4 | config | property |
 | `under-most` | a number | 8 | config | property |
 | `up` | a number | 4 | config | property |
+| `first` | a number | 0 | config | property |
 | `rise` | a number | 0.5 | config | property |
 | `shot` | the id of a shot | "" | config | property |
 | `every` | a number | 1 | config | property |
@@ -1087,6 +1104,7 @@ No fields.
 | `owner` | a whole number | 0 | state | property |
 | `velocity` | 3 numbers | 0 0 0 | state | child node |
 | `left` | a number | 0 | state | property |
+| `spares` | an entity's name | (none) | state | property |
 
 ### `rock` (Rock)
 
@@ -1116,6 +1134,40 @@ No fields.
 |---|---|---|---|---|
 | `mind` | the id of a mind | "" | config | property, or argument 1 |
 | `name` | the id of a text | "" | config | property |
+
+### `eruption` (Eruption)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `throws` | the id of a shot | "" | config | property |
+| `every` | a number | 0.5 | config | property |
+| `flies` | a number | 2.4 | config | property |
+| `near` | a number | 12 | config | property |
+| `far` | a number | 42 | config | property |
+| `pushes` | a whole number | 8 | config | property |
+| `push-every` | a number | 0.2 | config | property |
+| `spell` | the id of a spell | "" | state | property |
+| `owner` | a whole number | 0 | state | property |
+| `castle` | an entity's name | (none) | state | property |
+| `from` | a whole number | 0 | state | property |
+| `until` | a whole number | 0 | state | property |
+
+### `stone` (Stone)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `gives` | one of "spell", "ambush", "meteors" | "spell" | config | property, or argument 1 |
+| `reach` | a number | 30 | config | property |
+| `spell` | the id of a spell | "" | config | property |
+| `creature` | the id of a prefab | "" | config | property |
+| `count` | a whole number | 2 | config | property |
+| `ring` | a number | 20 | config | property |
+| `meteor` | the id of a spell | "" | config | property |
+| `warn` | a number | 2 | config | property |
+| `lasts` | a number | 8 | config | property |
+| `every` | a number | 0.4 | config | property |
+| `spread` | a number | 30 | config | property |
+| `set-off` | a whole number | -1 | state | property |
 
 ### `sea` (Sea)
 
@@ -1159,6 +1211,13 @@ No fields.
 |---|---|---|---|---|
 | `basket` | a colour written "#rrggbb" | "#7a5636" | config | property |
 | `cargo` | a colour written "#rrggbb" | "#ffc933" | config | property |
+
+### `stone-look` (StoneLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `stone` | a colour written "#rrggbb" | "#6d7480" | config | property |
+| `marks` | a colour written "#rrggbb" | "#7fe3e0" | config | property |
 
 ## Level blocks
 
@@ -1460,6 +1519,63 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `arc-struck`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `from` | 3 numbers | 0 0 0 | config | child node |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `wizard-grappled`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `by` | a whole number | 0 | config | property |
+
+### `mana-siphoned`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `by` | a whole number | 0 | config | property |
+| `mana` | a number | 0 | config | property |
+| `from` | 3 numbers | 0 0 0 | config | child node |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `shot-mirrored`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `eruption-coming`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `castle` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `wizard-home`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `from` | 3 numbers | 0 0 0 | config | child node |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `stone-visited`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `gives` | text | "" | config | property |
+| `spell` | text | "" | config | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ## Actions

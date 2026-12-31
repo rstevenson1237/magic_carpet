@@ -8,12 +8,12 @@ import { type FrameInfo, type View, type ViewContext, type ViewType } from 'disp
 import { Transform, type Entity } from 'display-engine/core';
 import { findTarget } from '../sim/bolts.ts';
 import { Life } from '../sim/harm.ts';
-import { castleRules, groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
+import { Castle, castleRules, groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
 import { LandRef, type Square } from '../sim/land.ts';
 import { Globe, globeRadius, Purse } from '../sim/mana.ts';
 import { LandToolKind, strokeOf, type LandTool } from '../sim/shaping.ts';
-import { aimAt, Hands, readyAt, SpellKind, type Spell } from '../sim/spells.ts';
+import { aimAt, aimOf, Hands, readyAt, SpellKind, type Spell } from '../sim/spells.ts';
 import { Caster, spellLevel, Wizard } from '../sim/wizard.ts';
 
 /** Where the player looks now, in the same angles as the `fly` command. */
@@ -155,7 +155,9 @@ class AimView implements View {
     // A spell that the castle has not opened marks nothing.
     if (world.has(e, Caster) && spell.level > spellLevel(world, e)) return;
     const player = world.get(e, Wizard)?.player ?? 0;
-    if (spell.does === 'bolt') {
+    const aims = aimOf(spell);
+    if (aims === 'none') return;
+    if (aims === 'target') {
       const target = findTarget(world, spell, e, { x: from.x, y: from.y + eye, z: from.z }, yaw, pitch);
       if (target === 0) return;
       const globe = world.get(target, Globe);
@@ -165,14 +167,23 @@ class AimView implements View {
       this.#rings[hand].show(at, radius, spell.color, ready, frame.camera);
       return;
     }
-    if (spell.does === 'wind' || spell.does === 'mend' || spell.does === 'ward') return;
     const ground = groundOf(world);
     const at = aimAt(ground, from, eye, yaw, pitch, spell.range);
     if (spell.does === 'shape') {
       this.#outlines[hand].stroke(ground, content.get(LandToolKind, spell.tool), at, yaw, spell.color, ready);
       return;
     }
-    if (spell.does === 'rock' || spell.does === 'storm') {
+    if (spell.does === 'eruption') {
+      // On a castle it erupts inside, wherever on it the wizard looks.
+      const half = castleRules(world).side / 2;
+      for (const c of world.query(Castle)) {
+        const { x, z } = world.need(c, Transform).position;
+        if (Math.max(Math.abs(x - at.x), Math.abs(z - at.z)) > half) continue;
+        this.#outlines[hand].square(ground, { x, z, half }, world.need(c, Castle).owner === player ? REFUSED : spell.color, ready);
+        return;
+      }
+    }
+    if (spell.does === 'eruption' || spell.does === 'rock' || spell.does === 'storm') {
       this.#outlines[hand].circle(ground, at, spell.radius, spell.color, ready);
       return;
     }

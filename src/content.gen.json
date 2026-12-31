@@ -340,6 +340,19 @@
       }
     },
     "effect": {
+      "arc-hit": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "squall-strikes",
+        "scale": 1,
+        "sprite": ""
+      },
       "arrow-hit": {
         "anchor": "",
         "every": 0,
@@ -418,6 +431,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "cloak-shimmer": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "cloak-shimmer",
+        "scale": 1,
+        "sprite": ""
+      },
       "crushed": {
         "anchor": "",
         "every": 0,
@@ -444,6 +470,45 @@
         "scale": 1,
         "sprite": ""
       },
+      "fire-rock-lands": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "fire-rock-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "firemount-smoke": {
+        "anchor": "",
+        "every": 0.06,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "firemount-smoke",
+        "scale": 1,
+        "sprite": ""
+      },
+      "home-flash": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "home-flash",
+        "scale": 1,
+        "sprite": ""
+      },
       "keepstone-lands": {
         "anchor": "",
         "every": 0,
@@ -467,6 +532,19 @@
           0
         ],
         "particles": "mend-glow",
+        "scale": 1,
+        "sprite": ""
+      },
+      "mirror-turns": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "mirror-turns",
         "scale": 1,
         "sprite": ""
       },
@@ -532,6 +610,32 @@
           0
         ],
         "particles": "squall-strikes",
+        "scale": 1,
+        "sprite": ""
+      },
+      "stone-smoke": {
+        "anchor": "",
+        "every": 0.15,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "stone-smoke",
+        "scale": 1,
+        "sprite": ""
+      },
+      "stone-wakes": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "stone-wakes",
         "scale": 1,
         "sprite": ""
       },
@@ -644,6 +748,14 @@
       }
     },
     "land-tool": {
+      "cone": {
+        "across": false,
+        "change": 3,
+        "flat": 0.1,
+        "floor": -1000,
+        "length": 0,
+        "radius": 26
+      },
       "crater": {
         "across": false,
         "change": -4,
@@ -667,6 +779,14 @@
         "floor": -1000,
         "length": 36,
         "radius": 10
+      },
+      "pit": {
+        "across": false,
+        "change": -1.5,
+        "flat": 0.3,
+        "floor": -1000,
+        "length": 0,
+        "radius": 7
       },
       "raise": {
         "across": true,
@@ -884,6 +1004,26 @@
             "count": 1,
             "name": null,
             "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "tailwind"
+              },
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
             "spacing": 0
           },
           {
@@ -1233,10 +1373,7 @@
                   "spark",
                   "claim",
                   "keepstone",
-                  "tailwind",
-                  "mend",
-                  "furrow",
-                  "upheave"
+                  "tailwind"
                 ],
                 "left": "spark",
                 "right": "claim"
@@ -1271,6 +1408,66 @@
             "count": 1,
             "name": null,
             "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "furrow"
+              },
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "mend"
+              },
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "upheave"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
             "spacing": 0
           },
           {
@@ -1717,6 +1914,891 @@
           }
         ]
       },
+      "stone-ring": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 12900826,
+            "fog": {
+              "color": 12900826,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 12900826,
+              "horizon": 12900826,
+              "sunSize": 0.06981317007977318,
+              "top": 5930904
+            },
+            "sun": {
+              "color": 16771528,
+              "direction": [
+                -0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 12,
+              "feature": 190,
+              "height": 24,
+              "radius": 300,
+              "ragged": 0.4,
+              "seed": 1
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  440
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  -430
+                ]
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "sparring-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 500
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "arc"
+              },
+              "Transform": {
+                "position": [
+                  38,
+                  0,
+                  313
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  95,
+                  0,
+                  265
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  108,
+                  0,
+                  191
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "lookout"
+              },
+              "Transform": {
+                "position": [
+                  71,
+                  0,
+                  126
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "cloak"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "grapple"
+              },
+              "Transform": {
+                "position": [
+                  -71,
+                  0,
+                  126
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "siphon"
+              },
+              "Transform": {
+                "position": [
+                  -108,
+                  0,
+                  191
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "mirror"
+              },
+              "Transform": {
+                "position": [
+                  -95,
+                  0,
+                  265
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "firemount"
+              },
+              "Transform": {
+                "position": [
+                  -38,
+                  0,
+                  313
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -190,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  278
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  272
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  42,
+                  0,
+                  254
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  48,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  42,
+                  0,
+                  206
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  188
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  182
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -24,
+                  0,
+                  188
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -42,
+                  0,
+                  206
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -48,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -42,
+                  0,
+                  254
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -24,
+                  0,
+                  272
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -152
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  34,
+                  0,
+                  -166
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  48,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  34,
+                  0,
+                  -234
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -248
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -34,
+                  0,
+                  -234
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -48,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 30
+              },
+              "Transform": {
+                "position": [
+                  -34,
+                  0,
+                  -166
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  80,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  -40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  170,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  -120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
+      },
       "two-banners": {
         "anchors": [],
         "blocks": {
@@ -1792,11 +2874,8 @@
                   "keepstone",
                   "tailwind",
                   "mend",
-                  "ward",
                   "furrow",
-                  "upheave",
-                  "skyfall",
-                  "squall"
+                  "upheave"
                 ],
                 "left": "spark",
                 "right": "claim"
@@ -1848,6 +2927,66 @@
             "count": 1,
             "name": null,
             "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "ward"
+              },
+              "Transform": {
+                "position": [
+                  -100,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "skyfall"
+              },
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "squall"
+              },
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
             "spacing": 0
           },
           {
@@ -2431,6 +3570,23 @@
         "speed": 1,
         "steals": 60,
         "wobble": 0.05235987755982988
+      },
+      "sparring": {
+        "balloons": 0,
+        "busy": 0.6,
+        "canals": false,
+        "careful": 30,
+        "eager": 0.35,
+        "every": 0.1,
+        "fights": 60,
+        "lift": 13,
+        "raidAfter": 0,
+        "raidEvery": 240,
+        "raidFor": 120,
+        "raidLevel": 99,
+        "speed": 0.85,
+        "steals": 0,
+        "wobble": 0.10471975511965977
       }
     },
     "particles": {
@@ -2566,6 +3722,28 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "cloak-shimmer": {
+        "blend": "add",
+        "color": 13623551,
+        "colorEnd": 9411512,
+        "count": 1,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "life": 0.7,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.5,
+        "radius": 1.4,
+        "size": 0.35,
+        "sizeEnd": 0.05,
+        "speed": 0.6,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "fire-hit": {
         "blend": "add",
         "color": 16765066,
@@ -2585,6 +3763,72 @@
         "size": 0.8,
         "sizeEnd": 0.1,
         "speed": 9,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "fire-rock-lands": {
+        "blend": "add",
+        "color": 16760944,
+        "colorEnd": 11024410,
+        "count": 30,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -12,
+        "life": 0.8,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1,
+        "size": 1.2,
+        "sizeEnd": 0.2,
+        "speed": 11,
+        "speedSpread": 0.3,
+        "spread": 1.4835298641951802
+      },
+      "firemount-smoke": {
+        "blend": "normal",
+        "color": 16751178,
+        "colorEnd": 4864568,
+        "count": 4,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 1,
+        "life": 1.8,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.7,
+        "radius": 3,
+        "size": 2.4,
+        "sizeEnd": 4.5,
+        "speed": 12,
+        "speedSpread": 0.3,
+        "spread": 0.5235987755982988
+      },
+      "home-flash": {
+        "blend": "add",
+        "color": 16777215,
+        "colorEnd": 6282424,
+        "count": 70,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.5,
+        "size": 0.7,
+        "sizeEnd": 0.05,
+        "speed": 7,
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
@@ -2629,6 +3873,28 @@
         "size": 0.5,
         "sizeEnd": 0.05,
         "speed": 1.5,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "mirror-turns": {
+        "blend": "add",
+        "color": 16777215,
+        "colorEnd": 11061503,
+        "count": 24,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 0,
+        "life": 0.4,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.5,
+        "sizeEnd": 0.05,
+        "speed": 10,
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
@@ -2742,6 +4008,50 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "stone-smoke": {
+        "blend": "normal",
+        "color": 8022622,
+        "colorEnd": 4143674,
+        "count": 2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 1,
+        "life": 2.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.55,
+        "radius": 1.5,
+        "size": 1.6,
+        "sizeEnd": 3,
+        "speed": 2.2,
+        "speedSpread": 0.3,
+        "spread": 0.4363323129985824
+      },
+      "stone-wakes": {
+        "blend": "add",
+        "color": 15400959,
+        "colorEnd": 8381408,
+        "count": 70,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 3,
+        "life": 1.4,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 3,
+        "size": 0.7,
+        "sizeEnd": 0.05,
+        "speed": 9,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "wind-trail": {
         "blend": "add",
         "color": 15400959,
@@ -2788,6 +4098,68 @@
       }
     },
     "prefab": {
+      "ambush-burrower": {
+        "children": [],
+        "components": {
+          "Burrower": {
+            "depth": 9,
+            "every": 1,
+            "first": 1,
+            "mouth": 5,
+            "rise": 0.5,
+            "roams": 110,
+            "senses": 80,
+            "shot": "burrower-fire",
+            "speed": 7,
+            "tunnel": "tunnel",
+            "tunnelEvery": 8,
+            "underLeast": 4,
+            "underMost": 8,
+            "up": 4
+          },
+          "Creature": {
+            "crushable": true,
+            "hidden": true,
+            "hostile": true,
+            "name": "creature-burrower"
+          },
+          "Life": {
+            "most": 30,
+            "points": 30,
+            "size": 3
+          },
+          "Purse": {
+            "mana": 0
+          },
+          "Shape": {
+            "form": "burrower",
+            "kind": "box",
+            "size": [
+              3.6,
+              7,
+              3.6
+            ]
+          }
+        }
+      },
+      "ambush-stone": {
+        "children": [],
+        "components": {
+          "Purse": {
+            "mana": 80
+          },
+          "Stone": {
+            "count": 2,
+            "creature": "ambush-burrower",
+            "gives": "ambush",
+            "reach": 30,
+            "ring": 20
+          },
+          "StoneLook": {
+            "marks": 16738906
+          }
+        }
+      },
       "arrow": {
         "children": [],
         "components": {
@@ -2948,8 +4320,7 @@
             "knows": [
               "spark",
               "claim",
-              "keepstone",
-              "tailwind"
+              "keepstone"
             ],
             "left": "spark",
             "right": "claim"
@@ -2997,6 +4368,47 @@
               0.6,
               0.6
             ]
+          }
+        }
+      },
+      "fire-rock": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "spark-trail"
+            ]
+          },
+          "Shape": {
+            "batch": true,
+            "castShadow": false,
+            "color": 16742970,
+            "kind": "icosahedron",
+            "size": [
+              1.8,
+              1.8,
+              1.8
+            ]
+          },
+          "Shot": {}
+        }
+      },
+      "firemount": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "firemount-smoke"
+            ]
+          },
+          "Eruption": {
+            "every": 0.25,
+            "far": 42,
+            "flies": 2.4,
+            "near": 12,
+            "pushEvery": 0.2,
+            "pushes": 8,
+            "throws": "fire-rock"
           }
         }
       },
@@ -3127,6 +4539,28 @@
           }
         }
       },
+      "meteor-stone": {
+        "children": [],
+        "components": {
+          "Effects": {
+            "always": [
+              "stone-smoke"
+            ]
+          },
+          "Stone": {
+            "every": 0.4,
+            "gives": "meteors",
+            "lasts": 8,
+            "meteor": "meteor",
+            "reach": 30,
+            "spread": 30,
+            "warn": 2
+          },
+          "StoneLook": {
+            "marks": 16756810
+          }
+        }
+      },
       "practice-carpet": {
         "children": [],
         "components": {
@@ -3220,9 +4654,8 @@
               "keepstone",
               "tailwind",
               "mend",
-              "ward",
-              "skyfall",
-              "squall"
+              "furrow",
+              "upheave"
             ],
             "left": "spark",
             "right": "claim"
@@ -3293,6 +4726,92 @@
               0.5,
               0.5
             ]
+          }
+        }
+      },
+      "sparring-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 4168282,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 4864559,
+            "trim": 15787712,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "arc",
+              "grapple",
+              "siphon",
+              "mirror",
+              "homeward"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "sparring",
+            "name": "rival-sparring"
+          },
+          "Wizard": {
+            "player": 1
+          }
+        }
+      },
+      "spell-stone": {
+        "children": [],
+        "components": {
+          "Stone": {
+            "gives": "spell",
+            "reach": 30
+          },
+          "StoneLook": {
+            "marks": 8381408
           }
         }
       },
@@ -3465,6 +4984,12 @@
             "do": "play",
             "target": "two-banners",
             "text": "main-level-3",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "stone-ring",
+            "text": "main-stones",
             "type": "button"
           },
           {
@@ -4075,7 +5600,9 @@
     },
     "shot": {
       "arrow": {
+        "burst": 0,
         "effect": "arrow-hit",
+        "gravity": 0,
         "harm": 2,
         "prefab": "arrow",
         "radius": 0.4,
@@ -4084,21 +5611,64 @@
         "spread": 3
       },
       "burrower-fire": {
+        "burst": 0,
         "effect": "fire-hit",
+        "gravity": 0,
         "harm": 8,
         "prefab": "burrower-fire",
         "radius": 0.8,
         "range": 75,
         "speed": 38,
         "spread": 4
+      },
+      "fire-rock": {
+        "burst": 7,
+        "effect": "fire-rock-lands",
+        "gravity": 14,
+        "harm": 15,
+        "prefab": "fire-rock",
+        "radius": 0.8,
+        "range": 300,
+        "speed": 30,
+        "spread": 0
       }
     },
     "spell": {
+      "arc": {
+        "amount": 0,
+        "assist": 0.10471975511965977,
+        "assistNear": 0.5235987755982988,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 15266047,
+        "cost": 8,
+        "delay": 1.5,
+        "does": "arc",
+        "drop": 60,
+        "effect": "arc-hit",
+        "group": "",
+        "groupWait": 0,
+        "harm": 25,
+        "lasts": 0,
+        "level": 2,
+        "name": "spell-arc",
+        "radius": 1,
+        "range": 45,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 1
+      },
       "claim": {
         "amount": 0,
         "assist": 0.08726646259971647,
         "assistNear": 0.5235987755982988,
         "bolt": "claim-bolt",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": true,
         "color": 13214975,
         "cost": 1,
@@ -4114,15 +5684,47 @@
         "name": "spell-claim",
         "radius": 1.5,
         "range": 110,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 95,
         "tool": "",
         "wait": 0.165
+      },
+      "cloak": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 9411512,
+        "cost": 30,
+        "delay": 1.5,
+        "does": "cloak",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 20,
+        "level": 3,
+        "name": "spell-cloak",
+        "radius": 1,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 40
       },
       "dig": {
         "amount": 0,
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 8381408,
         "cost": 0,
@@ -4138,15 +5740,47 @@
         "name": "spell-dig",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "dig",
         "wait": 0.5
+      },
+      "firemount": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 6,
+        "cheaper": 0.25,
+        "claims": false,
+        "color": 16730666,
+        "cost": 100,
+        "delay": 3,
+        "does": "eruption",
+        "drop": 60,
+        "effect": "",
+        "group": "siege",
+        "groupWait": 15,
+        "harm": 300,
+        "lasts": 10,
+        "level": 5,
+        "name": "spell-firemount",
+        "radius": 24,
+        "range": 70,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "cone",
+        "wait": 45
       },
       "furrow": {
         "amount": 0,
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 8381408,
         "cost": 15,
@@ -4162,15 +5796,103 @@
         "name": "spell-furrow",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "furrow",
         "wait": 2
+      },
+      "gather": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 16769162,
+        "cost": 20,
+        "delay": 1.5,
+        "does": "gather",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 3,
+        "level": 3,
+        "name": "spell-gather",
+        "radius": 60,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 10
+      },
+      "grapple": {
+        "amount": 22,
+        "assist": 0.13962634015954636,
+        "assistNear": 0.5235987755982988,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 8380570,
+        "cost": 25,
+        "delay": 1.5,
+        "does": "grapple",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 5,
+        "level": 4,
+        "name": "spell-grapple",
+        "radius": 1,
+        "range": 70,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 20
+      },
+      "homeward": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 12648425,
+        "cost": 25,
+        "delay": 1,
+        "does": "home",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 0,
+        "level": 3,
+        "name": "spell-homeward",
+        "radius": 1,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 20
       },
       "keepstone": {
         "amount": 0,
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 9429914,
         "cost": 40,
@@ -4186,15 +5908,47 @@
         "name": "spell-keepstone",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "",
         "wait": 3
+      },
+      "lookout": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 16774056,
+        "cost": 10,
+        "delay": 1.5,
+        "does": "lookout",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 30,
+        "level": 3,
+        "name": "spell-lookout",
+        "radius": 1,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 30
       },
       "mend": {
         "amount": 40,
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 9433256,
         "cost": 30,
@@ -4210,6 +5964,64 @@
         "name": "spell-mend",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 10
+      },
+      "meteor": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 16738874,
+        "cost": 0,
+        "delay": 1.6,
+        "does": "rock",
+        "drop": 70,
+        "effect": "skyfall-lands",
+        "group": "",
+        "groupWait": 0,
+        "harm": 30,
+        "lasts": 0,
+        "level": 0,
+        "name": "spell-meteor",
+        "radius": 8,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "pit",
+        "wait": 0.5
+      },
+      "mirror": {
+        "amount": 0,
+        "assist": 0,
+        "assistNear": 0,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 16054527,
+        "cost": 30,
+        "delay": 1.5,
+        "does": "mirror",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 3,
+        "level": 5,
+        "name": "spell-mirror",
+        "radius": 1,
+        "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "",
         "wait": 10
@@ -4219,6 +6031,8 @@
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 16761466,
         "cost": 0,
@@ -4234,15 +6048,47 @@
         "name": "spell-raise",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "raise",
         "wait": 0.5
+      },
+      "siphon": {
+        "amount": 40,
+        "assist": 0.13962634015954636,
+        "assistNear": 0.5235987755982988,
+        "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
+        "claims": false,
+        "color": 14715647,
+        "cost": 10,
+        "delay": 1.5,
+        "does": "siphon",
+        "drop": 60,
+        "effect": "",
+        "group": "",
+        "groupWait": 0,
+        "harm": 0,
+        "lasts": 0,
+        "level": 4,
+        "name": "spell-siphon",
+        "radius": 1,
+        "range": 60,
+        "rapidLevel": 0,
+        "rapidWait": 0,
+        "speed": 90,
+        "tool": "",
+        "wait": 15
       },
       "skyfall": {
         "amount": 0,
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 16738874,
         "cost": 40,
@@ -4258,6 +6104,8 @@
         "name": "spell-skyfall",
         "radius": 10,
         "range": 60,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "crater",
         "wait": 20
@@ -4267,6 +6115,8 @@
         "assist": 0.06981317007977318,
         "assistNear": 0.5235987755982988,
         "bolt": "spark-bolt",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 16751181,
         "cost": 1,
@@ -4282,6 +6132,8 @@
         "name": "spell-spark",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 4,
+        "rapidWait": 0.1,
         "speed": 95,
         "tool": "",
         "wait": 0.15
@@ -4291,6 +6143,8 @@
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 6,
+        "cheaper": 0.25,
         "claims": false,
         "color": 12170495,
         "cost": 50,
@@ -4306,6 +6160,8 @@
         "name": "spell-squall",
         "radius": 22,
         "range": 60,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "",
         "wait": 30
@@ -4315,6 +6171,8 @@
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 14086911,
         "cost": 10,
@@ -4330,6 +6188,8 @@
         "name": "spell-tailwind",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "",
         "wait": 8
@@ -4339,6 +6199,8 @@
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 16761466,
         "cost": 20,
@@ -4354,6 +6216,8 @@
         "name": "spell-upheave",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "upheave",
         "wait": 3
@@ -4363,6 +6227,8 @@
         "assist": 0,
         "assistNear": 0,
         "bolt": "",
+        "cheapLevel": 0,
+        "cheaper": 0,
         "claims": false,
         "color": 10473727,
         "cost": 35,
@@ -4378,6 +6244,8 @@
         "name": "spell-ward",
         "radius": 1,
         "range": 90,
+        "rapidLevel": 0,
+        "rapidWait": 0,
         "speed": 90,
         "tool": "",
         "wait": 20
@@ -4472,23 +6340,28 @@
       "delay-0": "None",
       "delay-3": "3 ticks (0.1 s)",
       "delay-6": "6 ticks (0.2 s)",
+      "firemount-coming": "The ground shakes under your castle!",
       "hand-left": "L",
       "hand-right": "R",
       "hint-build": "Find flat, dry ground. Press 3, then right-click to build",
       "hint-claim": "Press 2, then right-click gold globes to claim them",
       "hint-crush": "A burrower is near. Aim Keepstone (3) at it while it is up, or shoot it",
       "hint-grow": "Your castle can grow. Press 3, then right-click it",
+      "hint-held": "You are caught! Tailwind breaks the grapple",
       "hint-hunt": "Hunt the golden fish: left-click casts Spark",
       "hint-lost": "The rival has won this one.",
       "hint-practice": "W and S fly, A and D slide, V changes the view, P pauses",
       "hint-raid": "Nothing left to hunt. Break the rival castle with Squall and Skyfall, then claim what it spills",
       "hint-raided": "The rival is at your castle! Drive them off with Spark",
+      "hint-stone": "A standing stone blinks on the map. Fly close to it to learn a spell",
       "hint-wait": "Your balloons are bringing the mana home",
       "hint-won": "The balance is restored.",
       "hud-aim": "+",
       "hud-health": "Health",
       "hud-mana": "Spell mana",
       "hud-of": "{now} of {most}",
+      "key-once": "{key}",
+      "key-twice": "{key}, pressed twice",
       "loading-title": "Loading",
       "lost-story": "Their castle holds the mana, and the tide answers to them.",
       "lost-time": "It took them {minutes} min {seconds} s.",
@@ -4499,6 +6372,7 @@
       "main-level-3": "3. Two Banners: a rival wizard",
       "main-practice": "Practice island: shape land",
       "main-settings": "Settings",
+      "main-stones": "The Stone Ring: try all the spells",
       "main-story": "Raise a castle, hunt for mana, and bring home enough to restore the balance.",
       "main-title": "The Wind of Wadi Abqar",
       "meter-castle": "castle level {level}",
@@ -4515,11 +6389,17 @@
       "raid-warning": "The rival is near your castle!",
       "refused-full-grown": "Your castle is as tall as it can be.",
       "refused-have-castle": "You have a castle already. Cast Keepstone on it to make it grow.",
+      "refused-held": "A grapple holds you here. Tailwind breaks it.",
+      "refused-mirror-up": "You cannot cast while the mirror is up.",
       "refused-missed": "The tower missed. A burrower must be up when it lands, 1.5 seconds after you cast.",
       "refused-near-castle": "Too close to another castle.",
       "refused-needs-level": "This spell needs a castle of level {level}.",
       "refused-needs-mana": "Your castle needs {needs} mana banked to grow.",
+      "refused-no-castle": "You have no castle to go to.",
       "refused-no-mana": "Not enough spell mana. It comes back by itself, faster near your castle.",
+      "refused-no-rival": "No rival wizard in reach there.",
+      "refused-nothing-near": "No mana near enough to gather.",
+      "refused-own-castle": "Not on your own castle!",
       "refused-steep": "Too steep here for a castle. Look for flatter ground.",
       "refused-wet": "A castle needs dry ground.",
       "rival-broke": "The rival castle broke and spilled {spilled} mana. Claim it!",
@@ -4527,33 +6407,56 @@
       "rival-fell-down": "The rival wizard fell!",
       "rival-near": "Hurry: the rival holds {mana} of the {target} mana they need!",
       "rival-raider": "The blue wizard",
+      "rival-sparring": "The green wizard",
       "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
       "settings-title": "Settings",
+      "spell-arc": "Arc",
       "spell-claim": "Claim",
+      "spell-cloak": "Cloak",
       "spell-cost": "{cost} mana",
       "spell-dig": "Dig",
+      "spell-firemount": "Firemount",
       "spell-furrow": "Furrow",
+      "spell-gather": "Gather",
+      "spell-grapple": "Grapple",
+      "spell-homeward": "Homeward",
       "spell-keepstone": "Keepstone",
       "spell-locked": "Castle {level}",
+      "spell-lookout": "Lookout",
       "spell-mend": "Mend",
+      "spell-meteor": "Meteor",
+      "spell-mirror": "Mirror",
       "spell-raise": "Raise",
+      "spell-siphon": "Siphon",
       "spell-skyfall": "Skyfall",
       "spell-spark": "Spark",
       "spell-squall": "Squall",
       "spell-tailwind": "Tailwind",
       "spell-upheave": "Upheave",
       "spell-ward": "Ward",
+      "state-cloak": "Cloaked {seconds} s",
       "state-fallen": "You fell. Back in {seconds} s",
+      "state-held": "Grappled {seconds} s",
+      "state-home": "Going home",
+      "state-lookout": "Lookout {seconds} s",
       "state-mend": "Mending",
+      "state-mirror": "Mirror {seconds} s, no casting",
       "state-ward": "Ward takes {left} more, {seconds} s",
       "state-wind": "Tailwind {seconds} s",
       "status-flight": "Speed {speed} m/s · Height {height} m · Steering delay {delay} ticks",
+      "stone-ambush": "An ambush! Something stirs under the stone.",
+      "stone-hums": "That stone hums. Something lies in wait under it.",
+      "stone-meteors": "The sky darkens. Get away from the stone!",
+      "stone-smokes": "That stone smokes. Fire will fall there.",
+      "stone-taught": "The stone teaches you {name}. Choose it with {key}.",
+      "stone-taught-locked": "The stone teaches you {name}. It opens at castle level {level}.",
       "way-castle": "Castle {metres} m {arrow}",
       "way-prey": "{name} {metres} m {arrow}",
       "way-rival": "Rival castle {metres} m {arrow}",
+      "way-stone": "Stone {metres} m {arrow}",
       "won-next-2": "Next: Slack Water",
       "won-next-3": "Next: Two Banners",
       "won-stay": "Keep flying",
@@ -4561,7 +6464,10 @@
       "won-story-3": "Your castle holds {banked} mana, and your rival's banner comes down.",
       "won-time": "It took you {minutes} min {seconds} s.",
       "won-title": "The balance is restored",
-      "you-fell": "You fell. You will be back in a moment."
+      "you-are-grappled": "The rival has grappled you! Tailwind breaks it.",
+      "you-are-siphoned": "The rival drained {mana} of your spell mana!",
+      "you-fell": "You fell. You will be back in a moment.",
+      "you-siphoned": "You drained {mana} spell mana from your rival."
     }
   }
 }

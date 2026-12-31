@@ -1,8 +1,9 @@
-// What shows over play: health and spell mana, the mana meter, the map, the ten spells, and a hint for what to do next. The engine's HUD
+// What shows over play: health and spell mana, the mana meter, the map with its standing stones, the spells, and a hint for what to do next. The engine's HUD
 // record cannot draw a map, a mark on a bar or a list that changes (see feedback/), so this builds its own elements in the engine's
 // overlay, in the colours of the theme. Every text is a text id.
 
 import { Transform, type Entity, type World } from 'display-engine/core';
+import { contentOf } from 'display-engine/content';
 import { type Engine } from 'display-engine/render';
 import { type UiPlugin } from 'display-engine/ui';
 import { Balloon } from '../sim/balloons.ts';
@@ -14,8 +15,9 @@ import { Land } from '../sim/island.ts';
 import { LandRef, type LandGrid } from '../sim/land.ts';
 import { Globe, Purse } from '../sim/mana.ts';
 import { Rival } from '../sim/mind.ts';
-import { Hands, readyAt, SpellKind } from '../sim/spells.ts';
-import { Body, Caster, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
+import { costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
+import { isUnvisited, Stone } from '../sim/stones.ts';
+import { Body, Caster, isHeld, isUnseen, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
 import { type Look } from './aim.ts';
 import { colorOf } from './owned.ts';
 
@@ -30,7 +32,7 @@ const CSS = `
 .game-hud .bar.thin { height: 0.3em; margin-top: -0.2em; }
 .game-hud .row { display: flex; justify-content: space-between; gap: 1em; }
 .game-hud .body { left: 0.6em; top: 0.6em; width: 13em; }
-.game-hud .meter { top: 0.6em; left: 50%; transform: translateX(-50%); width: 24em; max-width: 42%; }
+.game-hud .meter { top: 0.6em; left: 50%; transform: translateX(-50%); width: 27em; max-width: 44%; white-space: nowrap; }
 .game-hud .map { right: 0.6em; top: 0.6em; width: 12.6em; }
 .game-hud .map canvas { width: 100%; display: block; border-radius: 0.3em; }
 .game-hud .map p { margin: 0.3em 0 0; font-size: 0.9em; }
@@ -42,6 +44,9 @@ const CSS = `
 .game-hud .spell.held { border-color: var(--ui-focus); }
 .game-hud .spell .wait { position: absolute; left: 0; right: 0; bottom: 0; background: rgb(0 0 0 / 0.55); }
 .game-hud .spell .hand { position: absolute; right: 0.25em; bottom: 0.2em; background: var(--ui-focus); color: var(--ui-background); border-radius: 0.25em; padding: 0 0.3em; font-weight: 700; }
+.game-hud.two .spells { display: grid; grid-template-columns: repeat(10, auto); }
+.game-hud.two .hint { bottom: 7.7em; }
+.game-hud.two ~ .de-layer-captions { padding-bottom: 10.6em; }
 .game-hud .hint { bottom: 4.6em; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .game-hud .hurt { inset: 0; opacity: 0; box-shadow: inset 0 0 7em 1.5em #d02a1c; }
 .game-hud .warn { color: #ffb3a0; font-weight: 700; }
@@ -84,13 +89,20 @@ export function raiderAt(world: World, player: number): Entity {
   const home = castleOf(world, player);
   if (home === undefined) return 0;
   return world.query(Wizard, Rival).entities().find((e) =>
-    world.need(e, Wizard).player !== player && far(world.need(e, Transform).position, home.at) < RAID) ?? 0;
+    world.need(e, Wizard).player !== player && !isUnseen(world, e, player) && far(world.need(e, Transform).position, home.at) < RAID) ?? 0;
+}
+
+/** True when a stone teaches a wizard a spell that a castle of this level opens. */
+function teaches(world: World, stone: Entity, wizard: Entity, level: number): boolean {
+  const { gives, spell } = world.need(stone, Stone);
+  return gives === 'spell' && isUnvisited(world, stone, wizard) && contentOf(world).content.get(SpellKind, spell).level <= level;
 }
 
 function hintFor(world: World, e: Entity, player: number): string {
   const goal = goalOf(world);
   if (goal.target === 0) return 'hint-practice';
   if (goal.winner >= 0) return goal.winner === player ? 'hint-won' : 'hint-lost';
+  if (isHeld(world, e)) return 'hint-held';
   const home = castleOf(world, player);
   if (home === undefined) return 'hint-build';
   if (raiderAt(world, player) !== 0) return 'hint-raided';
@@ -98,6 +110,8 @@ function hintFor(world: World, e: Entity, player: number): string {
   if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return 'hint-grow';
   const at = world.need(e, Transform).position;
   if (underKeepstone(world, at.x, at.z, 90).next().done !== true) return 'hint-crush';
+  const castle = home.castle.level;
+  if (world.query(Stone).entities().some((s) => teaches(world, s, e, castle))) return 'hint-stone';
   if (world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player)) return 'hint-claim';
   if (world.query(Creature, Life).size > 0) return 'hint-hunt';
   return world.query(Castle).size > 1 ? 'hint-raid' : 'hint-wait';
@@ -191,25 +205,26 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     const hands = world.need(e, Hands), caster = world.get(e, Caster), level = spellLevel(world, e);
     if (slots.map((s) => s.id).join() !== hands.knows.join()) {
       spells.replaceChildren();
+      root.classList.toggle('two', hands.knows.length > 10);
       slots = hands.knows.map((id, i) => {
         const box = add(spells, 'div', 'spell box'), spell = content.get(SpellKind, id);
         box.style.boxShadow = `inset 0 0.22em 0 ${css(spell.color)}`;
         const wait = add(box, 'div', 'wait');
         add(box, 'span').textContent = ui.text(spell.name);
         const under = add(box, 'small');
-        add(under, 'b').textContent = String((i + 1) % 10);
+        add(under, 'b').textContent = String((i + 1) % 10).repeat(i < 10 ? 1 : 2);
         return { id, box, wait, sub: add(under, 'span'), hand: add(box, 'span', 'hand') };
       });
     }
     for (const s of slots) {
-      const spell = content.get(SpellKind, s.id);
+      const spell = content.get(SpellKind, s.id), cost = costOf(world, e, spell);
       const locked = caster !== undefined && spell.level > level;
       const held = s.id === hands.left ? 'left' : s.id === hands.right ? 'right' : '';
-      s.box.classList.toggle('locked', locked || (caster !== undefined && caster.mana < spell.cost));
+      s.box.classList.toggle('locked', locked || (caster !== undefined && caster.mana < cost));
       s.box.classList.toggle('held', held !== '');
       s.hand.hidden = held === '';
       if (held !== '') write(s.hand, ui.text(`hand-${held}`));
-      write(s.sub, locked ? ui.text('spell-locked', { level: spell.level }) : caster === undefined ? '' : ui.text('spell-cost', { cost: spell.cost }));
+      write(s.sub, locked ? ui.text('spell-locked', { level: spell.level }) : caster === undefined ? '' : ui.text('spell-cost', { cost: Math.ceil(cost) }));
       const left = (readyAt(hands, s.id) - world.tick) * world.dt;
       // Not for the short waits of quick spells, which would only flicker.
       s.wait.style.height = `${left > 0 && spell.wait > 1 ? Math.min(1, left / spell.wait) * 100 : 0}%`;
@@ -255,6 +270,20 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       if (ring !== '') { pen.strokeStyle = ring; pen.lineWidth = 1; pen.stroke(); }
     };
     const placeOf = (o: Entity): Place => world.need(o, Transform).position;
+    // A stone with something left for the player blinks. One of danger looks no different: go and look, and listen.
+    for (const s of world.query(Stone)) {
+      const { x, z } = placeOf(s), left = isUnvisited(world, s, e);
+      pen.save();
+      pen.translate(to(x), to(z));
+      pen.rotate(Math.PI / 4);
+      pen.fillStyle = left ? (world.tick % 24 < 14 ? '#ffffff' : '#7fe3e0') : '#4c5560';
+      pen.strokeStyle = '#10252a';
+      pen.lineWidth = 1.5;
+      const half = left ? 5 : 3;
+      pen.fillRect(-half, -half, half * 2, half * 2);
+      pen.strokeRect(-half, -half, half * 2, half * 2);
+      pen.restore();
+    }
     for (const c of world.query(Creature, Life)) {
       const { hostile, hidden } = world.need(c, Creature);
       if (!hidden) dot(placeOf(c), hostile ? 4 : 1.8, hostile ? '#ff6a3a' : '#fff6c0', hostile ? '#3a1008' : '');
@@ -291,9 +320,10 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       pen.stroke();
       pen.restore();
     };
+    const looksOut = world.tick < (world.get(e, Body)?.lookUntil ?? 0);
     for (const o of world.query(Wizard, Carpet)) {
       const { player: who } = world.need(o, Wizard);
-      if (o !== e && (o === raider || far(placeOf(o), here) < SEEN)) arrow(placeOf(o), world.need(o, Carpet).yaw, css(colorOf(world, who)), 8);
+      if (o !== e && !isUnseen(world, o, player) && (looksOut || o === raider || far(placeOf(o), here) < SEEN)) arrow(placeOf(o), world.need(o, Carpet).yaw, css(colorOf(world, who)), 8);
     }
     arrow(here, yaw, css(colorOf(world, player)), 9);
     const home = castleOf(world, player);
@@ -308,10 +338,12 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
   };
 
   /** The ways to what matters, which a map alone does not give at a glance. */
-  const fillWays = (at: Place, player: number, yaw: number): void => {
+  const fillWays = (e: Entity, at: Place, player: number, yaw: number): void => {
     const out: string[] = [];
     const home = castleOf(world, player);
     if (home !== undefined) out.push(ui.text('way-castle', wayTo(at, home.at, yaw)));
+    const stone = nearest(world, at, world.query(Stone).entities().filter((s) => isUnvisited(world, s, e)));
+    if (stone !== 0) out.push(ui.text('way-stone', wayTo(at, world.need(stone, Transform).position, yaw)));
     const prey = nearest(world, at, world.query(Creature, Life).entities().filter((c) => !world.need(c, Creature).hidden));
     if (prey !== 0) out.push(ui.text('way-prey', { ...wayTo(at, world.need(prey, Transform).position, yaw), name: ui.text(world.need(prey, Creature).name) }));
     const other = world.query(Castle).entities().find((c) => world.need(c, Castle).owner !== player);
@@ -346,6 +378,9 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
         if (world.tick < state3.wardUntil) states.push(ui.text('state-ward', { seconds: seconds(state3.wardUntil), left: Math.ceil(state3.ward) }));
         if (world.tick < state3.windUntil) states.push(ui.text('state-wind', { seconds: seconds(state3.windUntil) }));
         if (world.tick < state3.mendUntil) states.push(ui.text('state-mend'));
+        for (const [until, id] of [[state3.heldUntil, 'state-held'], [state3.mirrorUntil, 'state-mirror'], [state3.cloakUntil, 'state-cloak'],
+          [state3.lookUntil, 'state-lookout']] as const) if (world.tick < until) states.push(ui.text(id, { seconds: seconds(until) }));
+        if (state3.homeAt > 0) states.push(ui.text('state-home'));
       }
       if (caster === undefined) {
         states.push(ui.text('status-flight', {
@@ -356,10 +391,10 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       fillMeter(player);
       fillSpells(e);
       fillMap(e, player, look.yaw);
-      fillWays(at, player, look.yaw);
+      fillWays(e, at, player, look.yaw);
       const id = hintFor(world, e, player);
       write(hint, ui.text(id));
-      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-lost');
+      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-held' || id === 'hint-lost');
       glow *= 0.9;
       red.style.opacity = glow < 0.02 ? '0' : glow.toFixed(2);
     },

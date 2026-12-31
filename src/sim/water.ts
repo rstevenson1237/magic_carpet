@@ -119,7 +119,7 @@ export const driftSystem = defineSystem({
     for (const e of world.query(Globe, Purse)) {
       const globe = world.need(e, Globe), at = world.need(e, Transform).position;
       // A balloon may have emptied it in this tick.
-      if (world.need(e, Purse).mana === 0) continue;
+      if (world.need(e, Purse).mana === 0 || world.tick < globe.pulledUntil) continue;
       if (!afloat(land, globe, at)) {
         globe.adrift = 0;
         globe.ashore = globe.drifting = false;

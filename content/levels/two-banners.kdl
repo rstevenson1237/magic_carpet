@@ -1,5 +1,6 @@
 // Level 3, Two Banners: a small island, one rival, and a first raid (docs/PLAN.md, "The 8 levels"). It holds 1,400 mana: 14 shoals of 80, 4
 // burrowers of 40 and twelve loose globes. One castle must hold 720 of it, so there is not enough for two.
+// Its three standing stones lie midway, and teach the rival as they teach the player.
 level "two-banners" {
     environment background="#c4d9da" {
         fog "#c4d9da" near=250 far=500
@@ -16,7 +17,7 @@ level "two-banners" {
         at 0 12 400
         facing 180
         hands left="spark" right="claim" {
-            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "furrow" "upheave"
         }
     }
     spawn "rival-carpet" name="rival" {
@@ -24,6 +25,18 @@ level "two-banners" {
     }
     spawn "balance" {
         goal 720
+    }
+    spawn "spell-stone" {
+        at -100 0 0
+        stone spell="ward"
+    }
+    spawn "spell-stone" {
+        at 140 0 0
+        stone spell="skyfall"
+    }
+    spawn "spell-stone" {
+        at 20 0 0
+        stone spell="squall"
     }
     spawn "globe" { at -24 0 310; }
     spawn "globe" { at 0 0 300; }

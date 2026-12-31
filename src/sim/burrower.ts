@@ -11,7 +11,7 @@ import { landOf, type LandGrid } from './land.ts';
 import { NOBODY } from './mana.ts';
 import { shapeLand } from './shaping.ts';
 import { fireShot, ShotKind } from './shots.ts';
-import { Wizard } from './wizard.ts';
+import { isUnseen, Wizard } from './wizard.ts';
 
 export const Burrower = defineComponent('Burrower', {
   /** Metres a second underground, and the metres down that it is drawn while it is there. */
@@ -24,6 +24,8 @@ export const Burrower = defineComponent('Burrower', {
   underLeast: t.num(4),
   underMost: t.num(8),
   up: t.num(4),
+  /** Seconds until it first comes up, when it lies in wait. 0 for as long as any other time underground. */
+  first: t.num(0),
   rise: t.num(0.5),
   /** What it spits, how often in seconds, and how high its mouth is. */
   shot: t.ref('shot', ''),
@@ -60,7 +62,7 @@ export const burrowerSystem = defineSystem({
         b.started = true;
         b.home.copy(at);
         b.goal.copy(at);
-        b.next = world.tick + Math.round((b.underLeast + world.random() * (b.underMost - b.underLeast)) / dt);
+        b.next = world.tick + Math.round((b.first > 0 ? b.first : b.underLeast + world.random() * (b.underMost - b.underLeast)) / dt);
       }
       if (world.need(e, Life).points <= 0) continue;
       const target = prey(world, b, at);
@@ -105,7 +107,7 @@ const far = (a: { x: number; z: number }, b: { x: number; z: number }): number =
 function prey(world: World, b: BurrowerData, at: { x: number; z: number }): Entity {
   let best = 0, least = b.senses;
   for (const e of world.query(Wizard, Life)) {
-    if (!canHurt(world, e, NOBODY)) continue;
+    if (!canHurt(world, e, NOBODY) || isUnseen(world, e, NOBODY)) continue;
     const { position } = world.need(e, Transform), d = far(at, position);
     if (d < least && far(position, b.home) < b.roams + b.senses) { best = e; least = d; }
   }

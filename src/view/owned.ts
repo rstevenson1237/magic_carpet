@@ -20,7 +20,7 @@ export function colorOf(world: World, player: number): number {
 }
 
 /** A geometry painted in one colour, or in one that depends on the height. */
-function painted(g: BufferGeometry, color: number | ((y: number) => number)): BufferGeometry {
+export function painted(g: BufferGeometry, color: number | ((y: number) => number)): BufferGeometry {
   const flat = g.index === null ? g : g.toNonIndexed();
   if (flat !== g) g.dispose();
   const at = flat.getAttribute('position');
@@ -33,7 +33,7 @@ function painted(g: BufferGeometry, color: number | ((y: number) => number)): Bu
   return flat;
 }
 
-function merged(parts: BufferGeometry[]): BufferGeometry {
+export function merged(parts: BufferGeometry[]): BufferGeometry {
   const g = mergeGeometries(parts);
   for (const p of parts) p.dispose();
   return g;

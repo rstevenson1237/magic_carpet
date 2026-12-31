@@ -3,8 +3,8 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 3 are built, which is
-the first version to judge for fun. A practice island has land to dig and raise, and there are three levels:
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 4 are built. A practice
+island has land to dig and raise, the Stone Ring is a place to try every spell, and there are three levels:
 
 1. **First Flight.** Hunt fish, claim their mana, raise a castle and let balloons bring the mana home.
 2. **Slack Water.** Dig canals so that the sea carries mana home, and beware the burrowers under the ground.
@@ -45,7 +45,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | A, D | Slide left and right |
 | Left button, or Q | Cast the left hand's spell. It starts as Spark, which hunts |
 | Right button, or E | Cast the right hand's spell. It starts as Claim, which makes a mana globe yours |
-| 1 to 9, and 0 | Put that spell of the bar at the bottom in the right hand. Hold Shift for the left hand. The mouse wheel and F step through them |
+| 1 to 9, and 0 | Put that spell of the bar at the bottom in the right hand. Hold Shift for the left hand. The mouse wheel and F step through them. Once you know more than ten spells, press a number twice for the second row |
 | R | Next spell for the left hand |
 | V | Change between the view from behind and the wizard's own eyes |
 | P or Escape | Pause |
@@ -62,6 +62,20 @@ mana is banked, to make it grow. It is also a weapon: it crushes a burrower that
 | Upheave | 2 | Raises a ridge, which stops water and castles' arrows |
 | Skyfall | 3 | Drops a burning rock |
 | Squall | 4 | Sends a storm that strikes castles and enemies |
+| Arc | 2 | Lightning that hits at once, at short range |
+| Gather | 3 | Pulls the free globes near you, and your own, into one large globe that anyone can claim |
+| Homeward | 3 | Takes you to your castle after a second. A grapple blocks it |
+| Lookout | 3 | Shows every rival on the map for 30 seconds, cloaked ones too |
+| Cloak | 3 | Hides you for 20 seconds, until you cast a spell |
+| Grapple | 4 | Drags a rival wizard toward you. Tailwind breaks it |
+| Siphon | 4 | Moves spell mana from a rival wizard to you |
+| Mirror | 5 | Turns shots back for 3 seconds, in which you cannot cast |
+| Firemount | 5 | Raises a mountain that throws burning rocks, or erupts inside a rival's castle |
+
+From castle level 4, Spark fires faster.
+
+You start with Spark, Claim and Keepstone. Standing stones teach the rest: they blink on the map, and flying close is enough. Each level
+starts you with what earlier levels teach. Some stones hide an ambush, and hum. Others bring down meteors, and smoke.
 
 `content/minds.kdl` sets how the rival plays, and each level's file in `content/levels/` sets its mana, its target and its creatures. On the practice island, the left hand digs and the right hand raises land.
 

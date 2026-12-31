@@ -121,3 +121,33 @@ particles "castle-breaks" count=220 life=2.4 speed=20 spread=85 radius=14 gravit
 particles "wizard-falls" count=60 life=1.2 speed=8 spread=180 gravity=-3 size=1.0 size-end=0.1 color="#ffffff" color-end="#8a8fa0" blend="normal"
 particles "wind-trail" count=3 life=0.5 speed=2 spread=180 gravity=0 radius=1.4 size=0.5 size-end=0.05 color="#eaffff" color-end="#9fd8e8" blend="add"
 particles "mend-glow" count=3 life=0.7 speed=1.5 spread=180 gravity=3 radius=1.2 size=0.5 size-end=0.05 color="#c8ffd2" color-end="#3fbf6a" blend="add"
+
+// Firemount: smoke while it is on its way, then the rocks it throws.
+prefab "firemount" {
+    eruption throws="fire-rock" every=0.25 flies=2.4 near=12 far=42 pushes=8 push-every=0.2
+    effects {
+        always "firemount-smoke"
+    }
+}
+shot "fire-rock" prefab="fire-rock" speed=30 range=300 radius=0.8 harm=15 gravity=14 burst=7 effect="fire-rock-lands"
+prefab "fire-rock" {
+    shot
+    shape "icosahedron" color="#ff7a3a" cast-shadow=#false batch=#true {
+        size 1.8 1.8 1.8
+    }
+    effects {
+        always "spark-trail"
+    }
+}
+
+effect "arc-hit" particles="squall-strikes"
+effect "mirror-turns" particles="mirror-turns"
+effect "home-flash" particles="home-flash"
+effect "cloak-shimmer" particles="cloak-shimmer"
+effect "firemount-smoke" particles="firemount-smoke" every=0.06
+effect "fire-rock-lands" particles="fire-rock-lands"
+particles "mirror-turns" count=24 life=0.4 speed=10 spread=180 gravity=0 size=0.5 size-end=0.05 color="#ffffff" color-end="#a8c8ff" blend="add"
+particles "home-flash" count=70 life=0.9 speed=7 spread=180 radius=1.5 gravity=2 size=0.7 size-end=0.05 color="#ffffff" color-end="#5fdcb8" blend="add"
+particles "cloak-shimmer" count=1 life=0.7 speed=0.6 spread=180 radius=1.4 gravity=0 size=0.35 size-end=0.05 color="#cfe0ff" color-end="#8f9bb8" opacity=0.5 blend="add"
+particles "firemount-smoke" count=4 life=1.8 speed=12 spread=30 radius=3 gravity=1 size=2.4 size-end=4.5 color="#ff9a4a" color-end="#4a3a38" opacity=0.7 blend="normal"
+particles "fire-rock-lands" count=30 life=0.8 speed=11 spread=85 radius=1 gravity=-12 size=1.2 size-end=0.2 color="#ffc070" color-end="#a8381a" blend="add"

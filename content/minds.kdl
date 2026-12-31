@@ -12,3 +12,6 @@ mind "scripted-canal" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 ra
 mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25
 // A player at about a person's pace, for matches against a rival.
 mind "duelist" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=1 lift=12 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25
+
+// The rival of the Stone Ring. It grows and fights, so that every spell has something to work on, but never raids.
+mind "sparring" every=0.1 wobble=6 eager=0.35 busy=0.6 speed=0.85 lift=13 careful=30 raid-level=99 steals=0 fights=60 balloons=0
