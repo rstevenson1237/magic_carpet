@@ -69,7 +69,9 @@ export async function expectNodeAgrees(page: Page): Promise<void> {
 export async function expectNothingLeft(page: Page, times: number, ticks: number, again: () => Promise<Hook['info']>): Promise<void> {
   const play = async (): Promise<Hook['info']> => {
     for (let i = 0; i < times; i++) await bot(page, ticks);
-    return again();
+    await again();
+    // A few ticks in, the aim has found what it marks. In the first ticks that depends on where the creatures are, which differs between matches.
+    return (await step(page, 30)).info;
   };
   const { stats: first } = await play(), { stats: second } = await play();
   for (const what of ['geometries', 'textures', 'views'] as const) expect(second[what], what).toBeLessThanOrEqual(first[what]);
