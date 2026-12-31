@@ -1,8 +1,8 @@
 // The spells (docs/PLAN.md, "Spells"). `cost` is personal mana, and `wait` is the seconds before the same spell can be cast again.
 // `assist-near` and `assist` are how many degrees off the aim a bolt still finds its target: right in front of the wizard, and at the end of
 // the spell's range. In between, it narrows evenly.
-spell "spark" name="spell-spark" does="bolt" cost=2 wait=0.3 range=90 bolt="spark-bolt" speed=95 radius=1 assist-near=20 assist=4 harm=5 color="#ff9a4d" effect="spark-hit"
-spell "claim" name="spell-claim" does="bolt" cost=2 wait=0.5 range=110 bolt="claim-bolt" speed=95 radius=1.5 assist-near=20 assist=5 claims=#true color="#c9a4ff" effect="claim-hit"
+spell "spark" name="spell-spark" does="bolt" cost=1 wait=0.15 range=90 bolt="spark-bolt" speed=95 radius=1 assist-near=30 assist=4 harm=5 color="#ff9a4d" effect="spark-hit"
+spell "claim" name="spell-claim" does="bolt" cost=1 wait=0.165 range=110 bolt="claim-bolt" speed=95 radius=1.5 assist-near=30 assist=5 claims=#true color="#c9a4ff" effect="claim-hit"
 spell "keepstone" name="spell-keepstone" does="keepstone" cost=40 wait=3 range=90 delay=1.5 drop=60 color="#8fe39a" effect="keepstone-lands"
 
 spell "tailwind" name="spell-tailwind" does="wind" level=1 cost=10 wait=8 lasts=5 amount=2 color="#d6f2ff"

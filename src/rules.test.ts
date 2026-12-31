@@ -188,7 +188,8 @@ describe('the new spells', () => {
     sim.tick(90);
     cast(sim, 'mend', undefined, { forward: 1 });
     sim.tick(50);
-    expect(Math.abs(world.need(wizard(sim), Carpet).velocity.z)).toBeLessThan(17);
+    const { velocity, speed } = world.need(wizard(sim), Carpet);
+    expect(Math.abs(velocity.z)).toBeLessThan(speed * 0.55);
     sim.tick(30);
     expect(world.need(wizard(sim), Life).points).toBeCloseTo(70, 0);
   });

@@ -2923,7 +2923,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 31,
+            "speed": 37,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -3144,7 +3144,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 31,
+            "speed": 37,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -3191,7 +3191,7 @@
             "rise": 45,
             "sink": 28,
             "slide": 16,
-            "speed": 31,
+            "speed": 37,
             "tip": 0.3839724354387525,
             "turnEase": 5,
             "turnRate": 2.792526803190927
@@ -4097,11 +4097,11 @@
       "claim": {
         "amount": 0,
         "assist": 0.08726646259971647,
-        "assistNear": 0.3490658503988659,
+        "assistNear": 0.5235987755982988,
         "bolt": "claim-bolt",
         "claims": true,
         "color": 13214975,
-        "cost": 2,
+        "cost": 1,
         "delay": 1.5,
         "does": "bolt",
         "drop": 60,
@@ -4116,7 +4116,7 @@
         "range": 110,
         "speed": 95,
         "tool": "",
-        "wait": 0.5
+        "wait": 0.165
       },
       "dig": {
         "amount": 0,
@@ -4265,11 +4265,11 @@
       "spark": {
         "amount": 0,
         "assist": 0.06981317007977318,
-        "assistNear": 0.3490658503988659,
+        "assistNear": 0.5235987755982988,
         "bolt": "spark-bolt",
         "claims": false,
         "color": 16751181,
-        "cost": 2,
+        "cost": 1,
         "delay": 1.5,
         "does": "bolt",
         "drop": 60,
@@ -4284,7 +4284,7 @@
         "range": 90,
         "speed": 95,
         "tool": "",
-        "wait": 0.3
+        "wait": 0.15
       },
       "squall": {
         "amount": 0,

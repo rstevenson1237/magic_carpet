@@ -23,7 +23,7 @@ prefab "carpet" {
     caster most=100 most-per-level=20 refill=2 refill-per-level=1 refill-at-home=8 mana=100
     life points=100 most=100 size=1.6
     body heal-at-home=10 back=5
-    carpet speed=31 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    carpet speed=37 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
     hands left="spark" right="claim" {
         knows "spark" "claim" "keepstone" "tailwind"
     }
@@ -38,7 +38,7 @@ prefab "rival-carpet" {
     caster most=100 most-per-level=20 refill=2 refill-per-level=1 refill-at-home=8 mana=100
     life points=100 most=100 size=1.6
     body heal-at-home=10 back=5
-    carpet speed=31 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    carpet speed=37 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
     hands left="spark" right="claim" aim-help=0 {
         knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "skyfall" "squall"
     }
@@ -48,7 +48,7 @@ prefab "rival-carpet" {
 // The practice island's carpet: its hands dig and raise land, at no cost.
 prefab "practice-carpet" {
     wizard player=0
-    carpet speed=31 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    carpet speed=37 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
     hands left="dig" right="raise" {
         knows "dig" "raise"
     }

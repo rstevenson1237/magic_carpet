@@ -25,7 +25,7 @@ test('the keys and mouse fly the carpet and dig a canal that floods', async ({ p
   await open(page, PRACTICE);
   await step(page, 1);
   await page.keyboard.down('KeyW');
-  await step(page, 172);
+  await step(page, 144);
   await look(page, 0, 60);
   await step(page, 15);
   await page.keyboard.up('KeyW');

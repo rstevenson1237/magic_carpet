@@ -14,7 +14,7 @@ import { landOf } from './sim/land.ts';
 import { Claimed, dropGlobe, Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
 import { shapeLand } from './sim/shaping.ts';
 import { Fish, Shoal } from './sim/shoal.ts';
-import { Choose, Hands } from './sim/spells.ts';
+import { Choose, Hands, SpellCast, SpellKind } from './sim/spells.ts';
 import { atHome, Caster, mostMana, Refused, Wizard } from './sim/wizard.ts';
 
 const MINUTE = 60 * content.game.tickRate;
@@ -141,7 +141,7 @@ describe('spells', () => {
     const before = globes(sim).length, mana = world.need(wizardOf(sim), Caster).mana;
     lookAt(sim, position, { leftHand: true });
     sim.tick(1);
-    expect(world.need(wizardOf(sim), Caster).mana).toBeCloseTo(mana - 2 + 2 / 30, 5);
+    expect(world.need(wizardOf(sim), Caster).mana).toBeCloseTo(mana - content.get(SpellKind, 'spark').cost + 2 / 30, 5);
     sim.send(Fly, { yaw: Math.PI });
     sim.tick(30);
     expect(world.query(Fish).size).toBe(79);
@@ -171,11 +171,22 @@ describe('spells', () => {
     const sim = await headlessGame('first-flight');
     const why: string[] = [];
     sim.on(Refused, (r) => { why.push(r.why); });
-    sim.world.need(wizardOf(sim), Caster).mana = 1;
+    sim.world.need(wizardOf(sim), Caster).mana = 0.5;
     sim.send(Fly, { yaw: Math.PI, leftHand: true });
     sim.tick(2);
     expect(why).toEqual(['no-mana']);
-    expect(sim.world.need(wizardOf(sim), Caster).mana).toBeGreaterThan(1);
+    expect(sim.world.need(wizardOf(sim), Caster).mana).toBeGreaterThan(0.5);
+  });
+
+  it('Spark and Claim fire six times a second while the button is held', async () => {
+    for (const hand of ['leftHand', 'rightHand']) {
+      const sim = await headlessGame('first-flight');
+      let shots = 0;
+      sim.on(SpellCast, () => { shots += 1; });
+      sim.send(Fly, { yaw: Math.PI, [hand]: true });
+      sim.tick(30);
+      expect(shots).toBe(6);
+    }
   });
 
   it('waits as long as each spell says, whichever hand casts it', async () => {
