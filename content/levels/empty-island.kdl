@@ -1,4 +1,4 @@
-// The first level: one island in the sea, with nothing on it but its land to shape. The haze ends at the view distance, and the
+// The practice island: nothing on it but its land to shape, and two tools to shape it. The haze ends at the view distance, and the
 // sky below the horizon has its colour, so that the far edge of the sea does not show.
 level "empty-island" {
     environment background="#c4d9da" {
@@ -12,7 +12,7 @@ level "empty-island" {
     generate "island" seed=7 radius=220 ragged=0.5 height=80 depth=12 feature=140
     spawn "land"
     spawn "sea"
-    spawn "carpet" name="player" {
+    spawn "practice-carpet" name="player" {
         at 0 12 330
         facing 180
     }

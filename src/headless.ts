@@ -4,6 +4,7 @@
 import { createSim, type HeadlessGame, type Sim } from 'display-engine/core';
 import { loadLevel } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { effectsContent } from 'display-engine/effects/sim';
 import { procgenContent } from 'display-engine/procgen/gen';
 import { content } from './content.gen.ts';
 import { game } from './sim/game.ts';
@@ -13,13 +14,13 @@ export const SEED = 1;
 
 /** A sim with the page's simulation plugins and no level loaded. */
 export async function createGameSim(): Promise<Sim> {
-  return createSim({ content, plugins: [scenePlugin, procgenContent, game], seed: SEED, tickRate: content.game.tickRate });
+  return createSim({ content, plugins: [scenePlugin, procgenContent, effectsContent, game], seed: SEED, tickRate: content.game.tickRate });
 }
 
-/** A sim with the start level loaded. */
-export async function headlessGame(): Promise<Sim> {
+/** A sim with a level loaded: the start level when none is named. */
+export async function headlessGame(level = content.game.startLevel!): Promise<Sim> {
   const sim = await createGameSim();
-  loadLevel(sim.world, content.game.startLevel!);
+  loadLevel(sim.world, level);
   return sim;
 }
 

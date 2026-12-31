@@ -1,0 +1,3 @@
+/* Put on the page while a picture is taken. The menus and HUD are left out, because each computer writes them in its own font. Checks
+   read their text instead. */
+.de-ui { visibility: hidden; }

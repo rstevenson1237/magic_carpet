@@ -24,3 +24,23 @@ export const CarpetLook = defineComponent('CarpetLook', {
   /** Metres the cloth ripples up and down. */
   ripple: t.num(0.16),
 });
+
+/** Draws a mana globe: gold while it is free, then in its owner's colour with bands round it. */
+export const GlobeLook = defineComponent('GlobeLook', {
+  free: t.color('#ffc933'),
+  /** The bands of a claimed globe, which tell it from a free one without its colour. */
+  bands: t.color('#fff6df'),
+});
+
+/** Draws a castle, which grows with its level. Its banners take its owner's colour. */
+export const CastleLook = defineComponent('CastleLook', {
+  stone: t.color('#b9ab93'),
+  shade: t.color('#8f8272'),
+  roof: t.color('#3f6f74'),
+});
+
+/** Draws a balloon in its owner's colour, with the mana it carries. */
+export const BalloonLook = defineComponent('BalloonLook', {
+  basket: t.color('#7a5636'),
+  cargo: t.color('#ffc933'),
+});

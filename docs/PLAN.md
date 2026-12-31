@@ -1,6 +1,6 @@
 # The Wind of Wadi Abqar: game plan
 
-> A copy of [the plan document](https://claude.ai/artifact/WYd528vT2SVyqi9wKYrCgZ) at revision 115, 2026-12-30. Change the
+> A copy of [the plan document](https://claude.ai/artifact/WYd528vT2SVyqi9wKYrCgZ) at revision 118, 2026-12-30. Change the
 > document first, then export it here again, so that the two do not drift apart.
 
 ## Summary
@@ -373,8 +373,8 @@ A QR code is normally scanned by a phone, but the engine leaves out phones and t
 
 ### Keeping both games the same
 
-- **Delay:** a command runs 3 ticks (100 ms) after it is given, and from 2 to 6 ticks to suit the connection. The camera and aim respond at once, but the carpet itself turns late by that amount.
-- **If the delay feels bad in phase 1:** draw your own carpet ahead of the simulation and ease it back into place. Hits still use the shared position.
+- **Delay:** a command runs 3 ticks (100 ms) after it is given, and from 2 to 6 ticks to suit the connection. The camera and aim respond at once, but the carpet itself turns late by that amount. Robert flew phase 1 with 3 and 6 ticks of delay, and both seemed fine, so the delay is not hidden.
+- **If the delay feels bad in a real match:** draw your own carpet ahead of the simulation and ease it back into place. Hits still use the shared position.
 - **Waiting:** a tick runs only when both players’ commands for it have arrived. After 1 second of silence, a “waiting” notice shows.
 - **Hidden tab:** browsers stop a hidden game. The tab tells the other player as it hides, and the match pauses for both with a notice. It restarts with a 3-second count. After 60 seconds hidden, a computer wizard takes over that side.
 - **Lost messages:** each message repeats the last 8 ticks of commands, so one loss needs no resend.
@@ -400,7 +400,7 @@ Cloudflare fits, though any host with the same parts would do.
 
 | Risk | Sign | What we do |
 | --- | --- | --- |
-| Steering delay spoils two-player | You dislike 3 ticks in phase 1 | Draw the local carpet ahead. If that fails, one computer runs the match |
+| Steering delay spoils two-player | It feels bad in a real match (3 and 6 ticks seemed fine in phase 1) | Draw the local carpet ahead. If that fails, one computer runs the match |
 | Digging canals is not fun or clear | Your phase 3 play test | Show drift paths on the water, then simplify the rule |
 | Water costs too much | Over 1 ms a tick in phase 1 | Spread the work over several ticks |
 | Large views run slowly | Budgets missed on your computer | Simpler distant land, then closer fog for everyone |

@@ -18,6 +18,25 @@ action "right-hand" context="play" {
     keys "Mouse2" "KeyE"
     pad "RightTrigger"
 }
+// Which spell each hand holds. The wheel and the number keys choose for the right hand.
+axis "right-spell" context="play" mouse="wheel" scale=0.01
+action "next-left" context="play" {
+    keys "KeyR"
+    pad "LeftBumper"
+}
+action "next-right" context="play" {
+    keys "KeyF"
+    pad "RightBumper"
+}
+action "spell-1" context="play" {
+    keys "Digit1"
+}
+action "spell-2" context="play" {
+    keys "Digit2"
+}
+action "spell-3" context="play" {
+    keys "Digit3"
+}
 action "view" context="play" {
     keys "KeyV"
     pad "Y"

@@ -29,7 +29,7 @@ const dig = (x: number, z: number) => ({ ax: x, az: z - 14, bx: x, bz: z + 14, r
 
 describe('drawing the land', () => {
   it('redraws the chunks a change touches, then stops', async () => {
-    const { world } = await headlessGame();
+    const { world } = await headlessGame('empty-island');
     const { view, draw } = drawing(world);
     expect(view.object!.children.length).toBe(64);
     // In the middle of a chunk, then across the corner where four meet.
@@ -54,7 +54,7 @@ describe('drawing the land', () => {
   });
 
   it('takes under 4 ms a frame while two spells settle', async () => {
-    const { world } = await headlessGame();
+    const { world } = await headlessGame('empty-island');
     const { draw } = drawing(world);
     const times: number[] = [];
     for (let i = 0; i < 40; i++) {

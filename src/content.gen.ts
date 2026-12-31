@@ -8,8 +8,13 @@ export const content = loadContent(data as CompiledContent);
 export const Actions = {
   "back": "back",
   "left-hand": "left-hand",
+  "next-left": "next-left",
+  "next-right": "next-right",
   "pause": "pause",
   "right-hand": "right-hand",
+  "spell-1": "spell-1",
+  "spell-2": "spell-2",
+  "spell-3": "spell-3",
   "ui-accept": "ui-accept",
   "ui-down": "ui-down",
   "ui-left": "ui-left",
@@ -18,6 +23,11 @@ export const Actions = {
   "view": "view",
 } as const;
 export type ActionId = keyof typeof Actions;
+
+export const Axes = {
+  "right-spell": "right-spell",
+} as const;
+export type AxisId = keyof typeof Axes;
 
 export const Axis2s = {
   "look": "look",
@@ -41,11 +51,35 @@ export const CameraShakes = {
 } as const;
 export type CameraShakeId = keyof typeof CameraShakes;
 
+export const CastleLevels = {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
+  "6": "6",
+} as const;
+export type CastleLevelId = keyof typeof CastleLevels;
+
+export const CastleRules = {
+  "default": "default",
+} as const;
+export type CastleRulesId = keyof typeof CastleRules;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Effects = {
+  "claim-hit": "claim-hit",
+  "claim-trail": "claim-trail",
+  "keepstone-lands": "keepstone-lands",
+  "spark-hit": "spark-hit",
+  "spark-trail": "spark-trail",
+} as const;
+export type EffectId = keyof typeof Effects;
 
 export const FirstPersonCameras = {
   "eyes": "eyes",
@@ -86,13 +120,33 @@ export type LanguageId = keyof typeof Languages;
 
 export const Levels = {
   "empty-island": "empty-island",
+  "first-flight": "first-flight",
 } as const;
 export type LevelId = keyof typeof Levels;
 
+export const Particles = {
+  "claim-hit": "claim-hit",
+  "claim-trail": "claim-trail",
+  "keepstone-lands": "keepstone-lands",
+  "spark-hit": "spark-hit",
+  "spark-trail": "spark-trail",
+} as const;
+export type ParticlesId = keyof typeof Particles;
+
 export const Prefabs = {
+  "balance": "balance",
+  "balloon": "balloon",
   "carpet": "carpet",
+  "castle": "castle",
+  "claim-bolt": "claim-bolt",
+  "glimmer-fish": "glimmer-fish",
+  "glimmer-shoal": "glimmer-shoal",
+  "globe": "globe",
+  "keepstone": "keepstone",
   "land": "land",
+  "practice-carpet": "practice-carpet",
   "sea": "sea",
+  "spark-bolt": "spark-bolt",
 } as const;
 export type PrefabId = keyof typeof Prefabs;
 
@@ -114,6 +168,7 @@ export const Screens = {
   "main": "main",
   "pause": "pause",
   "settings": "settings",
+  "won": "won",
 } as const;
 export type ScreenId = keyof typeof Screens;
 
@@ -124,6 +179,21 @@ export const Settings = {
   "steering-delay": "steering-delay",
 } as const;
 export type SettingId = keyof typeof Settings;
+
+export const ShapeForms = {
+  "glimmer-fish": "glimmer-fish",
+  "keepstone": "keepstone",
+} as const;
+export type ShapeFormId = keyof typeof ShapeForms;
+
+export const Spells = {
+  "claim": "claim",
+  "dig": "dig",
+  "keepstone": "keepstone",
+  "raise": "raise",
+  "spark": "spark",
+} as const;
+export type SpellId = keyof typeof Spells;
 
 export const Themes = {
   "default": "default",
@@ -138,9 +208,16 @@ export type ThirdPersonCameraId = keyof typeof ThirdPersonCameras;
 export const Texts = {
   "action-left-hand": "action-left-hand",
   "action-move": "action-move",
+  "action-next-left": "action-next-left",
+  "action-next-right": "action-next-right",
   "action-pause": "action-pause",
   "action-right-hand": "action-right-hand",
   "action-view": "action-view",
+  "balance-castle": "balance-castle",
+  "balance-none": "balance-none",
+  "balance-practice": "balance-practice",
+  "castle-built": "castle-built",
+  "castle-grew": "castle-grew",
   "common-back": "common-back",
   "controls-reset": "controls-reset",
   "controls-title": "controls-title",
@@ -148,26 +225,58 @@ export const Texts = {
   "delay-0": "delay-0",
   "delay-3": "delay-3",
   "delay-6": "delay-6",
-  "hud-flight": "hud-flight",
-  "hud-help": "hud-help",
+  "hint-build": "hint-build",
+  "hint-claim": "hint-claim",
+  "hint-grow": "hint-grow",
+  "hint-hunt": "hint-hunt",
+  "hint-practice": "hint-practice",
+  "hint-wait": "hint-wait",
+  "hint-won": "hint-won",
+  "hud-aim": "hud-aim",
+  "hud-balance": "hud-balance",
+  "hud-hint": "hud-hint",
   "hud-left-hand": "hud-left-hand",
   "hud-right-hand": "hud-right-hand",
+  "hud-status": "hud-status",
+  "hud-way": "hud-way",
   "loading-title": "loading-title",
   "main-controls": "main-controls",
   "main-play": "main-play",
+  "main-practice": "main-practice",
   "main-settings": "main-settings",
   "main-story": "main-story",
   "main-title": "main-title",
   "pause-quit": "pause-quit",
   "pause-resume": "pause-resume",
   "pause-title": "pause-title",
+  "play-again": "play-again",
   "quality-high": "quality-high",
   "quality-low": "quality-low",
   "quality-medium": "quality-medium",
+  "refused-full-grown": "refused-full-grown",
+  "refused-have-castle": "refused-have-castle",
+  "refused-needs-mana": "refused-needs-mana",
+  "refused-no-mana": "refused-no-mana",
+  "refused-steep": "refused-steep",
+  "refused-wet": "refused-wet",
   "setting-delay": "setting-delay",
   "setting-quality": "setting-quality",
   "setting-reduced-motion": "setting-reduced-motion",
   "setting-scale": "setting-scale",
   "settings-title": "settings-title",
+  "spell-claim": "spell-claim",
+  "spell-cost": "spell-cost",
+  "spell-dig": "spell-dig",
+  "spell-keepstone": "spell-keepstone",
+  "spell-raise": "spell-raise",
+  "spell-spark": "spell-spark",
+  "status-caster": "status-caster",
+  "status-flight": "status-flight",
+  "way-castle": "way-castle",
+  "way-shoal": "way-shoal",
+  "won-stay": "won-stay",
+  "won-story": "won-story",
+  "won-time": "won-time",
+  "won-title": "won-title",
 } as const;
 export type TextId = keyof typeof Texts;

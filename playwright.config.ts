@@ -32,7 +32,7 @@ export default defineConfig({
     },
     ...(withFirefox ? [{ name: 'firefox', testMatch: 'match.spec.ts', use: { browserName: 'firefox' as const } }] : []),
   ],
-  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, threshold: 0.2, animations: 'disabled' } },
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, threshold: 0.2, animations: 'disabled', stylePath: 'tests/accept/picture.css' } },
   webServer: {
     command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,

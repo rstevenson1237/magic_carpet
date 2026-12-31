@@ -3,8 +3,8 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 and 1 are built: you can fly round an
-empty island, dig and raise its land, and let the sea in.
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 2 are built: on the
+first level you hunt, claim mana, raise a castle, let balloons bring the mana home and win. A practice island has land to dig and raise.
 
 A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.4.0.
 
@@ -36,10 +36,15 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | Mouse | Looks. The carpet turns to follow, and climbs or sinks as you look up or down while flying |
 | W, S | Fly forwards and backwards |
 | A, D | Slide left and right |
-| Left button, or Q | Dig a trench inside the blue outline. Hold to dig deeper |
-| Right button, or E | Raise a ridge inside the orange outline |
+| Left button, or Q | Cast the left hand's spell. It starts as Spark, which hunts |
+| Right button, or E | Cast the right hand's spell. It starts as Claim, which makes a mana globe yours |
+| 1, 2, 3 | Put Spark, Claim or Keepstone in the right hand. The mouse wheel and F step through them |
+| R | Next spell for the left hand |
 | V | Change between the view from behind and the wizard's own eyes |
 | P or Escape | Pause |
+
+Keepstone raises your castle on flat, dry ground: its outline is green where it can stand. Cast it on the castle again, once enough
+mana is banked, to make it grow. On the practice island, the left hand digs and the right hand raises land.
 
 Settings has a steering delay of 0, 3 or 6 ticks, to feel how two-player will fly.
 

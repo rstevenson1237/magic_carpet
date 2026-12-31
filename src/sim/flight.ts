@@ -3,14 +3,12 @@
 
 import {
   defineCommand, defineComponent, defineSystem, sameAtan2, sameCos, sameSin, setEulerYXZ, t, Transform, wrapAngle,
-  type DataOf, type World,
+  type DataOf,
 } from 'display-engine/core';
-import { landOf, type LandGrid } from './land.ts';
+import { groundOf, type Ground } from './castle.ts';
+import { Wizard } from './wizard.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
-
-/** Who flies this carpet: the player number that its commands carry. */
-export const Wizard = defineComponent('Wizard', { player: t.int(0) });
 
 /** What a player asks for. It holds until the next one, so it is sent only when something changed. */
 export const Fly = defineCommand('fly', {
@@ -72,20 +70,20 @@ export type CarpetData = DataOf<typeof Carpet.schema>;
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
 /** The highest thing under the carpet's path over the next `ahead` seconds. */
-function highestAhead(land: LandGrid, x: number, z: number, c: CarpetData): number {
-  let top = land.surfaceAt(x, z);
+function highestAhead(ground: Ground, x: number, z: number, c: CarpetData): number {
+  let top = ground.surfaceAt(x, z);
   for (let i = 1; i <= 4; i++) {
     const s = (c.ahead * i) / 4;
-    top = Math.max(top, land.surfaceAt(x + c.velocity.x * s, z + c.velocity.z * s));
+    top = Math.max(top, ground.surfaceAt(x + c.velocity.x * s, z + c.velocity.z * s));
   }
   return top;
 }
 
-function takeOff(land: LandGrid, at: DataOf<typeof Transform.schema>, c: CarpetData): void {
+function takeOff(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetData): void {
   // Where the carpet's +z points.
   const { x, y, z, w } = at.rotation;
   c.yaw = sameAtan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y));
-  c.lift = clamp(at.position.y - land.surfaceAt(at.position.x, at.position.z), c.lowest, c.highest);
+  c.lift = clamp(at.position.y - ground.surfaceAt(at.position.x, at.position.z), c.lowest, c.highest);
   c.want.yaw = c.yaw;
   c.flying = true;
 }
@@ -98,7 +96,7 @@ export const steerSystem = defineSystem({
     for (const e of world.query(Wizard, Carpet)) {
       const { player } = world.need(e, Wizard);
       const c = world.need(e, Carpet);
-      if (!c.flying) takeOff(landOf(world), world.need(e, Transform), c);
+      if (!c.flying) takeOff(groundOf(world), world.need(e, Transform), c);
       for (const command of world.commands(Fly)) {
         if (command.player !== player) continue;
         const d = command.data;
@@ -120,12 +118,12 @@ export const flySystem = defineSystem({
   name: 'fly',
   stage: 'step',
   run(world, dt) {
-    for (const e of world.query(Wizard, Carpet)) flyOne(world, world.need(e, Transform), world.need(e, Carpet), dt);
+    const ground = groundOf(world);
+    for (const e of world.query(Wizard, Carpet)) flyOne(ground, world.need(e, Transform), world.need(e, Carpet), dt);
   },
 });
 
-function flyOne(world: World, at: DataOf<typeof Transform.schema>, c: CarpetData, dt: number): void {
-  const land = landOf(world);
+function flyOne(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetData, dt: number): void {
   const { position } = at;
   const v = c.velocity;
 
@@ -139,16 +137,16 @@ function flyOne(world: World, at: DataOf<typeof Transform.schema>, c: CarpetData
   v.x += (fx * forward - fz * right - v.x) * grip;
   v.z += (fz * forward + fx * right - v.z) * grip;
 
-  const edge = land.size / 2 - c.margin;
+  const edge = ground.size / 2 - c.margin;
   const x = clamp(position.x + v.x * dt, -edge, edge), z = clamp(position.z + v.z * dt, -edge, edge);
   if (x !== position.x + v.x * dt) v.x = 0;
   if (z !== position.z + v.z * dt) v.z = 0;
 
   const along = clamp((v.x * fx + v.z * fz) / c.speed, -1, 1);
   c.lift = clamp(c.lift + c.want.climb * along * c.climbRate * dt, c.lowest, c.highest);
-  const target = highestAhead(land, x, z, c) + c.lift;
+  const target = highestAhead(ground, x, z, c) + c.lift;
   v.y = clamp((target - position.y) * c.follow, -c.sink, c.rise);
-  const y = Math.max(position.y + v.y * dt, land.surfaceAt(x, z) + c.lowest);
+  const y = Math.max(position.y + v.y * dt, ground.surfaceAt(x, z) + c.lowest);
   position.set(x, y, z);
 
   const ease = Math.min(1, 6 * dt);
