@@ -1,10 +1,14 @@
 name: Deploy
 
 # Builds the game and publishes it to GitHub Pages at https://<owner>.github.io/<repo>/.
-# Needs Settings > Pages > Source set to "GitHub Actions". Runs only when started by hand (Actions > Deploy > Run
-# workflow): whether to release the game is still open in docs/PLAN.md. Add a push trigger to publish every merge.
+# Needs Settings > Pages > Source set to "GitHub Actions". Runs after the CI checks pass on main, so every merge is
+# published, and can also be started by hand (Actions > Deploy > Run workflow).
 
 on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -18,10 +22,17 @@ concurrency:
 
 jobs:
   build:
+    # The event check leaves out pull requests from a fork whose own branch is called main.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The commit that the checks passed on, or the chosen branch when started by hand.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22

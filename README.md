@@ -47,5 +47,7 @@ Add `?debug=1` to the address for the frame budget and the replay panel.
 
 ## Publishing
 
-`.github/workflows/deploy.yml` publishes the game to GitHub Pages, but only when someone starts it by hand, and once
-Settings > Pages > Source is set to "GitHub Actions". `.github/workflows/ci.yml` runs the checks on every push and pull request.
+Every merge to `main` is published to <https://rstevenson1237.github.io/magic_carpet/> once its checks pass.
+`.github/workflows/ci.yml` runs the checks on every pull request and every push to `main`, and
+`.github/workflows/deploy.yml` publishes. To publish by hand, use Actions > Deploy > Run workflow.
+Settings > Pages > Source must be set to "GitHub Actions".
