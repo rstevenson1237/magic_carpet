@@ -1,4 +1,4 @@
-// Castles. Keepstone levels a square of dry ground and raises one there. It holds the mana that balloons bring, and cast on it again
+// Castles. Keepstone levels a square of land, or raises one out of the water, and builds a castle on it. It holds the mana that balloons bring, and cast on it again
 // once it holds enough, Keepstone makes it grow. Its ground is fixed: no spell that shapes land can move it.
 
 import {
@@ -12,10 +12,12 @@ import { Purse } from './mana.ts';
 
 /** How castles stand on the land. The game reads the record `default`. */
 export const CastleRulesKind = defineKind('castle-rules', {
-  /** Metres along a side of the square, the most its ground may differ in height, and the metres that ease it into the land round it. */
+  /** Metres along a side of the square that Keepstone levels. */
   side: t.num(40),
-  slope: t.num(4),
-  skirt: t.num(8),
+  /** The least metres above the sea of the levelled ground. In water, the ground rises to this. */
+  aboveSea: t.num(2),
+  /** How steep the banks round the square are at most, in metres up or down for each metre along. */
+  bank: t.num(0.8),
   /** Metres of a castle of level 1 above its ground, and how much higher each level makes it. Carpets rise over it. */
   height: t.num(14),
   heightPerLevel: t.num(3),
@@ -90,7 +92,7 @@ export const KeepstoneLost = defineEvent('keepstone-lost', { owner: t.int(), cos
 /** Raised when a keepstone crushes a creature. */
 export const Crushed = defineEvent('creature-crushed', { owner: t.int(), at: t.vec3() });
 
-export type KeepstoneRefusal = 'steep' | 'wet' | 'near-castle' | 'have-castle' | 'needs-mana' | 'full-grown';
+export type KeepstoneRefusal = 'edge' | 'near-castle' | 'have-castle' | 'needs-mana' | 'full-grown';
 
 export const castleRules = (world: World) => contentOf(world).content.get(CastleRulesKind, 'default');
 
@@ -161,12 +163,13 @@ export function groundOf(world: World): Ground {
 export function siteAt(world: World, land: LandGrid, x: number, z: number): { square: Square; wrong: KeepstoneRefusal | undefined } {
   const rules = castleRules(world);
   const square = land.snap(x, z, rules.side / 2);
-  const { lowest, highest, wet } = land.survey(square);
   const near = world.query(Castle).entities().some((e) => {
     const { position } = world.need(e, Transform);
     return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.apart;
   });
-  return { square, wrong: near ? 'near-castle' : wet || lowest < 0 ? 'wet' : highest - lowest > rules.slope ? 'steep' : undefined };
+  // Half a side is left for the banks, because the rim of the map never moves.
+  const edge = Math.max(Math.abs(square.x), Math.abs(square.z)) + rules.side > land.size / 2;
+  return { square, wrong: near ? 'near-castle' : edge ? 'edge' : undefined };
 }
 
 /** The creatures on the ground that a keepstone landing at a place would crush. */
@@ -229,8 +232,8 @@ export const keepstoneSystem = defineSystem({
       if (does === 'build' && !built.has(stone.owner)) {
         // The castle appears when this system ends, so a second stone in the same tick would not see it.
         built.add(stone.owner);
-        const { skirt } = castleRules(world);
-        at.y = land.level(square, skirt);
+        const { aboveSea, bank } = castleRules(world);
+        at.y = land.level(square, aboveSea, bank, fixedSquares(world));
         world.instantiate('castle', Transform.with({ position: at }), Castle.with({
           owner: stone.owner, level: 1, raised: world.tick, health: levelRecord(world, 1).health,
         }));
