@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 and 6b (the look) are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 7 and 6b (the look) are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -23,7 +23,8 @@ npm run accept          # opens the built game in headless Chromium: every level
 
 After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs of
 level 2. After a change to the three temperaments (`hunter`, `raider`, `builder`) or to what any computer wizard can do, run `npm run matches`:
-300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). `npm test` plays only a few of each.
+300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). After a change to levels 4 to 8, run `npm run levels`: the scripted player
+plays each of them several times, also with balloons alone. `npm test` plays only a few of each.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -62,13 +63,17 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/wizard.ts` | Wizards, their personal mana, and what spells do to them. Whatever looks for a wizard must ask `isUnseen`, for Cloak |
 | `src/arena.ts` | What the rules' tests share: two wizards who know every spell and do only what a test says |
 | `src/sim/intake.ts` | How a castle draws in its owner's globes near its walls |
+| `src/sim/tide.ts` | The rising tide of Spring Tide, and `willFlood`: whether the tide will reach a place. Water stands at different heights on one map: ask the land for `waterAt` or `depthAt`, never compare a height with 0 |
+| `src/sim/difficulty.ts` | Gentle, fair and hard, from `content/difficulty.kdl`. The page sets it with a command, so replays hold it. `fair` must change nothing |
 | `src/sim/water.ts` | Globes at sea washing ashore |
 | `src/sim/mind.ts` | How a computer wizard decides. It keeps no state, so that saves repeat; `content/minds.kdl` sets how well it plays |
 | `src/rivals.ts`, `tools/matches.ts` | Three-way matches between the temperaments on Three Banners, and what they show |
 | `src/bot.ts` | The scripted player: the same mind, sent as commands. Teach the mind each new skill that a level needs |
+| `src/campaign.ts`, `tools/levels.ts` | The scripted player through the story's levels, also with castles that draw nothing in |
 | `src/balance.*.test.ts`, `tools/balance.ts` | The matches and runs that show the balance |
 | `src/view/` | Drawing and controls: land, sea, carpet, aim, the input that becomes commands, `panel.ts` (everything on the screen) and `happenings.ts` (effects, captions, end screens) |
 | `content/surfaces.kdl`, `src/view/patterns.ts`, `src/view/surfaces.ts` | The textures that the game paints for itself (sand, cut stone, star tiles, lattice) and the one material that wears them. Each must repeat without a seam |
+| `src/view/games.ts` | Saves, the save that the page makes every few minutes, and the chosen difficulty |
 | `src/view/build.ts` | What buildings are made of: boxes, posts, domes, pointed arches, stars. `castle.ts` and `village.ts` build with it |
 | `content/cloth.kdl`, `src/view/cloth.ts` | The carpet and the scarf as cloth in the wind. For show only: the rules never read it |
 | `content/signs.kdl`, `src/view/signs.ts` | What the player sees when something happens: stars, hit marks, smoke over a hurt castle, camera shake |
