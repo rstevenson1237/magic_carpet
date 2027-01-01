@@ -1,7 +1,7 @@
 // Attack and defence of castles: what harm does to one, what it spills when it breaks, how it mends itself, and its archers.
 
 import { defineEvent, defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from 'display-engine/core';
-import { Castle, castleHeight, castleRules, hasLevel, levelRecord, manaFor } from './castle.ts';
+import { archerPosts, Castle, castleRules, halfOf, hasLevel, levelRecord, manaFor } from './castle.ts';
 import { Carpet } from './flight.ts';
 import { goalOf } from './goal.ts';
 import { canHurt, Creature, Life } from './harm.ts';
@@ -68,13 +68,13 @@ function breakCastle(world: World, e: Entity): void {
 
 /** Throws mana out of a castle as free globes in a ring outside its walls. Returns how much. */
 function spill(world: World, e: Entity, at: { x: number; y: number; z: number }, mana: number): number {
-  const { spillGlobe, side } = castleRules(world);
+  const { spillGlobe } = castleRules(world), half = halfOf(world, world.need(e, Castle));
   const count = Math.ceil(mana / Math.max(1, spillGlobe));
   let left = mana;
   for (let i = 0; i < count; i++) {
     const part = takeMana(world, e, Math.ceil(left / (count - i)));
     left -= part;
-    const angle = ((i + world.random() * 0.6) / count) * Math.PI * 2, far = side / 2 + 6 + world.random() * 14;
+    const angle = ((i + world.random() * 0.6) / count) * Math.PI * 2, far = half + 6 + world.random() * 14;
     dropGlobe(world, { x: at.x + sameSin(angle) * far, y: at.y + 12, z: at.z + sameCos(angle) * far }, part);
   }
   return mana;
@@ -89,12 +89,12 @@ export const archerSystem = defineSystem({
     const { archerEvery, archerReach, archerShot } = castleRules(world);
     const every = Math.max(1, Math.round(archerEvery / dt));
     for (const c of world.query(Castle)) {
-      const castle = world.need(c, Castle), { archers } = levelRecord(world, castle.level);
+      const castle = world.need(c, Castle), posts = archerPosts(world, castle.level);
       const at = world.need(c, Transform).position;
-      for (let i = 0; i < archers; i++) {
-        if ((world.tick + Math.floor((i * every) / archers)) % every !== 0) continue;
-        const angle = (i / archers) * Math.PI * 2;
-        const from = { x: at.x + sameSin(angle) * 9, y: at.y + castleHeight(world, castle) * 0.75, z: at.z + sameCos(angle) * 9 };
+      for (const [i, post] of posts.entries()) {
+        if ((world.tick + Math.floor((i * every) / posts.length)) % every !== 0) continue;
+        // From the height of their heads.
+        const from = { x: at.x + post.x, y: at.y + post.y + 1.5, z: at.z + post.z };
         const target = nearestFoe(world, castle.owner, from, archerReach);
         if (target !== 0) fireShot(world, archerShot, castle.owner, from, target);
       }

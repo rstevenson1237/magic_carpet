@@ -3,7 +3,7 @@
 
 import { defineComponent, defineEvent, t, Transform, type Entity, type World } from 'display-engine/core';
 import { Balloon } from './balloons.ts';
-import { castleRules, Castle } from './castle.ts';
+import { Castle, halfOf } from './castle.ts';
 import { NOBODY } from './mana.ts';
 import { harmCastle } from './siege.ts';
 import { Body, isFallen, Wizard } from './wizard.ts';
@@ -65,10 +65,9 @@ export function blast(world: World, at: { x: number; y: number; z: number }, rad
     const part = share(Math.max(0, Math.sqrt(x * x + y * y + z * z) - world.need(e, Life).size));
     if (part > 0) harm(world, e, amount * part, by);
   }
-  const half = castleRules(world).side / 2;
   for (const e of world.query(Castle)) {
     if (sideOf(world, e) === by || e === spared) continue;
-    const p = world.need(e, Transform).position;
+    const p = world.need(e, Transform).position, half = halfOf(world, world.need(e, Castle));
     const x = Math.max(0, Math.abs(at.x - p.x) - half), z = Math.max(0, Math.abs(at.z - p.z) - half);
     const part = share(Math.sqrt(x * x + z * z));
     if (part > 0) harmCastle(world, e, amount * part, by);

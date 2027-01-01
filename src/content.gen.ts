@@ -69,6 +69,13 @@ export const CastleLevels = {
 } as const;
 export type CastleLevelId = keyof typeof CastleLevels;
 
+export const CastleRings = {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+} as const;
+export type CastleRingId = keyof typeof CastleRings;
+
 export const CastleRules = {
   "default": "default",
 } as const;
@@ -330,7 +337,11 @@ export const Texts = {
   "castle-broke": "castle-broke",
   "castle-built": "castle-built",
   "castle-fell": "castle-fell",
-  "castle-grew": "castle-grew",
+  "castle-grew-2": "castle-grew-2",
+  "castle-grew-3": "castle-grew-3",
+  "castle-grew-4": "castle-grew-4",
+  "castle-grew-5": "castle-grew-5",
+  "castle-grew-6": "castle-grew-6",
   "castle-hurt": "castle-hurt",
   "common-back": "common-back",
   "controls-reset": "controls-reset",

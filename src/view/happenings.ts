@@ -127,7 +127,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }),
     e.sim.on(CastleRaised, (raised) => {
       play(ofSpell('keepstone'), raised.at);
-      if (mine(raised.owner)) ui.caption(raised.level === 1 ? 'castle-built' : 'castle-grew', 4, { level: raised.level });
+      if (mine(raised.owner)) ui.caption(raised.level === 1 ? 'castle-built' : `castle-grew-${raised.level}`, 4);
     }),
     e.sim.on(CastleBroken, ({ owner, level, spilled, at }) => {
       play('castle-breaks', { ...at, y: at.y + 6 });

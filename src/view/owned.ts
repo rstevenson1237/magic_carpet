@@ -8,7 +8,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { type World } from 'display-engine/core';
 import { type BatchSlot, type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { Balloon } from '../sim/balloons.ts';
-import { Castle, castleHeight, castleRules } from '../sim/castle.ts';
+import { archerPosts, Castle, castleHeight, castleRules, levelRecord, ringsOf, risen } from '../sim/castle.ts';
 import { BalloonLook, CarpetLook, CastleLook, GlobeLook } from '../sim/looks.ts';
 import { Globe, globeRadius, NOBODY, Purse } from '../sim/mana.ts';
 import { Wizard } from '../sim/wizard.ts';
@@ -89,72 +89,147 @@ class GlobeView implements View {
 /** Metres that a castle's drawing reaches below its ground, so that it meets the land on a slope. */
 const FOOT = 2;
 
-/** A castle of a level, `height` metres tall: walls with a tower at each corner, a keep, and more towers as it grows. */
-function castleGeometry(level: number, side: number, height: number, look: { stone: number; shade: number; roof: number }, banner: number): BufferGeometry {
-  const half = side / 2 - 4;
-  const parts: BufferGeometry[] = [];
-  const box = (w: number, h: number, d: number, x: number, z: number, color: number, y = 0): void => {
-    parts.push(painted(new BoxGeometry(w, h + FOOT, d).translate(x, y + (h - FOOT) / 2, z), color));
-  };
-  const tower = (r: number, h: number, x: number, z: number): void => {
-    parts.push(painted(new CylinderGeometry(r * 0.9, r, h + FOOT, 8).translate(x, (h - FOOT) / 2, z), look.stone));
-    parts.push(painted(new CylinderGeometry(r * 1.15, r * 1.15, 1, 8).translate(x, h, z), look.shade));
-    parts.push(painted(new ConeGeometry(r * 1.05, r * 1.8, 8).translate(x, h + 0.5 + r * 0.9, z), look.roof));
-  };
-  const wall = height * 0.36;
-  for (const s of [-1, 1]) {
-    box(half * 2, wall, 2, 0, s * half, look.stone);
-    box(2, wall, half * 2, s * half, 0, look.stone);
-    for (let i = -3; i <= 3; i++) {
-      box(2.4, 1.2, 2.4, (i * half) / 4, s * half, look.shade, wall);
-      box(2.4, 1.2, 2.4, s * half, (i * half) / 4, look.shade, wall);
-    }
-    for (const u of [-1, 1]) {
-      tower(3.2, height * 0.55, s * half, u * half);
-      parts.push(painted(new BoxGeometry(0.25, 4, 2.6).translate(s * (half + 3.1), height * 0.36, u * half), banner));
+interface Stone { stone: number; shade: number; roof: number }
+
+/** The parts of a castle's drawing, gathered before they become one geometry. */
+class Masonry {
+  readonly #parts: BufferGeometry[] = [];
+  readonly #look: Stone;
+  readonly #banner: number;
+
+  constructor(look: Stone, banner: number) {
+    this.#look = look;
+    this.#banner = banner;
+  }
+
+  /** A block from `y` up, or from under the ground. */
+  box(w: number, h: number, d: number, x: number, z: number, y = -FOOT, shaded = false): void {
+    this.#parts.push(painted(new BoxGeometry(w, h - Math.min(0, y), d).translate(x, Math.max(0, y) + (h + Math.min(0, y)) / 2, z), shaded ? this.#look.shade : this.#look.stone));
+  }
+
+  /** A round tower. A roofed one ends in a cone, and the other in battlements that an archer stands behind. */
+  tower(r: number, h: number, x: number, z: number, roofed: boolean): void {
+    this.#parts.push(painted(new CylinderGeometry(r * 0.9, r, h + FOOT, 8).translate(x, (h - FOOT) / 2, z), this.#look.stone));
+    this.#parts.push(painted(new CylinderGeometry(r * 1.15, r * 1.15, 1, 8).translate(x, h - 0.5, z), this.#look.shade));
+    if (roofed) this.#parts.push(painted(new ConeGeometry(r * 1.05, r * 1.8, 8).translate(x, h + r * 0.9, z), this.#look.roof));
+    else for (let i = 0; i < 4; i++) {
+      const u = i < 2 ? i * 2 - 1 : 0, v = i < 2 ? 0 : i * 2 - 5;
+      this.box(u === 0 ? r * 0.9 : 0.6, 1, v === 0 ? r * 0.9 : 0.6, x + u * r * 0.95, z + v * r * 0.95, h, true);
     }
   }
-  box(13, height * 0.62, 13, 0, 0, look.stone);
-  box(14, 1.2, 14, 0, 0, look.shade, height * 0.62);
-  tower(4.2, height * 0.85, 0, 0);
-  // A tower beside the keep for each level above the first.
-  for (let i = 0; i < level - 1; i++) {
-    const a = (i / 5) * Math.PI * 2 + 0.5;
-    tower(2.2, height * (0.6 + 0.05 * (i % 3)), Math.sin(a) * 9.5, Math.cos(a) * 9.5);
+
+  flag(x: number, y: number, z: number, pole: number, wide: number, tall: number): void {
+    this.#parts.push(painted(new CylinderGeometry(0.2, 0.2, pole, 5).translate(x, y + pole / 2, z), this.#look.shade));
+    this.#parts.push(painted(new BoxGeometry(wide, tall, 0.25).translate(x + wide / 2 + 0.1, y + pole - tall / 2, z), this.#banner));
   }
-  parts.push(painted(new CylinderGeometry(0.2, 0.2, 9, 5).translate(0, height * 0.85 + 11, 0), look.shade));
-  parts.push(painted(new BoxGeometry(6, 3, 0.25).translate(3.1, height * 0.85 + 13.6, 0), banner));
-  return merged(parts);
+
+  /** A cloth in the owner's colour on the outer side of a wall or tower. */
+  cloth(x: number, y: number, z: number): void {
+    this.#parts.push(painted(new BoxGeometry(0.25, 3.4, 2.2).translate(x, y, z), this.#banner));
+  }
+
+  archer(x: number, y: number, z: number): void {
+    this.#parts.push(painted(new CylinderGeometry(0.35, 0.6, 1.5, 6).translate(x, y + 0.75, z), this.#banner));
+    this.#parts.push(painted(new SphereGeometry(0.38, 6, 5).translate(x, y + 1.8, z), 0xe8c9a0));
+  }
+
+  done(): BufferGeometry {
+    return this.#parts.length === 0 ? new BufferGeometry() : merged(this.#parts);
+  }
 }
 
+/** The middle of a castle, `height` metres tall: a lone tower, and from the first walls on a keep that the tower stands on. */
+function keepGeometry(world: World, level: number, height: number, look: Stone, banner: number): BufferGeometry {
+  const made = new Masonry(look, banner), { walls } = levelRecord(world, level);
+  if (walls > 0) {
+    made.box(12, height * 0.6, 12, 0, 0);
+    made.box(13, 1.2, 13, 0, 0, height * 0.6, true);
+    // The keep of a castle with two walls has a turret on each corner.
+    if (walls > 1) for (const x of [-6, 6]) for (const z of [-6, 6]) made.tower(1.7, height * 0.7, x, z, true);
+  }
+  made.tower(walls > 0 ? 4.2 : 4.8, height * 0.85, 0, 0, true);
+  made.flag(0, height * 0.85 + 6.5, 0, 8, 6, 3);
+  return made.done();
+}
+
+/** The rings that stand round a castle of a level: those that it had a level before, or those that this level adds. */
+function ringGeometry(world: World, level: number, added: boolean, look: Stone, banner: number): BufferGeometry {
+  const made = new Masonry(look, banner);
+  const before = level > 1 ? levelRecord(world, level - 1) : { rings: 0, walls: 0 };
+  for (const [i, { ring, walled }] of ringsOf(world, level).entries()) {
+    const { at, towerHeight, wallHeight } = ring;
+    for (const s of [-1, 1]) {
+      if (i >= before.rings === added) {
+        for (const u of [-1, 1]) {
+          made.tower(2.6, towerHeight, s * at, u * at, ring.towerArchers === 0);
+          made.cloth(s * (at + 2.6), towerHeight * 0.6, u * at);
+        }
+      }
+      if (!walled || i >= before.walls !== added) continue;
+      made.box(at * 2, wallHeight, 1.8, 0, s * at);
+      made.box(1.8, wallHeight, at * 2, s * at, 0);
+      const teeth = Math.round(at / 4);
+      for (let k = -teeth; k < teeth; k++) {
+        const along = ((k + 0.5) / teeth) * (at - 2.6);
+        made.box(1.6, 1, 0.6, along, s * (at + 0.6), wallHeight, true);
+        made.box(0.6, 1, 1.6, s * (at + 0.6), along, wallHeight, true);
+      }
+    }
+  }
+  // Archers come and go with the walls and towers that they stand on.
+  const had = level > 1 ? archerPosts(world, level - 1) : [];
+  for (const p of archerPosts(world, level)) {
+    if (had.some((q) => q.x === p.x && q.y === p.y && q.z === p.z) !== added) made.archer(p.x, p.y, p.z);
+  }
+  return made.done();
+}
+
+/** The middle of a castle, the rings that it had before its newest level, and what that level added, which rises out of the ground. */
 class CastleView implements View {
-  readonly object: Mesh<BufferGeometry, MeshLambertMaterial>;
+  readonly object = new Object3D();
+  readonly #material = new MeshLambertMaterial({ vertexColors: true, flatShading: true });
+  readonly #keep = this.#mesh();
+  readonly #rings = this.#mesh();
+  readonly #added = this.#mesh();
   #level = 0;
   #tall = 1;
 
   constructor() {
-    this.object = new Mesh(new BufferGeometry(), new MeshLambertMaterial({ vertexColors: true, flatShading: true }));
     this.object.name = 'castle';
-    this.object.castShadow = this.object.receiveShadow = true;
+  }
+
+  #mesh(): Mesh<BufferGeometry, MeshLambertMaterial> {
+    const mesh = new Mesh(new BufferGeometry(), this.#material);
+    mesh.castShadow = mesh.receiveShadow = true;
+    this.object.add(mesh);
+    return mesh;
   }
 
   update(ctx: ViewContext, e: number): void {
     const { world } = ctx;
     const castle = world.get(e, Castle);
     if (castle === undefined) return;
-    const rules = castleRules(world);
     if (castle.level !== this.#level) {
-      this.#level = castle.level;
-      this.#tall = rules.height + rules.heightPerLevel * (castle.level - 1);
-      this.object.geometry.dispose();
-      this.object.geometry = castleGeometry(castle.level, rules.side, this.#tall, world.need(e, CastleLook), colorOf(world, castle.owner));
+      const { level } = castle, look = world.need(e, CastleLook), banner = colorOf(world, castle.owner), rules = castleRules(world);
+      this.#level = level;
+      this.#tall = rules.height + rules.heightPerLevel * (level - 1);
+      this.#show(this.#keep, keepGeometry(world, level, this.#tall, look, banner));
+      this.#show(this.#rings, ringGeometry(world, level, false, look, banner));
+      this.#show(this.#added, ringGeometry(world, level, true, look, banner));
     }
-    this.object.scale.y = Math.max(0.02, castleHeight(world, castle) / this.#tall);
+    this.#keep.scale.y = Math.max(0.02, castleHeight(world, castle) / this.#tall);
+    this.#added.scale.y = Math.max(0.02, risen(world, castle));
+  }
+
+  #show(mesh: Mesh<BufferGeometry, MeshLambertMaterial>, geometry: BufferGeometry): void {
+    mesh.geometry.dispose();
+    mesh.geometry = geometry;
+    mesh.visible = geometry.hasAttribute('position');
   }
 
   dispose(): void {
-    this.object.geometry.dispose();
-    this.object.material.dispose();
+    for (const mesh of [this.#keep, this.#rings, this.#added]) mesh.geometry.dispose();
+    this.#material.dispose();
   }
 }
 
