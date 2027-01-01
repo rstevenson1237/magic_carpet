@@ -208,6 +208,12 @@ Ten of the eleven keep the job of a creature in the original, as the brief and t
 | Harbour maw | Kraken | Lives in water, fires lightning and holds you with Grapple | Circle at medium range. New: raise the seabed to strand it | 200 |
 | Mountain sleeper | Dragon | The strongest fire-breather. New: sleeps in a mountain until land changes nearby | Work quietly, or wake it near a rival | 400 |
 
+**The harbour maw.** It lives in water at least 2.5 m deep and has 300 health. Within 38 m it seizes you, drags you in for 3 seconds and strikes without missing. Out to 95 m it gathers lightning for 0.8 seconds, then strikes the place where you were, so it misses a wizard who keeps circling. Upheave under it strands it: until it has dragged itself back to deep water, about 8 seconds later, it can neither seize nor strike.
+
+**The cinderwing.** It is faster than a carpet and has 200 health. It goes for balloons within 240 m of its home and for a wizard within 60 m, then rests for 25 seconds after each hunt. A level can hold it back at the start. Land between it and its prey for 0.8 seconds makes it lose them. It then hangs in the air for 6 seconds, sees nothing and does not fight back. One Upheave is enough if you fly low behind it.
+
+**The mountain sleeper.** It lies inside a hill that smokes, where nothing can hurt it, and the map marks the hill. Any land spell, burning rock or castle within 90 m wakes it. It rises for 4 seconds, which is the time to get away, and has 800 health. It burns the nearest wizard or castle, or for 8 seconds whoever hurt it. With nobody to burn for 12 seconds, it goes back to sleep and is well again. A castle that has just lost a level cannot be hurt, so it lets that one go.
+
 **The Drowned.** When they destroy a house, up to 2 more rise from it, each taking 10 of the mana left in the house. The rest spills as free globes, so the fixed total still holds. Those that walk out of the sea during a level count in its total from the start, like creatures hidden at a stone. A level holds at most 16 of them, and a band waits under the sea until there is room for all of it.
 
 **Hoarder growth.** Hoarders eat any loose globe, free or claimed, and drop all of it as free mana when they die. One holding 40 mana gains lightning, and one holding 80 gains meteors. At 120 it lays 2 eggs, and each takes 20 mana from it. Eggs hatch after 60 seconds. A level holds at most 12 hoarders and eggs together, so growth cannot slow the game. Because eggs are paid for, the fixed total still holds.

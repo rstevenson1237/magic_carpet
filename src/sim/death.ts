@@ -16,7 +16,7 @@ export const BalloonLost = defineEvent('balloon-lost', { owner: t.int(), mana: t
 export const deathSystem = defineSystem({
   name: 'death',
   stage: 'step',
-  after: ['bolts', 'shots', 'keepstone', 'skyfall', 'squall', 'burrowers', 'hoarders', 'mirages', 'wardens'],
+  after: ['bolts', 'shots', 'keepstone', 'skyfall', 'squall', 'burrowers', 'hoarders', 'mirages', 'wardens', 'maws', 'cinderwings', 'sleepers'],
   run(world) {
     for (const e of world.query(Life)) {
       // A wizard comes back: see `bodySystem`.

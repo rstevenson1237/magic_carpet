@@ -8,6 +8,7 @@ import { ScreenKind, type UiPlugin } from 'display-engine/ui';
 import { BoltHit, Mirrored } from '../sim/bolts.ts';
 import { Burrower, Surfaced } from '../sim/burrower.ts';
 import { CastleRaised, castleOf, Crushed, hasLevel, manaFor } from '../sim/castle.ts';
+import { CinderwingHunts, CinderwingLost } from '../sim/cinderwing.ts';
 import { BalloonLost } from '../sim/death.ts';
 import { ArcStruck, Grappled, Siphoned } from '../sim/duel.ts';
 import { EruptionComing } from '../sim/eruption.ts';
@@ -16,10 +17,12 @@ import { Hurt, Shrugged } from '../sim/harm.ts';
 import { Eaten, EggHatched, EggsLaid } from '../sim/hoarder.ts';
 import { LandRef } from '../sim/land.ts';
 import { NOBODY } from '../sim/mana.ts';
+import { MawGathers } from '../sim/maw.ts';
 import { drained, Mirage, MirageCame } from '../sim/mirage.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
 import { RockLanded, StormStruck } from '../sim/sky.ts';
+import { isAsleep, Sleeper, SleeperSettled, SleeperWoke } from '../sim/sleeper.ts';
 import { Hands, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
 import { HouseClaimed, HouseLost, HouseWavers } from '../sim/village.ts';
@@ -31,8 +34,8 @@ import { raiderAt, type Panel } from './panel.ts';
 const CORNERS = 9, FLASHES = 6, SHOWN = 6;
 /** Ticks between two captions about the same danger. */
 const AGAIN = 900;
-/** Metres at which a stone's hum or smoke is noticed, and at which a cloak shimmers. */
-const NOTICED = 95, SHIMMERS = 28;
+/** Metres at which a stone's hum or smoke is noticed, and at which a cloak shimmers. Metres at which a sleeper's smoke is. */
+const NOTICED = 95, SHIMMERS = 28, SMOKES = 170;
 
 export interface Happenings {
   /** Once a frame, after the ticks. */
@@ -102,7 +105,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }),
     e.sim.on(ArcStruck, ({ from, at }) => flash(from as Vector3, at as Vector3)),
     e.sim.on(Mirrored, ({ at }) => play('mirror-turns', at)),
-    e.sim.on(Grappled, ({ player }) => { if (mine(player)) ui.caption('you-are-grappled', 4); }),
+    e.sim.on(Grappled, ({ player, by }) => { if (mine(player)) ui.caption(by === NOBODY ? 'maw-seizes' : 'you-are-grappled', 4); }),
     e.sim.on(Siphoned, ({ player, by, mana, from, at }) => {
       flash(from as Vector3, at as Vector3);
       if (mine(player)) ui.caption('you-are-siphoned', 4, { mana: Math.round(mana) });
@@ -164,6 +167,23 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       else if (!house) ui.caption('rival-dead-rise', 5);
     }),
     e.sim.on(UndeadFell, ({ at }) => play('undead-falls', at)),
+    e.sim.on(MawGathers, ({ from, at }) => {
+      play('maw-gathers', from);
+      play('maw-mark', at);
+    }),
+    e.sim.on(CinderwingHunts, ({ player, balloon }) => { if (mine(player)) warn(balloon ? 'cinderwing-hunts' : 'cinderwing-comes'); }),
+    e.sim.on(CinderwingLost, ({ player, at }) => {
+      play('cinderwing-lost', at);
+      if (mine(player)) ui.caption('cinderwing-lost', 4);
+    }),
+    e.sim.on(SleeperWoke, ({ at }) => {
+      play('sleeper-wakes', at);
+      ui.caption('sleeper-wakes', 6);
+    }),
+    e.sim.on(SleeperSettled, ({ at }) => {
+      play('burrower-surfaces', at);
+      ui.caption('sleeper-settles', 5);
+    }),
     e.sim.on(CastleRaised, (raised) => {
       play(ofSpell('keepstone'), raised.at);
       if (mine(raised.owner)) ui.caption(raised.level === 1 ? 'castle-built' : `castle-grew-${raised.level}`, 4);
@@ -212,6 +232,11 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       if (world.need(b, Burrower).isUp) continue;
       const { x, z } = world.need(b, Transform).position;
       play('burrower-dust', { x, y: land.groundAt(x, z), z });
+    }
+    for (const s of world.query(Sleeper)) {
+      if (!isAsleep(world, s) || drawn % 4 !== 0) continue;
+      const { x, z } = world.need(s, Transform).position;
+      play('sleeper-smoke', { x, y: land.groundAt(x, z), z });
     }
     for (const w of world.query(Body, Transform)) {
       const body = world.need(w, Body), at = world.need(w, Transform).position;
@@ -264,10 +289,21 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }
   };
 
+  /** Warns a player who comes near a mountain that smokes. */
+  const readMountain = (): void => {
+    const { world } = e, here = world.get(wizardOf(playerNumber()), Transform)?.position;
+    if (here === undefined) return;
+    for (const s of world.query(Sleeper)) {
+      const at = world.need(s, Transform).position;
+      if (isAsleep(world, s) && Math.hypot(at.x - here.x, at.z - here.z) < SMOKES) warn('sleeper-near');
+    }
+  };
+
   return {
     frame() {
       drawBeams();
       readStones();
+      readMountain();
       if (!e.paused) trails();
       for (const f of flashes) if (f.line.visible && e.world.tick >= f.until) f.line.visible = false;
       if (raiderAt(e.world, playerNumber()) !== 0) warn('raid-warning');

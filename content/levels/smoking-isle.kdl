@@ -1,0 +1,80 @@
+// The Smoking Isle: a place to meet the great creatures of phase 5c. It is no level of the story: levels 5, 6 and 8 will use them. A maw lies in
+// the water on each side, two cinderwings hunt balloons, and the sleeper lies in the highest hill. Its mana: a sleeper of 400, 2 maws of 200,
+// 2 cinderwings of 150, 6 shoals of 80, 2 hoarders of 20 and 12 loose globes of 10. Without a great creature there is not enough to win.
+level "smoking-isle" {
+    environment background="#cfcac2" {
+        fog "#cfcac2" near=240 far=490
+        ambient "#b8b8bc" intensity=1.05
+        sky top="#6c7f92" horizon="#cfcac2" bottom="#cfcac2" sun-size=4
+        sun "#ffd2a0" intensity=1.6 {
+            direction -0.5 -0.55 0.4
+        }
+    }
+    generate "island" seed=11 radius=270 ragged=0.7 height=62 depth=16 feature=190
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "wild-carpet" name="rival" {
+        at 0 12 -430
+    }
+    spawn "balance" {
+        goal 700
+    }
+    spawn "mountain-sleeper" {
+        at 0 0 0
+        sleeper dens=45
+    }
+    spawn "harbour-maw" { at 240 0 262; }
+    spawn "harbour-maw" { at -240 0 -240; }
+    spawn "cinderwing" {
+        at -150 0 110
+        cinderwing first=90
+    }
+    spawn "cinderwing" {
+        at 150 0 -110
+        cinderwing first=90
+    }
+    spawn "spell-stone" {
+        at -90 0 170
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 130 0 -130
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at -170 0 -40
+        stone spell="cloak"
+    }
+    spawn "spell-stone" {
+        at 150 0 60
+        stone spell="raise-the-dead"
+    }
+    spawn "globe" { at 0 0 300; }
+    spawn "globe" { at 16 0 292; }
+    spawn "globe" { at -14 0 284; }
+    spawn "globe" { at 30 0 278; }
+    spawn "globe" { at -40 0 -262; }
+    spawn "globe" { at -26 0 -274; }
+    spawn "globe" { at -10 0 -262; }
+    spawn "globe" { at 6 0 -276; }
+    spawn "globe" { at 190 0 -60; }
+    spawn "globe" { at 204 0 -46; }
+    spawn "globe" { at -130 0 30; }
+    spawn "globe" { at -144 0 16; }
+    spawn "glimmer-shoal" { at -40 0 230; }
+    spawn "glimmer-shoal" { at 110 0 160; }
+    spawn "glimmer-shoal" { at -110 0 -170; }
+    spawn "glimmer-shoal" { at 60 0 -210; }
+    spawn "glimmer-shoal" { at 180 0 0; }
+    spawn "glimmer-shoal" { at -120 0 60; }
+    spawn "hoarder" { at 100 0 110; }
+    spawn "hoarder" { at -90 0 -120; }
+    spawn "gulls" { at 60 0 260; }
+}

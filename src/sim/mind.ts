@@ -14,7 +14,9 @@ import { Carpet, type Fly } from './flight.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { Globe, NOBODY, Purse } from './mana.ts';
+import { isStranded, Maw } from './maw.ts';
 import { Mirage, standsFor } from './mirage.ts';
+import { isAsleep, Sleeper } from './sleeper.ts';
 import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
 import { Stinger, Swarm } from './stingers.ts';
 import { isUnvisited, Stone } from './stones.ts';
@@ -192,7 +194,10 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   const warden = health < 85 || mana < 60 || !canCast(world, e, 'arc') ? 0 : nearest(world, at, world.query(Warden, Life), 120);
   const angry = world.query(Warden).entities().find((o) => world.need(o, Warden).foe === e) ?? 0;
   if (warden !== 0 || (angry !== 0 && canCast(world, e, 'arc'))) return { to: placeOf(world, angry !== 0 ? angry : warden), spell: 'arc', within: 42, circle: 30 };
+  const great = greatPlan(world, e, player, at, health, mana, home?.castle.level ?? 0);
+  if (great !== undefined) return great;
   const prey = nearest(world, at, world.query(Creature, Life).entities().filter((o) => canHurt(world, o, player) && !isProof(world, o, false)
+    && !world.has(o, Maw) && !world.has(o, Sleeper)
     && (leaderOf(world, o) === NOBODY || flat(at, placeOf(world, o)) < 90)));
   const toFree = free === 0 ? Infinity : flat(at, placeOf(world, free)), toPrey = prey === 0 ? Infinity : flat(at, placeOf(world, prey));
   const house = houseFor(world, at, player, mind);
@@ -203,9 +208,35 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   if (free !== 0 && toFree < toPrey + 40) return { to: placeOf(world, free), spell: 'claim', within: 80 };
   if (prey !== 0) return { to: placeOf(world, prey), spell: 'spark', within: 70 };
   // Creatures underground: it waits over the nearest for it to come up.
-  const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false) && leaderOf(world, o) === NOBODY));
+  const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false) && leaderOf(world, o) === NOBODY && !world.has(o, Maw) && !world.has(o, Sleeper)));
   if (under !== 0) return { to: over(placeOf(world, under)), spell: undefined, within: 0, circle: 30 };
-  return { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
+  return wakePlan(world, e, at, health, mana, home?.castle.level ?? 0) ?? { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
+}
+
+/** The castle level from which it takes on a sleeper: it then has the mana for so long a fight. */
+const SLEEPER_LEVEL = 4;
+
+/** Fights a harbour maw from medium range, on ground that it raises under it when it can, and a sleeper that is awake. */
+function greatPlan(world: World, e: Entity, player: number, at: Vec, health: number, mana: number, level: number): Plan | undefined {
+  // Once in a fight it stays longer than it would need to start one.
+  const fit = (o: Entity): boolean => (world.need(o, Life).points < world.need(o, Life).most ? health > 50 && mana > 10 : health > 80 && mana > 80);
+  const sleeper = nearest(world, at, world.query(Sleeper, Life).entities().filter((o) => canHurt(world, o, player) && level >= SLEEPER_LEVEL && fit(o)), 200);
+  if (sleeper !== 0) return { to: placeOf(world, sleeper), spell: 'spark', within: 80, circle: 50 };
+  const others = [...world.query(Creature, Life).entities().filter((o) => !world.has(o, Maw) && canHurt(world, o, player) && !isProof(world, o, false)),
+    ...world.query(Globe).entities().filter((g) => world.need(g, Globe).owner !== player)];
+  const maw = nearest(world, at, world.query(Maw, Life).entities().filter((o) => canHurt(world, o, player) && fit(o)));
+  if (maw === 0 || nearest(world, at, others, flat(at, placeOf(world, maw)) - 20) !== 0) return undefined;
+  const { x, y, z } = placeOf(world, maw);
+  if (!isStranded(world, maw) && canCast(world, e, 'upheave') && flat(at, { x, z }) < 75) return { to: { x, y: 0, z }, spell: 'upheave', within: 75, circle: 55 };
+  return { to: { x, y, z }, spell: 'spark', within: 80, circle: 55 };
+}
+
+/** With nothing else left, it wakes a sleeper, from as far as it can. */
+function wakePlan(world: World, e: Entity, at: Vec, health: number, mana: number, level: number): Plan | undefined {
+  const sleeper = nearest(world, at, world.query(Sleeper, Life).entities().filter((o) => isAsleep(world, o)));
+  if (sleeper === 0 || level < SLEEPER_LEVEL || health < 90 || mana < 130) return undefined;
+  const { x, z } = placeOf(world, sleeper), spell = ['upheave', 'furrow', 'skyfall'].find((id) => canCast(world, e, id));
+  return spell === undefined ? undefined : { to: { x, y: groundOf(world).surfaceAt(x, z), z }, half: 30, spell, within: 75, circle: 55 };
 }
 
 /** The player that a creature fights for, when it is a soldier that one has raised. Such a soldier holds no mana. */
