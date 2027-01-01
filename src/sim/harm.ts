@@ -4,7 +4,9 @@
 import { defineComponent, defineEvent, t, Transform, type Entity, type World } from 'display-engine/core';
 import { Balloon } from './balloons.ts';
 import { Castle, halfOf } from './castle.ts';
+import { difficultyOf } from './difficulty.ts';
 import { NOBODY } from './mana.ts';
+import { Rival } from './mind.ts';
 import { harmCastle } from './siege.ts';
 import { Soldier } from './undead.ts';
 import { harmHouse, House, isFoeHouse } from './village.ts';
@@ -62,7 +64,7 @@ export function harm(world: World, target: Entity, amount: number, by: number, l
     return;
   }
   const life = world.need(target, Life), body = world.get(target, Body);
-  let left = amount;
+  let left = world.has(target, Wizard) && !world.has(target, Rival) ? amount * difficultyOf(world).harm : amount;
   if (body !== undefined && world.tick < body.wardUntil) {
     const kept = Math.min(body.ward, left);
     body.ward -= kept;

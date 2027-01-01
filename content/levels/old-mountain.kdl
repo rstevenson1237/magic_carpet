@@ -1,0 +1,169 @@
+// Level 8, Old Mountain: everything at once, round a mountain in which the sleeper lies (docs/PLAN.md, "The 8 levels"). The rivals are the hunter,
+// the raider and the builder. Each wizard has a quarter of the island, and what lies on one quarter lies on the others too, but for the great
+// creatures, which lie between two quarters. It holds 4,620 mana, of which one castle must hold 900.
+level "old-mountain" {
+    environment background="#dcae90" {
+        fog "#dcae90" near=250 far=500
+        ambient "#b8a8ac" intensity=1.2
+        sky top="#6c6078" horizon="#dcae90" bottom="#dcae90" sun-size=4
+        sun "#ffbe84" intensity=2.0 {
+            direction -0.5 -0.5 -0.4
+        }
+    }
+    generate "island" seed=33 radius=300 ragged=0.5 height=95 depth=14 feature=190 parts=4
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak" "mirror"
+        }
+    }
+    spawn "hunter-carpet" name="rival" {
+        at 430 12 0
+        wizard player=1
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak" "mirror"
+        }
+    }
+    spawn "raider-carpet" name="rival-2" {
+        at 0 12 -430
+        wizard player=2
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak" "mirror"
+        }
+    }
+    spawn "builder-carpet" name="rival-3" {
+        at -430 12 0
+        wizard player=3
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak" "mirror"
+        }
+    }
+    spawn "balance" {
+        goal 900
+    }
+    spawn "ambush-stone" { at -110 0 190; }
+    spawn "ambush-stone" { at 190 0 110; }
+    spawn "ambush-stone" { at 110 0 -190; }
+    spawn "ambush-stone" { at -190 0 -110; }
+    spawn "meteor-stone" { at 120 0 180; }
+    spawn "meteor-stone" { at 180 0 -120; }
+    spawn "meteor-stone" { at -120 0 -180; }
+    spawn "meteor-stone" { at -180 0 120; }
+    spawn "mountain-sleeper" {
+        at 0 0 0
+        sleeper dens=45
+    }
+    spawn "harbour-maw" { at 315 0 315; }
+    spawn "harbour-maw" { at -315 0 -315; }
+    spawn "cinderwing" {
+        at 170 0 -170
+        cinderwing first=210
+    }
+    spawn "cinderwing" {
+        at -170 0 170
+        cinderwing first=240
+    }
+    spawn "drowned-band" {
+        at 60 0 417
+        purse 40
+        grave after=300
+    }
+    spawn "drowned-band" {
+        at 417 0 -60
+        purse 40
+        grave after=300
+    }
+    spawn "drowned-band" {
+        at -60 0 -417
+        purse 40
+        grave after=300
+    }
+    spawn "drowned-band" {
+        at -417 0 60
+        purse 40
+        grave after=300
+    }
+    spawn "house" { at 70 0 270; }
+    spawn "house" { at 81 0 257; }
+    spawn "house" { at 53 0 271; }
+    spawn "house" { at 270 0 -70; }
+    spawn "house" { at 281 0 -83; }
+    spawn "house" { at 253 0 -69; }
+    spawn "house" { at -70 0 -270; }
+    spawn "house" { at -59 0 -283; }
+    spawn "house" { at -87 0 -269; }
+    spawn "house" { at -270 0 70; }
+    spawn "house" { at -259 0 57; }
+    spawn "house" { at -287 0 71; }
+    spawn "globe" { at 0 0 330; }
+    spawn "globe" { at 17 0 320; }
+    spawn "globe" { at -17 0 320; }
+    spawn "globe" { at 0 0 350; }
+    spawn "globe" { at 17 0 320; }
+    spawn "globe" { at -18 0 320; }
+    spawn "globe" { at 330 0 0; }
+    spawn "globe" { at 347 0 -10; }
+    spawn "globe" { at 313 0 -10; }
+    spawn "globe" { at 330 0 20; }
+    spawn "globe" { at 347 0 -10; }
+    spawn "globe" { at 312 0 -10; }
+    spawn "globe" { at 0 0 -330; }
+    spawn "globe" { at 17 0 -340; }
+    spawn "globe" { at -17 0 -340; }
+    spawn "globe" { at 0 0 -310; }
+    spawn "globe" { at 17 0 -340; }
+    spawn "globe" { at -18 0 -340; }
+    spawn "globe" { at -330 0 0; }
+    spawn "globe" { at -313 0 -10; }
+    spawn "globe" { at -347 0 -10; }
+    spawn "globe" { at -330 0 20; }
+    spawn "globe" { at -313 0 -10; }
+    spawn "globe" { at -348 0 -10; }
+    spawn "glimmer-shoal" { at -90 0 270; }
+    spawn "glimmer-shoal" { at 270 0 90; }
+    spawn "glimmer-shoal" { at 90 0 -270; }
+    spawn "glimmer-shoal" { at -270 0 -90; }
+    spawn "glimmer-shoal" { at 100 0 310; }
+    spawn "glimmer-shoal" { at 310 0 -100; }
+    spawn "glimmer-shoal" { at -100 0 -310; }
+    spawn "glimmer-shoal" { at -310 0 100; }
+    spawn "glimmer-shoal" { at -30 0 210; }
+    spawn "glimmer-shoal" { at 210 0 30; }
+    spawn "glimmer-shoal" { at 30 0 -210; }
+    spawn "glimmer-shoal" { at -210 0 -30; }
+    spawn "glimmer-shoal" { at 140 0 200; }
+    spawn "glimmer-shoal" { at 200 0 -140; }
+    spawn "glimmer-shoal" { at -140 0 -200; }
+    spawn "glimmer-shoal" { at -200 0 140; }
+    spawn "glimmer-shoal" { at 0 0 390; }
+    spawn "glimmer-shoal" { at 390 0 0; }
+    spawn "glimmer-shoal" { at 0 0 -390; }
+    spawn "glimmer-shoal" { at -390 0 0; }
+    spawn "hoarder" { at -80 0 210; }
+    spawn "hoarder" { at 210 0 80; }
+    spawn "hoarder" { at 80 0 -210; }
+    spawn "hoarder" { at -210 0 -80; }
+    spawn "stinger-swarm" { at 120 0 240; }
+    spawn "stinger-swarm" { at 240 0 -120; }
+    spawn "stinger-swarm" { at -120 0 -240; }
+    spawn "stinger-swarm" { at -240 0 120; }
+    spawn "mirage" { at 60 0 160; }
+    spawn "mirage" { at 160 0 -60; }
+    spawn "mirage" { at -60 0 -160; }
+    spawn "mirage" { at -160 0 60; }
+    spawn "ridge-warden" { at 20 0 140; }
+    spawn "ridge-warden" { at 140 0 -20; }
+    spawn "ridge-warden" { at -20 0 -140; }
+    spawn "ridge-warden" { at -140 0 20; }
+    spawn "burrower" { at -50 0 300; }
+    spawn "burrower" { at 300 0 50; }
+    spawn "burrower" { at 50 0 -300; }
+    spawn "burrower" { at -300 0 -50; }
+    spawn "gulls" { at 40 0 360; }
+    spawn "gulls" { at 360 0 -40; }
+    spawn "gulls" { at -40 0 -360; }
+    spawn "gulls" { at -360 0 40; }
+}

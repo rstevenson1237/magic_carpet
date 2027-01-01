@@ -52,13 +52,13 @@ function move(at: { x: number; z: number }, to: { x: number; z: number }, far: n
 
 /** The nearest post well above the water, looking out square by square. */
 function nearestLand(land: LandGrid, x: number, z: number): { x: number; z: number } | undefined {
-  const { posts, heights, step, size } = land;
+  const { posts, heights, step, size, sea } = land;
   const cx = Math.round((x + size / 2) / step), cz = Math.round((z + size / 2) / step);
   let best: { x: number; z: number } | undefined, least = Infinity;
   for (let ring = 1; ring < posts && ring * step <= least; ring++) {
     for (let i = -ring; i <= ring; i++) {
       for (const [px, pz] of [[cx + i, cz - ring], [cx + i, cz + ring], [cx - ring, cz + i], [cx + ring, cz + i]] as const) {
-        if (px < 0 || pz < 0 || px >= posts || pz >= posts || heights[pz * posts + px]! < 50) continue;
+        if (px < 0 || pz < 0 || px >= posts || pz >= posts || heights[pz * posts + px]! < sea + 50) continue;
         const wx = px * step - size / 2, wz = pz * step - size / 2;
         const d = Math.sqrt((wx - x) * (wx - x) + (wz - z) * (wz - z));
         if (d < least) { best = { x: wx, z: wz }; least = d; }

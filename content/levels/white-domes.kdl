@@ -1,0 +1,104 @@
+// Level 4, White Domes: villages to claim and to lose, hoarders, stingers, and stones that lie in wait (docs/PLAN.md, "The 8 levels"). The rival is
+// the builder, who wants the same houses. Its three spell stones lie midway. Two more stones hum: one hides burrowers and one stingers. One smokes.
+// It holds 1,960 mana, of which one castle must hold 780.
+level "white-domes" {
+    environment background="#f6dfc0" {
+        fog "#f6dfc0" near=250 far=500
+        ambient "#c0c4cc" intensity=1.2
+        sky top="#3b8ab8" horizon="#f6dfc0" bottom="#f6dfc0" sun-size=4
+        sun "#ffe6ba" intensity=2.0 {
+            direction 0.5 -0.6 -0.35
+        }
+    }
+    generate "island" seed=42 radius=290 ragged=0.8 height=42 depth=11 feature=170
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at -20 12 455
+        facing 177
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "builder-carpet" name="rival" {
+        at -60 12 -420
+        wizard player=1
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "balance" {
+        goal 780
+    }
+    spawn "spell-stone" {
+        at -90 0 120
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 60 0 20
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at -120 0 -60
+        stone spell="lookout"
+    }
+    spawn "ambush-stone" { at 190 0 60; }
+    spawn "ambush-stone" {
+        at -221 0 152
+        purse 60
+        stone creature="stinger-swarm" count=2
+    }
+    spawn "meteor-stone" { at 250 0 -60; }
+    spawn "house" { at 20 0 330; }
+    spawn "house" { at 31 0 317; }
+    spawn "house" { at 3 0 331; }
+    spawn "house" { at 33 0 340; }
+    spawn "house" { at 170 0 170; }
+    spawn "house" { at 181 0 157; }
+    spawn "house" { at 153 0 171; }
+    spawn "house" { at 183 0 180; }
+    spawn "house" { at 167 0 153; }
+    spawn "house" { at -233 0 -95; }
+    spawn "house" { at -227 0 -110; }
+    spawn "house" { at -225 0 -75; }
+    spawn "house" { at -219 0 -90; }
+    spawn "house" { at -218 0 -126; }
+    spawn "house" { at -70 0 -230; }
+    spawn "house" { at -59 0 -243; }
+    spawn "house" { at -87 0 -229; }
+    spawn "house" { at -57 0 -220; }
+    spawn "globe" { at -20 0 390; }
+    spawn "globe" { at -3 0 380; }
+    spawn "globe" { at -37 0 380; }
+    spawn "globe" { at -20 0 410; }
+    spawn "globe" { at -3 0 380; }
+    spawn "globe" { at -38 0 380; }
+    spawn "globe" { at -60 0 -320; }
+    spawn "globe" { at -43 0 -330; }
+    spawn "globe" { at -77 0 -330; }
+    spawn "globe" { at -60 0 -300; }
+    spawn "globe" { at -43 0 -330; }
+    spawn "globe" { at -78 0 -330; }
+    spawn "globe" { at 290 0 0; }
+    spawn "globe" { at 307 0 -10; }
+    spawn "globe" { at 273 0 -10; }
+    spawn "glimmer-shoal" { at -130 0 300; }
+    spawn "glimmer-shoal" { at 130 0 300; }
+    spawn "glimmer-shoal" { at -40 0 220; }
+    spawn "glimmer-shoal" { at -170 0 40; }
+    spawn "glimmer-shoal" { at 120 0 90; }
+    spawn "glimmer-shoal" { at 260 0 120; }
+    spawn "glimmer-shoal" { at -30 0 -60; }
+    spawn "glimmer-shoal" { at 120 0 -100; }
+    spawn "glimmer-shoal" { at -190 0 -190; }
+    spawn "glimmer-shoal" { at 90 0 -210; }
+    spawn "hoarder" { at -60 0 170; }
+    spawn "hoarder" { at 210 0 -20; }
+    spawn "hoarder" { at -140 0 -150; }
+    spawn "stinger-swarm" { at 90 0 230; }
+    spawn "stinger-swarm" { at -20 0 -150; }
+    spawn "stinger-swarm" { at -240 0 30; }
+    spawn "gulls" { at 40 0 380; }
+    spawn "gulls" { at -100 0 -300; }
+    spawn "gulls" { at 230 0 160; }
+}

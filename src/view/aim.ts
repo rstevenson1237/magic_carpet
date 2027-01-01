@@ -8,6 +8,7 @@ import { type FrameInfo, type View, type ViewContext, type ViewType } from 'disp
 import { Transform, type Entity } from 'display-engine/core';
 import { findTarget } from '../sim/bolts.ts';
 import { Life } from '../sim/harm.ts';
+import { willFlood } from '../sim/tide.ts';
 import { canRise } from '../sim/undead.ts';
 import { House } from '../sim/village.ts';
 import { Castle, castleRules, groundOf, halfOf, keepstoneAt, type Ground } from '../sim/castle.ts';
@@ -27,6 +28,8 @@ const POINTS = 96;
 const WIDTH = 0.3, RAISED = 0.4;
 /** The outline of a castle's square where none can stand. */
 const REFUSED = 0xe0604a;
+/** And where the tide would reach it later. */
+const FLOODS = 0x3f8cff;
 
 class Outline {
   readonly mesh: Mesh<BufferGeometry, MeshBasicMaterial>;
@@ -195,7 +198,8 @@ class AimView implements View {
     }
     // Its square would only be in the way while the wizard hunts with a castle already built.
     if (does === 'have-castle') return;
-    this.#outlines[hand].square(ground, square, does === 'build' || does === 'grow' ? spell.color : REFUSED, ready);
+    const color = does === 'build' && willFlood(world, square) ? FLOODS : does === 'build' || does === 'grow' ? spell.color : REFUSED;
+    this.#outlines[hand].square(ground, square, color, ready);
   }
 
   dispose(): void {

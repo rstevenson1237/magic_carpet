@@ -4,6 +4,9 @@
 //
 // Water: a post below the sea floods when water stands beside it, and stays wet until it is raised. So a trench floods only once it
 // meets the sea, a pit inland stays dry, and a bay that is cut off stays full.
+//
+// Tide: the sea can rise (`raiseSea`). Only water that is joined to it rises with it, so each wet post has a level of its own: the sea's, or the
+// level that the sea had when the post was cut off from it. Water runs into any lower post beside it, so a lake that is joined up again fills.
 
 import { defineKind, defineResource, t, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
@@ -67,13 +70,18 @@ export class LandGrid {
   readonly heights: Int16Array;
   /** 1 where water stands on a post. */
   readonly wet: Uint8Array;
+  /** Centimetres above the first sea level at which the sea stands now. It never falls. */
+  sea = 0;
+  /** The level of the water on each wet post, in centimetres. What it says of a dry post means nothing. */
+  readonly #level: Int16Array;
+  #forecast: { revision: number; level: number; wet: Uint8Array } | undefined;
   /** Goes up when a chunk needs drawing again. */
   readonly drawn: Uint32Array;
   /** Goes up with every change to the heights or the water. */
   revision = 0;
   readonly #base: Int16Array;
   readonly #baseWet: Uint8Array;
-  /** Dry posts below the sea with water beside them: where it runs next. */
+  /** Posts that lie lower than the water beside them, and are dry or hold lower water: where it runs next. */
   readonly #shore = new Set<number>();
   /** Chunks changed since they were last packed. */
   readonly #unsaved = new Set<number>();
@@ -87,8 +95,9 @@ export class LandGrid {
     this.drawn = new Uint32Array(this.across * this.across);
     this.#base = land.heights;
     this.heights = land.heights.slice();
-    this.#baseWet = this.#floodFromRim();
+    this.#baseWet = this.#joined((i) => land.heights[i]! < 0);
     this.wet = this.#baseWet.slice();
+    this.#level = new Int16Array(this.wet.length);
   }
 
   /** The height of the ground in metres above the sea, on the two triangles that each cell is drawn as. */
@@ -110,13 +119,34 @@ export class LandGrid {
   /** The height of what a carpet flies over: the ground, or the water above it. */
   surfaceAt(x: number, z: number): number {
     const ground = this.groundAt(x, z);
-    return ground < 0 && this.waterAt(x, z) ? 0 : ground;
+    // No water stands higher than the sea.
+    return ground * 100 < this.sea ? Math.max(ground, this.#waterOver(x, z)) : ground;
+  }
+
+  /** Metres of water over the ground: 0 where it is dry. */
+  depthAt(x: number, z: number): number {
+    return this.surfaceAt(x, z) - this.groundAt(x, z);
   }
 
   /** True where water covers the ground. */
   waterAt(x: number, z: number): boolean {
-    const cx = Math.min(this.cells - 1, Math.floor(this.#along(x))), cz = Math.min(this.cells - 1, Math.floor(this.#along(z)));
-    return this.cellHasWater(cx, cz) && this.groundAt(x, z) < 0;
+    return this.depthAt(x, z) > 0;
+  }
+
+  /** The level in metres of the water in the cell at a place, or -Infinity where it holds none. */
+  #waterOver(x: number, z: number): number {
+    return this.cellLevel(Math.min(this.cells - 1, Math.floor(this.#along(x))), Math.min(this.cells - 1, Math.floor(this.#along(z)))) / 100;
+  }
+
+  /** The level in centimetres of the highest water on any corner of a cell, or -Infinity where there is none. */
+  cellLevel(cx: number, cz: number): number {
+    const i = cz * this.posts + cx;
+    return Math.max(this.levelAt(i), this.levelAt(i + 1), this.levelAt(i + this.posts), this.levelAt(i + this.posts + 1));
+  }
+
+  /** The level in centimetres of the water on a post, or -Infinity where it is dry. */
+  levelAt(post: number): number {
+    return this.wet[post] === 1 ? this.#level[post]! : -Infinity;
   }
 
   /** True where the generated land lay under the sea, whatever has been dug or raised since. */
@@ -186,18 +216,21 @@ export class LandGrid {
     return { lowest: lowest / 100, highest: highest / 100, wet };
   }
 
+  /** The height in metres at which `level` makes a square level: its average, or `least` when that is higher. */
+  levelled(square: Square, least: number): number {
+    const { x0, z0, x1, z1 } = this.#postsOf(square, 0);
+    let sum = 0, count = 0;
+    for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) { sum += this.heights[z * this.posts + x]!; count += 1; }
+    return Math.max(Math.round(least * 100), Math.round(sum / count)) / 100;
+  }
+
   /**
    * Makes a square level at its average height, or at `least` metres above the sea when that is higher. The land round it is cut or
    * filled to banks that rise or fall `bank` metres for each metre, out to where they meet it. `height` levels it at that height instead. Returns the level height in metres.
    */
   level(square: Square, least: number, bank: number, fixed: readonly Square[] = [], height?: number): number {
     const { posts, heights, step } = this;
-    const inner = this.#postsOf(square, 0);
-    let sum = 0, count = 0;
-    for (let z = inner.z0; z <= inner.z1; z++) {
-      for (let x = inner.x0; x <= inner.x1; x++) { sum += heights[z * posts + x]!; count += 1; }
-    }
-    const flat = height !== undefined ? Math.round(height * 100) : Math.max(Math.round(least * 100), Math.round(sum / count));
+    const flat = Math.round((height ?? this.levelled(square, least)) * 100);
     // Banks end where they meet the land, which is no further than the most that any land differs from the square.
     let most = 0;
     for (const h of heights) most = Math.max(most, Math.abs(h - flat));
@@ -225,6 +258,7 @@ export class LandGrid {
     if (this.#shore.size === 0) return;
     const next = [...this.#shore].sort((a, b) => a - b).slice(0, limit);
     for (const i of next) {
+      this.#level[i] = this.#beside(i % this.posts, Math.floor(i / this.posts));
       this.wet[i] = 1;
       this.#shore.delete(i);
       this.#unsaved.add(this.#owner(i % this.posts, Math.floor(i / this.posts)));
@@ -239,6 +273,42 @@ export class LandGrid {
     this.revision += 1;
   }
 
+  /**
+   * Raises the sea to a level in centimetres, and with it all water that is joined to it. Then it runs into lower land beside it, as `flood` lets it.
+   * Water that a ridge has cut off stays as it is.
+   */
+  raiseSea(level: number): void {
+    if (level <= this.sea) return;
+    const { wet } = this, before = this.sea;
+    const joined = this.#joined((i) => wet[i] === 1);
+    this.sea = level;
+    for (let i = 0; i < joined.length; i++) {
+      if (wet[i] === 0) continue;
+      // The save of a chunk names the levels of its water once some of it does not stand at the sea's.
+      if (joined[i] === 0 || this.#level[i] !== before) this.#unsaved.add(this.#owner(i % this.posts, Math.floor(i / this.posts)));
+      if (joined[i] === 1) this.#level[i] = level;
+    }
+    for (let z = 0; z < this.posts; z++) for (let x = 0; x < this.posts; x++) this.#checkShore(x, z);
+    this.revision += 1;
+  }
+
+  /** Where water would stand if the sea rose to a level in centimetres over the land as it is now: 1 for each post that is wet then. */
+  forecast(level: number): Uint8Array {
+    if (this.#forecast?.revision !== this.revision || this.#forecast.level !== level) {
+      const sea = this.#joined((i) => this.heights[i]! < level);
+      for (let i = 0; i < sea.length; i++) sea[i]! |= this.wet[i]!;
+      this.#forecast = { revision: this.revision, level, wet: sea };
+    }
+    return this.#forecast.wet;
+  }
+
+  /** True when any post of a square, or within `past` metres of it, would be wet in a forecast. */
+  isReached(forecast: Uint8Array, square: Square, past = 0): boolean {
+    const { x0, z0, x1, z1 } = this.#postsOf(square, past);
+    for (let z = z0; z <= z1; z++) for (let x = x0; x <= x1; x++) if (forecast[z * this.posts + x] === 1) return true;
+    return false;
+  }
+
   /** Every chunk changed since the last call: its number, and its text for a save, or "" when it is as generated. */
   takeUnsaved(): [number, string][] {
     const out = [...this.#unsaved].sort((a, b) => a - b).map((c): [number, string] => [c, this.#pack(c)]);
@@ -246,8 +316,10 @@ export class LandGrid {
     return out;
   }
 
-  /** Puts saved chunks back on the generated land. */
-  restore(saved: readonly { chunk: number; data: string }[]): void {
+  /** Puts saved chunks back on the generated land, with the sea at a level in centimetres. */
+  restore(saved: readonly { chunk: number; data: string }[], sea = 0): void {
+    this.sea = sea;
+    this.#level.fill(sea);
     for (const { chunk, data } of saved) this.#unpack(chunk, data);
     for (let z = 0; z < this.posts; z++) for (let x = 0; x < this.posts; x++) this.#checkShore(x, z);
     this.revision += 1;
@@ -260,7 +332,7 @@ export class LandGrid {
     if (this.heights[i] === height) return false;
     this.heights[i] = height;
     this.#touch(x, z);
-    if (height >= 0) this.wet[i] = 0;
+    if (height >= this.#level[i]!) this.wet[i] = 0;
     return true;
   }
 
@@ -307,22 +379,27 @@ export class LandGrid {
   #checkShore(x: number, z: number): void {
     const { posts, wet } = this;
     if (x < 0 || z < 0 || x >= posts || z >= posts) return;
-    const i = z * posts + x;
-    const beside = (x > 0 && wet[i - 1] === 1) || (x < posts - 1 && wet[i + 1] === 1)
-      || (z > 0 && wet[i - posts] === 1) || (z < posts - 1 && wet[i + posts] === 1);
-    if (beside && wet[i] === 0 && this.heights[i]! < 0) this.#shore.add(i);
+    const i = z * posts + x, level = this.#beside(x, z);
+    if (this.heights[i]! < level && (wet[i] === 0 || this.#level[i]! < level)) this.#shore.add(i);
     else this.#shore.delete(i);
   }
 
-  /** The generated land's water: every post below the sea that is joined to the rim. */
-  #floodFromRim(): Uint8Array {
-    const { posts, heights } = this;
+  /** The level of the highest water beside a post, or -Infinity. */
+  #beside(x: number, z: number): number {
+    const { posts } = this, i = z * posts + x;
+    return Math.max(x > 0 ? this.levelAt(i - 1) : -Infinity, x < posts - 1 ? this.levelAt(i + 1) : -Infinity,
+      z > 0 ? this.levelAt(i - posts) : -Infinity, z < posts - 1 ? this.levelAt(i + posts) : -Infinity);
+  }
+
+  /** The posts that water from the rim reaches, going only over those that it `takes`. */
+  #joined(takes: (post: number) => boolean): Uint8Array {
+    const { posts } = this;
     const wet = new Uint8Array(posts * posts);
     const queue: number[] = [];
     const visit = (x: number, z: number): void => {
       if (x < 0 || z < 0 || x >= posts || z >= posts) return;
       const i = z * posts + x;
-      if (wet[i] === 1 || heights[i]! >= 0) return;
+      if (wet[i] === 1 || !takes(i)) return;
       wet[i] = 1;
       queue.push(i);
     };
@@ -343,14 +420,22 @@ export class LandGrid {
     }
   }
 
-  /** A chunk's differences from the generated land: two bytes of height for each post, then a bit of water. */
+  /**
+   * A chunk's differences from the generated land: two bytes of height for each post, then a bit of water. When some of its water does not stand
+   * at the sea's level, two bytes for the level of each post follow.
+   */
   #pack(chunk: number): string {
-    const bytes = new Uint8Array(PACKED);
-    let changed = false;
+    let lakes = false, changed = false;
+    this.#each(chunk, (i) => { lakes ||= this.wet[i] === 1 && this.#level[i] !== this.sea; });
+    const bytes = new Uint8Array(lakes ? PACKED + LEVELS : PACKED);
     this.#each(chunk, (i, k) => {
       const d = this.heights[i]! - this.#base[i]!;
-      const w = this.wet[i]! ^ this.#baseWet[i]!;
-      if (d === 0 && w === 0) return;
+      const w = this.wet[i]! ^ this.#baseWet[i]!, level = this.wet[i] === 1 ? this.#level[i]! : this.sea;
+      if (lakes) {
+        bytes[PACKED + k * 2] = level & 0xff;
+        bytes[PACKED + k * 2 + 1] = (level >> 8) & 0xff;
+      }
+      if (d === 0 && w === 0 && !lakes) return;
       changed = true;
       bytes[k * 2] = d & 0xff;
       bytes[k * 2 + 1] = (d >> 8) & 0xff;
@@ -360,10 +445,11 @@ export class LandGrid {
   }
 
   #unpack(chunk: number, data: string): void {
-    const bytes = fromText(data, PACKED);
+    const lakes = data.length > lettersFor(PACKED), bytes = fromText(data, lakes ? PACKED + LEVELS : PACKED);
     this.#each(chunk, (i, k) => {
       this.heights[i] = this.#base[i]! + (((bytes[k * 2]! | (bytes[k * 2 + 1]! << 8)) << 16) >> 16);
       this.wet[i] = this.#baseWet[i]! ^ ((bytes[CHUNK * CHUNK * 2 + (k >> 3)]! >> (k & 7)) & 1);
+      if (lakes) this.#level[i] = ((bytes[PACKED + k * 2]! | (bytes[PACKED + k * 2 + 1]! << 8)) << 16) >> 16;
     });
   }
 }
@@ -384,7 +470,8 @@ function shareOf(s: Stroke): (x: number, z: number) => number {
 
 const inSquare = (q: Square, x: number, z: number): boolean => Math.max(Math.abs(x - q.x), Math.abs(z - q.z)) <= q.half;
 
-const PACKED = CHUNK * CHUNK * 2 + (CHUNK * CHUNK) / 8;
+const PACKED = CHUNK * CHUNK * 2 + (CHUNK * CHUNK) / 8, LEVELS = CHUNK * CHUNK * 2;
+const lettersFor = (bytes: number): number => Math.ceil(bytes / 3) * 4;
 const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const VALUES: Readonly<Record<string, number>> = Object.fromEntries([...LETTERS].map((c, i) => [c, i]));
 
@@ -400,7 +487,7 @@ function toText(bytes: Uint8Array): string {
 
 function fromText(text: string, length: number): Uint8Array {
   const out = new Uint8Array(length);
-  if (text.length !== Math.ceil(length / 3) * 4) throw new Error(`land: a saved chunk has ${text.length} letters, which is not a whole chunk`);
+  if (text.length !== lettersFor(length)) throw new Error(`land: a saved chunk has ${text.length} letters, which is not a whole chunk`);
   for (let i = 0, at = 0; i < text.length; i += 4) {
     const v = (VALUES[text[i]!]! << 18) | (VALUES[text[i + 1]!]! << 12) | (VALUES[text[i + 2]!]! << 6) | VALUES[text[i + 3]!]!;
     for (let b = 16; b >= 0 && at < length; b -= 8) out[at++] = (v >> b) & 0xff;
@@ -411,8 +498,9 @@ function fromText(text: string, length: number): Uint8Array {
 /** The land of the level now loaded. Not saved: it is the generated land with `LandEdits` put back on it. */
 export const LandRef = defineResource('LandRef', (): { grid: LandGrid | undefined } => ({ grid: undefined }));
 
-/** What a save and the state hash hold of the land: each chunk that differs from the generated one, lowest number first. */
+/** What a save and the state hash hold of the land: the level of the sea in centimetres, and each chunk that differs from the generated one, lowest number first. */
 export const LandEdits = defineResource('LandEdits', {
+  sea: t.int(0).state(),
   chunks: t.list(t.struct({ chunk: t.int(), data: t.str() })).state(),
 });
 
@@ -427,9 +515,9 @@ export const landRules = (world: World) => contentOf(world).content.get(LandRule
 
 /** Brings the saved chunks up to date with the land. Runs once a tick, after everything that changes land. */
 export function saveLand(world: World, land: LandGrid): void {
-  const changed = land.takeUnsaved();
+  const changed = land.takeUnsaved(), edits = world.resource(LandEdits);
+  edits.sea = land.sea;
   if (changed.length === 0) return;
-  const edits = world.resource(LandEdits);
   const chunks = new Map(edits.chunks.map((c) => [c.chunk, c]));
   for (const [chunk, data] of changed) {
     if (data === '') chunks.delete(chunk);

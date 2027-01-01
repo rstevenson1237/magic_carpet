@@ -60,6 +60,7 @@ test('a win shows its screen, with the budgets kept on the way, and starting aga
 test('the main menu starts level 1', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByText(content.game.title)).toBeVisible();
+  await page.getByText('Play a level').click();
   // In two steps, as a hand does it: a pointer that jumps and clicks within one frame would turn the camera by the jump.
   const play = page.getByText('1. First Flight: hunt, claim, build');
   await play.hover();

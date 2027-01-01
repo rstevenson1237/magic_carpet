@@ -90,7 +90,7 @@ export const houseSystem = defineSystem({
     for (const e of world.query(House, Purse)) {
       const house = world.need(e, House), at = world.need(e, Transform).position;
       at.y = land.groundAt(at.x, at.z);
-      const flooded = at.y < -house.stands && land.waterAt(at.x, at.z);
+      const flooded = land.depthAt(at.x, at.z) > house.stands;
       if (flooded) harmHouse(world, e, house.drowns * dt);
       else if ((world.tick - house.hurtAt) * dt > 10) house.health = Math.min(house.most, house.health + house.mends * dt);
       if (house.health <= 0) fall(world, e, house, at, flooded);
@@ -114,12 +114,13 @@ function give(world: World, e: Entity, house: HouseData, at: { x: number; y: num
 }
 
 function fall(world: World, e: Entity, house: HouseData, at: { x: number; y: number; z: number }, flooded: boolean): void {
+  const over = landOf(world).surfaceAt(at.x, at.z);
   const { mana } = world.need(e, Purse), count = Math.ceil(mana / Math.max(1, house.spillGlobe)), turn = world.random();
   for (let i = 0; i < count; i++) {
     const part = takeMana(world, e, Math.ceil(world.need(e, Purse).mana / (count - i))), angle = ((i + turn) / count) * 2 * Math.PI;
-    dropGlobe(world, { x: at.x + sameSin(angle) * 4, y: Math.max(0, at.y) + 4, z: at.z + sameCos(angle) * 4 }, part);
+    dropGlobe(world, { x: at.x + sameSin(angle) * 4, y: over + 4, z: at.z + sameCos(angle) * 4 }, part);
   }
-  const at0 = Transform.schema.position.create().set(at.x, Math.max(0, at.y), at.z);
+  const at0 = Transform.schema.position.create().set(at.x, over, at.z);
   world.emit(HouseLost, { owner: house.owner, flooded, mana, at: at0 });
   world.despawn(e);
 }

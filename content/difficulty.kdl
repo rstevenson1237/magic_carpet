@@ -1,0 +1,5 @@
+// How hard the computer wizards play, and how much harm a person takes (src/sim/difficulty.ts). `fair` is what the levels are balanced for, and changes nothing.
+// `busy` and `eager` are shares of what a rival's mind says, `later` the seconds by which its first raid waits, and `harm` the share of each blow.
+difficulty "gentle" busy=0.7 eager=0.7 later=120 harm=0.6
+difficulty "fair" busy=1 eager=1 later=0 harm=1
+difficulty "hard" busy=1.4 eager=1.5 later=-60 harm=1.25

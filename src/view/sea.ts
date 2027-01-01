@@ -1,8 +1,9 @@
 // Draws the sea: one flat sheet, cut away over ground that no water has reached, with foam where it meets the shore. Two small
-// pictures tell the shader what the land under it is like: which cells hold water, and how deep it is at each post.
+// pictures tell the shader what the land under it is like: which cells hold water, and how deep it is at each post. Water that a ridge cut off
+// before the tide rose stands lower than the sea, and each such level has a sheet of its own.
 
 import {
-  Color, DataTexture, LinearFilter, Mesh, MeshLambertMaterial, NearestFilter, PlaneGeometry, RedFormat, UnsignedByteType,
+  Color, DataTexture, Group, LinearFilter, Mesh, MeshLambertMaterial, NearestFilter, PlaneGeometry, RedFormat, UnsignedByteType,
   type IUniform,
 } from 'three';
 import { type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
@@ -12,11 +13,13 @@ import { TILT } from './surfaces.ts';
 
 /** The depth in metres that a full byte of the depth picture stands for. */
 const DEEPEST = 12.75;
+/** The most sheets: the sea, and levels of water that it has left behind. */
+const SHEETS = 6;
 
 const HEAD = /* glsl */ `
 varying vec2 vSea;
 uniform sampler2D seaCells, seaDepth;
-uniform float seaSize, seaCount, seaTime, seaClear;
+uniform float seaSize, seaCount, seaTime, seaClear, seaSheet;
 uniform vec3 seaDeep, seaShallow, seaFoam, seaSky;
 float seaHigh = 0.0;
 float seaHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
@@ -43,7 +46,8 @@ const SHINE = /* glsl */ `
 const PAINT = /* glsl */ `
 vec2 onMap = vSea / seaSize + 0.5;
 bool inside = onMap.x > 0.0 && onMap.y > 0.0 && onMap.x < 1.0 && onMap.y < 1.0;
-if (inside && texture2D(seaCells, onMap).r < 0.5) discard;
+// The cells picture holds the number of the sheet that each cell shows, and 0 for none. Past the map there is only the sea, which is sheet 1.
+if (abs((inside ? texture2D(seaCells, onMap).r * 255.0 : 1.0) - seaSheet) > 0.5) discard;
 // The depth picture has a texel for each post, so its first and last texels lie on the map's edges.
 float depth = inside ? texture2D(seaDepth, (onMap * seaCount + 0.5) / (seaCount + 1.0)).r * ${DEEPEST.toFixed(2)} : ${DEEPEST.toFixed(2)};
 // Two sets of ripples that cross, and a long slow swell. Far off they would only flicker, so they calm down.
@@ -77,8 +81,10 @@ function picture(side: number, filter: typeof LinearFilter | typeof NearestFilte
 }
 
 class SeaView implements View {
-  readonly object: Mesh<PlaneGeometry, MeshLambertMaterial>;
+  readonly object = new Group();
   readonly #uniforms: Record<string, IUniform>;
+  readonly #plane: PlaneGeometry;
+  readonly #sheets: Mesh<PlaneGeometry, MeshLambertMaterial>[] = [];
   #land: LandGrid | undefined;
   #revision = -1;
   #cells: DataTexture | undefined;
@@ -91,21 +97,33 @@ class SeaView implements View {
       seaClear: { value: Math.max(0.1, look.clear) },
       seaDeep: { value: new Color(look.deep) }, seaShallow: { value: new Color(look.shallow) }, seaFoam: { value: new Color(look.foam) }, seaSky: { value: new Color(look.sky) },
     };
-    const material = new MeshLambertMaterial();
-    material.onBeforeCompile = (shader) => {
-      Object.assign(shader.uniforms, this.#uniforms);
-      shader.vertexShader = shader.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec2 vSea;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSea = (modelMatrix * vec4(transformed, 1.0)).xz;');
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', `#include <common>\n${HEAD}`)
-        .replace('#include <color_fragment>', `#include <color_fragment>\n${PAINT}`)
-        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = tilt(-vViewPosition, normal, vec2(dFdx(seaHigh), dFdy(seaHigh)), far);`)
-        .replace('#include <opaque_fragment>', `${SHINE}\n#include <opaque_fragment>`);
-    };
-    this.object = new Mesh(new PlaneGeometry(look.size, look.size).rotateX(-Math.PI / 2), material);
+    this.#plane = new PlaneGeometry(look.size, look.size).rotateX(-Math.PI / 2);
     this.object.name = 'sea';
-    this.object.receiveShadow = true;
+    this.#sheet(0);
+  }
+
+  /** The sheet of a number, made when it is first needed. */
+  #sheet(i: number): Mesh {
+    while (this.#sheets.length <= i) {
+      const material = new MeshLambertMaterial(), sheet: IUniform<number> = { value: this.#sheets.length + 1 };
+      material.onBeforeCompile = (shader) => {
+        Object.assign(shader.uniforms, this.#uniforms, { seaSheet: sheet });
+        shader.vertexShader = shader.vertexShader
+          .replace('#include <common>', '#include <common>\nvarying vec2 vSea;')
+          .replace('#include <begin_vertex>', '#include <begin_vertex>\nvSea = (modelMatrix * vec4(transformed, 1.0)).xz;');
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', `#include <common>\n${HEAD}`)
+          .replace('#include <color_fragment>', `#include <color_fragment>\n${PAINT}`)
+          .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nnormal = tilt(-vViewPosition, normal, vec2(dFdx(seaHigh), dFdy(seaHigh)), far);`)
+          .replace('#include <opaque_fragment>', `${SHINE}\n#include <opaque_fragment>`);
+      };
+      const mesh = new Mesh(this.#plane, material);
+      mesh.name = 'sea';
+      mesh.receiveShadow = true;
+      this.#sheets.push(mesh);
+      this.object.add(mesh);
+    }
+    return this.#sheets[i]!;
   }
 
   update(ctx: ViewContext, _e: number, frame: FrameInfo): void {
@@ -121,8 +139,8 @@ class SeaView implements View {
   dispose(): void {
     this.#cells?.dispose();
     this.#depth?.dispose();
-    this.object.geometry.dispose();
-    this.object.material.dispose();
+    this.#plane.dispose();
+    for (const s of this.#sheets) s.material.dispose();
   }
 
   #fit(land: LandGrid): void {
@@ -139,10 +157,21 @@ class SeaView implements View {
 
   #read(land: LandGrid): void {
     const cells = this.#cells!.image.data as Uint8Array, depth = this.#depth!.image.data as Uint8Array;
-    for (let z = 0; z < land.cells; z++) for (let x = 0; x < land.cells; x++) cells[z * land.cells + x] = land.cellHasWater(x, z) ? 255 : 0;
-    for (let i = 0; i < depth.length; i++) depth[i] = Math.max(0, Math.min(255, (-land.heights[i]! * 255) / (DEEPEST * 100)));
+    /** The level of each sheet, in centimetres. */
+    const levels = [land.sea];
+    for (let z = 0; z < land.cells; z++) {
+      for (let x = 0; x < land.cells; x++) {
+        const level = land.cellHasWater(x, z) ? land.cellLevel(x, z) : undefined;
+        if (level !== undefined && !levels.includes(level) && levels.length < SHEETS) levels.push(level);
+        // Past the most sheets, the last stands for the rest.
+        cells[z * land.cells + x] = level === undefined ? 0 : levels.includes(level) ? levels.indexOf(level) + 1 : SHEETS;
+      }
+    }
+    for (let i = 0; i < depth.length; i++) depth[i] = Math.max(0, Math.min(255, (((land.wet[i] === 1 ? land.levelAt(i) : land.sea) - land.heights[i]!) * 255) / (DEEPEST * 100)));
     this.#cells!.needsUpdate = true;
     this.#depth!.needsUpdate = true;
+    levels.forEach((level, i) => { this.#sheet(i).position.y = level / 100; });
+    this.#sheets.forEach((s, i) => { s.visible = i < levels.length; });
   }
 }
 

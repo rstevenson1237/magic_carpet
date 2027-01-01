@@ -27,6 +27,7 @@ import { RockLanded, StormStruck } from '../sim/sky.ts';
 import { isAsleep, Sleeper, SleeperSettled, SleeperWoke } from '../sim/sleeper.ts';
 import { Hands, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
+import { TideRises, TideStands } from '../sim/tide.ts';
 import { HouseClaimed, HouseLost, HouseWavers } from '../sim/village.ts';
 import { UndeadFell, UndeadRose } from '../sim/undead.ts';
 import { Body, isUnseen, Refused, spellLevel, Wizard, WizardBack, WizardFell, WizardHome } from '../sim/wizard.ts';
@@ -168,11 +169,13 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       if (mine(owner)) ui.caption(flooded ? 'house-drowned' : 'house-burned', 5, { mana });
     }),
     e.sim.on(UndeadRose, ({ owner, count, house, at }) => {
-      play(owner === NOBODY && !house ? 'drowned-rise' : 'undead-rise', { ...at, y: Math.max(0, at.y) });
+      play(owner === NOBODY && !house ? 'drowned-rise' : 'undead-rise', { ...at, y: e.world.resource(LandRef).grid?.surfaceAt(at.x, at.z) ?? at.y });
       if (owner === NOBODY) ui.caption(house ? 'drowned-multiply' : 'drowned-rise', 6);
       else if (mine(owner)) ui.caption(house ? 'dead-multiply' : 'dead-rise', 4, { count });
       else if (!house) ui.caption('rival-dead-rise', 5, { rival: rival(owner) });
     }),
+    e.sim.on(TideRises, ({ left }) => ui.caption(left === 0 ? 'tide-rises-last' : 'tide-rises', 7, { left })),
+    e.sim.on(TideStands, ({ left }) => ui.caption(left === 0 ? 'tide-stands-last' : 'tide-stands', 5, { left })),
     e.sim.on(UndeadFell, ({ at }) => play('undead-falls', at)),
     e.sim.on(MawGathers, ({ from, at }) => {
       play('maw-gathers', from);

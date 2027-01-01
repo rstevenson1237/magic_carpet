@@ -68,13 +68,13 @@ export const IslandGen = defineGenerator('island', {
   },
   // Runs when a level starts, not when a save is loaded: the land starts as generated.
   place(world) {
-    world.resource(LandEdits).chunks = [];
+    Object.assign(world.resource(LandEdits), { sea: 0, chunks: [] });
   },
   // Runs for both: after a restore, `LandEdits` already holds the save's chunks.
   publish(world, result) {
     const grid = new LandGrid(result);
-    const { chunks } = world.resource(LandEdits);
-    if (chunks.length > 0) grid.restore(chunks);
+    const { sea, chunks } = world.resource(LandEdits);
+    if (sea > 0 || chunks.length > 0) grid.restore(chunks, sea);
     world.resource(LandRef).grid = grid;
   },
 });

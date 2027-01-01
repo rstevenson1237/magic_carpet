@@ -126,3 +126,8 @@ prefab "practice-carpet" {
     }
     carpet-look width=2.6 length=4 cloth="#a8324a" trim="#e8c169" robe="#2f4a8a" ripple=0.16
 }
+
+// The tide of a level. The level says when the sea rises and how far (src/sim/tide.ts). A castle that stands in it takes `harm` a second.
+prefab "tide" {
+    tide step=0.2 harm=10
+}

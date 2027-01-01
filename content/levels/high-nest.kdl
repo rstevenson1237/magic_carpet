@@ -1,0 +1,124 @@
+// Level 6, High Nest: three peaks with a ridge warden on each, and cinderwings that hunt balloons between them (docs/PLAN.md, "The 8 levels"). The
+// rivals are the raider and the hunter. Each wizard has a third of the island, and what lies on one third lies on the others too. It holds 2,880
+// mana, of which one castle must hold 850.
+level "high-nest" {
+    environment background="#e8cdb8" {
+        fog "#e8cdb8" near=250 far=500
+        ambient "#b8b4c8" intensity=1.2
+        sky top="#5a70a8" horizon="#e8cdb8" bottom="#e8cdb8" sun-size=4
+        sun "#ffdcb0" intensity=2.0 {
+            direction -0.45 -0.5 0.45
+        }
+    }
+    generate "island" seed=9 radius=300 ragged=0.6 height=80 depth=14 feature=170 parts=3
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead"
+        }
+    }
+    spawn "raider-carpet" name="rival" {
+        at 372 12 -215
+        wizard player=1
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead"
+        }
+    }
+    spawn "hunter-carpet" name="rival-2" {
+        at -372 12 -215
+        wizard player=2
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead"
+        }
+    }
+    spawn "balance" {
+        goal 850
+    }
+    spawn "spell-stone" {
+        at -70 0 180
+        stone spell="grapple"
+    }
+    spawn "spell-stone" {
+        at 191 0 -29
+        stone spell="firemount"
+    }
+    spawn "spell-stone" {
+        at -121 0 -151
+        stone spell="cloak"
+    }
+    spawn "cinderwing" {
+        at 0 0 -215
+        cinderwing first=150
+    }
+    spawn "cinderwing" {
+        at 186 0 108
+        cinderwing first=210
+    }
+    spawn "cinderwing" {
+        at -186 0 108
+        cinderwing first=270
+    }
+    spawn "house" { at 117 0 189; }
+    spawn "house" { at 132 0 184; }
+    spawn "house" { at 93 0 180; }
+    spawn "house" { at 105 0 -196; }
+    spawn "house" { at 99 0 -228; }
+    spawn "house" { at 94 0 -207; }
+    spawn "house" { at -222 0 7; }
+    spawn "house" { at -207 0 -2; }
+    spawn "house" { at -247 0 30; }
+    spawn "globe" { at 0 0 300; }
+    spawn "globe" { at 17 0 290; }
+    spawn "globe" { at -17 0 290; }
+    spawn "globe" { at 0 0 320; }
+    spawn "globe" { at 17 0 290; }
+    spawn "globe" { at -18 0 290; }
+    spawn "globe" { at 260 0 -150; }
+    spawn "globe" { at 277 0 -160; }
+    spawn "globe" { at 243 0 -160; }
+    spawn "globe" { at 260 0 -130; }
+    spawn "globe" { at 277 0 -160; }
+    spawn "globe" { at 242 0 -160; }
+    spawn "globe" { at -260 0 -150; }
+    spawn "globe" { at -243 0 -160; }
+    spawn "globe" { at -277 0 -160; }
+    spawn "globe" { at -260 0 -130; }
+    spawn "globe" { at -243 0 -160; }
+    spawn "globe" { at -278 0 -160; }
+    spawn "glimmer-shoal" { at -110 0 250; }
+    spawn "glimmer-shoal" { at 272 0 -30; }
+    spawn "glimmer-shoal" { at -162 0 -220; }
+    spawn "glimmer-shoal" { at 90 0 270; }
+    spawn "glimmer-shoal" { at 189 0 -213; }
+    spawn "glimmer-shoal" { at -279 0 -57; }
+    spawn "glimmer-shoal" { at -30 0 190; }
+    spawn "glimmer-shoal" { at 180 0 -69; }
+    spawn "glimmer-shoal" { at -150 0 -121; }
+    spawn "glimmer-shoal" { at 140 0 140; }
+    spawn "glimmer-shoal" { at 51 0 -191; }
+    spawn "glimmer-shoal" { at -191 0 51; }
+    spawn "glimmer-shoal" { at 0 0 370; }
+    spawn "glimmer-shoal" { at 320 0 -185; }
+    spawn "glimmer-shoal" { at -320 0 -185; }
+    spawn "glimmer-shoal" { at 40 0 60; }
+    spawn "glimmer-shoal" { at 32 0 -65; }
+    spawn "glimmer-shoal" { at -72 0 5; }
+    spawn "hoarder" { at -120 0 170; }
+    spawn "hoarder" { at 207 0 19; }
+    spawn "hoarder" { at -87 0 -189; }
+    spawn "mirage" { at 20 0 110; }
+    spawn "mirage" { at 85 0 -72; }
+    spawn "mirage" { at -105 0 -38; }
+    spawn "ridge-warden" { at 30 0 130; }
+    spawn "ridge-warden" { at 98 0 -91; }
+    spawn "ridge-warden" { at -128 0 -39; }
+    spawn "burrower" { at 73 0 211; }
+    spawn "burrower" { at 145 0 -168; }
+    spawn "burrower" { at -217 0 -44; }
+    spawn "gulls" { at 40 0 330; }
+    spawn "gulls" { at 266 0 -200; }
+    spawn "gulls" { at -306 0 -130; }
+}
