@@ -234,7 +234,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play('burrower-dust', { x, y: land.groundAt(x, z), z });
     }
     for (const s of world.query(Sleeper)) {
-      if (!isAsleep(world, s) || drawn % 4 !== 0) continue;
+      if (!isAsleep(world, s)) continue;
       const { x, z } = world.need(s, Transform).position;
       play('sleeper-smoke', { x, y: land.groundAt(x, z), z });
     }
