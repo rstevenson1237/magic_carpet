@@ -31,8 +31,7 @@ export const CastleRulesKind = defineKind('castle-rules', {
   /** Seconds without a hit after which a castle mends itself, and the health it gets back in a second. */
   repairAfter: t.num(10),
   repair: t.num(5),
-  /** The share of the level's target that a broken castle spills, and the most mana in each globe of it. */
-  spill: t.num(0.2),
+  /** The most mana in each globe that a broken castle spills. */
   spillGlobe: t.int(20),
   /** Seconds after a spill in which the castle cannot be hurt, and in which its wizard keeps the spells of the lost level. */
   guard: t.num(30),
@@ -114,6 +113,15 @@ export function castleOf(world: World, player: number): { e: Entity; castle: Cas
     if (castle.owner === player) return { e, castle, at: world.need(e, Transform).position };
   }
   return undefined;
+}
+
+/** The castle whose square a place is on, or 0. */
+export function castleAt(world: World, x: number, z: number): Entity {
+  const half = castleRules(world).side / 2;
+  return world.query(Castle, Transform).entities().find((e) => {
+    const { position } = world.need(e, Transform);
+    return Math.max(Math.abs(x - position.x), Math.abs(z - position.z)) <= half;
+  }) ?? 0;
 }
 
 /** The squares that no spell may move. */

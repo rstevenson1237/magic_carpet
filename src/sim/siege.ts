@@ -1,9 +1,8 @@
 // Attack and defence of castles: what harm does to one, what it spills when it breaks, how it mends itself, and its archers.
 
 import { defineEvent, defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from 'display-engine/core';
-import { Castle, castleHeight, castleRules, hasLevel, levelRecord, manaFor } from './castle.ts';
+import { Castle, castleHeight, castleRules, levelRecord, manaFor } from './castle.ts';
 import { Carpet } from './flight.ts';
-import { goalOf } from './goal.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { dropGlobe, Purse, takeMana } from './mana.ts';
 import { fireShot } from './shots.ts';
@@ -41,6 +40,7 @@ export const siegeSystem = defineSystem({
   },
 });
 
+/** Takes a castle down one level. It keeps the mana that the lower level needs and spills the rest. Below level 1 it falls, and spills all. */
 function breakCastle(world: World, e: Entity): void {
   const castle = world.need(e, Castle), purse = world.need(e, Purse), at = world.need(e, Transform).position;
   const rules = castleRules(world);
@@ -50,15 +50,11 @@ function breakCastle(world: World, e: Entity): void {
     caster.keptLevel = castle.level;
     caster.keptUntil = world.tick + Math.round(rules.keepSpells / world.dt);
   }
-  const share = Math.ceil(rules.spill * goalOf(world).target);
-  const falls = purse.mana < share;
-  const spilled = spill(world, e, at, falls ? purse.mana : share);
-  let level = 0;
-  if (falls) {
+  const level = castle.level - 1;
+  const spilled = spill(world, e, at, Math.max(0, purse.mana - (level > 0 ? manaFor(world, level) : 0)));
+  if (level === 0) {
     world.despawn(e);
   } else {
-    level = 1;
-    while (level < castle.level && hasLevel(world, level + 1) && manaFor(world, level + 1) <= purse.mana) level += 1;
     castle.level = level;
     castle.health = levelRecord(world, level).health;
     castle.guardUntil = world.tick + Math.round(rules.guard / world.dt);

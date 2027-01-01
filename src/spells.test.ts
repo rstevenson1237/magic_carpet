@@ -352,7 +352,7 @@ it('Spark fires ten times a second from castle level 4, and six below it', async
   expect([await shots(3), await shots(4)]).toEqual([6, 10]);
 });
 
-describe('a lone wizard with full mana, who fires Spark and Arc between siege spells', () => {
+describe('a lone wizard with full mana, who fires Spark at the walls between siege spells', () => {
   const SIEGE = ['firemount', 'squall', 'skyfall'];
   const orders = SIEGE.flatMap((a) => SIEGE.filter((b) => b !== a).map((b) => [a, b, SIEGE.find((c) => c !== a && c !== b)!]));
 
@@ -376,8 +376,14 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
     return { hill, sea };
   }
 
-  /** Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `side` is 1 or -1 along z. */
-  async function siege(level: number, order: string[], beside = false, place = LEVEL, side = 1): Promise<number> {
+  /** Personal mana below which Spark is not fired: none kept back, and enough for each siege spell. */
+  const KEEPS = [0, 50, 75, 100];
+
+  /**
+   * Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `keep` is the mana that Spark leaves.
+   * `side` is 1 or -1 along z.
+   */
+  async function siege(level: number, order: string[], keep: number, beside = false, place = LEVEL, side = 1): Promise<number> {
     const sim = await arena(), { world } = sim;
     castle(sim, 0, level, 0, -250, 400);
     castle(sim, 1, level, 600, place.x, place.z);
@@ -390,11 +396,9 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
       life(sim, 0).points = 100;
       put(sim, place.x, place.z + side * 60, 20);
       const can = (id: string): boolean => spell(id).level <= level && world.tick >= readyAt(hands, id) && manaOf(sim, 0).mana >= costOf(world, wizard(sim), spell(id));
-      const next = [...order, 'arc', 'spark'].find(can);
-      // Spark and Arc leave the mana that the next siege spell needs.
-      const spare = next === undefined || SIEGE.includes(next) || manaOf(sim, 0).mana > 110;
+      const next = order.find(can) ?? (can('spark') && manaOf(sim, 0).mana > keep ? 'spark' : undefined);
       // Beside the castle, a firemount's cone throws its rocks over the walls instead.
-      if (next !== undefined && spare) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? 24 : 12) });
+      if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? 24 : 12) });
       else sim.tick();
     }
     return broke;
@@ -402,8 +406,9 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
 
   it.each([1, 2, 3, 4, 5, 6])('takes at least 30 seconds to break a castle of level %i', async (level) => {
     const times: number[] = [];
-    for (const order of orders) times.push(await siege(level, order), ...(level >= 5 ? [await siege(level, order, true)] : []));
-    console.log(times.map((t) => t.toFixed(1)).join(' '));
+    for (const keep of KEEPS) {
+      for (const order of level < 3 ? [[]] : orders) times.push(await siege(level, order, keep), ...(level >= 5 ? [await siege(level, order, keep, true)] : []));
+    }
     console.log(`level ${level}: ${Math.min(...times).toFixed(1)} s at the quickest`);
     expect(Math.min(...times)).toBeGreaterThanOrEqual(30);
     // The siege spells do bite: from level 4 a wizard gets there within the minute.
@@ -415,7 +420,11 @@ describe('a lone wizard with full mana, who fires Spark and Arc between siege sp
     const at = await places();
     for (const [name, place] of Object.entries(at)) {
       const times: number[] = [];
-      for (const side of [1, -1]) for (const order of orders) times.push(await siege(level, order, false, place, side), ...(level >= 5 ? [await siege(level, order, true, place, side)] : []));
+      for (const side of [1, -1]) {
+        for (const order of orders) {
+          for (const keep of [0, 100]) times.push(await siege(level, order, keep, false, place, side), ...(level >= 5 ? [await siege(level, order, keep, true, place, side)] : []));
+        }
+      }
       console.log(`level ${level}, ${name} at ${place.x} ${place.z}: ${Math.min(...times).toFixed(1)} s at the quickest`);
       expect(Math.min(...times), name).toBeGreaterThanOrEqual(30);
     }
