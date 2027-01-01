@@ -3,7 +3,7 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 5 are built. A practice
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 are built. A practice
 island has land to dig and raise, the Stone Ring is a place to try every spell, the Wild Shore has the land creatures and villages,
 the Drowned Coast has the undead, the Smoking Isle has the great creatures,
 and there are three levels:
@@ -30,6 +30,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run check` | Type checks under strict TypeScript |
 | `npm test` | Plays the game in Node and checks it repeats |
 | `npm run balance` | Plays 20 matches against the rival and 20 runs of level 2, and prints the figures (about 80 seconds) |
+| `npm run matches` | Plays 300 matches between the three kinds of rival on every processor, and checks them against the plan (about 20 minutes; `npm run matches -- 24` plays 24) |
 | `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |
 | `npm run content:check` | Checks every KDL file, that the generated files are current, and the copies of the engine's contracts |
 | `npm run content:build` | Writes the generated content files |

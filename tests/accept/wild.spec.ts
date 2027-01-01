@@ -11,7 +11,7 @@ test('the Wild Shore: a match keeps the budgets, and starting again frees what w
   test.slow();
   await open(page, '/?loop=manual&level=wild-shore');
   const { info: before } = await step(page, 2);
-  await expect(page.getByText('The violet wizard · no castle')).toBeVisible();
+  await expect(page.getByText('The violet builder · no castle')).toBeVisible();
   let now = before;
   for (let i = 0; i < 24; i++) {
     now = (await bot(page, 200, 'duelist')).info;

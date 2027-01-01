@@ -7,7 +7,7 @@ import { type Engine } from 'display-engine/render';
 import { ScreenKind, type UiPlugin } from 'display-engine/ui';
 import { BoltHit, Mirrored } from '../sim/bolts.ts';
 import { Burrower, Surfaced } from '../sim/burrower.ts';
-import { CastleRaised, castleOf, Crushed, hasLevel, manaFor } from '../sim/castle.ts';
+import { Castle, CastleRaised, castleOf, Crushed, hasLevel, manaFor } from '../sim/castle.ts';
 import { CinderwingHunts, CinderwingLost } from '../sim/cinderwing.ts';
 import { BalloonLost } from '../sim/death.ts';
 import { ArcStruck, Grappled, Siphoned } from '../sim/duel.ts';
@@ -19,6 +19,7 @@ import { LandRef } from '../sim/land.ts';
 import { NOBODY } from '../sim/mana.ts';
 import { MawGathers } from '../sim/maw.ts';
 import { drained, Mirage, MirageCame } from '../sim/mirage.ts';
+import { raidOf, Rival } from '../sim/mind.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
 import { RockLanded, StormStruck } from '../sim/sky.ts';
@@ -28,7 +29,7 @@ import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
 import { HouseClaimed, HouseLost, HouseWavers } from '../sim/village.ts';
 import { UndeadFell, UndeadRose } from '../sim/undead.ts';
 import { Body, isUnseen, Refused, spellLevel, Wizard, WizardBack, WizardFell, WizardHome } from '../sim/wizard.ts';
-import { raiderAt, type Panel } from './panel.ts';
+import { nameOf, raidersAt, type Panel } from './panel.ts';
 
 /** Corners of a flash of lightning, how many flashes there can be at once, and the ticks that each shows. */
 const CORNERS = 9, FLASHES = 6, SHOWN = 6;
@@ -49,6 +50,8 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
   let ending = '';
   let warned: Record<string, number> = {};
   let drawn = -1;
+  /** The rivals on their way to the player's castle, and when that was last looked at. */
+  let raiding: number[] = [], looked = -1;
   const place = new Vector3();
   const flashes = Array.from({ length: FLASHES }, () => {
     const geometry = new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(CORNERS * 3), 3));
@@ -76,11 +79,14 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
   const mine = (player: number): boolean => player === playerNumber();
   /** Says something, but not again within half a minute. */
   const warn = (id: string, extra: Record<string, string | number> = {}): void => {
-    if (e.world.tick < (warned[id] ?? 0)) return;
-    warned[id] = e.world.tick + AGAIN;
+    // Each rival is a danger of its own.
+    const key = `${id} ${extra['rival'] ?? ''}`;
+    if (e.world.tick < (warned[key] ?? 0)) return;
+    warned[key] = e.world.tick + AGAIN;
     ui.caption(id, 5, extra);
   };
 
+  const rival = (player: number): string => ui.text(nameOf(e.world, player));
   const wizardOf = (player: number): number => e.world.query(Wizard).entities().find((w) => e.world.need(w, Wizard).player === player) ?? 0;
 
   const flash = (from: Vector3, to: Vector3): void => {
@@ -105,10 +111,10 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }),
     e.sim.on(ArcStruck, ({ from, at }) => flash(from as Vector3, at as Vector3)),
     e.sim.on(Mirrored, ({ at }) => play('mirror-turns', at)),
-    e.sim.on(Grappled, ({ player, by }) => { if (mine(player)) ui.caption(by === NOBODY ? 'maw-seizes' : 'you-are-grappled', 4); }),
+    e.sim.on(Grappled, ({ player, by }) => { if (mine(player)) ui.caption(by === NOBODY ? 'maw-seizes' : 'you-are-grappled', 4, { rival: rival(by) }); }),
     e.sim.on(Siphoned, ({ player, by, mana, from, at }) => {
       flash(from as Vector3, at as Vector3);
-      if (mine(player)) ui.caption('you-are-siphoned', 4, { mana: Math.round(mana) });
+      if (mine(player)) ui.caption('you-are-siphoned', 4, { mana: Math.round(mana), rival: rival(by) });
       if (mine(by)) ui.caption('you-siphoned', 3, { mana: Math.round(mana) });
     }),
     e.sim.on(EruptionComing, ({ castle }) => { if (mine(castle)) ui.caption('firemount-coming', 5); }),
@@ -150,7 +156,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     e.sim.on(HouseClaimed, ({ player, from, at }) => {
       play('claim-hit', { ...at, y: at.y + 6 });
       if (mine(player)) ui.caption('house-claimed', 4);
-      else if (mine(from)) warn('house-taken');
+      else if (mine(from)) warn('house-taken', { rival: rival(player) });
     }),
     e.sim.on(HouseWavers, ({ player, left, at }) => {
       play('claim-hit', { ...at, y: at.y + 6 });
@@ -164,7 +170,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play(owner === NOBODY && !house ? 'drowned-rise' : 'undead-rise', { ...at, y: Math.max(0, at.y) });
       if (owner === NOBODY) ui.caption(house ? 'drowned-multiply' : 'drowned-rise', 6);
       else if (mine(owner)) ui.caption(house ? 'dead-multiply' : 'dead-rise', 4, { count });
-      else if (!house) ui.caption('rival-dead-rise', 5);
+      else if (!house) ui.caption('rival-dead-rise', 5, { rival: rival(owner) });
     }),
     e.sim.on(UndeadFell, ({ at }) => play('undead-falls', at)),
     e.sim.on(MawGathers, ({ from, at }) => {
@@ -190,7 +196,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }),
     e.sim.on(CastleBroken, ({ owner, level, spilled, at }) => {
       play('castle-breaks', { ...at, y: at.y + 6 });
-      ui.caption(`${mine(owner) ? 'castle' : 'rival'}-${level === 0 ? 'fell' : 'broke'}`, 6, { level, spilled });
+      ui.caption(`${mine(owner) ? 'castle' : 'rival'}-${level === 0 ? 'fell' : 'broke'}`, 6, { level, spilled, rival: rival(owner) });
     }),
     e.sim.on(CastleHurt, ({ owner }) => { if (mine(owner)) warn('castle-hurt'); }),
     e.sim.on(BalloonLost, ({ owner, mana, at }) => {
@@ -202,10 +208,10 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }),
     e.sim.on(WizardFell, ({ player, at }) => {
       play('wizard-falls', at);
-      ui.caption(mine(player) ? 'you-fell' : 'rival-fell-down', 5);
+      ui.caption(mine(player) ? 'you-fell' : 'rival-fell-down', 5, { rival: rival(player) });
     }),
     e.sim.on(WizardBack, ({ player, at }) => { if (mine(player)) play('wizard-falls', at); }),
-    e.sim.on(BalanceNear, ({ player, mana }) => { if (!mine(player)) ui.caption('rival-near', 8, { mana, target: goalOf(e.world).target }); }),
+    e.sim.on(BalanceNear, ({ player, mana }) => { if (!mine(player)) ui.caption('rival-near', 8, { mana, target: goalOf(e.world).target, rival: rival(player) }); }),
     e.sim.on(Refused, ({ player, spell, why }) => {
       if (!mine(player)) return;
       const level = (castleOf(e.world, player)?.castle.level ?? 0) + 1;
@@ -218,6 +224,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       const seconds = Math.round(goalOf(e.world).wonAt * e.world.dt);
       ui.values.set('minutes', Math.floor(seconds / 60));
       ui.values.set('seconds', seconds % 60);
+      ui.values.set('winner', rival(player));
       const own = `won-${e.level}`;
       ending = !mine(player) ? 'lost' : e.content.has(ScreenKind, own) ? own : 'won';
     }),
@@ -299,6 +306,23 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }
   };
 
+  /** Warns a player when a rival sets out for their castle, and when one is there. */
+  const watchRaids = (): void => {
+    const { world } = e, here = raidersAt(world, playerNumber());
+    for (const r of here) warn('raid-warning', { rival: rival(world.need(r, Wizard).player) });
+    const beat = Math.floor(world.tick / 15);
+    if (beat === looked || world.resource(LandRef).grid === undefined || goalOf(world).winner >= 0) return;
+    looked = beat;
+    const coming: number[] = [];
+    for (const r of world.query(Rival, Wizard)) {
+      const { player } = world.need(r, Wizard), target = raidOf(world, r);
+      if (mine(player) || isUnseen(world, r, playerNumber()) || target === 0 || !mine(world.need(target, Castle).owner)) continue;
+      coming.push(r);
+      if (!raiding.includes(r) && !here.includes(r)) warn('raid-coming', { rival: rival(player) });
+    }
+    raiding = coming;
+  };
+
   return {
     frame() {
       drawBeams();
@@ -306,7 +330,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       readMountain();
       if (!e.paused) trails();
       for (const f of flashes) if (f.line.visible && e.world.tick >= f.until) f.line.visible = false;
-      if (raiderAt(e.world, playerNumber()) !== 0) warn('raid-warning');
+      watchRaids();
       if (ending !== '') ui.open(ending);
       ending = '';
     },
@@ -314,6 +338,8 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       ending = '';
       warned = {};
       drawn = -1;
+      raiding = [];
+      looked = -1;
       for (const f of flashes) f.line.visible = false;
     },
     dispose() {

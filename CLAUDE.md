@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 5 and 6b (the look) are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 and 6b (the look) are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -22,7 +22,8 @@ npm run accept          # opens the built game in headless Chromium: every level
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
 
 After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs of
-level 2. `npm test` plays only a few of each.
+level 2. After a change to the three temperaments (`hunter`, `raider`, `builder`) or to what any computer wizard can do, run `npm run matches`:
+300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). `npm test` plays only a few of each.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -62,6 +63,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/intake.ts` | How a castle draws in its owner's globes near its walls |
 | `src/sim/water.ts` | Globes at sea washing ashore |
 | `src/sim/mind.ts` | How a computer wizard decides. It keeps no state, so that saves repeat; `content/minds.kdl` sets how well it plays |
+| `src/rivals.ts`, `tools/matches.ts` | Three-way matches between the temperaments on Three Banners, and what they show |
 | `src/bot.ts` | The scripted player: the same mind, sent as commands. Teach the mind each new skill that a level needs |
 | `src/balance.*.test.ts`, `tools/balance.ts` | The matches and runs that show the balance |
 | `src/view/` | Drawing and controls: land, sea, carpet, aim, the input that becomes commands, `panel.ts` (everything on the screen) and `happenings.ts` (effects, captions, end screens) |
