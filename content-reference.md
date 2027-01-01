@@ -693,7 +693,12 @@ Written `mind "<id>"`.
 | `raid-after` | a number | 0 | config | property |
 | `raid-every` | a number | 240 | config | property |
 | `raid-for` | a number | 120 | config | property |
+| `raids` | one of "near", "rich" | "near" | config | property |
+| `alarm` | a number | 2 | config | property |
+| `hurries` | a number | 1500 | config | property |
+| `defends` | a number | 0 | config | property |
 | `steals` | a number | 0 | config | property |
+| `hunts` | a number | -40 | config | property |
 | `fights` | a number | 0 | config | property |
 | `balloons` | a number | 0 | config | property |
 | `villages` | a number | 0 | config | property |
@@ -1651,6 +1656,7 @@ Written `generate "<name>" …` in a level. Phase E7 runs them.
 | `feature` | a number | 180 | config | property |
 | `octaves` | a whole number | 5 | config | property |
 | `roughness` | a number | 0.5 | config | property |
+| `parts` | a whole number | 1 | config | property |
 
 ## Events
 
