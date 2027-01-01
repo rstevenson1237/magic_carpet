@@ -11,11 +11,15 @@ import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
 import { castleOf, castleRules, Castle, groundOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
 import { Carpet, type Fly } from './flight.ts';
-import { canHurt, Creature, Life } from './harm.ts';
+import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { landOf } from './land.ts';
-import { Globe, Purse } from './mana.ts';
+import { Globe, NOBODY, Purse } from './mana.ts';
+import { Mirage, standsFor } from './mirage.ts';
 import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
+import { Stinger, Swarm } from './stingers.ts';
 import { isUnvisited, Stone } from './stones.ts';
+import { House } from './village.ts';
+import { Warden } from './warden.ts';
 import { atHome, Body, Caster, isFallen, isHeld, isUnseen, mostMana, spellLevel, Wizard } from './wizard.ts';
 
 /** How one computer wizard plays: how quick and sure its hands are, and what it cares for. */
@@ -45,6 +49,8 @@ export const MindKind = defineKind('mind', {
   /** Metres at which it shoots at another wizard that it meets, and at a balloon. In a raid it shoots at any balloon near. */
   fights: t.num(0),
   balloons: t.num(0),
+  /** Metres at which it goes to claim a village house. 0 leaves villages alone. */
+  villages: t.num(0),
   /** The most metres that the ground may differ in height where it builds its castle. It builds on dry land, unless it finds none so even. */
   even: t.num(4),
 });
@@ -135,6 +141,8 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   if (foe !== 0 && health < 45 && canCast(world, e, 'mirror')) return { to: placeOf(world, foe), spell: 'mirror', within: Infinity, self: true };
   if (threatened && health < 75 && canCast(world, e, 'ward')) return { to: foe === 0 ? over(at) : placeOf(world, foe), spell: 'ward', within: Infinity, self: true };
   if (health < 60 && !atHome(world, e) && canCast(world, e, 'mend')) return { to: home?.at ?? over(at), spell: 'mend', within: Infinity, self: true };
+  // Stingers hurt only together. A wind leaves them behind, and then they come one at a time.
+  if (health < 70 && chased(world, e, at) >= 3 && canCast(world, e, 'tailwind')) return { to: home?.at ?? over({ x: 0, z: 0 }), spell: 'tailwind', within: Infinity, self: true };
   if (home !== undefined && (health < mind.careful || (atHome(world, e) && health < 80))) {
     const flees = flat(at, home.at) <= 120 ? undefined : ['homeward', 'tailwind'].find((id) => canCast(world, e, id));
     return flees !== undefined ? { to: home.at, spell: flees, within: Infinity, self: true } : { to: home.at, spell: undefined, within: 0, circle: 24 };
@@ -175,15 +183,42 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   };
   const free = nearest(world, at, world.query(Globe, Purse).entities().filter(loose));
   const worm = nearest(world, at, world.query(Creature, Life).entities().filter((o) => world.need(o, Creature).crushable && canHurt(world, o, player)), 60);
-  if (worm !== 0) return { to: placeOf(world, worm), spell: canCast(world, e, 'keepstone') && mana > 60 ? 'keepstone' : 'spark', within: 60, circle: 40 };
-  const prey = nearest(world, at, world.query(Creature, Life).entities().filter((o) => canHurt(world, o, player)));
+  if (worm !== 0) return { to: placeOf(world, worm), spell: canCast(world, e, 'keepstone') && mana > 60 && stays(world, worm) ? 'keepstone' : 'spark', within: 60, circle: 40 };
+  const warden = health < 85 || mana < 60 || !canCast(world, e, 'arc') ? 0 : nearest(world, at, world.query(Warden, Life), 120);
+  const angry = world.query(Warden).entities().find((o) => world.need(o, Warden).foe === e) ?? 0;
+  if (warden !== 0 || (angry !== 0 && canCast(world, e, 'arc'))) return { to: placeOf(world, angry !== 0 ? angry : warden), spell: 'arc', within: 42, circle: 30 };
+  const prey = nearest(world, at, world.query(Creature, Life).entities().filter((o) => canHurt(world, o, player) && !isProof(world, o, false)));
   const toFree = free === 0 ? Infinity : flat(at, placeOf(world, free)), toPrey = prey === 0 ? Infinity : flat(at, placeOf(world, prey));
+  const house = houseFor(world, at, player, mind);
+  if (house !== 0 && flat(at, placeOf(world, house)) < Math.min(toFree, toPrey) + 20) {
+    const { x, y, z } = placeOf(world, house);
+    return { to: { x, y: y + world.need(house, House).middle, z }, spell: 'claim', within: 90 };
+  }
   if (free !== 0 && toFree < toPrey + 40) return { to: placeOf(world, free), spell: 'claim', within: 80 };
   if (prey !== 0) return { to: placeOf(world, prey), spell: 'spark', within: 70 };
   // Creatures underground: it waits over the nearest for it to come up.
-  const under = nearest(world, at, world.query(Creature, Life));
+  const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false)));
   if (under !== 0) return { to: over(placeOf(world, under)), spell: undefined, within: 0, circle: 30 };
   return { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
+}
+
+/** How many stingers chase a wizard close by. */
+const chased = (world: World, e: Entity, at: Vec): number => world.query(Stinger).entities()
+  .filter((s) => world.get(world.need(s, Stinger).swarm, Swarm)?.prey === e && flat(at, placeOf(world, s)) < 25).length;
+
+/** True when a creature will still be where it is once a keepstone lands. */
+function stays(world: World, e: Entity): boolean {
+  const mirage = world.get(e, Mirage);
+  return mirage === undefined || standsFor(world, mirage) > 1.7;
+}
+
+/** The nearest house worth claiming: a free one, or a rival's that stands well away from their archers. */
+function houseFor(world: World, at: Vec, player: number, mind: Mind): Entity {
+  if (mind.villages === 0) return 0;
+  return nearest(world, at, world.query(House, Purse).entities().filter((h) => {
+    const { owner } = world.need(h, House), castle = owner === NOBODY ? undefined : castleOf(world, owner);
+    return owner !== player && world.need(h, Purse).mana > 0 && (castle === undefined || flat(castle.at, placeOf(world, h)) > 110);
+  }), mind.villages);
 }
 
 /** Fights another wizard: with the strongest spell that is ready, and Spark in between. */
@@ -211,7 +246,7 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const since = world.tick * world.dt - mind.raidAfter;
   if (castle === undefined || castle.level < mind.raidLevel || since < 0) return undefined;
   // While all the mana lies in castles there is nothing else to do, and a raid goes on.
-  const loose = world.query(Creature).size > 0 || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
+  const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false)) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
   if (since % mind.raidEvery >= mind.raidFor && loose) return undefined;
   const target = nearest(world, at, world.query(Castle).entities().filter((c) => {
     const other = world.need(c, Castle);

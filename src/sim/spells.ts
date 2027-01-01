@@ -301,7 +301,7 @@ function shake(world: World, spell: Spell, at: { x: number; z: number }, yaw: nu
   const { ax, az, bx, bz, radius } = strokeOf(tool, at, yaw);
   const lx = bx - ax, lz = bz - az, length2 = Math.max(1e-6, lx * lx + lz * lz);
   for (const e of world.query(Creature, Life)) {
-    if (!world.need(e, Creature).crushable || !canHurt(world, e, player)) continue;
+    if (!world.need(e, Creature).grounded || !canHurt(world, e, player)) continue;
     const { position } = world.need(e, Transform);
     const x = position.x - ax, z = position.z - az, k = Math.max(0, Math.min(1, (x * lx + z * lz) / length2));
     const dx = x - lx * k, dz = z - lz * k;

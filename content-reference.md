@@ -678,6 +678,7 @@ Written `mind "<id>"`.
 | `steals` | a number | 0 | config | property |
 | `fights` | a number | 0 | config | property |
 | `balloons` | a number | 0 | config | property |
+| `villages` | a number | 0 | config | property |
 | `even` | a number | 4 | config | property |
 
 ## Components
@@ -1065,7 +1066,9 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `hostile` | #true or #false | #false | config | property |
+| `hostile` | #true or #false | #false | state | property |
+| `grounded` | #true or #false | #false | config | property |
+| `stony` | #true or #false | #false | config | property |
 | `crushable` | #true or #false | #false | config | property |
 | `name` | the id of a text | "" | config | property |
 | `hidden` | #true or #false | #false | state | property |
@@ -1169,6 +1172,159 @@ No fields.
 | `spread` | a number | 30 | config | property |
 | `set-off` | a whole number | -1 | state | property |
 
+### `gulls` (Gulls)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 14 | config | property |
+| `senses` | a number | 220 | config | property |
+| `circle` | a number | 12 | config | property |
+| `turn` | a number | 0.7 | config | property |
+| `height` | a number | 20 | config | property |
+| `climb` | a number | 6 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `over` | an entity's name | (none) | state | property |
+
+### `swarm` (Swarm)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `creature` | the id of a prefab | "" | config | property |
+| `count` | a whole number | 6 | config | property |
+| `roams` | a number | 30 | config | property |
+| `speed` | a number | 5 | config | property |
+| `height` | a number | 7 | config | property |
+| `senses` | a number | 75 | config | property |
+| `chases` | a number | 260 | config | property |
+| `released` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `goal` | 3 numbers | 0 0 0 | state | child node |
+| `prey` | an entity's name | (none) | state | property |
+
+### `stinger` (Stinger)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 46 | config | property |
+| `lag` | a number | 2.5 | config | property |
+| `grip` | a number | 5 | config | property |
+| `circle` | a number | 4 | config | property |
+| `harm` | a number | 3 | config | property |
+| `every` | a number | 1.5 | config | property |
+| `reach` | a number | 3 | config | property |
+| `veers` | a number | 9 | config | property |
+| `swarm` | an entity's name | (none) | state | property |
+| `place` | a whole number | 0 | state | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
+| `ready` | a whole number | 0 | state | property |
+
+### `hoarder` (Hoarder)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 5 | config | property |
+| `roams` | a number | 70 | config | property |
+| `smells` | a number | 130 | config | property |
+| `wades` | a number | 1.5 | config | property |
+| `sees` | a number | 60 | config | property |
+| `fire` | the id of a shot | "" | config | property |
+| `fire-every` | a number | 2 | config | property |
+| `arc-at` | a whole number | 40 | config | property |
+| `arc-every` | a number | 3 | config | property |
+| `arc-harm` | a number | 10 | config | property |
+| `arc-reach` | a number | 45 | config | property |
+| `rock-at` | a whole number | 80 | config | property |
+| `rock` | the id of a spell | "" | config | property |
+| `rock-every` | a number | 6 | config | property |
+| `eggs-at` | a whole number | 120 | config | property |
+| `eggs` | a whole number | 2 | config | property |
+| `egg` | the id of a prefab | "" | config | property |
+| `egg-mana` | a whole number | 20 | config | property |
+| `most` | a whole number | 12 | config | property |
+| `health` | a number | 30 | config | property |
+| `health-per-mana` | a number | 1 | config | property |
+| `girth` | a number | 0.7 | config | property |
+| `girth-per-mana` | a number | 0.01 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `goal` | 3 numbers | 0 0 0 | state | child node |
+| `lost-until` | a whole number | 0 | state | property |
+
+### `egg` (Egg)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `hatches` | a number | 60 | config | property |
+| `creature` | the id of a prefab | "" | config | property |
+| `at` | a whole number | 0 | state | property |
+
+### `mirage` (Mirage)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `senses` | a number | 85 | config | property |
+| `roams` | a number | 200 | config | property |
+| `first` | a number | 1 | config | property |
+| `every` | a number | 8 | config | property |
+| `near` | a number | 22 | config | property |
+| `drains` | a number | 4 | config | property |
+| `takes` | a number | 5 | config | property |
+| `reach` | a number | 45 | config | property |
+| `fire` | the id of a shot | "" | config | property |
+| `fire-every` | a number | 1.2 | config | property |
+| `floats` | a number | 1.5 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `prey` | an entity's name | (none) | state | property |
+| `came` | a whole number | -100000 | state | property |
+| `next` | a whole number | 0 | state | property |
+
+### `warden` (Warden)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `nests` | a number | 130 | config | property |
+| `looks` | a number | 5 | config | property |
+| `speed` | a number | 26 | config | property |
+| `sits` | a number | 0.2 | config | property |
+| `flies` | a number | 14 | config | property |
+| `circle` | a number | 30 | config | property |
+| `harm` | a number | 10 | config | property |
+| `every` | a number | 1.6 | config | property |
+| `reach` | a number | 55 | config | property |
+| `rage` | a number | 20 | config | property |
+| `chases` | a number | 260 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `nest` | 3 numbers | 0 0 0 | state | child node |
+| `foe` | an entity's name | (none) | state | property |
+| `until` | a whole number | 0 | state | property |
+
+### `house` (House)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `size` | a number | 4.5 | config | property |
+| `middle` | a number | 4.5 | config | property |
+| `most` | a number | 60 | config | property |
+| `mends` | a number | 2 | config | property |
+| `gives` | a whole number | 2 | config | property |
+| `every` | a number | 60 | config | property |
+| `loyal` | a whole number | 3 | config | property |
+| `forgets` | a number | 10 | config | property |
+| `stands` | a number | 1.5 | config | property |
+| `drowns` | a number | 20 | config | property |
+| `spill-globe` | a whole number | 20 | config | property |
+| `health` | a number | 60 | state | property |
+| `owner` | a whole number | -1 | state | property |
+| `claimant` | a whole number | -1 | state | property |
+| `claims` | a whole number | 0 | state | property |
+| `claimed-at` | a whole number | 0 | state | property |
+| `hurt-at` | a whole number | -100000 | state | property |
+| `next` | a whole number | 0 | state | property |
+| `gift` | an entity's name | (none) | state | property |
+
 ### `sea` (Sea)
 
 | Name | Type | Default | Kind | Written as |
@@ -1218,6 +1374,14 @@ No fields.
 |---|---|---|---|---|
 | `stone` | a colour written "#rrggbb" | "#6d7480" | config | property |
 | `marks` | a colour written "#rrggbb" | "#7fe3e0" | config | property |
+
+### `house-look` (HouseLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pole` | a colour written "#rrggbb" | "#5d4634" | config | property |
+| `free` | a colour written "#rrggbb" | "#e9e4d6" | config | property |
+| `height` | a number | 9.5 | config | property |
 
 ## Level blocks
 
@@ -1576,6 +1740,68 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `player` | a whole number | 0 | config | property |
 | `gives` | text | "" | config | property |
 | `spell` | text | "" | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `creature-shrugged`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `target` | an entity's name | (none) | state | property |
+| `by` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `mana-eaten`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `mana` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `eggs-laid`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `count` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `egg-hatched`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `mirage-came`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `from` | 3 numbers | 0 0 0 | config | child node |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `house-claimed`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `from` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `house-wavers`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `owner` | a whole number | 0 | config | property |
+| `left` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `house-lost`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `flooded` | #true or #false | #false | config | property |
+| `mana` | a whole number | 0 | config | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ## Actions

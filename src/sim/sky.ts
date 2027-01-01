@@ -8,6 +8,7 @@ import { landOf } from './land.ts';
 import { shapeLand } from './shaping.ts';
 import { harmCastle } from './siege.ts';
 import { SpellKind } from './spells.ts';
+import { harmHouse, House, isFoeHouse } from './village.ts';
 
 /** A burning rock on its way down. */
 export const Rock = defineComponent('Rock', {
@@ -112,10 +113,16 @@ function strikeTallest(world: World, id: string, owner: number, from: { x: numbe
     const y = p.y + castleHeight(world, castle);
     if (castle.owner !== owner && x * x + z * z <= spell.radius * spell.radius && (!world.has(best, Castle) || y > top)) { best = e; top = y; }
   }
+  for (const e of world.query(House)) {
+    const p = world.need(e, Transform).position, x = p.x - from.x, z = p.z - from.z, y = p.y + 2 * world.need(e, House).middle;
+    if (!isFoeHouse(world.need(e, House), owner) || world.has(best, Castle) || y <= top) continue;
+    if (x * x + z * z <= spell.radius * spell.radius) { best = e; top = y; }
+  }
   if (best === 0) return;
   const p = world.need(best, Transform).position;
   if (world.has(best, Castle)) harmCastle(world, best, spell.harm, owner);
-  else harm(world, best, spell.harm, owner);
+  else if (world.has(best, House)) harmHouse(world, best, spell.harm);
+  else harm(world, best, spell.harm, owner, true);
   const place = Transform.schema.position.create();
   world.emit(StormStruck, { spell: id, owner, from: place.clone().set(from.x, from.y, from.z), at: place.clone().set(p.x, top, p.z) });
 }

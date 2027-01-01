@@ -229,7 +229,7 @@ An ambush stone hums and a meteor stone smokes, so a careful player can tell. A 
 - **Rival wizards** play by your rules: a carpet, a castle, balloons and the same spells at the same castle levels. The hunter, the raider and the builder differ in how they weigh hunting, raiding and growing. Their names and looks are ours.
 - **Raids:** break a castle’s health, then claim the spilled globes before its owner’s balloons return.
 - **Village houses** stand on stilts, and each holds 40 mana that counts in the level’s total. A house you claim releases a globe of 2 in your colour every 60 seconds. That is steady income for 20 minutes, about the length of a match.
-- **Changing sides:** taking a house from a rival needs 3 casts of Claim. Burning or flooding a house destroys it and spills what is left as free globes.
+- **Changing sides:** taking a house from a rival needs 3 casts of Claim. Burning or flooding a house destroys it and spills what is left as free globes. Siege spells and meteors burn it, and so do a dozen sparks. Nobody can build a castle on a village.
 
 ### The 8 levels
 

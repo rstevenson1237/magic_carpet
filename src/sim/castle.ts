@@ -9,6 +9,7 @@ import { goalOf } from './goal.ts';
 import { Creature, Life } from './harm.ts';
 import { landOf, type LandGrid, type Square } from './land.ts';
 import { Purse } from './mana.ts';
+import { House } from './village.ts';
 
 /** How castles stand on the land. The game reads the record `default`. */
 export const CastleRulesKind = defineKind('castle-rules', {
@@ -95,7 +96,7 @@ export const KeepstoneLost = defineEvent('keepstone-lost', { owner: t.int(), cos
 /** Raised when a keepstone crushes a creature. */
 export const Crushed = defineEvent('creature-crushed', { owner: t.int(), at: t.vec3() });
 
-export type KeepstoneRefusal = 'edge' | 'near-castle' | 'have-castle' | 'needs-mana' | 'full-grown';
+export type KeepstoneRefusal = 'edge' | 'near-castle' | 'on-village' | 'have-castle' | 'needs-mana' | 'full-grown';
 
 export const castleRules = (world: World) => contentOf(world).content.get(CastleRulesKind, 'default');
 
@@ -171,8 +172,13 @@ export function siteAt(world: World, land: LandGrid, x: number, z: number): { sq
     return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.apart;
   });
   // Half a side is left for the banks, because the rim of the map never moves.
+  // Nobody builds on top of a village.
+  const village = world.query(House).entities().some((e) => {
+    const { position } = world.need(e, Transform);
+    return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.side / 2 + world.need(e, House).size;
+  });
   const edge = Math.max(Math.abs(square.x), Math.abs(square.z)) + rules.side > land.size / 2;
-  return { square, wrong: near ? 'near-castle' : edge ? 'edge' : undefined };
+  return { square, wrong: near ? 'near-castle' : edge ? 'edge' : village ? 'on-village' : undefined };
 }
 
 /** The creatures on the ground that a keepstone landing at a place would crush. */

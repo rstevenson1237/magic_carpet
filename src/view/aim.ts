@@ -8,6 +8,7 @@ import { type FrameInfo, type View, type ViewContext, type ViewType } from 'disp
 import { Transform, type Entity } from 'display-engine/core';
 import { findTarget } from '../sim/bolts.ts';
 import { Life } from '../sim/harm.ts';
+import { House } from '../sim/village.ts';
 import { Castle, castleRules, groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
 import { LandRef, type Square } from '../sim/land.ts';
@@ -160,11 +161,11 @@ class AimView implements View {
     if (aims === 'target') {
       const target = findTarget(world, spell, e, { x: from.x, y: from.y + eye, z: from.z }, yaw, pitch);
       if (target === 0) return;
-      const globe = world.get(target, Globe);
-      const radius = globe === undefined ? world.need(target, Life).size : globeRadius(globe, world.need(target, Purse).mana);
+      const globe = world.get(target, Globe), house = world.get(target, House);
+      const radius = house?.size ?? (globe === undefined ? world.need(target, Life).size : globeRadius(globe, world.need(target, Purse).mana));
       // The drawn place, which is blended between ticks.
       const at = this.#rootOf(target)?.position ?? world.need(target, Transform).position;
-      this.#rings[hand].show(at, radius, spell.color, ready, frame.camera);
+      this.#rings[hand].show(house === undefined ? at : at.clone().setY(at.y + house.middle), radius, spell.color, ready, frame.camera);
       return;
     }
     const ground = groundOf(world);

@@ -110,7 +110,7 @@ describe('every stone event', () => {
 });
 
 it('stands on land in every level', async () => {
-  for (const level of ['first-flight', 'slack-water', 'two-banners', 'stone-ring']) {
+  for (const level of ['first-flight', 'slack-water', 'two-banners', 'stone-ring', 'wild-shore']) {
     const { world } = await headlessGame(level);
     expect(world.query(Stone).size).toBeGreaterThan(0);
     for (const s of world.query(Stone)) {
