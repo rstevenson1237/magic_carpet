@@ -42,39 +42,25 @@ export function merged(parts: BufferGeometry[]): BufferGeometry {
 
 interface Skin { geometry: BufferGeometry; material: Material; users: number }
 
-/** The drawings that globes share, one for each set of colours, kept while any globe uses them. */
+/** The drawings that many things share, by key, kept while anything uses them. */
 const skins = new Map<string, Skin>();
 
-class GlobeView implements View {
-  readonly object = new Object3D();
+/** Puts an object into the one drawing that everything with the same key shares. */
+export class Shared {
   #key = '';
   #slot: BatchSlot | undefined;
 
-  update(ctx: ViewContext, e: number, frame: FrameInfo): void {
-    const { world } = ctx;
-    const globe = world.get(e, Globe), purse = world.get(e, Purse);
-    if (globe === undefined || purse === undefined) return;
-    this.object.scale.setScalar(Math.max(0.01, globeRadius(globe, purse.mana)));
-    this.object.rotation.y = (frame.tick + frame.alpha) * frame.dt * 0.6 + e;
-    const look = world.need(e, GlobeLook);
-    const base = globe.owner === NOBODY ? look.free : colorOf(world, globe.owner);
-    const key = `${base}|${globe.owner === NOBODY ? base : look.bands}`;
+  use(ctx: ViewContext, object: Object3D, key: string, make: () => { geometry: BufferGeometry; material: Material }): void {
     if (key === this.#key) return;
-    this.dispose();
+    this.release();
     this.#key = key;
     let skin = skins.get(key);
-    if (skin === undefined) {
-      const geometry = painted(new SphereGeometry(1, 14, 12), (y) => (Math.abs(Math.abs(y) - 0.38) < 0.13 && globe.owner !== NOBODY ? look.bands : base));
-      // It glows a little, so that mana stands out on dark land.
-      const material = new MeshLambertMaterial({ vertexColors: true, flatShading: true, emissive: base, emissiveIntensity: 0.45 });
-      skin = { geometry, material, users: 0 };
-      skins.set(key, skin);
-    }
+    if (skin === undefined) skins.set(key, skin = { ...make(), users: 0 });
     skin.users += 1;
-    this.#slot = ctx.batches.slot(this.object, skin.geometry, skin.material);
+    this.#slot = ctx.batches.slot(object, skin.geometry, skin.material);
   }
 
-  dispose(): void {
+  release(): void {
     this.#slot?.release();
     this.#slot = undefined;
     const skin = skins.get(this.#key);
@@ -84,6 +70,30 @@ class GlobeView implements View {
       skins.delete(this.#key);
     }
     this.#key = '';
+  }
+}
+
+class GlobeView implements View {
+  readonly object = new Object3D();
+  readonly #shared = new Shared();
+
+  update(ctx: ViewContext, e: number, frame: FrameInfo): void {
+    const { world } = ctx;
+    const globe = world.get(e, Globe), purse = world.get(e, Purse);
+    if (globe === undefined || purse === undefined) return;
+    this.object.scale.setScalar(Math.max(0.01, globeRadius(globe, purse.mana)));
+    this.object.rotation.y = (frame.tick + frame.alpha) * frame.dt * 0.6 + e;
+    const look = world.need(e, GlobeLook);
+    const base = globe.owner === NOBODY ? look.free : colorOf(world, globe.owner), bands = globe.owner === NOBODY ? base : look.bands;
+    this.#shared.use(ctx, this.object, `globe ${base} ${bands}`, () => ({
+      geometry: painted(new SphereGeometry(1, 14, 12), (y) => (Math.abs(Math.abs(y) - 0.38) < 0.13 ? bands : base)),
+      // It glows a little, so that mana stands out on dark land.
+      material: new MeshLambertMaterial({ vertexColors: true, flatShading: true, emissive: base, emissiveIntensity: 0.45 }),
+    }));
+  }
+
+  dispose(): void {
+    this.#shared.release();
   }
 }
 

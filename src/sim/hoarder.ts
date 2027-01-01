@@ -6,7 +6,7 @@ import {
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { lightning } from './duel.ts';
-import { Life } from './harm.ts';
+import { Creature, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { Globe, NOBODY, Purse, takeMana } from './mana.ts';
 import { flat, type Flat, moveTo, nearestPrey, onCastle } from './seek.ts';
@@ -94,6 +94,7 @@ export const hoarderSystem = defineSystem({
       }
       const from = { x: at.x, z: at.z };
       walk(world, h, at, dt);
+      world.need(e, Creature).velocity.set((at.x - from.x) / dt, 0, (at.z - from.z) / dt);
       eat(world, h, e, at);
       if (purse.mana >= h.eggsAt) count += lay(world, h, e, at, Math.min(h.eggs, h.most - count));
       grow(h, life, place, purse.mana);

@@ -183,12 +183,12 @@ The brief puts most siege spells at castle level 5. Here Squall opens at level 4
 
 **A raid takes time.** A lone level 4 wizard needs about 45 seconds to break an unattended level 4 castle, using Squall and Skyfall in turn. Time under arrow fire is the cost, not mana, so a raider needs Ward, Mend or good flying. No wizard alone should break a castle of their own level or higher in under 30 seconds, and a test checks this.
 
-**Undead soldiers.** Raised soldiers march at 3 m a second to the nearest enemy and shoot burning arrows. Enemies are rival wizards, their castles, houses they have claimed, and hostile creatures. Unclaimed houses are left alone. Each soldier has 10 health, so the 12 archers of a level 5 castle can clear 12 of them in about 10 seconds.
+**Undead soldiers.** Raised soldiers march at 3 m a second to the nearest enemy and shoot burning arrows. Enemies are rival wizards, their castles, houses they have claimed, and hostile creatures. Unclaimed houses are left alone. Each soldier has 10 health, so the 12 archers of a level 5 castle clear 12 of them in under 20 seconds, arrows wasted on one that has just fallen included. They march straight at their enemy. They go round a castle in their way, but never round water or a ridge. Each shoots every 2.5 seconds, from up to 35 m, and an arrow does 3 damage.
 
 - **They multiply.** When they destroy a house, up to 2 more rise for you. They last only as long as the original cast. A wizard has at most 12 at once.
 - **They hold no mana.** You pay for them with personal mana, so a house they destroy spills all its mana as free globes, and the fixed total holds.
-- **Against castles** they are a distraction, not a siege. Each does 1 damage every 5 seconds, but archers shoot at the nearest enemy, so soldiers draw fire away from you.
-- **The Drowned** are the wild kind. They belong to no wizard, attack any house or castle, and stay until they are destroyed. Otherwise they march, shoot and take damage by the same rules.
+- **Against castles** they are a distraction, not a siege. Each does 1 damage every 5 seconds, but archers shoot at the nearest enemy, so soldiers draw fire away from you. With 12 of them helping, a castle still takes more than 30 seconds to break.
+- **The Drowned** are the wild kind. They belong to no wizard, attack any house or castle, and stay until they are destroyed. Otherwise they march, shoot and take damage by the same rules. With no building in reach, they shoot back at a wizard or raised soldiers who come near.
 
 ### Creatures
 
@@ -208,7 +208,7 @@ Ten of the eleven keep the job of a creature in the original, as the brief and t
 | Harbour maw | Kraken | Lives in water, fires lightning and holds you with Grapple | Circle at medium range. New: raise the seabed to strand it | 200 |
 | Mountain sleeper | Dragon | The strongest fire-breather. New: sleeps in a mountain until land changes nearby | Work quietly, or wake it near a rival | 400 |
 
-**The Drowned.** When they destroy a house, up to 2 more rise from it, each taking 10 of the mana left in the house. The rest spills as free globes, so the fixed total still holds. Those that walk out of the sea during a level count in its total from the start, like creatures hidden at a stone. A level holds at most 16 of them.
+**The Drowned.** When they destroy a house, up to 2 more rise from it, each taking 10 of the mana left in the house. The rest spills as free globes, so the fixed total still holds. Those that walk out of the sea during a level count in its total from the start, like creatures hidden at a stone. A level holds at most 16 of them, and a band waits under the sea until there is room for all of it.
 
 **Hoarder growth.** Hoarders eat any loose globe, free or claimed, and drop all of it as free mana when they die. One holding 40 mana gains lightning, and one holding 80 gains meteors. At 120 it lays 2 eggs, and each takes 20 mana from it. Eggs hatch after 60 seconds. A level holds at most 12 hoarders and eggs together, so growth cannot slow the game. Because eggs are paid for, the fixed total still holds.
 

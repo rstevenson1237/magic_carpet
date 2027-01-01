@@ -8,6 +8,7 @@ import { type FrameInfo, type View, type ViewContext, type ViewType } from 'disp
 import { Transform, type Entity } from 'display-engine/core';
 import { findTarget } from '../sim/bolts.ts';
 import { Life } from '../sim/harm.ts';
+import { canRise } from '../sim/undead.ts';
 import { House } from '../sim/village.ts';
 import { Castle, castleRules, groundOf, halfOf, keepstoneAt, type Ground } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
@@ -183,8 +184,8 @@ class AimView implements View {
         return;
       }
     }
-    if (spell.does === 'eruption' || spell.does === 'rock' || spell.does === 'storm') {
-      this.#outlines[hand].circle(ground, at, spell.radius, spell.color, ready);
+    if (spell.does === 'eruption' || spell.does === 'rock' || spell.does === 'storm' || spell.does === 'dead') {
+      this.#outlines[hand].circle(ground, at, spell.radius, spell.does === 'dead' && !canRise(world, at) ? REFUSED : spell.color, ready);
       return;
     }
     const { square, does } = keepstoneAt(world, player, at.x, at.z);

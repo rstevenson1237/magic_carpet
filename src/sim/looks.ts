@@ -54,6 +54,15 @@ export const HouseLook = defineComponent('HouseLook', {
   height: t.num(9.5),
 });
 
+/** Draws an undead soldier, with a banner in the colour of the wizard it fights for. One that fights for nobody has none. */
+export const SoldierLook = defineComponent('SoldierLook', {
+  bone: t.color('#e8e0c8'),
+  /** What is left of its clothes: rags, or weed from the sea. */
+  rags: t.color('#5a4a42'),
+  /** Its eyes, and the fire on its bow. */
+  glow: t.color('#ffb04a'),
+});
+
 /** Draws a ring of standing stones, and over one that teaches a jar in its spell's colour, until the player has learned it. */
 export const StoneLook = defineComponent('StoneLook', {
   stone: t.color('#6d7480'),

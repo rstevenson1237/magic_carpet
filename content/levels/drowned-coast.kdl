@@ -1,0 +1,94 @@
+// The Drowned Coast: a place to meet the undead of phase 5b. It is no level of the story: levels 5 and 7 will use them. Three villages stand on the
+// shore, and a band of the Drowned comes out of the sea at each, one after another. Stones by both starts teach Raise the Dead. Its mana: 12 houses of 40,
+// bands of 60, 60 and 80, 6 shoals of 80, 2 hoarders of 20 and 20 loose globes of 10.
+level "drowned-coast" {
+    environment background="#b9cccb" {
+        fog "#b9cccb" near=230 far=480
+        ambient "#a9c4c8" intensity=1.05
+        sky top="#47707f" horizon="#b9cccb" bottom="#b9cccb" sun-size=4
+        sun "#f4dcb4" intensity=1.5 {
+            direction -0.6 -0.5 -0.3
+        }
+    }
+    generate "island" seed=5 radius=260 ragged=0.6 height=34 depth=10 feature=170
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 420
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "wild-carpet" name="rival" {
+        at 0 12 -410
+    }
+    spawn "balance" {
+        goal 600
+    }
+    spawn "spell-stone" {
+        at 20 0 236
+        stone spell="raise-the-dead"
+    }
+    spawn "spell-stone" {
+        at 40 0 -170
+        stone spell="raise-the-dead"
+    }
+    spawn "drowned-band" {
+        at 100 0 262
+        purse 60
+        grave after=150
+    }
+    spawn "drowned-band" {
+        at -345 0 60
+        purse 60
+        grave after=270
+    }
+    spawn "drowned-band" {
+        at 375 0 10
+        purse 80
+        grave after=420
+    }
+    spawn "house" { at 120 0 196; }
+    spawn "house" { at 136 0 186; }
+    spawn "house" { at 104 0 186; }
+    spawn "house" { at 122 0 176; }
+    spawn "house" { at -236 0 40; }
+    spawn "house" { at -222 0 54; }
+    spawn "house" { at -240 0 62; }
+    spawn "house" { at -220 0 30; }
+    spawn "house" { at 262 0 20; }
+    spawn "house" { at 250 0 6; }
+    spawn "house" { at 268 0 0; }
+    spawn "house" { at 248 0 34; }
+    spawn "globe" { at -40 0 224; }
+    spawn "globe" { at -27 0 223; }
+    spawn "globe" { at -16 0 210; }
+    spawn "globe" { at -30 0 200; }
+    spawn "globe" { at -40 0 191; }
+    spawn "globe" { at -57 0 193; }
+    spawn "globe" { at -54 0 210; }
+    spawn "globe" { at -53 0 223; }
+    spawn "globe" { at 0 0 -116; }
+    spawn "globe" { at 16 0 -120; }
+    spawn "globe" { at 21 0 -142; }
+    spawn "globe" { at 0 0 -144; }
+    spawn "globe" { at -16 0 -140; }
+    spawn "globe" { at -21 0 -118; }
+    spawn "globe" { at -120 0 -46; }
+    spawn "globe" { at -104 0 -70; }
+    spawn "globe" { at -141 0 -72; }
+    spawn "globe" { at 150 0 84; }
+    spawn "globe" { at 166 0 60; }
+    spawn "globe" { at 129 0 58; }
+    spawn "glimmer-shoal" { at -70 0 170; }
+    spawn "glimmer-shoal" { at 60 0 140; }
+    spawn "glimmer-shoal" { at -60 0 40; }
+    spawn "glimmer-shoal" { at 110 0 0; }
+    spawn "glimmer-shoal" { at -100 0 -110; }
+    spawn "glimmer-shoal" { at 90 0 -110; }
+    spawn "hoarder" { at 0 0 60; }
+    spawn "hoarder" { at 30 0 -50; }
+    spawn "gulls" { at -40 0 260; }
+    spawn "gulls" { at 200 0 -60; }
+}

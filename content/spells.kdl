@@ -22,6 +22,9 @@ spell "grapple" name="spell-grapple" does="grapple" level=4 cost=25 wait=20 rang
 spell "siphon" name="spell-siphon" does="siphon" level=4 cost=10 wait=15 range=60 assist-near=30 assist=8 amount=40 color="#e08aff"
 spell "mirror" name="spell-mirror" does="mirror" level=5 cost=30 wait=10 lasts=3 color="#f4f8ff"
 
+// `amount` is how many soldiers rise, and `lasts` the seconds until they fall apart.
+spell "raise-the-dead" name="spell-raise-the-dead" does="dead" level=4 cost=60 wait=60 range=60 radius=9 amount=8 lasts=90 undead="raised" color="#b8e08a"
+
 // The three siege spells. Casting one makes the others wait 15 seconds. For Firemount, `harm` is what it does to a castle in all.
 spell "skyfall" name="spell-skyfall" does="rock" level=3 group="siege" group-wait=15 cost=40 wait=20 range=60 radius=10 harm=100 delay=2.5 drop=75 tool="crater" color="#ff6a3a" effect="skyfall-lands"
 spell "squall" name="spell-squall" does="storm" level=4 cheap-level=6 cheaper=0.25 group="siege" group-wait=15 cost=50 wait=30 range=60 radius=22 harm=20 lasts=10 drop=34 color="#b9b4ff" effect="squall-strikes"

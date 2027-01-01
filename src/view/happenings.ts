@@ -15,6 +15,7 @@ import { BalanceNear, BalanceRestored, goalOf } from '../sim/goal.ts';
 import { Hurt, Shrugged } from '../sim/harm.ts';
 import { Eaten, EggHatched, EggsLaid } from '../sim/hoarder.ts';
 import { LandRef } from '../sim/land.ts';
+import { NOBODY } from '../sim/mana.ts';
 import { drained, Mirage, MirageCame } from '../sim/mirage.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
@@ -22,6 +23,7 @@ import { RockLanded, StormStruck } from '../sim/sky.ts';
 import { Hands, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
 import { HouseClaimed, HouseLost, HouseWavers } from '../sim/village.ts';
+import { UndeadFell, UndeadRose } from '../sim/undead.ts';
 import { Body, isUnseen, Refused, spellLevel, Wizard, WizardBack, WizardFell, WizardHome } from '../sim/wizard.ts';
 import { raiderAt, type Panel } from './panel.ts';
 
@@ -155,6 +157,13 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play(flooded ? 'house-drowns' : 'house-burns', { ...at, y: at.y + 4 });
       if (mine(owner)) ui.caption(flooded ? 'house-drowned' : 'house-burned', 5, { mana });
     }),
+    e.sim.on(UndeadRose, ({ owner, count, house, at }) => {
+      play(owner === NOBODY && !house ? 'drowned-rise' : 'undead-rise', { ...at, y: Math.max(0, at.y) });
+      if (owner === NOBODY) ui.caption(house ? 'drowned-multiply' : 'drowned-rise', 6);
+      else if (mine(owner)) ui.caption(house ? 'dead-multiply' : 'dead-rise', 4, { count });
+      else if (!house) ui.caption('rival-dead-rise', 5);
+    }),
+    e.sim.on(UndeadFell, ({ at }) => play('undead-falls', at)),
     e.sim.on(CastleRaised, (raised) => {
       play(ofSpell('keepstone'), raised.at);
       if (mine(raised.owner)) ui.caption(raised.level === 1 ? 'castle-built' : `castle-grew-${raised.level}`, 4);

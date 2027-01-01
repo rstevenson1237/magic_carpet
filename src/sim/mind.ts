@@ -18,6 +18,7 @@ import { Mirage, standsFor } from './mirage.ts';
 import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
 import { Stinger, Swarm } from './stingers.ts';
 import { isUnvisited, Stone } from './stones.ts';
+import { canRise, Soldier, soldiersOf } from './undead.ts';
 import { House } from './village.ts';
 import { Warden } from './warden.ts';
 import { atHome, Body, Caster, isFallen, isHeld, isUnseen, mostMana, spellLevel, Wizard } from './wizard.ts';
@@ -191,7 +192,8 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   const warden = health < 85 || mana < 60 || !canCast(world, e, 'arc') ? 0 : nearest(world, at, world.query(Warden, Life), 120);
   const angry = world.query(Warden).entities().find((o) => world.need(o, Warden).foe === e) ?? 0;
   if (warden !== 0 || (angry !== 0 && canCast(world, e, 'arc'))) return { to: placeOf(world, angry !== 0 ? angry : warden), spell: 'arc', within: 42, circle: 30 };
-  const prey = nearest(world, at, world.query(Creature, Life).entities().filter((o) => canHurt(world, o, player) && !isProof(world, o, false)));
+  const prey = nearest(world, at, world.query(Creature, Life).entities().filter((o) => canHurt(world, o, player) && !isProof(world, o, false)
+    && (leaderOf(world, o) === NOBODY || flat(at, placeOf(world, o)) < 90)));
   const toFree = free === 0 ? Infinity : flat(at, placeOf(world, free)), toPrey = prey === 0 ? Infinity : flat(at, placeOf(world, prey));
   const house = houseFor(world, at, player, mind);
   if (house !== 0 && flat(at, placeOf(world, house)) < Math.min(toFree, toPrey) + 20) {
@@ -201,10 +203,13 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   if (free !== 0 && toFree < toPrey + 40) return { to: placeOf(world, free), spell: 'claim', within: 80 };
   if (prey !== 0) return { to: placeOf(world, prey), spell: 'spark', within: 70 };
   // Creatures underground: it waits over the nearest for it to come up.
-  const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false)));
+  const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false) && leaderOf(world, o) === NOBODY));
   if (under !== 0) return { to: over(placeOf(world, under)), spell: undefined, within: 0, circle: 30 };
   return { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
 }
+
+/** The player that a creature fights for, when it is a soldier that one has raised. Such a soldier holds no mana. */
+const leaderOf = (world: World, e: Entity): number => world.get(e, Soldier)?.owner ?? NOBODY;
 
 /** How many stingers chase a wizard close by. */
 const chased = (world: World, e: Entity, at: Vec): number => world.query(Stinger).entities()
@@ -250,7 +255,7 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const since = world.tick * world.dt - mind.raidAfter;
   if (castle === undefined || castle.level < mind.raidLevel || since < 0) return undefined;
   // While all the mana lies in castles there is nothing else to do, and a raid goes on.
-  const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false)) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
+  const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false) && leaderOf(world, c) === NOBODY) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
   if (since % mind.raidEvery >= mind.raidFor && loose) return undefined;
   const target = nearest(world, at, world.query(Castle).entities().filter((c) => {
     const other = world.need(c, Castle);
@@ -262,6 +267,9 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const there = d < 130;
   if (there ? mana < 12 : health < 85 || mana < 95) return undefined;
   const top = { x: to.x, y: to.y + 6, z: to.z };
+  // Soldiers first: while the archers shoot at them, they shoot less at the wizard.
+  const army = there && canCast(world, e, 'raise-the-dead') && mana > 110 ? armyPlan(world, player, at, to, halfOf(world, world.need(target, Castle))) : undefined;
+  if (army !== undefined) return army;
   for (const spell of ['firemount', 'squall', 'skyfall']) {
     if (canCast(world, e, spell)) return { to: top, half: halfOf(world, world.need(target, Castle)), spell, within: 56, circle: 40, strays: true };
   }
@@ -271,6 +279,14 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const balloon = nearest(world, at, world.query(Balloon, Life).entities().filter((o) => canHurt(world, o, player)), there && mana > 75 ? 50 : 0);
   if (balloon !== 0) return { to: placeOf(world, balloon), spell: 'spark', within: 80, circle: 45 };
   return { to: top, spell: undefined, within: 0, circle: 70 };
+}
+
+/** Raises soldiers a little way outside a castle's walls, on the wizard's side of it, when they have few left and the land there is dry. */
+function armyPlan(world: World, player: number, at: Vec, castle: Vec, half: number): Plan | undefined {
+  const spell = contentOf(world).content.get(SpellKind, 'raise-the-dead'), far = Math.max(1, flat(at, castle));
+  if (soldiersOf(world, spell.undead, player).length > 4) return undefined;
+  const x = castle.x + ((at.x - castle.x) / far) * (half + 30), z = castle.z + ((at.z - castle.z) / far) * (half + 30);
+  return canRise(world, { x, z }) ? { to: { x, y: groundOf(world).surfaceAt(x, z), z }, spell: 'raise-the-dead', within: 56, circle: 25 } : undefined;
 }
 
 /** What a computer wizard does now. */
@@ -321,6 +337,7 @@ function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: 
     return does === 'grow' || does === 'crush';
   }
   // Land spells and siege spells: only when the look really lands near where it is meant to, since a hill may be in the way.
+  if (spell.does === 'dead') return flat(aim, plan.to) < 14 && canRise(world, aim);
   if (spell.does === 'eruption') return Math.max(Math.abs(aim.x - plan.to.x), Math.abs(aim.z - plan.to.z)) < (plan.half ?? 0);
   return flat(aim, plan.to) < (spell.does === 'shape' ? 7 : (plan.half ?? 0) + 6);
 }

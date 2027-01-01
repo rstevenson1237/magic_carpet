@@ -6,6 +6,7 @@ import { Balloon } from './balloons.ts';
 import { Castle, halfOf } from './castle.ts';
 import { NOBODY } from './mana.ts';
 import { harmCastle } from './siege.ts';
+import { Soldier } from './undead.ts';
 import { harmHouse, House, isFoeHouse } from './village.ts';
 import { Body, isFallen, Wizard } from './wizard.ts';
 
@@ -18,7 +19,7 @@ export const Life = defineComponent('Life', {
   size: t.num(0.8),
 });
 
-/** A creature of the level, which belongs to nobody. */
+/** A creature of the level, which belongs to nobody, or a soldier that a wizard has raised. */
 export const Creature = defineComponent('Creature', {
   /** True while it attacks, so that a castle's archers shoot at it. */
   hostile: t.bool(false).state(),
@@ -32,6 +33,8 @@ export const Creature = defineComponent('Creature', {
   name: t.ref('text', ''),
   /** True while nothing can reach it, such as a burrower underground. */
   hidden: t.bool(false).state(),
+  /** Metres a second that one on foot walks, so that shots meet it on its way. */
+  velocity: t.vec3().state(),
 });
 
 /** Raised when something loses life. `by` is the player who did it, or -1 for a creature. */
@@ -39,7 +42,7 @@ export const Hurt = defineEvent('hurt', { target: t.entity(), by: t.int(), amoun
 
 /** The player that a thing belongs to, or `NOBODY`. */
 export const sideOf = (world: World, e: Entity): number =>
-  world.get(e, Wizard)?.player ?? world.get(e, Balloon)?.owner ?? world.get(e, Castle)?.owner ?? NOBODY;
+  world.get(e, Wizard)?.player ?? world.get(e, Balloon)?.owner ?? world.get(e, Castle)?.owner ?? world.get(e, Soldier)?.owner ?? NOBODY;
 
 /** True when a player's shots can hurt a thing now. */
 export function canHurt(world: World, e: Entity, by: number): boolean {

@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { type Entity, type Sim, Transform } from 'display-engine/core';
-import { arena, at, cast, castle, put, SECOND, wizard } from './arena.ts';
+import { all, arena, at, between, cast, castle, life, loose, plain, put, run, SECOND, spawn, wizard } from './arena.ts';
 import { playAsBot } from './bot.ts';
 import { createGameSim, headlessGame } from './headless.ts';
 import { findTarget } from './sim/bolts.ts';
@@ -13,7 +13,7 @@ import { Gulls } from './sim/gulls.ts';
 import { blast, Creature, harm, Life, Shrugged } from './sim/harm.ts';
 import { Eaten, Egg, EggHatched, Hoarder } from './sim/hoarder.ts';
 import { landOf } from './sim/land.ts';
-import { dropGlobe, Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
+import { Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
 import { drained, Mirage, MirageCame, standsFor } from './sim/mirage.ts';
 import { shapeLand } from './sim/shaping.ts';
 import { fireShot, Shot } from './sim/shots.ts';
@@ -26,34 +26,6 @@ import { Warden } from './sim/warden.ts';
 import { Body, Caster, isUnseen, Refused } from './sim/wizard.ts';
 import { content } from './content.gen.ts';
 
-/** Level 3 with its middle made flat and dry. */
-async function plain(): Promise<Sim> {
-  const sim = await arena();
-  landOf(sim.world).level({ x: 0, z: 0, half: 140 }, 8, 0.8);
-  put(sim, 0, 130);
-  put(sim, 380, -380, 12, 1);
-  sim.tick(1);
-  return sim;
-}
-const spawn = (sim: Sim, prefab: string, x: number, z: number, mana?: number): Entity => sim.world.instantiate(prefab,
-  Transform.with({ position: Transform.schema.position.create().set(x, landOf(sim.world).surfaceAt(x, z), z) }), ...(mana === undefined ? [] : [Purse.with({ mana })]));
-const loose = (sim: Sim, x: number, z: number, mana: number, owner = NOBODY): Entity => {
-  const e = dropGlobe(sim.world, { x, y: groundOf(sim.world).surfaceAt(x, z) + 1, z }, mana);
-  sim.world.need(e, Globe).owner = owner;
-  return e;
-};
-const life = (sim: Sim, e = wizard(sim)) => sim.world.need(e, Life);
-const all = (sim: Sim, c: Parameters<Sim['world']['query']>[0]): Entity[] => [...sim.world.query(c).entities()];
-const between = (sim: Sim, a: Entity, b: Entity): number => Math.hypot(at(sim, a).x - at(sim, b).x, at(sim, a).z - at(sim, b).z);
-/** Ticks, and checks the mana after each. */
-function run(sim: Sim, seconds: number, each?: () => void): void {
-  const total = totalMana(sim.world);
-  for (let i = 0; i < Math.round(seconds * SECOND); i++) {
-    sim.tick();
-    expect(totalMana(sim.world)).toBe(total);
-    each?.();
-  }
-}
 /** Holds a spell on a target until it is gone, and flies to one out of reach. Returns the seconds it took, or `most`. */
 function shoot(sim: Sim, spell: string, target: () => Entity | undefined, most: number): number {
   sim.send(Choose, { hand: 'left', spell });
