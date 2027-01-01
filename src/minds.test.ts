@@ -87,6 +87,22 @@ it('the hunter goes for a creature where the builder goes for a globe that is a 
   expect(goes('builder')).toBe('globe');
 });
 
+it('a hoarder is shot before the globe and the egg that it guards, and from where it cannot see', async () => {
+  const sim = await plain(), { world } = sim, e = wizard(sim, 1);
+  castle(sim, 1, 1, 0, 0, -380);
+  put(sim, 0, 0, 12, 1);
+  put(sim, 0, 400, 12, 0);
+  loose(sim, 50, 0, 10);
+  spawn(sim, 'hoarder-egg', 55, 0, 20);
+  const hoarder = spawn(sim, 'hoarder', 62, 20);
+  sim.tick(1);
+  const { fly } = decide(world, e, { ...mind('builder'), busy: 1 }), from = at(sim, e), to = at(sim, hoarder);
+  expect(fly.yaw).toBeCloseTo(Math.atan2(to.x - from.x, to.z - from.z), 1);
+  // Well inside its sight, it backs off.
+  put(sim, 30, 0, 12, 1);
+  expect(decide(world, e, { ...mind('builder'), busy: 1 }).fly.forward).toBeLessThan(0);
+});
+
 it('Three Banners gives each of its three wizards the same land', async () => {
   const land = landOf((await headlessGame('three-banners')).world), third = (2 * Math.PI) / 3;
   for (const [far, angle] of [[60, 0.2], [150, 0.9], [220, -0.7], [280, 0], [330, 1.04]] as const) {

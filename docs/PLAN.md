@@ -236,7 +236,7 @@ An ambush stone hums and a meteor stone smokes, so a careful player can tell. A 
   - **The hunter** goes after creatures, balloons and wizards. From the eighth minute it raids the richest castle now and then.
   - **The raider** lives off other castles. It raids the nearest one from the fourth minute, about every three minutes, and leaves its own to its archers.
   - **The builder** claims villages and loose mana, and hurries home when its castle is attacked.
-- **Stopping the leader:** when a castle holds 88% of the target, every rival of castle level 4 raids it. After 25 minutes they no longer do, so that a match ends.
+- **Stopping the leader:** when a castle holds 88% of the target, every rival of castle level 4 raids it. After 25 minutes they no longer do, and take no more rests, so that a match ends.
 - **Warnings:** the screen names the rival who sets out for your castle, who is near it, and who holds 75% of the target.
 - **Raids:** break a castle’s health, then claim the spilled globes before its owner’s balloons return.
 - **Village houses** stand on stilts, and each holds 40 mana that counts in the level’s total. A house you claim releases a globe of 2 in your colour every 60 seconds. That is steady income for 20 minutes, about the length of a match.

@@ -695,7 +695,7 @@ Written `mind "<id>"`.
 | `raid-for` | a number | 120 | config | property |
 | `raids` | one of "near", "rich" | "near" | config | property |
 | `alarm` | a number | 2 | config | property |
-| `alarm-until` | a number | 1500 | config | property |
+| `hurries` | a number | 1500 | config | property |
 | `defends` | a number | 0 | config | property |
 | `steals` | a number | 0 | config | property |
 | `hunts` | a number | -40 | config | property |

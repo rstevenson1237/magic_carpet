@@ -53,8 +53,8 @@ export const MindKind = defineKind('mind', {
   raids: t.oneOf('near', 'rich'),
   /** The share of the target that another's castle must hold for it to raid that one at any time. Above 1, it never does. */
   alarm: t.num(2),
-  /** Seconds of play after which it no longer does, so that two wizards cannot hold a third back for ever. */
-  alarmUntil: t.num(1500),
+  /** Seconds of play after which it rests no more and raids no one only for being close to winning, so that a long match comes to an end. */
+  hurries: t.num(1500),
   /** Metres from its castle at which it turns back when another wizard attacks that castle. 0 leaves the castle to its archers. */
   defends: t.num(0),
   /** Metres from its own way at which it claims mana that another wizard has claimed. 0 leaves such mana alone. */
@@ -201,7 +201,7 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   if (stone !== undefined) return stone;
 
   // Each stretch of 15 seconds is for hunting or for rest.
-  if (home !== undefined && hash2(world.seed + 7 * player, Math.floor((world.tick * world.dt) / 15), 4) >= mind.busy) {
+  if (home !== undefined && world.tick * world.dt < mind.hurries && hash2(world.seed + 7 * player, Math.floor((world.tick * world.dt) / 15), 4) >= mind.busy) {
     return { to: over(home.at), spell: undefined, within: 0, circle: 45 };
   }
 
@@ -226,15 +226,31 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
     const { x, y, z } = placeOf(world, house);
     return { to: { x, y: y + world.need(house, House).middle, z }, spell: 'claim', within: 90 };
   }
-  if (free !== 0 && toFree < toPrey - mind.hunts) return { to: placeOf(world, free), spell: 'claim', within: 80 };
+  if (free !== 0 && toFree < toPrey - mind.hunts) {
+    const eater = guardOf(world, placeOf(world, free));
+    return eater === 0 ? { to: placeOf(world, free), spell: 'claim', within: 80 } : hoarderPlan(world, e, eater, health, mana);
+  }
   if (prey !== 0) {
-    const sees = world.get(prey, Hoarder)?.sees ?? 0;
-    return sees > 0 ? hoarderPlan(world, e, prey, sees, health, mana) : { to: placeOf(world, prey), spell: 'spark', within: 70 };
+    const guard = guardOf(world, placeOf(world, prey));
+    return guard !== 0 ? hoarderPlan(world, e, guard, health, mana) : { to: placeOf(world, prey), spell: 'spark', within: 70 };
   }
   // Creatures underground: it waits over the nearest for it to come up.
   const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false) && leaderOf(world, o) === NOBODY && !world.has(o, Maw) && !world.has(o, Sleeper)));
   if (under !== 0) return { to: over(placeOf(world, under)), spell: undefined, within: 0, circle: 30 };
   return wakePlan(world, e, at, health, mana, home?.castle.level ?? 0) ?? { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
+}
+
+/** Metres from a hoarder within which it soon eats what falls. */
+const EATS = 45;
+
+/** The weakest hoarder near a place, or 0. It comes before any globe or egg there: it would eat the mana, and lay as many eggs again. */
+function guardOf(world: World, to: Vec): Entity {
+  let best = 0, least = Infinity;
+  for (const o of world.query(Hoarder, Life)) {
+    const { points } = world.need(o, Life);
+    if (points > 0 && points < least && flat(to, placeOf(world, o)) < EATS) { best = o; least = points; }
+  }
+  return best;
 }
 
 /** Mana that it keeps back when it spends a siege spell on hoarders. */
@@ -244,8 +260,8 @@ const SPARE = 40;
  * Hunts a hoarder. It sees less far than Spark reaches, so it is shot from outside its sight. In a pack, the others eat what one drops, so a pack gets
  * a burning rock or a storm, which hurt them all.
  */
-function hoarderPlan(world: World, e: Entity, prey: Entity, sees: number, health: number, mana: number): Plan {
-  const to = placeOf(world, prey), pack = world.query(Hoarder).entities().filter((o) => flat(to, placeOf(world, o)) < 25).length;
+function hoarderPlan(world: World, e: Entity, prey: Entity, health: number, mana: number): Plan {
+  const to = placeOf(world, prey), { sees } = world.need(prey, Hoarder), pack = world.query(Hoarder).entities().filter((o) => flat(to, placeOf(world, o)) < 25).length;
   if (pack > 1 && health > 70) {
     const { content } = contentOf(world);
     const spell = ['firemount', 'skyfall', 'squall'].find((id) => canCast(world, e, id) && mana > costOf(world, e, content.get(SpellKind, id)) + SPARE);
@@ -338,7 +354,7 @@ export function raidTarget(world: World, player: number, at: { x: number; z: num
   });
   if (others.length === 0) return 0;
   const richest = others.reduce((a, b) => (world.need(b, Purse).mana > world.need(a, Purse).mana ? b : a));
-  if (now < mind.alarmUntil && world.need(richest, Purse).mana >= goalOf(world).target * mind.alarm) return richest;
+  if (now < mind.hurries && world.need(richest, Purse).mana >= goalOf(world).target * mind.alarm) return richest;
   if (since < 0) return 0;
   // While all the mana lies in castles there is nothing else to do, and a raid goes on.
   const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false) && leaderOf(world, c) === NOBODY) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);

@@ -19,8 +19,8 @@ mind "settler" every=0.1 wobble=6 eager=0.35 busy=0.4 speed=0.85 lift=13 careful
 
 // The three temperaments. Their hands are equally good (`every`, `wobble`, `eager`, `speed`), and they differ in what they care for.
 // The hunter goes after creatures, balloons and wizards, and raids the richest castle now and then.
-mind "hunter" every=0.1 wobble=6 eager=0.35 busy=0.33 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=480 raid-every=300 raid-for=60 raids="rich" alarm=0.88 defends=150 steals=40 hunts=40 fights=80 balloons=60 villages=100
+mind "hunter" every=0.1 wobble=6 eager=0.35 busy=0.315 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=480 raid-every=300 raid-for=60 raids="rich" alarm=0.88 defends=150 steals=40 hunts=40 fights=80 balloons=60 villages=100
 // The raider lives off other castles. It leaves its own to its archers.
-mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.32 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=240 raid-every=170 raid-for=80 raids="near" alarm=0.88 steals=60 fights=55 balloons=25 villages=150
+mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.345 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=240 raid-every=170 raid-for=80 raids="near" alarm=0.88 steals=60 fights=55 balloons=25 villages=150
 // The builder claims villages and loose mana, hurries home when its castle is attacked, and raids only to stop a wizard who is about to win.
-mind "builder" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=0 raid-every=240 raid-for=0 alarm=0.88 defends=600 steals=20 hunts=-80 fights=40 balloons=0 villages=400
+mind "builder" every=0.1 wobble=6 eager=0.35 busy=0.292 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=0 raid-every=240 raid-for=0 alarm=0.88 defends=600 steals=20 hunts=-80 fights=40 balloons=0 villages=400

@@ -62,9 +62,13 @@ export async function expectNodeAgrees(page: Page): Promise<void> {
   expect(result).toMatchObject({ matches: true, tick: (await read(page)).info.tick });
 }
 
+/** The most matches in which the last shared shape must have been made. */
+const MATCHES = 6;
+
 /**
- * Plays the same match twice from the start, in the same steps, and expects the second to leave nothing drawn behind. Not after one match:
- * shapes that things share, such as an arrow's, are made when the camera first sees one, and then kept.
+ * Plays match after match from the start, in the same steps, until one leaves no more drawn than the one before it. Something that is not freed
+ * adds up with every match, so it never gets there. Not every match leaves the same: shapes that things share, such as an arrow's or a castle
+ * tower's, are made when the camera first sees one, and then kept, and a later match can show one that the first did not.
  */
 export async function expectNothingLeft(page: Page, times: number, ticks: number, again: () => Promise<Hook['info']>): Promise<void> {
   const play = async (): Promise<Hook['info']> => {
@@ -73,6 +77,12 @@ export async function expectNothingLeft(page: Page, times: number, ticks: number
     // A few ticks in, the aim has found what it marks. In the first ticks that depends on where the creatures are, which differs between matches.
     return (await step(page, 30)).info;
   };
-  const { stats: first } = await play(), { stats: second } = await play();
-  for (const what of ['geometries', 'textures', 'views'] as const) expect(second[what], what).toBeLessThanOrEqual(first[what]);
+  let before = (await play()).stats, grew: string[] = [];
+  for (let match = 2; match <= MATCHES; match++) {
+    const { stats } = await play(), last = before;
+    grew = (['geometries', 'textures', 'views'] as const).filter((what) => stats[what] > last[what]).map((what) => `${what}: ${last[what]} to ${stats[what]}`);
+    if (grew.length === 0) return;
+    before = stats;
+  }
+  expect(grew, `still growing after ${MATCHES} matches`).toEqual([]);
 }
