@@ -3,7 +3,7 @@
 
 import { defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
-import { Castle, castleRules, groundOf } from './castle.ts';
+import { Castle, groundOf, halfOf } from './castle.ts';
 import { shapeLand } from './shaping.ts';
 import { ShotKind, throwShot } from './shots.ts';
 import { harmCastle } from './siege.ts';
@@ -34,10 +34,9 @@ export const EruptionComing = defineEvent('eruption-coming', { owner: t.int(), c
 
 /** Starts one at a place. Returns why it could not, if it could not. */
 export function startEruption(world: World, id: string, spell: Spell, owner: number, at: { x: number; z: number }): string | undefined {
-  const half = castleRules(world).side / 2;
   const castle: Entity = world.query(Castle).entities().find((c) => {
     const p = world.need(c, Transform).position;
-    return Math.max(Math.abs(p.x - at.x), Math.abs(p.z - at.z)) <= half;
+    return Math.max(Math.abs(p.x - at.x), Math.abs(p.z - at.z)) <= halfOf(world, world.need(c, Castle));
   }) ?? 0;
   const whose = world.get(castle, Castle)?.owner ?? -1;
   if (whose === owner) return 'own-castle';

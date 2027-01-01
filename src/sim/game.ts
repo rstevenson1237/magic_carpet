@@ -5,7 +5,7 @@ import { type Plugin } from 'display-engine/core';
 import { Balloon, balloonSystem, Banked, launchSystem } from './balloons.ts';
 import { Bolt, BoltHit, boltSystem, Mirrored } from './bolts.ts';
 import { Burrower, burrowerSystem, Surfaced } from './burrower.ts';
-import { Castle, CastleLevelKind, CastleRaised, CastleRulesKind, Crushed, Keepstone, KeepstoneLost, keepstoneSystem } from './castle.ts';
+import { Castle, CastleLevelKind, CastleRingKind, CastleRaised, CastleRulesKind, Crushed, Keepstone, KeepstoneLost, keepstoneSystem } from './castle.ts';
 import { BalloonLost, deathSystem, Slain } from './death.ts';
 import { ArcStruck, Grappled, Siphoned } from './duel.ts';
 import { Eruption, EruptionComing, eruptionSystem } from './eruption.ts';
@@ -43,7 +43,7 @@ export const game: Plugin = {
     Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
     ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited],
   resources: [LandRef, LandEdits],
-  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, ShotKind, WaterRulesKind, MindKind],
+  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind],
   generators: [IslandGen],
   systems: [
     steerSystem, chooseSystem, rivalSystem, launchSystem,

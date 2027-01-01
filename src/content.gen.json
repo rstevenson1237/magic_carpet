@@ -262,53 +262,87 @@
     },
     "castle-level": {
       "1": {
-        "archers": 0,
         "balloons": 1,
         "health": 200,
         "reach": 30,
-        "share": 0
+        "rings": 0,
+        "share": 0,
+        "side": 24,
+        "walls": 0
       },
       "2": {
-        "archers": 2,
         "balloons": 2,
         "health": 300,
         "reach": 40,
-        "share": 0.05
+        "rings": 1,
+        "share": 0.05,
+        "side": 40,
+        "walls": 0
       },
       "3": {
-        "archers": 4,
         "balloons": 3,
         "health": 400,
         "reach": 50,
-        "share": 0.15
+        "rings": 1,
+        "share": 0.15,
+        "side": 40,
+        "walls": 1
       },
       "4": {
-        "archers": 6,
         "balloons": 4,
         "health": 500,
         "reach": 60,
-        "share": 0.3
+        "rings": 2,
+        "share": 0.3,
+        "side": 56,
+        "walls": 1
       },
       "5": {
-        "archers": 8,
         "balloons": 5,
         "health": 600,
         "reach": 70,
-        "share": 0.5
+        "rings": 2,
+        "share": 0.5,
+        "side": 56,
+        "walls": 2
       },
       "6": {
-        "archers": 10,
         "balloons": 6,
         "health": 700,
         "reach": 80,
-        "share": 0.7
+        "rings": 3,
+        "share": 0.7,
+        "side": 72,
+        "walls": 2
+      }
+    },
+    "castle-ring": {
+      "1": {
+        "at": 16,
+        "towerArchers": 0,
+        "towerHeight": 9.5,
+        "wallArchers": 1,
+        "wallHeight": 5.5
+      },
+      "2": {
+        "at": 24,
+        "towerArchers": 1,
+        "towerHeight": 8.5,
+        "wallArchers": 1,
+        "wallHeight": 5
+      },
+      "3": {
+        "at": 32,
+        "towerArchers": 1,
+        "towerHeight": 7.5,
+        "wallArchers": 1,
+        "wallHeight": 4.5
       }
     },
     "castle-rules": {
       "default": {
         "aboveSea": 2,
         "apart": 120,
-        "approach": 14,
         "archerEvery": 2,
         "archerReach": 80,
         "archerShot": "arrow",
@@ -319,12 +353,13 @@
         "heightPerLevel": 3,
         "intake": 20,
         "intakeSpeed": 8,
+        "keep": 6,
         "keepSpells": 60,
         "newBalloon": 30,
         "repair": 5,
         "repairAfter": 10,
         "rise": 1.5,
-        "side": 40,
+        "room": 56,
         "spillGlobe": 20
       }
     },
@@ -3513,6 +3548,7 @@
         "every": 0.1,
         "fights": 55,
         "lift": 12,
+        "plot": 40,
         "raidAfter": 300,
         "raidEvery": 240,
         "raidFor": 80,
@@ -3530,6 +3566,7 @@
         "every": 0.1,
         "fights": 55,
         "lift": 13,
+        "plot": 40,
         "raidAfter": 300,
         "raidEvery": 240,
         "raidFor": 80,
@@ -3547,6 +3584,7 @@
         "every": 0.1,
         "fights": 70,
         "lift": 12,
+        "plot": 40,
         "raidAfter": 240,
         "raidEvery": 180,
         "raidFor": 120,
@@ -3564,6 +3602,7 @@
         "every": 0.1,
         "fights": 60,
         "lift": 13,
+        "plot": 40,
         "raidAfter": 0,
         "raidEvery": 240,
         "raidFor": 120,
@@ -6332,7 +6371,11 @@
       "castle-broke": "Your castle broke and spilled {spilled} mana. It is level {level} now. Claim the mana before your rival does!",
       "castle-built": "Your castle stands. It draws in mana you claim near its walls, and balloons fetch the rest.",
       "castle-fell": "Your castle has fallen and spilled {spilled} mana. Build again!",
-      "castle-grew": "Your castle has grown to level {level}.",
+      "castle-grew-2": "Level 2: four towers rise round your castle. Walls come next.",
+      "castle-grew-3": "Level 3: walls join the towers, and archers on them guard your castle.",
+      "castle-grew-4": "Level 4: four outer towers rise, with more archers.",
+      "castle-grew-5": "Level 5: the outer towers have their walls, and more archers.",
+      "castle-grew-6": "Level 6: a third ring of towers rises. Your castle is full grown.",
       "castle-hurt": "Your castle is under attack!",
       "common-back": "Back",
       "controls-reset": "Reset to the defaults",
@@ -6392,7 +6435,7 @@
       "quality-medium": "Medium",
       "raid-warning": "The rival is near your castle!",
       "refused-edge": "Too close to the edge of the map for a castle.",
-      "refused-full-grown": "Your castle is as tall as it can be.",
+      "refused-full-grown": "Your castle is as large as it can be.",
       "refused-have-castle": "You have a castle already. Cast Keepstone on it to make it grow.",
       "refused-held": "A grapple holds you here. Tailwind breaks it.",
       "refused-mirror-up": "You cannot cast while the mirror is up.",

@@ -600,13 +600,13 @@ Written `castle-rules "<id>"`.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `side` | a number | 40 | config | property |
 | `above-sea` | a number | 2 | config | property |
 | `bank` | a number | 0.8 | config | property |
 | `height` | a number | 14 | config | property |
 | `height-per-level` | a number | 3 | config | property |
-| `approach` | a number | 14 | config | property |
+| `keep` | a number | 6 | config | property |
 | `rise` | a number | 1.5 | config | property |
+| `room` | a number | 50 | config | property |
 | `apart` | a number | 120 | config | property |
 | `repair-after` | a number | 10 | config | property |
 | `repair` | a number | 5 | config | property |
@@ -631,7 +631,21 @@ Written `castle-level "<id>"`.
 | `balloons` | a whole number | 1 | config | property |
 | `reach` | a number | 30 | config | property |
 | `health` | a number | 200 | config | property |
-| `archers` | a whole number | 0 | config | property |
+| `side` | a number | 40 | config | property |
+| `rings` | a whole number | 0 | config | property |
+| `walls` | a whole number | 0 | config | property |
+
+### `castle-ring`
+
+Written `castle-ring "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `at` | a number | 16 | config | property |
+| `tower-height` | a number | 9 | config | property |
+| `wall-height` | a number | 5 | config | property |
+| `tower-archers` | a whole number | 0 | config | property |
+| `wall-archers` | a whole number | 0 | config | property |
 
 ### `shot`
 
@@ -679,6 +693,7 @@ Written `mind "<id>"`.
 | `fights` | a number | 0 | config | property |
 | `balloons` | a number | 0 | config | property |
 | `even` | a number | 4 | config | property |
+| `plot` | a number | 40 | config | property |
 
 ## Components
 
