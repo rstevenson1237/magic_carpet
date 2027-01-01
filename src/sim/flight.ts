@@ -6,6 +6,7 @@ import {
   type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { groundOf, type Ground } from './castle.ts';
+import { pullOf } from './duel.ts';
 import { Body, isFallen, Wizard } from './wizard.ts';
 
 const deg = (d: number): number => (d * Math.PI) / 180;
@@ -66,6 +67,9 @@ export const Carpet = defineComponent('Carpet', {
   want: t.struct(Fly.schema).state(),
 });
 export type CarpetData = DataOf<typeof Carpet.schema>;
+
+/** The share of their speed that a wizard keeps while a grapple holds them. */
+const HELD = 0.4;
 
 const clamp = (v: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, v));
 
@@ -134,13 +138,17 @@ interface Pace {
   turn: number;
   /** The way a wind carries a carpet that is not told where to go. */
   drift: number;
+  /** Metres a second that a grapple drags it. */
+  pull: { x: number; z: number };
 }
 
 function paceOf(world: World, e: Entity): Pace {
   const body = world.get(e, Body);
-  if (body === undefined) return { speed: 1, turn: 1, drift: 0 };
+  if (body === undefined) return { speed: 1, turn: 1, drift: 0, pull: { x: 0, z: 0 } };
+  const pull = pullOf(world, e, body);
   const windy = world.tick < body.windUntil;
-  return { speed: (windy ? body.wind : 1) * (world.tick < body.mendUntil ? 0.5 : 1), turn: windy ? 0.5 : 1, drift: windy ? body.windWay : 0 };
+  const slowed = (world.tick < body.mendUntil ? 0.5 : 1) * (pull === undefined ? 1 : HELD);
+  return { speed: (windy ? body.wind : 1) * slowed, turn: windy ? 0.5 : 1, drift: windy ? body.windWay : 0, pull: pull ?? { x: 0, z: 0 } };
 }
 
 /** A wizard with no health left drops out of the sky. */
@@ -168,9 +176,10 @@ function flyOne(ground: Ground, at: DataOf<typeof Transform.schema>, c: CarpetDa
   v.z += (fz * forward + fx * right - v.z) * grip;
 
   const edge = ground.size / 2 - c.margin;
-  const x = clamp(position.x + v.x * dt, -edge, edge), z = clamp(position.z + v.z * dt, -edge, edge);
-  if (x !== position.x + v.x * dt) v.x = 0;
-  if (z !== position.z + v.z * dt) v.z = 0;
+  const toX = position.x + (v.x + pace.pull.x) * dt, toZ = position.z + (v.z + pace.pull.z) * dt;
+  const x = clamp(toX, -edge, edge), z = clamp(toZ, -edge, edge);
+  if (x !== toX) v.x = 0;
+  if (z !== toZ) v.z = 0;
 
   const along = clamp((v.x * fx + v.z * fz) / c.speed, -1, 1);
   c.lift = clamp(c.lift + c.want.climb * along * c.climbRate * dt, c.lowest, c.highest);

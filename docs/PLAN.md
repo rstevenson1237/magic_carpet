@@ -154,8 +154,8 @@ You hold two spells at once, one per mouse button, and swap from a wheel. You st
 
 | Spell | Keeps the job of | Cost | Wait (s) | What it does | Weakness |
 | --- | --- | --- | --- | --- | --- |
-| Spark | Fireball, Rapid Fireball | 2 | 0.3 | Quick, cheap shot. From castle level 4, hold the button to fire three times as fast | Low damage, and useless on ridge wardens |
-| Claim | Possession | 2 | 0.5 | Claims a globe or a village house | Rivals can claim it back |
+| Spark | Fireball, Rapid Fireball | 1 | 0.15 | Quick, cheap shot, six a second. From castle level 4, hold the button to fire ten a second | Low damage, and useless on ridge wardens |
+| Claim | Possession | 1 | 0.17 | Claims a globe or a village house | Rivals can claim it back |
 | Keepstone | Castle | 40 | 3 | Builds, grows or crushes | Lands 1.5 seconds after you aim it |
 | Tailwind | Accelerate, both ways | 10 | 8 | Doubles speed for 5 seconds, forwards or backwards, and breaks Grapple | Wide turns |
 | Mend | Heal | 30 | 10 | Turns personal mana into 40 health over 2 seconds | You fly at half speed while it works |
@@ -216,7 +216,7 @@ Ten of the eleven keep the job of a creature in the original, as the brief and t
 
 Unvisited stones blink on the map. Flying within 30 m sets one off, and the level file decides what happens:
 
-- **A spell:** a floating jar that teaches a new spell.
+- **A spell:** a floating jar that teaches a new spell. Each level starts you with all that earlier levels teach, so a stone you missed never locks one.
 - **An ambush:** creatures rise around the stone. Their mana counts in the level’s total from the start.
 - **A meteor shower:** rocks fall for 8 seconds, after a 2-second warning.
 

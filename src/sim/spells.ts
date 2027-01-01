@@ -7,23 +7,29 @@ import {
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { findTarget, launchBolt } from './bolts.ts';
-import { groundOf, keepstoneAt, Keepstone, KeepstoneLost, type Ground } from './castle.ts';
+import { castleOf, groundOf, keepstoneAt, Keepstone, KeepstoneLost, type Ground } from './castle.ts';
+import { arc, grapple, siphon } from './duel.ts';
+import { startEruption } from './eruption.ts';
 import { Carpet, type CarpetData } from './flight.ts';
+import { gather } from './gather.ts';
 import { canHurt, Creature, harm, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { LandToolKind, shapeLand, strokeOf } from './shaping.ts';
-import { Rock, Storm } from './sky.ts';
-import { Body, Caster, isFallen, mostMana, Refused, spellLevel, Wizard } from './wizard.ts';
+import { dropRock, Storm } from './sky.ts';
+import { Body, Caster, isFallen, isHeld, isMirrored, mostMana, Refused, spellLevel, Wizard } from './wizard.ts';
 
 /** One spell. */
 export const SpellKind = defineKind('spell', {
   name: t.ref('text'),
   /**
    * `bolt` flies to what it is aimed at, and harms or claims it. `keepstone` builds a castle, makes it grow or crushes a creature. `shape`
-   * uses a land tool. `rock` falls on a place and bursts. `storm` rolls over the land and strikes. The others work on the wizard who
-   * casts them: `wind` carries them faster, `mend` heals and `ward` takes harm.
+   * uses a land tool. `rock` falls on a place and bursts. `storm` rolls over the land and strikes. `eruption` raises a burning mountain.
+   * `arc` strikes a target at once, and `grapple` and `siphon` pull a rival wizard and their mana. The others work on the wizard who
+   * casts them: `wind` carries them faster, `mend` heals, `ward` takes harm, `mirror` turns shots back, `cloak` hides them, `lookout` shows
+   * them their rivals, `home` takes them to their castle, and `gather` pulls the globes near them together.
    */
-  does: t.oneOf('bolt', 'keepstone', 'shape', 'rock', 'storm', 'wind', 'mend', 'ward'),
+  does: t.oneOf('bolt', 'keepstone', 'shape', 'rock', 'storm', 'eruption', 'arc', 'grapple', 'siphon',
+    'wind', 'mend', 'ward', 'mirror', 'cloak', 'lookout', 'home', 'gather'),
   /** The castle level that opens it. 0 needs no castle. */
   level: t.int(0),
   /** Spells of one group share a wait: casting one makes the others wait at least `groupWait` seconds. */
@@ -32,6 +38,12 @@ export const SpellKind = defineKind('spell', {
   /** Personal mana, and the seconds before the same spell can be cast again. */
   cost: t.num(0),
   wait: t.num(0.5),
+  /** The castle level from which it fires faster, and the wait it has then. 0 for never. */
+  rapidLevel: t.int(0),
+  rapidWait: t.num(0),
+  /** The castle level from which it costs less, and the share of its cost that this takes off. 0 for never. */
+  cheapLevel: t.int(0),
+  cheaper: t.num(0),
   /** Metres it reaches. */
   range: t.num(90),
   /** Its colour, for the marks that show where it is aimed. */
@@ -46,14 +58,17 @@ export const SpellKind = defineKind('spell', {
   /** The harm it does: a bolt's hit, a rock's burst, one strike of a storm, or land that moves under a creature. */
   harm: t.num(0),
   claims: t.bool(false),
-  /** For `wind`, `mend`, `ward` and `storm`: how long it lasts, in seconds. */
+  /** For spells that go on for a while: how long, in seconds. */
   lasts: t.num(0),
-  /** For `wind`, times the usual speed. For `mend`, the health it gives in all. For `ward`, the harm it takes. */
+  /**
+   * For `wind`, times the usual speed. For `mend`, the health it gives in all. For `ward`, the harm it takes.
+   * For `siphon`, the most mana it moves. For `grapple`, metres a second that it pulls.
+   */
   amount: t.num(0),
-  /** For `keepstone` and `rock`: seconds until it lands, and the metres that it falls. */
+  /** Seconds until it does what it does, and for `keepstone` and `rock` the metres that it falls in that time. */
   delay: t.num(1.5),
   drop: t.num(60),
-  /** For `shape`, and for the hole that a `rock` leaves: the land tool. */
+  /** For `shape`, for the hole that a `rock` leaves, and for each push of an `eruption`: the land tool. */
   tool: t.ref('land-tool', ''),
   /** What shows where it hits or lands. */
   effect: t.ref('effect', ''),
@@ -101,6 +116,19 @@ export function aimAt(ground: Pick<Ground, 'surfaceAt'>, from: { x: number; y: n
   }
   return { x: from.x + dx * far, z: from.z + dz * far };
 }
+
+/** What a spell is aimed at: a thing, a place on the ground, or nothing, because it works on the wizard. */
+export function aimOf(spell: Spell): 'target' | 'place' | 'none' {
+  switch (spell.does) {
+    case 'bolt': case 'arc': case 'grapple': case 'siphon': return 'target';
+    case 'keepstone': case 'shape': case 'rock': case 'storm': case 'eruption': return 'place';
+    default: return 'none';
+  }
+}
+
+/** The personal mana that a spell costs a wizard now. */
+export const costOf = (world: World, e: Entity, spell: Spell): number =>
+  spell.cost * (spell.cheapLevel > 0 && spellLevel(world, e) >= spell.cheapLevel ? 1 - spell.cheaper : 1);
 
 /** The first tick in which a wizard can cast a spell again. */
 export const readyAt = (hands: DataOf<typeof Hands.schema>, spell: string): number =>
@@ -153,16 +181,22 @@ function tryCast(world: World, e: Entity, id: string): void {
   if (!content.has(SpellKind, id) || world.tick < readyAt(hands, id)) return;
   const spell = content.get(SpellKind, id);
   const caster = world.get(e, Caster);
-  const why = caster !== undefined && spellLevel(world, e) < spell.level ? 'needs-level'
-    : caster !== undefined && caster.mana < spell.cost ? 'no-mana' : cast(world, e, id, spell);
+  const level = caster === undefined ? 0 : spellLevel(world, e), cost = costOf(world, e, spell);
+  // The cost goes first, so that mana a spell brings has room.
+  if (caster !== undefined) caster.mana -= cost;
+  const why = caster !== undefined && level < spell.level ? 'needs-level'
+    : caster !== undefined && caster.mana < 0 ? 'no-mana'
+    : isMirrored(world, e) ? 'mirror-up' : cast(world, e, id, spell);
   const { player } = world.need(e, Wizard);
   if (why === undefined) {
-    if (caster !== undefined) caster.mana -= spell.cost;
+    const body = world.get(e, Body);
+    if (body !== undefined && spell.does !== 'cloak') body.cloakUntil = 0;
     world.emit(SpellCast, { player, spell: id });
   } else {
+    if (caster !== undefined) caster.mana += cost;
     world.emit(Refused, { player, spell: id, why });
   }
-  makeWait(world, hands, id, why === undefined ? spell.wait : RETRY);
+  makeWait(world, hands, id, why !== undefined ? RETRY : spell.rapidLevel > 0 && level >= spell.rapidLevel ? spell.rapidWait : spell.wait);
   if (why !== undefined || spell.group === '') return;
   for (const other of hands.knows) {
     if (other !== id && content.get(SpellKind, other).group === spell.group) makeWait(world, hands, other, spell.groupWait);
@@ -182,37 +216,30 @@ function cast(world: World, e: Entity, id: string, spell: Spell): string | undef
   const carpet: CarpetData = world.need(e, Carpet), from = world.need(e, Transform).position;
   const { yaw, pitch } = carpet.want;
   const { player } = world.need(e, Wizard);
-  if (spell.does === 'bolt') {
-    const eye = { x: from.x, y: from.y + carpet.eye, z: from.z };
-    launchBolt(world, id, spell, player, eye, yaw, pitch, findTarget(world, spell, e, eye, yaw, pitch));
-    return undefined;
+  const aims = aimOf(spell);
+  if (aims === 'none') {
+    const body = world.get(e, Body);
+    return body === undefined ? undefined : castOnSelf(world, e, spell, body, carpet.want.forward);
   }
-  const body = world.get(e, Body);
-  const until = world.tick + Math.round(spell.lasts / world.dt);
-  if (spell.does === 'wind' || spell.does === 'mend' || spell.does === 'ward') {
-    if (body === undefined) return undefined;
-    if (spell.does === 'wind') {
-      body.windUntil = until;
-      body.wind = spell.amount;
-      body.windWay = carpet.want.forward < -0.1 ? -1 : 1;
-    } else if (spell.does === 'mend') {
-      body.mendUntil = until;
-      body.mend = spell.amount / spell.lasts;
-    } else {
-      body.wardUntil = until;
-      body.ward = spell.amount;
-    }
+  if (aims === 'target') {
+    const eye = { x: from.x, y: from.y + carpet.eye, z: from.z };
+    const target = findTarget(world, spell, e, eye, yaw, pitch);
+    if (spell.does === 'arc') return arc(world, id, spell, e, eye, yaw, pitch, target);
+    if (spell.does === 'grapple') return grapple(world, spell, e, eye, target);
+    if (spell.does === 'siphon') return siphon(world, spell, e, eye, target);
+    launchBolt(world, id, spell, player, eye, yaw, pitch, target);
     return undefined;
   }
   const at = aimAt(groundOf(world), from, carpet.eye, yaw, pitch, spell.range);
+  const until = world.tick + Math.round(spell.lasts / world.dt);
   if (spell.does === 'shape') {
     if (spell.harm > 0) shake(world, spell, at, yaw, player);
     shapeLand(world, e, spell.tool, at, yaw);
     return undefined;
   }
+  if (spell.does === 'eruption') return startEruption(world, id, spell, player, at);
   if (spell.does === 'rock') {
-    const position = Transform.schema.position.create().set(at.x, groundOf(world).surfaceAt(at.x, at.z) + spell.drop, at.z);
-    world.instantiate('skyfall-rock', Transform.with({ position }), Rock.with({ spell: id, owner: player, speed: spell.drop / spell.delay }));
+    dropRock(world, id, player, at);
     return undefined;
   }
   if (spell.does === 'storm') {
@@ -228,6 +255,44 @@ function cast(world: World, e: Entity, id: string, spell: Spell): string | undef
   world.instantiate('keepstone', Transform.with({ position: place }),
     Keepstone.with({ owner: player, cost: spell.cost, speed: spell.drop / spell.delay, crushes: does === 'crush' }));
   return undefined;
+}
+
+/** The spells that work on the wizard who casts them. */
+function castOnSelf(world: World, e: Entity, spell: Spell, body: DataOf<typeof Body.schema>, forward: number): string | undefined {
+  const until = world.tick + Math.round(spell.lasts / world.dt);
+  switch (spell.does) {
+    case 'wind':
+      body.windUntil = until;
+      body.wind = spell.amount;
+      body.windWay = forward < -0.1 ? -1 : 1;
+      // It tears a grapple off.
+      body.heldUntil = 0;
+      return undefined;
+    case 'mend':
+      body.mendUntil = until;
+      body.mend = spell.amount / spell.lasts;
+      return undefined;
+    case 'ward':
+      body.wardUntil = until;
+      body.ward = spell.amount;
+      return undefined;
+    case 'cloak':
+      body.cloakUntil = until;
+      return undefined;
+    case 'lookout':
+      body.lookUntil = until;
+      return undefined;
+    case 'mirror':
+      body.mirrorUntil = until;
+      return undefined;
+    case 'home':
+      if (castleOf(world, world.need(e, Wizard).player) === undefined) return 'no-castle';
+      if (isHeld(world, e)) return 'held';
+      body.homeAt = world.tick + Math.round(spell.delay / world.dt);
+      return undefined;
+    default:
+      return gather(world, spell, e);
+  }
 }
 
 /** Harms the creatures on the ground that a land spell moves. */

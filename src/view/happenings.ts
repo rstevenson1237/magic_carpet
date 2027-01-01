@@ -5,24 +5,29 @@ import { Transform } from 'display-engine/core';
 import { type EffectsPlugin } from 'display-engine/effects';
 import { type Engine } from 'display-engine/render';
 import { ScreenKind, type UiPlugin } from 'display-engine/ui';
-import { BoltHit } from '../sim/bolts.ts';
+import { BoltHit, Mirrored } from '../sim/bolts.ts';
 import { Burrower, Surfaced } from '../sim/burrower.ts';
 import { CastleRaised, castleOf, Crushed, hasLevel, manaFor } from '../sim/castle.ts';
 import { BalloonLost } from '../sim/death.ts';
+import { ArcStruck, Grappled, Siphoned } from '../sim/duel.ts';
+import { EruptionComing } from '../sim/eruption.ts';
 import { BalanceNear, BalanceRestored, goalOf } from '../sim/goal.ts';
 import { Hurt } from '../sim/harm.ts';
 import { LandRef } from '../sim/land.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
 import { RockLanded, StormStruck } from '../sim/sky.ts';
-import { SpellKind } from '../sim/spells.ts';
-import { Body, Refused, Wizard, WizardBack, WizardFell } from '../sim/wizard.ts';
+import { Hands, SpellKind } from '../sim/spells.ts';
+import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
+import { Body, isUnseen, Refused, spellLevel, Wizard, WizardBack, WizardFell, WizardHome } from '../sim/wizard.ts';
 import { raiderAt, type Panel } from './panel.ts';
 
 /** Corners of a flash of lightning, how many flashes there can be at once, and the ticks that each shows. */
 const CORNERS = 9, FLASHES = 6, SHOWN = 6;
 /** Ticks between two captions about the same danger. */
 const AGAIN = 900;
+/** Metres at which a stone's hum or smoke is noticed, and at which a cloak shimmers. */
+const NOTICED = 95, SHIMMERS = 28;
 
 export interface Happenings {
   /** Once a frame, after the ticks. */
@@ -46,6 +51,15 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     return { line, until: 0 };
   });
   let next = 0;
+  /** The beams of grapples, one for each wizard who is held. */
+  const beams = Array.from({ length: 2 }, () => {
+    const line = new Line(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(6), 3)),
+      new LineBasicMaterial({ color: 0x7fe09a, transparent: true, fog: false }));
+    line.frustumCulled = false;
+    line.visible = false;
+    e.scene.add(line);
+    return line;
+  });
 
   const play = (effect: string, at: { x: number; y: number; z: number }): void => {
     if (effect !== '') effects.play(effect, 0, place.set(at.x, at.y, at.z).clone());
@@ -58,6 +72,8 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     warned[id] = e.world.tick + AGAIN;
     ui.caption(id, 5, extra);
   };
+
+  const wizardOf = (player: number): number => e.world.query(Wizard).entities().find((w) => e.world.need(w, Wizard).player === player) ?? 0;
 
   const flash = (from: Vector3, to: Vector3): void => {
     const f = flashes[next = (next + 1) % FLASHES]!;
@@ -78,6 +94,31 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     e.sim.on(StormStruck, (hit) => {
       flash(hit.from as Vector3, hit.at as Vector3);
       play(ofSpell(hit.spell), hit.at);
+    }),
+    e.sim.on(ArcStruck, ({ from, at }) => flash(from as Vector3, at as Vector3)),
+    e.sim.on(Mirrored, ({ at }) => play('mirror-turns', at)),
+    e.sim.on(Grappled, ({ player }) => { if (mine(player)) ui.caption('you-are-grappled', 4); }),
+    e.sim.on(Siphoned, ({ player, by, mana, from, at }) => {
+      flash(from as Vector3, at as Vector3);
+      if (mine(player)) ui.caption('you-are-siphoned', 4, { mana: Math.round(mana) });
+      if (mine(by)) ui.caption('you-siphoned', 3, { mana: Math.round(mana) });
+    }),
+    e.sim.on(EruptionComing, ({ castle }) => { if (mine(castle)) ui.caption('firemount-coming', 5); }),
+    e.sim.on(WizardHome, ({ from, at }) => {
+      play('home-flash', from);
+      play('home-flash', at);
+    }),
+    e.sim.on(StoneVisited, ({ player, gives, spell, at }) => {
+      play('stone-wakes', { ...at, y: at.y + 4 });
+      if (!mine(player)) return;
+      if (gives !== 'spell') {
+        ui.caption(`stone-${gives}`, 5);
+        return;
+      }
+      const { name, level } = e.content.get(SpellKind, spell), wizard = wizardOf(player);
+      const place = e.world.need(wizard, Hands).knows.indexOf(spell), key = String((place + 1) % 10);
+      if (spellLevel(e.world, wizard) < level) ui.caption('stone-taught-locked', 6, { name: ui.text(name), level });
+      else ui.caption('stone-taught', 6, { name: ui.text(name), key: ui.text(place < 10 ? 'key-once' : 'key-twice', { key }) });
     }),
     e.sim.on(Surfaced, ({ at }) => play('burrower-surfaces', at)),
     e.sim.on(Crushed, ({ owner, at }) => {
@@ -135,13 +176,49 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }
     for (const w of world.query(Body, Transform)) {
       const body = world.need(w, Body), at = world.need(w, Transform).position;
+      if (world.has(w, Wizard) && isUnseen(world, w, playerNumber())) {
+        const me = world.get(wizardOf(playerNumber()), Transform)?.position;
+        if (me !== undefined && Math.hypot(at.x - me.x, at.z - me.z) < SHIMMERS) play('cloak-shimmer', { ...at, y: at.y + 0.8 });
+        continue;
+      }
       if (world.tick < body.windUntil) play('wind-trail', at);
       if (world.tick < body.mendUntil) play('mend-glow', { ...at, y: at.y + 1 });
     }
   };
 
+  /** Joins each wizard who is held to who holds them, where both are drawn. */
+  const drawBeams = (): void => {
+    for (const line of beams) line.visible = false;
+    let used = 0;
+    for (const w of e.world.query(Body)) {
+      const { heldUntil, heldBy } = e.world.need(w, Body);
+      const from = e.views.rootOf(heldBy)?.position, to = e.views.rootOf(w)?.position, line = beams[used];
+      if (e.world.tick >= heldUntil || from === undefined || to === undefined || line === undefined) continue;
+      used += 1;
+      const at = line.geometry.getAttribute('position');
+      at.setXYZ(0, from.x, from.y + 1, from.z);
+      at.setXYZ(1, to.x, to.y + 0.5, to.z);
+      at.needsUpdate = true;
+      line.visible = true;
+    }
+  };
+
+  /** Says what a stone of danger gives away, to a careful player who comes near but not too near. */
+  const readStones = (): void => {
+    const { world } = e, me = wizardOf(playerNumber());
+    if (me === 0 || world.resource(LandRef).grid === undefined) return;
+    const here = world.need(me, Transform).position;
+    for (const s of world.query(Stone)) {
+      const { gives } = world.need(s, Stone), at = world.need(s, Transform).position;
+      if (gives === 'spell' || !isUnvisited(world, s, me) || Math.hypot(at.x - here.x, at.z - here.z) > NOTICED) continue;
+      warn(gives === 'ambush' ? 'stone-hums' : 'stone-smokes');
+    }
+  };
+
   return {
     frame() {
+      drawBeams();
+      readStones();
       if (!e.paused) trails();
       for (const f of flashes) if (f.line.visible && e.world.tick >= f.until) f.line.visible = false;
       if (raiderAt(e.world, playerNumber()) !== 0) warn('raid-warning');
@@ -156,7 +233,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     },
     dispose() {
       for (const stop of listening) stop();
-      for (const { line } of flashes) {
+      for (const line of [...flashes.map((f) => f.line), ...beams]) {
         line.removeFromParent();
         line.geometry.dispose();
         line.material.dispose();

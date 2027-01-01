@@ -21,6 +21,7 @@ import { landView } from './land.ts';
 import { balloonView, castleView, globeView } from './owned.ts';
 import { makePanel, type Panel } from './panel.ts';
 import { seaView } from './sea.ts';
+import { stoneView } from './stones.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
 type Choice = DataOf<typeof Choose.schema>;
@@ -90,6 +91,8 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     const { knows } = hands;
     const other = hand === 'left' ? hands.right : hands.left;
     let at = 'place' in to ? to.place : knows.indexOf(hands[hand]);
+    // A key stands for two spells once a wizard knows more than ten: pressed again, it goes to the other.
+    if ('place' in to && knows[at] === hands[hand] && at + 10 < knows.length) at += 10;
     if ('by' in to) {
       // Past the spell in the other hand, when there is a third: stepping onto it would only swap the hands.
       // Past those that the castle has not opened yet, too.
@@ -169,7 +172,8 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   return {
     name: 'flight-client',
     requires: ['game', 'input'],
-    views: [landView, seaView, globeView, castleView, balloonView, carpetView((e) => inEyes() && e === player()), aimView(look, (e) => engine?.views.rootOf(e))],
+    views: [landView, seaView, globeView, castleView, balloonView, carpetView((e) => inEyes() && e === player(), () => playerNumber()), stoneView(() => player()),
+      aimView(look, (e) => engine?.views.rootOf(e))],
     get waiting() { return queue.length; },
     client(e) {
       engine = e;

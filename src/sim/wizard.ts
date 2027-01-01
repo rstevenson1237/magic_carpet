@@ -44,13 +44,35 @@ export const Body = defineComponent('Body', {
   /** Mend: until when, and the health it gives in a second. */
   mendUntil: t.int(0).state(),
   mend: t.num(0).state(),
+  /** Cloak, Lookout and Mirror: until when each works. */
+  cloakUntil: t.int(0).state(),
+  lookUntil: t.int(0).state(),
+  mirrorUntil: t.int(0).state(),
+  /** Homeward: the tick in which it takes them to their castle, or 0. */
+  homeAt: t.int(0).state(),
+  /** Grapple: who holds them, until when, and how fast it pulls, in metres a second. */
+  heldBy: t.entity(),
+  heldUntil: t.int(0).state(),
+  heldPull: t.num(0).state(),
 });
 
 /** Raised when a wizard falls, and when they are back. */
 export const WizardFell = defineEvent('wizard-fell', { player: t.int(), at: t.vec3() });
 export const WizardBack = defineEvent('wizard-back', { player: t.int(), at: t.vec3() });
 
+/** Raised when Homeward takes a wizard to their castle. */
+export const WizardHome = defineEvent('wizard-home', { player: t.int(), from: t.vec3(), at: t.vec3() });
+
 export const isFallen = (world: World, e: Entity): boolean => world.tick < (world.get(e, Body)?.fallenUntil ?? 0);
+export const isHeld = (world: World, e: Entity): boolean => world.tick < (world.get(e, Body)?.heldUntil ?? 0);
+export const isMirrored = (world: World, e: Entity): boolean => world.tick < (world.get(e, Body)?.mirrorUntil ?? 0);
+
+/** True when a cloak hides a wizard from a player, or from creatures when `from` is `NOBODY`. Lookout sees through it. */
+export function isUnseen(world: World, e: Entity, from: number): boolean {
+  if (world.tick >= (world.get(e, Body)?.cloakUntil ?? 0) || world.need(e, Wizard).player === from) return false;
+  for (const w of world.query(Wizard, Body)) if (world.need(w, Wizard).player === from && world.tick < world.need(w, Body).lookUntil) return false;
+  return true;
+}
 
 /** The castle level whose spells a wizard can cast: their castle's, or for a while the one they lost. */
 export function spellLevel(world: World, e: Entity): number {
@@ -79,7 +101,15 @@ export function atHome(world: World, e: Entity): boolean {
   return dx * dx + dz * dz <= reach * reach;
 }
 
-/** Heals wizards, and takes those with no health left out of play for a while. */
+/** Puts a wizard in the air over a place, standing still. */
+function appear(world: World, e: Entity, over: { x: number; z: number }): void {
+  const carpet = world.need(e, Carpet);
+  carpet.lift = 12;
+  carpet.velocity.set(0, 0, 0);
+  world.need(e, Transform).position.set(over.x, groundOf(world).surfaceAt(over.x, over.z) + carpet.lift, over.z);
+}
+
+/** Heals wizards, takes them home, and takes those with no health left out of play for a while. */
 export const bodySystem = defineSystem({
   name: 'bodies',
   stage: 'after',
@@ -93,20 +123,27 @@ export const bodySystem = defineSystem({
       if (body.fallenUntil > 0) {
         if (world.tick + 1 < body.fallenUntil) continue;
         body.fallenUntil = 0;
-        const home = castleOf(world, player)?.at ?? body.start;
-        const carpet = world.need(e, Carpet);
-        carpet.lift = 12;
-        carpet.velocity.set(0, 0, 0);
-        at.set(home.x, groundOf(world).surfaceAt(home.x, home.z) + carpet.lift, home.z);
+        appear(world, e, castleOf(world, player)?.at ?? body.start);
         life.points = life.most;
         world.emit(WizardBack, { player, at: at.clone() });
         continue;
       }
       if (life.points <= 0) {
         body.fallenUntil = world.tick + Math.max(2, Math.round(body.back / dt));
-        body.wardUntil = body.windUntil = body.mendUntil = 0;
+        body.wardUntil = body.windUntil = body.mendUntil = body.cloakUntil = body.mirrorUntil = body.heldUntil = body.homeAt = 0;
         world.emit(WizardFell, { player, at: at.clone() });
         continue;
+      }
+      if (body.homeAt > 0 && (isHeld(world, e) || world.tick >= body.homeAt)) {
+        body.homeAt = 0;
+        const home = castleOf(world, player);
+        if (home === undefined || isHeld(world, e)) {
+          world.emit(Refused, { player, spell: 'homeward', why: home === undefined ? 'no-castle' : 'held' });
+        } else {
+          const from = at.clone();
+          appear(world, e, home.at);
+          world.emit(WizardHome, { player, from, at: at.clone() });
+        }
       }
       const heals = (atHome(world, e) ? body.healAtHome : 0) + (world.tick < body.mendUntil ? body.mend : 0);
       life.points = Math.min(life.most, life.points + heals * dt);

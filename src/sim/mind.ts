@@ -14,9 +14,10 @@ import { Carpet, type Fly } from './flight.ts';
 import { canHurt, Creature, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { Globe, Purse } from './mana.ts';
-import { aimAt, Hands, readyAt, SpellKind } from './spells.ts';
+import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
 import { afloat, fieldOf, wayHome, waterRules } from './water.ts';
-import { atHome, Body, Caster, isFallen, spellLevel, Wizard } from './wizard.ts';
+import { isUnvisited, Stone } from './stones.ts';
+import { atHome, Body, Caster, isFallen, isHeld, isUnseen, mostMana, spellLevel, Wizard } from './wizard.ts';
 
 /** How one computer wizard plays: how quick and sure its hands are, and what it cares for. */
 export const MindKind = defineKind('mind', {
@@ -122,7 +123,7 @@ export function canCast(world: World, e: Entity, id: string): boolean {
   const hands = world.need(e, Hands);
   if (!hands.knows.includes(id) || world.tick < readyAt(hands, id)) return false;
   const spell = contentOf(world).content.get(SpellKind, id);
-  return spell.level <= spellLevel(world, e) && world.need(e, Caster).mana >= spell.cost;
+  return spell.level <= spellLevel(world, e) && world.need(e, Caster).mana >= costOf(world, e, spell);
 }
 
 function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): Plan {
@@ -131,13 +132,15 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   const over = (p: { x: number; z: number }): Vec => ({ x: p.x, y: ground.surfaceAt(p.x, p.z), z: p.z });
 
   // Look after itself first.
-  const foe = nearest(world, at, world.query(Wizard, Life).entities().filter((o) => o !== e && canHurt(world, o, player)), mind.fights);
+  const foe = nearest(world, at, world.query(Wizard, Life).entities().filter((o) => o !== e && canHurt(world, o, player) && !isUnseen(world, o, player)), mind.fights);
   const threatened = foe !== 0 || (life !== undefined && health < 80 && !atHome(world, e));
+  if (isHeld(world, e) && canCast(world, e, 'tailwind')) return { to: home?.at ?? over(at), spell: 'tailwind', within: Infinity, self: true };
+  if (foe !== 0 && health < 45 && canCast(world, e, 'mirror')) return { to: placeOf(world, foe), spell: 'mirror', within: Infinity, self: true };
   if (threatened && health < 75 && canCast(world, e, 'ward')) return { to: foe === 0 ? over(at) : placeOf(world, foe), spell: 'ward', within: Infinity, self: true };
   if (health < 60 && !atHome(world, e) && canCast(world, e, 'mend')) return { to: home?.at ?? over(at), spell: 'mend', within: Infinity, self: true };
   if (home !== undefined && (health < mind.careful || (atHome(world, e) && health < 80))) {
-    const flees = flat(at, home.at) > 120 && canCast(world, e, 'tailwind');
-    return flees ? { to: home.at, spell: 'tailwind', within: Infinity, self: true } : { to: home.at, spell: undefined, within: 0, circle: 24 };
+    const flees = flat(at, home.at) <= 120 ? undefined : ['homeward', 'tailwind'].find((id) => canCast(world, e, id));
+    return flees !== undefined ? { to: home.at, spell: flees, within: Infinity, self: true } : { to: home.at, spell: undefined, within: 0, circle: 24 };
   }
 
   if (home === undefined) {
@@ -156,11 +159,13 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   // It stands and fights near its castle. Elsewhere it breaks off now and then, or two of them would fight for ever while mana lies about.
   const guards = home !== undefined && foe !== 0 && flat(home.at, placeOf(world, foe)) < 100;
   const fights = guards || hash2(world.seed + 13 * player, Math.floor((world.tick * world.dt) / 12), 6) < 0.5;
-  if (foe !== 0 && mana > 20 && fights) return { to: placeOf(world, foe), spell: 'spark', within: 80, circle: 35, strays: true };
+  if (foe !== 0 && mana > 20 && fights) return duelPlan(world, e, at, foe, health, mana);
   if (mind.balloons > 0 && mana > 30) {
     const balloon = nearest(world, at, world.query(Balloon, Life).entities().filter((o) => canHurt(world, o, player)), mind.balloons);
     if (balloon !== 0) return { to: placeOf(world, balloon), spell: 'spark', within: 80 };
   }
+  const stone = stonePlan(world, e, at, home?.castle);
+  if (stone !== undefined) return stone;
   if (mind.canals && home !== undefined) {
     const dig = canalPlan(world, e, player, home.at);
     if (dig !== undefined) return dig;
@@ -188,6 +193,26 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   return { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
 }
 
+/** Fights another wizard: with the strongest spell that is ready, and Spark in between. */
+function duelPlan(world: World, e: Entity, at: Vec, foe: Entity, health: number, mana: number): Plan {
+  const to = placeOf(world, foe), d = flat(at, to);
+  const spell = canCast(world, e, 'siphon') && d < 55 && mana < mostMana(world, e) - 40 ? 'siphon'
+    : canCast(world, e, 'grapple') && d > 30 && health > 70 ? 'grapple'
+    : canCast(world, e, 'arc') && d < 40 ? 'arc' : 'spark';
+  return { to, spell, within: 80, circle: 35, strays: true };
+}
+
+/** Flies to the nearest stone that teaches a spell it does not know, once its castle is within a level of opening that spell. */
+function stonePlan(world: World, e: Entity, at: Vec, castle: CastleData | undefined): Plan | undefined {
+  if (castle === undefined) return undefined;
+  const { content } = contentOf(world);
+  const stone = nearest(world, at, world.query(Stone, Transform).entities().filter((s) => {
+    const { gives, spell } = world.need(s, Stone);
+    return gives === 'spell' && isUnvisited(world, s, e) && content.get(SpellKind, spell).level <= castle.level + 1;
+  }));
+  return stone === 0 ? undefined : { to: placeOf(world, stone), spell: undefined, within: 0 };
+}
+
 /** Raids another's castle: a siege spell whenever one is ready, and circling out of the arrows' way until the next. */
 function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, castle: CastleData | undefined, health: number, mana: number): Plan | undefined {
   const since = world.tick * world.dt - mind.raidAfter;
@@ -205,7 +230,7 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const there = d < 130;
   if (there ? mana < 12 : health < 85 || mana < 95) return undefined;
   const top = { x: to.x, y: to.y + 6, z: to.z };
-  for (const spell of ['squall', 'skyfall']) {
+  for (const spell of ['firemount', 'squall', 'skyfall']) {
     if (canCast(world, e, spell)) return { to: top, spell, within: 56, circle: 40, strays: true };
   }
   // Between two spells it takes the mana that lies about, and shoots at balloons with mana that the next spell does not need.
@@ -294,7 +319,7 @@ export function decide(world: World, e: Entity, mind: Mind): Decision {
 /** True when a spell cast along this look does what the plan wants. */
 function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: number, pitch: number, id: string, plan: Plan, mind: Mind): boolean {
   const spell = contentOf(world).content.get(SpellKind, id);
-  if (spell.does === 'bolt') return plan.strays === true || findTarget(world, spell, e, eye, yaw, pitch) !== 0;
+  if (aimOf(spell) === 'target') return (plan.strays === true && spell.does === 'bolt') || findTarget(world, spell, e, eye, yaw, pitch) !== 0;
   const aim = aimAt(groundOf(world), at, eye.y - at.y, yaw, pitch, spell.range);
   if (spell.does === 'keepstone') {
     const { does } = keepstoneAt(world, player, aim.x, aim.z);
@@ -303,6 +328,7 @@ function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: 
     return does === 'grow' || does === 'crush';
   }
   // Land spells and siege spells: only when the look really lands near where it is meant to, since a hill may be in the way.
+  if (spell.does === 'eruption') return Math.max(Math.abs(aim.x - plan.to.x), Math.abs(aim.z - plan.to.z)) < castleRules(world).side / 2;
   return flat(aim, plan.to) < (spell.does === 'shape' ? 7 : castleRules(world).side / 2 + 6);
 }
 

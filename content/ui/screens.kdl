@@ -9,6 +9,7 @@ screen "main" title="main-title" {
     item "button" text="main-level-1" do="play" target="first-flight"
     item "button" text="main-level-2" do="play" target="slack-water"
     item "button" text="main-level-3" do="play" target="two-banners"
+    item "button" text="main-stones" do="play" target="stone-ring"
     item "button" text="main-practice" do="play" target="empty-island"
     item "button" text="main-settings" do="open" target="settings"
     item "button" text="main-controls" do="open" target="controls"

@@ -6,8 +6,8 @@ import {
 } from 'display-engine/core';
 import { BoltHit } from './bolts.ts';
 import { groundOf, type Ground } from './castle.ts';
-import { Purse, takeMana } from './mana.ts';
-import { Wizard } from './wizard.ts';
+import { NOBODY, Purse, takeMana } from './mana.ts';
+import { isUnseen, Wizard } from './wizard.ts';
 
 /** The middle of a shoal. Until its first tick it holds the mana of all its fish. */
 export const Shoal = defineComponent('Shoal', {
@@ -69,6 +69,7 @@ function glide(ground: Ground, at: Vec, vx: number, vz: number, y: number, climb
 function nearestWizard(world: World, at: Vec, within: number): Vec | undefined {
   let best: Vec | undefined, least = within * within;
   for (const e of world.query(Wizard, Transform)) {
+    if (isUnseen(world, e, NOBODY)) continue;
     const { position } = world.need(e, Transform);
     const d = (position.x - at.x) * (position.x - at.x) + (position.z - at.z) * (position.z - at.z);
     if (d < least) { best = position; least = d; }

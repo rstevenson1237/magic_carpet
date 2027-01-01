@@ -11,7 +11,7 @@ import { canHurt, harm, Life } from './harm.ts';
 import { Claimed, Globe, globeRadius, Purse } from './mana.ts';
 import { leadTo, passes } from './shots.ts';
 import { Hands, SpellKind, type Spell } from './spells.ts';
-import { Wizard } from './wizard.ts';
+import { isMirrored, isUnseen, Wizard } from './wizard.ts';
 
 export const Bolt = defineComponent('Bolt', {
   spell: t.ref('spell').state(),
@@ -25,6 +25,9 @@ export const Bolt = defineComponent('Bolt', {
 /** Raised where a bolt ends: at `target`, or at the ground when `target` is 0. */
 export const BoltHit = defineEvent('bolt-hit', { spell: t.str(), owner: t.int(), target: t.entity(), at: t.vec3() });
 
+/** Raised when a mirror turns a shot back. */
+export const Mirrored = defineEvent('shot-mirrored', { player: t.int(), at: t.vec3() });
+
 interface Vec { x: number; y: number; z: number }
 
 /** The things a spell can hit for a player, and how large each is. */
@@ -35,22 +38,26 @@ function* targetsOf(world: World, spell: Spell, player: number): Generator<[Enti
       if (globe.owner !== player && mana > 0) yield [e, world.need(e, Transform).position, globeRadius(globe, mana)];
     }
   } else {
+    const wizards = spell.does === 'grapple' || spell.does === 'siphon';
     for (const e of world.query(Life, Transform)) {
+      if (wizards && !world.has(e, Wizard)) continue;
       if (canHurt(world, e, player)) yield [e, world.need(e, Transform).position, world.need(e, Life).size];
     }
   }
 }
 
 /**
- * What a bolt that wizard `e` casts now would turn to, or 0: of the things near enough to the line of sight, the one nearest to it. How near
+ * What a spell that wizard `e` casts now at a target would turn to, or 0: of the things near enough to the line of sight, the one nearest to it. How near
  * is near enough narrows with distance, from the spell's `assistNear` to its `assist` at the end of its range.
  */
 export function findTarget(world: World, spell: Spell, e: Entity, eye: Vec, yaw: number, pitch: number): Entity {
   const level = sameCos(pitch);
   const dx = sameSin(yaw) * level, dy = sameSin(pitch), dz = sameCos(yaw) * level;
   const extra = Math.max(0, spell.assistNear - spell.assist) * (world.get(e, Hands)?.aimHelp ?? 0);
+  const player = world.get(e, Wizard)?.player ?? 0;
   let best = 0, least = Infinity, leastMiddle = Infinity;
-  for (const [other, at, size] of targetsOf(world, spell, world.get(e, Wizard)?.player ?? 0)) {
+  for (const [other, at, size] of targetsOf(world, spell, player)) {
+    if (world.has(other, Wizard) && isUnseen(world, other, player)) continue;
     const x = at.x - eye.x, y = at.y - eye.y, z = at.z - eye.z;
     const along = x * dx + y * dy + z * dz;
     if (along <= 0 || along > spell.range) continue;
@@ -100,6 +107,15 @@ export const boltSystem = defineSystem({
       const step = Math.min(1, when) * dt;
       at.set(at.x + v.x * step, at.y + v.y * step, at.z + v.z * step);
       bolt.left -= spell.speed * step;
+      if (hit !== 0 && !spell.claims && isMirrored(world, hit)) {
+        // It goes back the way it came, and is the mirror's now. Who shot it can still move out of its way.
+        bolt.owner = world.need(hit, Wizard).player;
+        bolt.target = 0;
+        bolt.left = spell.range * 1.2;
+        v.set(-v.x, -v.y, -v.z);
+        world.emit(Mirrored, { player: bolt.owner, at: at.clone() });
+        continue;
+      }
       if (hit !== 0) strike(world, bolt, spell, hit);
       const grounded = hit === 0 && at.y <= ground.surfaceAt(at.x, at.z);
       if (hit !== 0 || grounded) world.emit(BoltHit, { spell: bolt.spell, owner: bolt.owner, target: hit, at: at.clone() });

@@ -1,4 +1,4 @@
-// What the two siege spells of phase 3 bring down: Skyfall's burning rock, and Squall's storm.
+// What comes down from the sky: burning rocks, from Skyfall and from standing stones, and Squall's storm.
 
 import { defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
@@ -38,6 +38,13 @@ export const Storm = defineComponent('Storm', {
 
 /** Raised when a storm strikes: from the cloud at `from` to what it hit at `at`. */
 export const StormStruck = defineEvent('storm-struck', { spell: t.str(), owner: t.int(), from: t.vec3(), at: t.vec3() });
+
+/** Sends a rock down on a place, as a spell of the kind `rock` says. Only inside a system. */
+export function dropRock(world: World, id: string, owner: number, at: { x: number; z: number }): void {
+  const { drop, delay } = contentOf(world).content.get(SpellKind, id);
+  const position = Transform.schema.position.create().set(at.x, groundOf(world).surfaceAt(at.x, at.z) + drop, at.z);
+  world.instantiate('skyfall-rock', Transform.with({ position }), Rock.with({ spell: id, owner, speed: drop / delay }));
+}
 
 export const skyfallSystem = defineSystem({
   name: 'skyfall',

@@ -44,3 +44,10 @@ export const BalloonLook = defineComponent('BalloonLook', {
   basket: t.color('#7a5636'),
   cargo: t.color('#ffc933'),
 });
+
+/** Draws a ring of standing stones, and over one that teaches a jar in its spell's colour, until the player has learned it. */
+export const StoneLook = defineComponent('StoneLook', {
+  stone: t.color('#6d7480'),
+  /** The marks cut into the stones. They glow while the stone has something for the player, and beat when something lies in wait. */
+  marks: t.color('#7fe3e0'),
+});

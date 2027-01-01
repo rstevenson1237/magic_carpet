@@ -1,0 +1,154 @@
+// The Stone Ring: a place to try every spell. Nine standing stones round the first castle site teach the spells that levels 4 to 7 will teach,
+// one more hides an ambush and one a shower of meteors. The mana lies close, so that a castle soon opens them all, and the rival never raids.
+level "stone-ring" {
+    environment background="#c4d9da" {
+        fog "#c4d9da" near=250 far=500
+        ambient "#b4c8cc" intensity=1.1
+        sky top="#5a7f98" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
+        sun "#ffe9c8" intensity=1.6 {
+            direction -0.5 -0.6 -0.4
+        }
+    }
+    generate "island" seed=1 radius=300 ragged=0.4 height=24 depth=12 feature=190
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 440
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "sparring-carpet" name="rival" {
+        at 0 12 -430
+    }
+    spawn "balance" {
+        goal 500
+    }
+    spawn "spell-stone" {
+        at 38 0 313
+        stone spell="arc"
+    }
+    spawn "spell-stone" {
+        at 95 0 265
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 108 0 191
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at 71 0 126
+        stone spell="lookout"
+    }
+    spawn "spell-stone" {
+        at 0 0 100
+        stone spell="cloak"
+    }
+    spawn "spell-stone" {
+        at -71 0 126
+        stone spell="grapple"
+    }
+    spawn "spell-stone" {
+        at -108 0 191
+        stone spell="siphon"
+    }
+    spawn "spell-stone" {
+        at -95 0 265
+        stone spell="mirror"
+    }
+    spawn "spell-stone" {
+        at -38 0 313
+        stone spell="firemount"
+    }
+    spawn "ambush-stone" { at -190 0 60; }
+    spawn "meteor-stone" { at 190 0 60; }
+    spawn "globe" {
+        at 0 0 278
+        purse 30
+    }
+    spawn "globe" {
+        at 24 0 272
+        purse 30
+    }
+    spawn "globe" {
+        at 42 0 254
+        purse 30
+    }
+    spawn "globe" {
+        at 48 0 230
+        purse 30
+    }
+    spawn "globe" {
+        at 42 0 206
+        purse 30
+    }
+    spawn "globe" {
+        at 24 0 188
+        purse 30
+    }
+    spawn "globe" {
+        at 0 0 182
+        purse 30
+    }
+    spawn "globe" {
+        at -24 0 188
+        purse 30
+    }
+    spawn "globe" {
+        at -42 0 206
+        purse 30
+    }
+    spawn "globe" {
+        at -48 0 230
+        purse 30
+    }
+    spawn "globe" {
+        at -42 0 254
+        purse 30
+    }
+    spawn "globe" {
+        at -24 0 272
+        purse 30
+    }
+    spawn "globe" {
+        at 0 0 -152
+        purse 30
+    }
+    spawn "globe" {
+        at 34 0 -166
+        purse 30
+    }
+    spawn "globe" {
+        at 48 0 -200
+        purse 30
+    }
+    spawn "globe" {
+        at 34 0 -234
+        purse 30
+    }
+    spawn "globe" {
+        at 0 0 -248
+        purse 30
+    }
+    spawn "globe" {
+        at -34 0 -234
+        purse 30
+    }
+    spawn "globe" {
+        at -48 0 -200
+        purse 30
+    }
+    spawn "globe" {
+        at -34 0 -166
+        purse 30
+    }
+    spawn "glimmer-shoal" { at -60 0 40; }
+    spawn "glimmer-shoal" { at 80 0 10; }
+    spawn "glimmer-shoal" { at -170 0 -40; }
+    spawn "glimmer-shoal" { at 170 0 -60; }
+    spawn "glimmer-shoal" { at -90 0 -120; }
+    spawn "glimmer-shoal" { at 110 0 -150; }
+    spawn "burrower" { at -20 0 0; }
+    spawn "burrower" { at 60 0 -60; }
+}

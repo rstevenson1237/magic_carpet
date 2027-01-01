@@ -9,8 +9,11 @@ land-tool "raise" change=5 radius=10 flat=0.4 length=36 across=#true
 // Furrow's trench and Upheave's ridge.
 land-tool "furrow" change=-6 radius=10 flat=0.5 length=36
 land-tool "upheave" change=9 radius=10 flat=0.4 length=44 across=#true
-// The hole that Skyfall leaves, and the tunnel that sinks behind a burrower. A tunnel near the shore floods, but never deeply.
+// The holes that Skyfall and a meteor leave, and the tunnel that sinks behind a burrower. A tunnel near the shore floods, but never deeply.
 land-tool "crater" change=-4 radius=11 flat=0.4 length=0
+land-tool "pit" change=-1.5 radius=7 flat=0.3 length=0
+// One push of Firemount's cone. It gets eight, and stands about 24 m high.
+land-tool "cone" change=3 radius=26 flat=0.1 length=0
 land-tool "tunnel" change=-0.8 radius=6 flat=0.4 length=8 floor=-1.5
 
 // How mana moves on water (docs/PLAN.md, "Water").

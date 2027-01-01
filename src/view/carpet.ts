@@ -5,8 +5,8 @@ import {
 } from 'three';
 import { type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { Carpet } from '../sim/flight.ts';
-import { Body } from '../sim/wizard.ts';
 import { CarpetLook } from '../sim/looks.ts';
+import { Body, isMirrored, isUnseen, Wizard } from '../sim/wizard.ts';
 
 const ACROSS = 8, ALONG = 14;
 
@@ -22,8 +22,15 @@ class CarpetView implements View {
   /** The ward: a pale ball round the wizard while it holds. */
   readonly #ward = new Mesh(new SphereGeometry(3.2, 18, 12), new MeshBasicMaterial({ color: 0x9fd0ff, transparent: true, opacity: 0.22, depthWrite: false }));
 
-  constructor(ctx: ViewContext, e: number, hideFigure: () => boolean) {
+  /** The mirror: a bright shell with hard edges, while it turns shots back. */
+  readonly #mirror = new Mesh(new SphereGeometry(2.9, 9, 6),
+    new MeshLambertMaterial({ color: 0xffffff, emissive: 0xa8c8ff, emissiveIntensity: 0.7, flatShading: true, transparent: true, opacity: 0.5, depthWrite: false }));
+  readonly #viewer: () => number;
+  #faint = false;
+
+  constructor(ctx: ViewContext, e: number, hideFigure: () => boolean, viewer: () => number) {
     this.#hideFigure = hideFigure;
+    this.#viewer = viewer;
     const look = ctx.world.need(e, CarpetLook);
     this.#ripple = look.ripple;
     this.#length = look.length;
@@ -57,6 +64,9 @@ class CarpetView implements View {
     this.#ward.position.y = 0.8;
     this.#ward.visible = false;
     this.object.add(this.#ward);
+    this.#mirror.position.y = 0.8;
+    this.#mirror.visible = false;
+    this.object.add(this.#mirror);
   }
 
   update(ctx: ViewContext, e: number, frame: FrameInfo): void {
@@ -74,17 +84,33 @@ class CarpetView implements View {
     this.#cloth.geometry.computeVertexNormals();
     this.#figure.visible = !this.#hideFigure();
     this.#ward.visible = frame.tick < (ctx.world.get(e, Body)?.wardUntil ?? 0);
+    this.#mirror.visible = isMirrored(ctx.world, e);
+    this.#mirror.rotation.y = time * 3;
+    this.#cloak(ctx, e, frame.tick);
+  }
+
+  /** A cloaked wizard is gone from others' sight, and faint in their own. `happenings` draws the shimmer that gives them away up close. */
+  #cloak(ctx: ViewContext, e: number, tick: number): void {
+    const cloaked = tick < (ctx.world.get(e, Body)?.cloakUntil ?? 0);
+    this.object.visible = !cloaked || !ctx.world.has(e, Wizard) || !isUnseen(ctx.world, e, this.#viewer());
+    if (cloaked === this.#faint) return;
+    this.#faint = cloaked;
+    for (const { material } of [this.#cloth, ...this.#parts]) {
+      material.transparent = cloaked;
+      material.opacity = cloaked ? 0.35 : 1;
+      material.needsUpdate = true;
+    }
   }
 
   dispose(): void {
-    for (const mesh of [this.#cloth, this.#ward, ...this.#parts]) {
+    for (const mesh of [this.#cloth, this.#ward, this.#mirror, ...this.#parts]) {
       mesh.geometry.dispose();
       mesh.material.dispose();
     }
   }
 }
 
-/** The carpet's view. `inEyes` says whether the camera is in the wizard's own eyes, when the wizard is not drawn. */
-export const carpetView = (inEyes: (e: number) => boolean): ViewType => ({
-  name: 'carpet', needs: [CarpetLook], create: (ctx, e) => new CarpetView(ctx, e, () => inEyes(e)),
+/** The carpet's view. `inEyes` says whether the camera is in the wizard's own eyes, when the wizard is not drawn, and `viewer` who looks. */
+export const carpetView = (inEyes: (e: number) => boolean, viewer: () => number): ViewType => ({
+  name: 'carpet', needs: [CarpetLook], create: (ctx, e) => new CarpetView(ctx, e, () => inEyes(e), viewer),
 });

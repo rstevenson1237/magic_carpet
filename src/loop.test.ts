@@ -194,8 +194,8 @@ describe('spells', () => {
     const caster = sim.world.need(wizardOf(sim), Caster);
     sim.send(Fly, { yaw: 0, pitch: 0.8, leftHand: true });
     sim.tick(27);
-    // Three in 27 ticks, at 0, 9 and 18, while 2 a second came back.
-    expect(caster.mana).toBeCloseTo(100 - 3 * 2 + (27 * 2) / 30, 5);
+    // Six in 27 ticks, five ticks apart, while 2 a second came back.
+    expect(caster.mana).toBeCloseTo(100 - 6 + (27 * 2) / 30, 5);
   });
 
   it('changes hands: a spell from the other hand swaps, and one the wizard does not know is refused', async () => {

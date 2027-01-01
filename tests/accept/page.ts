@@ -61,3 +61,16 @@ export async function expectNodeAgrees(page: Page): Promise<void> {
   const result = playBundle(await createGameSim(), bundle);
   expect(result).toMatchObject({ matches: true, tick: (await read(page)).info.tick });
 }
+
+/**
+ * Plays the same match twice from the start, in the same steps, and expects the second to leave nothing drawn behind. Not after one match:
+ * shapes that things share, such as an arrow's, are made when the camera first sees one, and then kept.
+ */
+export async function expectNothingLeft(page: Page, times: number, ticks: number, again: () => Promise<Hook['info']>): Promise<void> {
+  const play = async (): Promise<Hook['info']> => {
+    for (let i = 0; i < times; i++) await bot(page, ticks);
+    return again();
+  };
+  const { stats: first } = await play(), { stats: second } = await play();
+  for (const what of ['geometries', 'textures', 'views'] as const) expect(second[what], what).toBeLessThanOrEqual(first[what]);
+}
