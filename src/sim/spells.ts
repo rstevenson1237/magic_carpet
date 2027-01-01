@@ -57,6 +57,8 @@ export const SpellKind = defineKind('spell', {
   assistNear: t.angle(0),
   /** The harm it does: a bolt's hit, a rock's burst, one strike of a storm, or land that moves under a creature. */
   harm: t.num(0),
+  /** For `bolt`: the harm that a hit does to a castle. */
+  castleHarm: t.num(0),
   claims: t.bool(false),
   /** For spells that go on for a while: how long, in seconds. */
   lasts: t.num(0),

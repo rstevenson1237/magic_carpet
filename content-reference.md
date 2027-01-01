@@ -585,6 +585,7 @@ Written `spell "<id>"`.
 | `assist` | an angle in degrees | 0 | config | property |
 | `assist-near` | an angle in degrees | 0 | config | property |
 | `harm` | a number | 0 | config | property |
+| `castle-harm` | a number | 0 | config | property |
 | `claims` | #true or #false | #false | config | property |
 | `lasts` | a number | 0 | config | property |
 | `amount` | a number | 0 | config | property |
@@ -609,7 +610,6 @@ Written `castle-rules "<id>"`.
 | `apart` | a number | 120 | config | property |
 | `repair-after` | a number | 10 | config | property |
 | `repair` | a number | 5 | config | property |
-| `spill` | a number | 0.2 | config | property |
 | `spill-globe` | a whole number | 20 | config | property |
 | `guard` | a number | 30 | config | property |
 | `keep-spells` | a number | 60 | config | property |
