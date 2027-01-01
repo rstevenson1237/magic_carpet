@@ -7,7 +7,7 @@ import { playAsBot } from './bot.ts';
 import { content } from './content.gen.ts';
 import { createGameSim, headlessGame } from './headless.ts';
 import { Balloon, Banked } from './sim/balloons.ts';
-import { Castle, CastleRaised, castleOf, groundOf, keepstoneAt, manaFor } from './sim/castle.ts';
+import { Castle, CastleRaised, castleOf, groundOf, keepstoneAt, manaFor, mostFor } from './sim/castle.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { Goal, goalOf } from './sim/goal.ts';
 import { landOf } from './sim/land.ts';
@@ -81,7 +81,7 @@ describe('level 1', () => {
     expect(world.need(castleOf(world, 0)!.e, Purse).mana).toBe(seen.banked);
     expect(seen.banked).toBeGreaterThanOrEqual(goal.target);
     expect(seen.claimed).toBeGreaterThanOrEqual(seen.banked);
-    expect(seen.levels.slice(0, 5)).toEqual([1, 2, 3, 4, 5]);
+    expect(seen.levels).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('repeats exactly, also from a save made on the way', async () => {
@@ -119,6 +119,21 @@ describe('level 1', () => {
     }
   });
 
+  it('can only be won by a castle that has grown, and has enough mana about for each castle level, as on every island', async () => {
+    for (const id of content.ids('level')) {
+      const { world } = await headlessGame(id);
+      if (world.query(Goal).size === 0) continue;
+      const { target } = goalOf(world);
+      // Level 4 opens the first siege spell, so no castle below it may win.
+      expect(mostFor(world, 3), id).toBeLessThan(target);
+      expect(mostFor(world, 6), id).toBeGreaterThanOrEqual(target);
+      for (let level = 1; mostFor(world, level) < target; level++) {
+        const later = world.query(Shoal, Purse).entities().filter((e) => world.need(e, Shoal).castle > level).reduce((sum, e) => sum + world.need(e, Purse).mana, 0);
+        expect(totalMana(world) - later, `${id}, castle level ${level}`).toBeGreaterThanOrEqual(1.25 * manaFor(world, level + 1));
+      }
+    }
+  });
+
   it('keeps a tick under 2 ms on average', async () => {
     const sim = await headlessGame('first-flight');
     for (let i = 0; i < MINUTE; i++) { playAsBot(sim); sim.tick(); }
@@ -144,7 +159,7 @@ describe('spells', () => {
     expect(world.need(wizardOf(sim), Caster).mana).toBeCloseTo(mana - content.get(SpellKind, 'spark').cost + 2 / 30, 5);
     sim.send(Fly, { yaw: Math.PI });
     sim.tick(30);
-    expect(world.query(Fish).size).toBe(79);
+    expect(world.query(Fish).size).toBe(15);
     expect(globes(sim).length).toBe(before + 1);
     const dropped = globes(sim).at(-1)!;
     expect(dropped).toMatchObject({ mana: 10, owner: NOBODY });
@@ -389,7 +404,44 @@ describe('balloons', () => {
   });
 });
 
+describe('a full castle', () => {
+  it('needs twice as much for each level, and holds a quarter more than its next level needs', async () => {
+    const { world } = await headlessGame('first-flight'), { first } = goalOf(world);
+    expect([1, 2, 3, 4, 5, 6].map((level) => manaFor(world, level) / first)).toEqual([0, 1, 2, 4, 8, 16]);
+    for (let level = 1; level <= 6; level++) expect(mostFor(world, level)).toBe(Math.ceil(1.25 * manaFor(world, level + 1)));
+  });
+
+  it('takes in no more mana until it grows: balloons wait over it and globes wait at its walls', async () => {
+    const sim = await headlessGame('first-flight'), { world } = sim;
+    const { at, e, castle } = build(sim), most = mostFor(world, 1);
+    for (const g of globes(sim)) world.despawn(g.e);
+    world.need(e, Purse).mana = most - 15;
+    for (const [dx, mana] of [[60, 30], [26, 20]] as const) world.need(dropGlobe(world, { x: at.x + dx, y: 60, z: at.z }, mana), Globe).owner = 0;
+    const total = totalMana(world), waiting = (): number => world.need(world.query(Balloon).first(), Purse).mana + globes(sim).reduce((sum, g) => sum + g.mana, 0);
+    sim.tick(MINUTE);
+    expect(world.need(e, Purse).mana).toBe(most);
+    expect(waiting()).toBe(35);
+    expect(world.need(world.query(Balloon).first(), Purse).mana).toBe(30);
+    castKeepstone(sim, FLAT);
+    sim.tick(MINUTE / 2);
+    expect(castle.level).toBe(2);
+    expect(world.need(e, Purse).mana).toBe(most + 35);
+    expect(totalMana(world)).toBe(total);
+  });
+});
+
 describe('the glimmer shoal', () => {
+  it('comes once a castle has grown to the level that it waits for, and holds its mana until then', async () => {
+    const sim = await headlessGame('first-flight'), { world } = sim, { castle } = build(sim), total = totalMana(world);
+    const hidden = (): number => world.query(Shoal).entities().filter((e) => !world.need(e, Shoal).released).length;
+    const before = hidden(), second = world.query(Shoal).entities().filter((e) => world.need(e, Shoal).castle === 2).length;
+    expect(second).toBeGreaterThan(0);
+    castle.level = 2;
+    sim.tick(2);
+    expect(hidden()).toBe(before - second);
+    expect(totalMana(world)).toBe(total);
+  });
+
   it('scatters when a shot lands near it, then gathers again', async () => {
     const sim = await headlessGame('first-flight');
     const { world } = sim;
@@ -442,5 +494,5 @@ it('only a player’s own commands move their wizard and choose their spells', a
   const e = sim.world.query(Wizard).first();
   expect(sim.world.need(e, Hands).right).toBe('claim');
   expect(sim.world.need(e, Caster).mana).toBe(100);
-  expect(sim.world.query(Fish).size).toBe(80);
+  expect(sim.world.query(Fish).size).toBe(16);
 });

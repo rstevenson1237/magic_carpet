@@ -1,9 +1,10 @@
-// Balloons: they fly from the castle to globes its wizard has claimed, fill up, and bring the mana home.
+// Balloons: they fly from the castle to globes its wizard has claimed, fill up, and bring the mana home. Over a full castle they wait
+// with their cargo, one above the other, until it grows.
 
 import {
   defineComponent, defineEvent, defineSystem, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
-import { Castle, groundOf, levelRecord, type Ground } from './castle.ts';
+import { Castle, groundOf, levelRecord, roomIn, type Ground } from './castle.ts';
 import { Life } from './harm.ts';
 import { dropGlobe, Globe, globeRadius, Purse, takeMana } from './mana.ts';
 
@@ -16,6 +17,8 @@ export const Balloon = defineComponent('Balloon', {
   /** Metres it keeps above what it flies over, and above a globe or castle as it loads or unloads. */
   cruise: t.num(14),
   hang: t.num(4),
+  /** Metres between two that wait over a full castle. */
+  queue: t.num(6),
   /** Its castle, and the globe it is flying to. */
   home: t.entity(),
   target: t.entity(),
@@ -78,20 +81,27 @@ export const balloonSystem = defineSystem({
         hold.mana += takeMana(world, b.target, b.carries - hold.mana);
         if (world.need(b.target, Purse).mana === 0) world.despawn(b.target);
         b.target = 0;
-      } else if (flyTo(ground, b, at, home.x, home.z, ground.surfaceAt(home.x, home.z) + b.hang, dt)) {
+      } else if (flyTo(ground, b, at, home.x, home.z, ground.surfaceAt(home.x, home.z) + b.hang + waitsAt(world, e, b) * b.queue, dt)) {
         const life = world.get(e, Life);
         if (life !== undefined) life.points = life.most;
         // A castle that lost a level has more balloons than it can keep.
         const { balloons } = levelRecord(world, castle.level);
         if (hold.mana === 0 && world.query(Balloon).entities().filter((o) => world.need(o, Balloon).home === b.home).length > balloons) world.despawn(e);
         if (hold.mana === 0) continue;
-        const mana = takeMana(world, e, hold.mana);
+        const mana = takeMana(world, e, roomIn(world, b.home));
+        if (mana === 0) continue;
         world.need(b.home, Purse).mana += mana;
         world.emit(Banked, { owner: castle.owner, mana, by: 'balloon', at: at.clone() });
       }
     }
   },
 });
+
+/** How many balloons with cargo wait below this one. 0 when the castle can take some in. */
+function waitsAt(world: World, e: Entity, { home }: DataOf<typeof Balloon.schema>): number {
+  if (roomIn(world, home) > 0) return 0;
+  return world.query(Balloon, Purse).entities().filter((o) => o < e && world.need(o, Balloon).home === home && world.need(o, Purse).mana > 0).length;
+}
 
 /** True for a globe that a player's balloon can fetch. What their castle draws in needs none. */
 function canLoad(world: World, globe: Entity, owner: number): boolean {

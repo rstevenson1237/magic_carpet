@@ -42,7 +42,7 @@ level "old-mountain" {
         }
     }
     spawn "balance" {
-        goal 900
+        goal 900 first=36
     }
     spawn "ambush-stone" { at -110 0 190; }
     spawn "ambush-stone" { at 190 0 110; }

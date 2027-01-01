@@ -27,7 +27,7 @@ level "the-narrows" {
         }
     }
     spawn "balance" {
-        goal 800
+        goal 800 first=32
     }
     spawn "spell-stone" {
         at 110 0 -60

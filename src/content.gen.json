@@ -266,7 +266,6 @@
         "health": 200,
         "reach": 30,
         "rings": 0,
-        "share": 0,
         "side": 24,
         "walls": 0
       },
@@ -275,7 +274,6 @@
         "health": 300,
         "reach": 40,
         "rings": 1,
-        "share": 0.05,
         "side": 40,
         "walls": 0
       },
@@ -284,7 +282,6 @@
         "health": 400,
         "reach": 50,
         "rings": 1,
-        "share": 0.15,
         "side": 40,
         "walls": 1
       },
@@ -293,7 +290,6 @@
         "health": 500,
         "reach": 60,
         "rings": 2,
-        "share": 0.3,
         "side": 56,
         "walls": 1
       },
@@ -302,7 +298,6 @@
         "health": 600,
         "reach": 70,
         "rings": 2,
-        "share": 0.5,
         "side": 56,
         "walls": 2
       },
@@ -311,7 +306,6 @@
         "health": 700,
         "reach": 80,
         "rings": 3,
-        "share": 0.7,
         "side": 72,
         "walls": 2
       }
@@ -348,6 +342,7 @@
         "archerShot": "arrow",
         "bank": 0.8,
         "crush": 9,
+        "grace": 0.25,
         "guard": 30,
         "height": 14,
         "heightPerLevel": 3,
@@ -1302,6 +1297,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 24,
                 "target": 600
               }
             },
@@ -2316,7 +2312,8 @@
             "columns": 0,
             "components": {
               "Goal": {
-                "target": 500
+                "first": 120,
+                "target": 1280
               }
             },
             "count": 1,
@@ -2484,40 +2481,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "Transform": {
-                "position": [
-                  150,
-                  0,
-                  130
-                ]
-              }
-            },
-            "count": 1,
-            "name": null,
-            "prefab": "glimmer-shoal",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
-              "Transform": {
-                "position": [
-                  -170,
-                  0,
-                  90
-                ]
-              }
-            },
-            "count": 1,
-            "name": null,
-            "prefab": "glimmer-shoal",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
+              "Shoal": {
+                "castle": 2
+              },
               "Transform": {
                 "position": [
                   10,
@@ -2535,6 +2501,49 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 2
+              },
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 2
+              },
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   190,
@@ -2552,6 +2561,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   -110,
@@ -2569,6 +2581,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   60,
@@ -2586,6 +2601,12 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
               "Transform": {
                 "position": [
                   -60,
@@ -2603,11 +2624,462 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
               "Transform": {
                 "position": [
                   130,
                   0,
                   -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  -250,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 2
+              },
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 2
+              },
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 3
+              },
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 3
+              },
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Shoal": {
+                "castle": 3
+              },
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  -70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -200
                 ]
               }
             },
@@ -2768,7 +3240,7 @@
             },
             "count": 1,
             "name": "rival",
-            "prefab": "raider-carpet",
+            "prefab": "builder-carpet",
             "spacing": 0
           },
           {
@@ -2819,6 +3291,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 34,
                 "target": 850
               }
             },
@@ -4229,6 +4702,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 36,
                 "target": 900
               }
             },
@@ -6023,7 +6497,8 @@
             "columns": 0,
             "components": {
               "Goal": {
-                "target": 800
+                "first": 120,
+                "target": 1300
               }
             },
             "count": 1,
@@ -6231,6 +6706,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 2
+              },
               "Transform": {
                 "position": [
                   -20,
@@ -6248,6 +6726,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 2
+              },
               "Transform": {
                 "position": [
                   360,
@@ -6265,6 +6746,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 2
+              },
               "Transform": {
                 "position": [
                   -140,
@@ -6282,6 +6766,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   400,
@@ -6299,6 +6786,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   330,
@@ -6316,57 +6806,9 @@
             "anchor": null,
             "columns": 0,
             "components": {
-              "Transform": {
-                "position": [
-                  270,
-                  0,
-                  -20
-                ]
-              }
-            },
-            "count": 1,
-            "name": null,
-            "prefab": "glimmer-shoal",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
-              "Transform": {
-                "position": [
-                  340,
-                  0,
-                  -60
-                ]
-              }
-            },
-            "count": 1,
-            "name": null,
-            "prefab": "glimmer-shoal",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
-              "Transform": {
-                "position": [
-                  -300,
-                  0,
-                  320
-                ]
-              }
-            },
-            "count": 1,
-            "name": null,
-            "prefab": "glimmer-shoal",
-            "spacing": 0
-          },
-          {
-            "anchor": null,
-            "columns": 0,
-            "components": {
+              "Shoal": {
+                "castle": 3
+              },
               "Transform": {
                 "position": [
                   -60,
@@ -6384,6 +6826,104 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  270,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  270,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  -190,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 4
+              },
+              "Transform": {
+                "position": [
+                  230,
+                  0,
+                  430
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
               "Transform": {
                 "position": [
                   -420,
@@ -6401,6 +6941,12 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
               "Transform": {
                 "position": [
                   -260,
@@ -6418,6 +6964,12 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
               "Transform": {
                 "position": [
                   380,
@@ -6435,17 +6987,69 @@
             "anchor": null,
             "columns": 0,
             "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
               "Transform": {
                 "position": [
-                  200,
+                  60,
                   0,
-                  220
+                  420
                 ]
               }
             },
             "count": 1,
             "name": null,
-            "prefab": "burrower",
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  390,
+                  0,
+                  280
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 160
+              },
+              "Shoal": {
+                "castle": 5
+              },
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
             "spacing": 0
           },
           {
@@ -6664,6 +7268,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 28,
                 "target": 700
               }
             },
@@ -7444,6 +8049,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 34,
                 "target": 850
               }
             },
@@ -8815,6 +9421,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 20,
                 "target": 500
               }
             },
@@ -9746,6 +10353,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 32,
                 "target": 800
               }
             },
@@ -10828,6 +11436,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 34,
                 "target": 850
               }
             },
@@ -12151,6 +12760,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 29,
                 "target": 720
               }
             },
@@ -12876,6 +13486,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 32,
                 "target": 780
               }
             },
@@ -14016,6 +14627,7 @@
             "columns": 0,
             "components": {
               "Goal": {
+                "first": 28,
                 "target": 700
               }
             },
@@ -16185,6 +16797,7 @@
             "climb": 6,
             "cruise": 14,
             "hang": 4,
+            "queue": 6,
             "speed": 8
           },
           "BalloonLook": {
@@ -21560,6 +22173,7 @@
       "hint-claim": "Press 2, then right-click gold globes to claim them",
       "hint-crush": "A burrower is near. Aim Keepstone (3) at it while it is up, or shoot it",
       "hint-drowned": "The Drowned march on a village. Shoot them, or raise a ridge in their way",
+      "hint-full": "Your castle is full and takes in no more mana! Press 3, then right-click it to make it grow",
       "hint-grow": "Your castle can grow. Press 3, then right-click it",
       "hint-held": "You are caught! Tailwind breaks the grapple",
       "hint-hunt": "Hunt the golden fish: left-click casts Spark",
@@ -21629,8 +22243,12 @@
       "mana-eaten": "A hoarder is eating your mana! It drops it all when it dies.",
       "maw-seizes": "The maw has you! Tailwind breaks its grip.",
       "meter-castle": "castle level {level}",
+      "meter-full": "Full at {most}: cast Keepstone to make it grow",
+      "meter-grown": "Full grown · holds {most} at most",
+      "meter-grows": "Grows at {needs} · holds {most} at most",
       "meter-mana": "{banked} of {target} mana",
       "meter-no-castle": "no castle",
+      "meter-ready": "Ready to grow · full at {most}",
       "meter-you": "You",
       "mirage-drains": "A mirage is draining your spell mana!",
       "pause-quit": "Quit to the main menu",

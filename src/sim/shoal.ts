@@ -5,11 +5,11 @@ import {
   defineComponent, defineSystem, sameCos, sameSin, sameAtan2, setYaw, t, Transform, wrapAngle, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { BoltHit } from './bolts.ts';
-import { groundOf, type Ground } from './castle.ts';
+import { Castle, groundOf, type Ground } from './castle.ts';
 import { NOBODY, Purse, takeMana } from './mana.ts';
 import { isUnseen, Wizard } from './wizard.ts';
 
-/** The middle of a shoal. Until its first tick it holds the mana of all its fish. */
+/** The middle of a shoal. Until they come, it holds the mana of all its fish. */
 export const Shoal = defineComponent('Shoal', {
   fish: t.int(8),
   /** Metres from where it started that it wanders. */
@@ -21,6 +21,8 @@ export const Shoal = defineComponent('Shoal', {
   /** Metres above the land, and how fast it climbs. */
   height: t.num(8),
   climb: t.num(4),
+  /** The level that some castle must have reached before its fish come, so that an island fills as castles grow. */
+  castle: t.int(0),
   released: t.bool(false).state(),
   /** Where it started, and where it is going. */
   home: t.vec3().state(),
@@ -88,9 +90,12 @@ export const shoalSystem = defineSystem({
       const { shoal } = world.need(e, Fish);
       left.set(shoal, (left.get(shoal) ?? 0) + 1);
     }
+    const highest = Math.max(0, ...world.query(Castle).entities().map((e) => world.need(e, Castle).level));
     for (const e of world.query(Shoal)) {
       const shoal = world.need(e, Shoal), at = world.need(e, Transform).position;
-      if (!shoal.released) release(world, ground, e, shoal, at);
+      if (!shoal.released) {
+        if (shoal.castle <= highest) release(world, ground, e, shoal, at);
+      }
       else if (!left.has(e)) world.despawn(e);
       else wander(world, ground, shoal, at, dt);
     }

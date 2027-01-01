@@ -42,7 +42,7 @@ level "spring-tide" {
         }
     }
     spawn "balance" {
-        goal 850
+        goal 850 first=34
     }
     spawn "spell-stone" {
         at 0 0 150

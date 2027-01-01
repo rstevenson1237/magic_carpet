@@ -15,8 +15,8 @@ test('Spring Tide: the sea rises as the screen says, within the budgets, and Nod
   await expect(page.getByText('Blue line: highest tide')).toBeVisible();
   await expect(page.getByText(/how far the tide will come|The tide will reach a castle here/)).toBeVisible();
   let rising = false;
-  for (let i = 0; i < 90; i++) {
-    const { info } = await bot(page, 100, 'duelist');
+  for (let i = 0; i < 28; i++) {
+    const { info } = await bot(page, 300, 'duelist');
     rising ||= await page.getByText('The sea is rising!', { exact: false }).count() > 0;
     expect(info.mana).toBe(before.mana);
     expect(info.stats.calls).toBeLessThan(limit.calls);

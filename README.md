@@ -36,7 +36,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run build` | Builds the game into `dist/` |
 | `npm run check` | Type checks under strict TypeScript |
 | `npm test` | Plays the game in Node and checks it repeats |
-| `npm run balance` | Plays 20 matches against the rival and 20 runs of level 2, and prints the figures (about 80 seconds) |
+| `npm run balance` | Plays 20 matches against the rival and 20 runs each of levels 1 and 2, and prints the figures (about 3 minutes) |
 | `npm run matches` | Plays 300 matches between the three kinds of rival on every processor, and checks them against the plan (about 20 minutes; `npm run matches -- 24` plays 24) |
 | `npm run levels` | The scripted player plays every level 4 times, and 4 times with balloons alone |
 | `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |

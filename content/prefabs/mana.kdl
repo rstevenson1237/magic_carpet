@@ -30,7 +30,7 @@ prefab "castle" {
 prefab "balloon" {
     purse 0
     life points=20 most=20 size=2.6
-    balloon speed=8 climb=6 carries=40 cruise=14 hang=4
+    balloon speed=8 climb=6 carries=40 cruise=14 hang=4 queue=6
     balloon-look basket="#a8743f" cargo="#ffc933" pale="#fff1d6" gold="#e8b64a"
 }
 

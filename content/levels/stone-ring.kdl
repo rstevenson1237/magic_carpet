@@ -23,7 +23,7 @@ level "stone-ring" {
         at 0 12 -430
     }
     spawn "balance" {
-        goal 500
+        goal 500 first=20
     }
     spawn "spell-stone" {
         at 38 0 313

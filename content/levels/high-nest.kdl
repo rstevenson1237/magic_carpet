@@ -1,5 +1,5 @@
 // Level 6, High Nest: three peaks with a ridge warden on each, and cinderwings that hunt balloons between them (docs/PLAN.md, "The 8 levels"). The
-// rivals are the raider and the hunter. Each wizard has a third of the island, and what lies on one third lies on the others too. It holds 2,880
+// rivals are the builder and the hunter. Each wizard has a third of the island, and what lies on one third lies on the others too. It holds 2,880
 // mana, of which one castle must hold 850.
 level "high-nest" {
     environment background="#e8cdb8" {
@@ -20,7 +20,7 @@ level "high-nest" {
             knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead"
         }
     }
-    spawn "raider-carpet" name="rival" {
+    spawn "builder-carpet" name="rival" {
         at 372 12 -215
         wizard player=1
         hands left="spark" right="claim" aim-help=0 {
@@ -35,7 +35,7 @@ level "high-nest" {
         }
     }
     spawn "balance" {
-        goal 850
+        goal 850 first=34
     }
     spawn "spell-stone" {
         at -70 0 180

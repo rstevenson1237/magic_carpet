@@ -46,14 +46,14 @@ export const CastleRulesKind = defineKind('castle-rules', {
   /** Metres from its walls within which a castle draws in its owner's globes, and the metres a second at which they roll to it. */
   intake: t.num(20),
   intakeSpeed: t.num(8),
+  /** How much more mana a castle can hold than its next level needs, as a share. What is over waits outside until it grows. */
+  grace: t.num(0.25),
   /** Metres from where a falling keepstone lands within which it crushes a creature. */
   crush: t.num(9),
 });
 
 /** One castle level, by its number: "1" to "6". */
 export const CastleLevelKind = defineKind('castle-level', {
-  /** The share of the level's target that the castle must hold to grow to this level. */
-  share: t.num(0),
   balloons: t.int(1),
   /** Metres from its middle within which its wizard recovers faster. */
   reach: t.num(30),
@@ -152,8 +152,18 @@ export function archerPosts(world: World, level: number): { x: number; y: number
   return posts;
 }
 
-/** The mana a castle must hold to grow to `level`. */
-export const manaFor = (world: World, level: number): number => Math.ceil(levelRecord(world, level).share * goalOf(world).target);
+/** The mana a castle must hold to grow to `level`. It doubles from each level to the next. */
+export function manaFor(world: World, level: number): number {
+  let needs = level < 2 ? 0 : goalOf(world).first;
+  for (let l = 2; l < level; l++) needs *= 2;
+  return needs;
+}
+
+/** The most mana that a castle of `level` can hold: a little more than the next level needs, so that its wizard has some time to make it grow. */
+export const mostFor = (world: World, level: number): number => Math.ceil(manaFor(world, level + 1) * (1 + castleRules(world).grace));
+
+/** How much more mana a castle can take in before it must grow. */
+export const roomIn = (world: World, e: Entity): number => Math.max(0, mostFor(world, world.need(e, Castle).level) - world.need(e, Purse).mana);
 
 /** A player's castle and where it stands. */
 export function castleOf(world: World, player: number): { e: Entity; castle: CastleData; at: { x: number; y: number; z: number } } | undefined {

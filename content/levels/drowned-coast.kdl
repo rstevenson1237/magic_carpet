@@ -24,7 +24,7 @@ level "drowned-coast" {
         at 0 12 -410
     }
     spawn "balance" {
-        goal 600
+        goal 600 first=24
     }
     spawn "spell-stone" {
         at 20 0 236

@@ -1,5 +1,6 @@
-// Level 1, First Flight: fly, hunt, claim and build a castle, with no rival (docs/PLAN.md, "The 8 levels"). It holds 860 mana: 10 shoals
-// of 80 and six loose globes near the start. Its standing stone teaches Tailwind.
+// Level 1, First Flight: fly, hunt, claim and build a castle, with no rival (docs/PLAN.md, "The 8 levels"). It holds 2,140 mana in 17 shoals and
+// six loose globes near the start. Two shoals are there from the start, and the rest come as the castle grows, so that each castle level takes 2 to 5 minutes
+// (src/balance.pace.test.ts). A castle of level 5 wins. Its standing stone teaches Tailwind.
 level "first-flight" {
     environment background="#f0e0c4" {
         fog "#f0e0c4" near=250 far=500
@@ -17,7 +18,7 @@ level "first-flight" {
         facing 180
     }
     spawn "balance" {
-        goal 500
+        goal 1280 first=120
     }
     spawn "spell-stone" {
         at 100 0 100
@@ -31,12 +32,133 @@ level "first-flight" {
     spawn "globe" { at 0 0 236; }
     spawn "glimmer-shoal" { at 50 0 150; }
     spawn "glimmer-shoal" { at -80 0 170; }
-    spawn "glimmer-shoal" { at 150 0 130; }
-    spawn "glimmer-shoal" { at -170 0 90; }
-    spawn "glimmer-shoal" { at 10 0 60; }
-    spawn "glimmer-shoal" { at 190 0 10; }
-    spawn "glimmer-shoal" { at -110 0 -10; }
-    spawn "glimmer-shoal" { at 60 0 -70; }
-    spawn "glimmer-shoal" { at -60 0 -140; }
-    spawn "glimmer-shoal" { at 130 0 -160; }
+    spawn "glimmer-shoal" {
+        at 10 0 60
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at 150 0 130
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at -170 0 90
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at 190 0 10
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at -110 0 -10
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at 60 0 -70
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at -60 0 -140
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 130 0 -160
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at -200 0 160
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 90 0 200
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 0 0 100
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at -180 0 -60
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 210 0 -90
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 20 0 -200
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at -250 0 20
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 150 0 130
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at -170 0 90
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at 190 0 10
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at -110 0 -10
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at 60 0 -70
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at -60 0 -140
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 130 0 -160
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at -200 0 160
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 90 0 200
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 0 0 100
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at -180 0 -60
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 210 0 -90
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 20 0 -200
+        purse 160
+        shoal castle=5
+    }
 }

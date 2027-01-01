@@ -7,6 +7,8 @@ import { Purse } from './mana.ts';
 export const Goal = defineComponent('Goal', {
   /** The mana one castle must hold: at most 60% of the level's total, so that there is always enough. */
   target: t.int(100),
+  /** The mana a castle must hold to grow to level 2. Each level after that needs twice as much, so this sets how high a castle must grow to hold the target. */
+  first: t.int(4),
   /** The player who won, and the tick in which they did. -1 until then. */
   winner: t.int(-1).state(),
   wonAt: t.int(-1).state(),
@@ -20,7 +22,7 @@ export const BalanceRestored = defineEvent('balance-restored', { player: t.int()
 /** Raised once for each player whose castle comes near the target. */
 export const BalanceNear = defineEvent('balance-near', { player: t.int(), mana: t.int() });
 
-const NONE: Readonly<DataOf<typeof Goal.schema>> = { target: 0, winner: -1, wonAt: -1, warnAt: 1, warned: [] };
+const NONE: Readonly<DataOf<typeof Goal.schema>> = { target: 0, first: 0, winner: -1, wonAt: -1, warnAt: 1, warned: [] };
 
 /** The level's goal. A level with none, such as the practice island, has a target of 0 and cannot be won. */
 export function goalOf(world: World): Readonly<DataOf<typeof Goal.schema>> {

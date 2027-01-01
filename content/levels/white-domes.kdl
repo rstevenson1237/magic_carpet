@@ -28,7 +28,7 @@ level "white-domes" {
         }
     }
     spawn "balance" {
-        goal 780
+        goal 780 first=32
     }
     spawn "spell-stone" {
         at -90 0 120

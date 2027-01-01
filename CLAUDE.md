@@ -21,10 +21,10 @@ npm run accept          # opens the built game in headless Chromium: every level
 `npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
 
-After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs of
-level 2. After a change to the three temperaments (`hunter`, `raider`, `builder`) or to what any computer wizard can do, run `npm run matches`:
-300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). After a change to levels 4 to 8, run `npm run levels`: the scripted player
-plays each of them several times, also with balloons alone. `npm test` plays only a few of each.
+After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs each of
+levels 1 and 2, with how long each castle level takes. After a change to the three temperaments (`hunter`, `raider`, `builder`) or to what any computer wizard can do, run `npm run matches`:
+300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). After a change to levels 4 to 8, run `npm run levels`:
+the scripted player plays each level several times, also with balloons alone. `npm test` plays only a few of each.
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -51,7 +51,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/` | The game's components, commands and systems |
 | `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
 | `src/sim/mana.ts` | The level's mana: whole numbers that only move from `Purse` to `Purse`. Never make or destroy any |
-| `src/sim/castle.ts` | Castles, their rings and `halfOf` (how wide one is at its level), and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
+| `src/sim/castle.ts` | Castles, their rings and `halfOf` (how wide one is at its level), `manaFor` and `mostFor` (the mana a level needs, and the most it holds), and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
 | `src/sim/shaping.ts` | Land tools. `shakeCastles` is how a land spell harms a rival's castle: call it before `shapeLand`, so that the blow that breaks a castle also shapes the ground it gives up |
 | `src/sim/harm.ts` | `Life` and `harm`: the one way to hurt a wizard, balloon or creature. Say when it is lightning: only that harms a ridge warden. Castles take theirs in `siege.ts` |
 | `src/sim/spells.ts` | Every spell: what each hand holds, costs, waits and casting. The new kinds are in `duel.ts` (Arc, Grapple, Siphon), `gather.ts`, `eruption.ts` (Firemount) and `sky.ts` |
