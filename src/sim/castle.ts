@@ -10,6 +10,7 @@ import { goalOf } from './goal.ts';
 import { Creature, Life } from './harm.ts';
 import { landOf, type LandGrid, type Square } from './land.ts';
 import { Purse } from './mana.ts';
+import { House } from './village.ts';
 
 /** How castles stand on the land. The game reads the record `default`. */
 export const CastleRulesKind = defineKind('castle-rules', {
@@ -111,7 +112,7 @@ export const KeepstoneLost = defineEvent('keepstone-lost', { owner: t.int(), cos
 /** Raised when a keepstone crushes a creature. */
 export const Crushed = defineEvent('creature-crushed', { owner: t.int(), at: t.vec3() });
 
-export type KeepstoneRefusal = 'edge' | 'near-castle' | 'have-castle' | 'needs-mana' | 'full-grown';
+export type KeepstoneRefusal = 'edge' | 'near-castle' | 'on-village' | 'have-castle' | 'needs-mana' | 'full-grown';
 
 export const castleRules = (world: World) => contentOf(world).content.get(CastleRulesKind, 'default');
 
@@ -121,6 +122,13 @@ export const hasLevel = (world: World, level: number): boolean => contentOf(worl
 
 /** Metres from a castle's middle to the edge of its square. */
 export const halfOf = (world: World, castle: { level: number }): number => levelRecord(world, castle.level).side / 2;
+
+/** Metres from a castle's middle to the edge of its square at its widest level. */
+function widestHalf(world: World): number {
+  let half = 0;
+  for (let level = 1; hasLevel(world, level); level++) half = Math.max(half, halfOf(world, { level }));
+  return half;
+}
 
 /** The rings that stand round a castle of a level, from the inside out. */
 export function ringsOf(world: World, level: number): { ring: DataOf<typeof CastleRingKind.schema>; walled: boolean }[] {
@@ -224,9 +232,15 @@ export function siteAt(world: World, land: LandGrid, x: number, z: number): { sq
     const { position } = world.need(e, Transform);
     return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.apart;
   });
+  // Nobody builds where the castle, once full-grown, would stand on a house. Houses stay where they are, so a castle never grows over one.
+  const widest = widestHalf(world);
+  const village = world.query(House).entities().some((e) => {
+    const { position } = world.need(e, Transform);
+    return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < widest + world.need(e, House).size;
+  });
   // There must be room for it at its widest and for the banks round it, because the rim of the map never moves.
   const edge = Math.max(Math.abs(square.x), Math.abs(square.z)) + rules.room > land.size / 2;
-  return { square, wrong: near ? 'near-castle' : edge ? 'edge' : undefined };
+  return { square, wrong: near ? 'near-castle' : edge ? 'edge' : village ? 'on-village' : undefined };
 }
 
 /** The creatures on the ground that a keepstone landing at a place would crush. */

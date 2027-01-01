@@ -4,12 +4,15 @@
 // `busy` is the share of the time in which one hunts and claims: it sets how fast it grows.
 
 // The scripted player that proves a level can be won.
-mind "scripted" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 raid-level=4 raid-after=240 raid-every=180 raid-for=120 steals=60 fights=70 balloons=30
+mind "scripted" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 raid-level=4 raid-after=240 raid-every=180 raid-for=120 steals=60 fights=70 balloons=30 villages=250
 
 // The rival of level 3. It hunts and builds like the player, and raids once its castle is at level 4.
-mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25
+mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=200
 // A player at about a person's pace, for matches against a rival.
-mind "duelist" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=1 lift=12 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25
+mind "duelist" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=1 lift=12 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=200
 
 // The rival of the Stone Ring. It grows and fights, so that every spell has something to work on, but never raids.
 mind "sparring" every=0.1 wobble=6 eager=0.35 busy=0.6 speed=0.85 lift=13 careful=30 raid-level=99 steals=0 fights=60 balloons=0
+
+// The rival of the Wild Shore. It claims houses, and comes to raid late.
+mind "settler" every=0.1 wobble=6 eager=0.35 busy=0.4 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=480 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=250

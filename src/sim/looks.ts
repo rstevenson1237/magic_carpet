@@ -45,6 +45,15 @@ export const BalloonLook = defineComponent('BalloonLook', {
   cargo: t.color('#ffc933'),
 });
 
+/** Flies a flag over a house, in the colour of the wizard who has claimed it. */
+export const HouseLook = defineComponent('HouseLook', {
+  pole: t.color('#5d4634'),
+  /** The flag of a house that nobody has claimed. */
+  free: t.color('#e9e4d6'),
+  /** Metres from the ground to the foot of the pole. */
+  height: t.num(9.5),
+});
+
 /** Draws a ring of standing stones, and over one that teaches a jar in its spell's colour, until the player has learned it. */
 export const StoneLook = defineComponent('StoneLook', {
   stone: t.color('#6d7480'),

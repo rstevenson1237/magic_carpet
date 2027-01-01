@@ -1,7 +1,7 @@
 // A match played from a script, so that every browser and Node can play the same one and compare (docs/PLAN.md, "Early network
 // check"). First it flies all over the practice island, digging and raising as it goes. Then the scripted player plays level 1,
 // and level 3 against its rival for long enough that they raid each other's castles, and the Stone Ring,
-// where both wizards use the spells that stones teach. Two-player
+// where both wizards use the spells that stones teach, and the Wild Shore with its creatures and villages. Two-player
 // needs every computer to agree exactly.
 
 import { type CommandRecord } from 'display-engine/core';
@@ -9,8 +9,8 @@ import { hash2 } from 'display-engine/procgen/gen';
 import { playAsBot } from './bot.ts';
 import { headlessGame } from './headless.ts';
 
-/** One minute of play on the first two islands, five on level 3, where the first raid comes after four, and two and a half in the Stone Ring. */
-export const MATCH_TICKS = 1800, DUEL_TICKS = 9000, RING_TICKS = 4500;
+/** One minute of play on the first two islands, five on level 3, where the first raid comes after four, and two and a half in the Stone Ring and on the Wild Shore. */
+export const MATCH_TICKS = 1800, DUEL_TICKS = 9000, RING_TICKS = 4500, SHORE_TICKS = 4500;
 /** Ticks between two changes of mind, and between two hashes. */
 const EVERY = 9, CHECK_EVERY = 300;
 
@@ -43,7 +43,7 @@ export async function playMatch(): Promise<string[]> {
     sim.tick(CHECK_EVERY);
     hashes.push(sim.hash());
   }
-  for (const [level, ticks] of [['first-flight', MATCH_TICKS], ['two-banners', DUEL_TICKS], ['stone-ring', RING_TICKS]] as const) {
+  for (const [level, ticks] of [['first-flight', MATCH_TICKS], ['two-banners', DUEL_TICKS], ['stone-ring', RING_TICKS], ['wild-shore', SHORE_TICKS]] as const) {
     const loop = await headlessGame(level);
     while (loop.world.tick < ticks) {
       playAsBot(loop);

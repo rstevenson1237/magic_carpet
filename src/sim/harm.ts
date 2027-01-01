@@ -6,6 +6,7 @@ import { Balloon } from './balloons.ts';
 import { Castle, halfOf } from './castle.ts';
 import { NOBODY } from './mana.ts';
 import { harmCastle } from './siege.ts';
+import { harmHouse, House, isFoeHouse } from './village.ts';
 import { Body, isFallen, Wizard } from './wizard.ts';
 
 /** Something that shots can hurt: a creature, a balloon or a wizard. */
@@ -19,8 +20,12 @@ export const Life = defineComponent('Life', {
 
 /** A creature of the level, which belongs to nobody. */
 export const Creature = defineComponent('Creature', {
-  /** True when it attacks, so that a castle's archers shoot at it. */
-  hostile: t.bool(false),
+  /** True while it attacks, so that a castle's archers shoot at it. */
+  hostile: t.bool(false).state(),
+  /** True when it stands on the ground, where a trench that opens under it hurts it. */
+  grounded: t.bool(false),
+  /** True when only lightning harms it. */
+  stony: t.bool(false),
   /** True when a keepstone crushes it. */
   crushable: t.bool(false),
   /** Its name on the screen. */
@@ -41,8 +46,18 @@ export function canHurt(world: World, e: Entity, by: number): boolean {
   return world.need(e, Life).points > 0 && sideOf(world, e) !== by && world.get(e, Creature)?.hidden !== true && !isFallen(world, e);
 }
 
+/** Raised when a player hits a creature with something that cannot harm it. */
+export const Shrugged = defineEvent('creature-shrugged', { target: t.entity(), by: t.int(), at: t.vec3() });
+
+/** True for a creature that this kind of harm does nothing to. */
+export const isProof = (world: World, e: Entity, lightning: boolean): boolean => !lightning && world.get(e, Creature)?.stony === true;
+
 /** Takes life from a thing. A ward takes the harm first. Whoever owns the thing sees to its end when no life is left. */
-export function harm(world: World, target: Entity, amount: number, by: number): void {
+export function harm(world: World, target: Entity, amount: number, by: number, lightning = false): void {
+  if (isProof(world, target, lightning)) {
+    world.emit(Shrugged, { target, by, at: world.need(target, Transform).position.clone() });
+    return;
+  }
   const life = world.need(target, Life), body = world.get(target, Body);
   let left = amount;
   if (body !== undefined && world.tick < body.wardUntil) {
@@ -55,7 +70,7 @@ export function harm(world: World, target: Entity, amount: number, by: number): 
   world.emit(Hurt, { target, by, amount: left, at: world.need(target, Transform).position.clone() });
 }
 
-/** Harms every enemy within `radius` metres of a place: in full in the inner 40%, then less and less. Castles count from their walls, but for `spared`. */
+/** Harms every enemy within `radius` metres of a place: in full in the inner 40%, then less and less. Castles count from their walls, but for `spared`. It burns houses too. */
 export function blast(world: World, at: { x: number; y: number; z: number }, radius: number, amount: number, by: number, spared: Entity = 0): void {
   const share = (far: number): number => Math.min(1, Math.max(0, (1 - far / radius) / 0.6));
   for (const e of world.query(Life, Transform)) {
@@ -71,5 +86,12 @@ export function blast(world: World, at: { x: number; y: number; z: number }, rad
     const x = Math.max(0, Math.abs(at.x - p.x) - half), z = Math.max(0, Math.abs(at.z - p.z) - half);
     const part = share(Math.sqrt(x * x + z * z));
     if (part > 0) harmCastle(world, e, amount * part, by);
+  }
+  for (const e of world.query(House)) {
+    const house = world.need(e, House), p = world.need(e, Transform).position;
+    if (!isFoeHouse(house, by)) continue;
+    const x = p.x - at.x, y = p.y + house.middle - at.y, z = p.z - at.z;
+    const part = share(Math.max(0, Math.sqrt(x * x + y * y + z * z) - house.size));
+    if (part > 0) harmHouse(world, e, amount * part);
   }
 }

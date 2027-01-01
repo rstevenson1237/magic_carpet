@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 4 are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 4 and 5a are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -50,9 +50,11 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
 | `src/sim/mana.ts` | The level's mana: whole numbers that only move from `Purse` to `Purse`. Never make or destroy any |
 | `src/sim/castle.ts` | Castles, their rings and `halfOf` (how wide one is at its level), and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
-| `src/sim/harm.ts` | `Life` and `harm`: the one way to hurt a wizard, balloon or creature. Castles take theirs in `siege.ts` |
+| `src/sim/harm.ts` | `Life` and `harm`: the one way to hurt a wizard, balloon or creature. Say when it is lightning: only that harms a ridge warden. Castles take theirs in `siege.ts` |
 | `src/sim/spells.ts` | Every spell: what each hand holds, costs, waits and casting. The new kinds are in `duel.ts` (Arc, Grapple, Siphon), `gather.ts`, `eruption.ts` (Firemount) and `sky.ts` |
 | `src/sim/stones.ts` | Standing stones: spells, ambushes and meteor showers. A level's `knows` holds what earlier levels teach |
+| `src/sim/hoarder.ts`, `stingers.ts`, `mirage.ts`, `warden.ts`, `gulls.ts` | The land creatures. `seek.ts` has what they share: who they can see (`isPrey`), and castles in their way |
+| `src/sim/village.ts` | Village houses: claiming, gifts, fire and floods. A house has no `Life`, so nothing aims at it; whatever burns an area must call `harmHouse`, as `blast` does |
 | `src/sim/wizard.ts` | Wizards, their personal mana, and what spells do to them. Whatever looks for a wizard must ask `isUnseen`, for Cloak |
 | `src/arena.ts` | What the rules' tests share: two wizards who know every spell and do only what a test says |
 | `src/sim/intake.ts` | How a castle draws in its owner's globes near its walls |

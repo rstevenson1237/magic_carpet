@@ -9,8 +9,9 @@ import { type World } from 'display-engine/core';
 import { type BatchSlot, type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { Balloon } from '../sim/balloons.ts';
 import { archerPosts, Castle, castleHeight, castleRules, levelRecord, ringsOf, risen } from '../sim/castle.ts';
-import { BalloonLook, CarpetLook, CastleLook, GlobeLook } from '../sim/looks.ts';
+import { BalloonLook, CarpetLook, CastleLook, GlobeLook, HouseLook } from '../sim/looks.ts';
 import { Globe, globeRadius, NOBODY, Purse } from '../sim/mana.ts';
+import { House } from '../sim/village.ts';
 import { Wizard } from '../sim/wizard.ts';
 
 /** A player's colour: their carpet's cloth. */
@@ -269,6 +270,34 @@ class BalloonView implements View {
   }
 }
 
+/** The flag over a village house. The house itself is a shape in its prefab. */
+class FlagView implements View {
+  readonly object = new Object3D();
+  readonly #pole: Mesh<BufferGeometry, MeshLambertMaterial>;
+  readonly #flag: Mesh<BufferGeometry, MeshLambertMaterial>;
+
+  constructor(ctx: ViewContext, e: number) {
+    const look = ctx.world.need(e, HouseLook);
+    this.#pole = new Mesh(new CylinderGeometry(0.14, 0.14, 5, 5).translate(0, look.height + 2.5, 0), new MeshLambertMaterial({ color: look.pole }));
+    this.#flag = new Mesh(new BoxGeometry(3.4, 1.9, 0.15).translate(1.8, look.height + 4, 0), new MeshLambertMaterial());
+    this.object.name = 'flag';
+    this.object.add(this.#pole, this.#flag);
+  }
+
+  update(ctx: ViewContext, e: number): void {
+    const owner = ctx.world.get(e, House)?.owner ?? NOBODY;
+    this.#flag.material.color.setHex(owner === NOBODY ? ctx.world.need(e, HouseLook).free : colorOf(ctx.world, owner));
+  }
+
+  dispose(): void {
+    for (const mesh of [this.#pole, this.#flag]) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+  }
+}
+
+export const flagView: ViewType = { name: 'flag', needs: [HouseLook, House], create: (ctx, e) => new FlagView(ctx, e) };
 export const globeView: ViewType = { name: 'globe', needs: [GlobeLook, Globe], create: () => new GlobeView() };
 export const castleView: ViewType = { name: 'castle', needs: [CastleLook, Castle], create: () => new CastleView() };
 export const balloonView: ViewType = { name: 'balloon', needs: [BalloonLook, Balloon], create: (ctx, e) => new BalloonView(ctx, e) };

@@ -13,10 +13,12 @@ import { goalOf } from '../sim/goal.ts';
 import { Creature, Life } from '../sim/harm.ts';
 import { Land } from '../sim/island.ts';
 import { LandRef, type LandGrid } from '../sim/land.ts';
-import { Globe, Purse } from '../sim/mana.ts';
+import { Globe, NOBODY, Purse } from '../sim/mana.ts';
+import { drained, Mirage } from '../sim/mirage.ts';
 import { Rival } from '../sim/mind.ts';
 import { costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone } from '../sim/stones.ts';
+import { House } from '../sim/village.ts';
 import { Body, Caster, isHeld, isUnseen, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
 import { type Look } from './aim.ts';
 import { colorOf } from './owned.ts';
@@ -61,6 +63,8 @@ const ARROWS = ['↑', '↗', '→', '↘', '↓', '↙', '←', '↖'];
 const MAP = 256;
 /** Metres at which another wizard shows on the map, and metres from a castle at which one is a raid. */
 const SEEN = 160, RAID = 130;
+/** Metres at which a village house that nobody has claimed is worth a hint. */
+const VILLAGE = 130;
 
 interface Place { x: number; z: number }
 
@@ -109,9 +113,13 @@ function hintFor(world: World, e: Entity, player: number): string {
   const next = home.castle.level + 1;
   if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return 'hint-grow';
   const at = world.need(e, Transform).position;
-  if (underKeepstone(world, at.x, at.z, 90).next().done !== true) return 'hint-crush';
+  for (const near of underKeepstone(world, at.x, at.z, 90)) {
+    if (!world.has(near, Mirage)) return 'hint-crush';
+    if (drained(world, near) === e) return 'hint-mirage';
+  }
   const castle = home.castle.level;
   if (world.query(Stone).entities().some((s) => teaches(world, s, e, castle))) return 'hint-stone';
+  if (world.query(House).entities().some((h) => world.need(h, House).owner === NOBODY && far(at, world.need(h, Transform).position) < VILLAGE)) return 'hint-village';
   if (world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player)) return 'hint-claim';
   if (world.query(Creature, Life).size > 0) return 'hint-hunt';
   return world.query(Castle).size > 1 ? 'hint-raid' : 'hint-wait';
@@ -283,6 +291,14 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       pen.fillRect(-half, -half, half * 2, half * 2);
       pen.strokeRect(-half, -half, half * 2, half * 2);
       pen.restore();
+    }
+    for (const h of world.query(House)) {
+      const { x, z } = placeOf(h), { owner } = world.need(h, House);
+      pen.fillStyle = owner === NOBODY ? '#e9e4d6' : css(colorOf(world, owner));
+      pen.strokeStyle = '#2a1c12';
+      pen.lineWidth = 1;
+      pen.fillRect(to(x) - 2.5, to(z) - 2.5, 5, 5);
+      pen.strokeRect(to(x) - 2.5, to(z) - 2.5, 5, 5);
     }
     for (const c of world.query(Creature, Life)) {
       const { hostile, hidden } = world.need(c, Creature);

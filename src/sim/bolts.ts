@@ -7,11 +7,12 @@ import {
 import { contentOf } from 'display-engine/content';
 import { Castle, castleAt, groundOf } from './castle.ts';
 import { Carpet } from './flight.ts';
-import { canHurt, harm, Life } from './harm.ts';
+import { canHurt, harm, isProof, Life } from './harm.ts';
 import { Claimed, Globe, globeRadius, Purse } from './mana.ts';
 import { leadTo, passes } from './shots.ts';
 import { harmCastle } from './siege.ts';
 import { Hands, SpellKind, type Spell } from './spells.ts';
+import { claimHouse, harmHouse, House, isFoeHouse } from './village.ts';
 import { isMirrored, isUnseen, Wizard } from './wizard.ts';
 
 export const Bolt = defineComponent('Bolt', {
@@ -31,6 +32,14 @@ export const Mirrored = defineEvent('shot-mirrored', { player: t.int(), at: t.ve
 
 interface Vec { x: number; y: number; z: number }
 
+/** The houses that are not a player's own. */
+function* housesOf(world: World, player: number): Generator<[Entity, Vec, number]> {
+  for (const e of world.query(House)) {
+    const house = world.need(e, House), { x, y, z } = world.need(e, Transform).position;
+    if (isFoeHouse(house, player)) yield [e, { x, y: y + house.middle, z }, house.size];
+  }
+}
+
 /** The things a spell can hit for a player, and how large each is. */
 function* targetsOf(world: World, spell: Spell, player: number): Generator<[Entity, Vec, number]> {
   if (spell.claims) {
@@ -38,6 +47,7 @@ function* targetsOf(world: World, spell: Spell, player: number): Generator<[Enti
       const globe = world.need(e, Globe), { mana } = world.need(e, Purse);
       if (globe.owner !== player && mana > 0) yield [e, world.need(e, Transform).position, globeRadius(globe, mana)];
     }
+    yield* housesOf(world, player);
   } else {
     const wizards = spell.does === 'grapple' || spell.does === 'siphon';
     for (const e of world.query(Life, Transform)) {
@@ -58,7 +68,7 @@ export function findTarget(world: World, spell: Spell, e: Entity, eye: Vec, yaw:
   const player = world.get(e, Wizard)?.player ?? 0;
   let best = 0, least = Infinity, leastMiddle = Infinity;
   for (const [other, at, size] of targetsOf(world, spell, player)) {
-    if (world.has(other, Wizard) && isUnseen(world, other, player)) continue;
+    if ((world.has(other, Wizard) && isUnseen(world, other, player)) || isProof(world, other, spell.does === 'arc')) continue;
     const x = at.x - eye.x, y = at.y - eye.y, z = at.z - eye.z;
     const along = x * dx + y * dy + z * dz;
     if (along <= 0 || along > spell.range) continue;
@@ -83,6 +93,12 @@ export function launchBolt(world: World, id: string, spell: Spell, owner: number
   world.instantiate(spell.bolt, Transform.with({ position }), Bolt.with({ spell: id, owner, target, velocity, left: spell.range * 1.2 }));
 }
 
+/** Where a bolt flies to hit a thing: a house stands on stilts. */
+function placeOf(world: World, e: Entity): Vec | undefined {
+  const at = world.get(e, Transform)?.position, house = world.get(e, House);
+  return at === undefined || house === undefined ? at : { x: at.x, y: at.y + house.middle, z: at.z };
+}
+
 export const boltSystem = defineSystem({
   name: 'bolts',
   stage: 'step',
@@ -94,7 +110,7 @@ export const boltSystem = defineSystem({
       const bolt = world.need(e, Bolt), at = world.need(e, Transform).position;
       const spell = content.get(SpellKind, bolt.spell);
       const v = bolt.velocity;
-      const goal = world.get(bolt.target, Transform)?.position;
+      const goal = placeOf(world, bolt.target);
       if (goal !== undefined && !world.has(bolt.target, Carpet)) {
         const x = goal.x - at.x, y = goal.y - at.y, z = goal.z - at.z;
         const far = Math.sqrt(x * x + y * y + z * z);
@@ -104,6 +120,11 @@ export const boltSystem = defineSystem({
       for (const [other, place, size] of targetsOf(world, spell, bolt.owner)) {
         const [off, k] = passes(at, v, dt, place);
         if (off <= size + spell.radius && k < when) { hit = other; when = k; }
+      }
+      // Spark never turns to a house, but it burns one that it runs into.
+      if (!spell.claims) for (const [other, place, size] of housesOf(world, bolt.owner)) {
+        const [off, k] = passes(at, v, dt, place);
+        if (off <= size && k < when) { hit = other; when = k; }
       }
       const step = Math.min(1, when) * dt;
       at.set(at.x + v.x * step, at.y + v.y * step, at.z + v.z * step);
@@ -130,6 +151,11 @@ export const boltSystem = defineSystem({
 });
 
 function strike(world: World, bolt: DataOf<typeof Bolt.schema>, spell: Spell, target: Entity): void {
+  if (world.has(target, House)) {
+    if (spell.claims) claimHouse(world, target, bolt.owner);
+    else harmHouse(world, target, spell.harm);
+    return;
+  }
   if (!spell.claims) {
     // What dies here is taken away by the system that owns it, which reads its points.
     harm(world, target, spell.harm, bolt.owner);

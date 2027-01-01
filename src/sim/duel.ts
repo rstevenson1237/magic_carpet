@@ -1,10 +1,11 @@
-// The spells that one wizard casts straight at another: Arc's lightning, Grapple's beam and Siphon. They work at once, on what the wizard
+// What strikes straight and at once: the spells Arc, Grapple and Siphon, and the lightning of creatures. Spells work on what the wizard
 // looks at, unless land or a castle stands between.
 
 import { defineEvent, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World } from 'display-engine/core';
 import { BoltHit } from './bolts.ts';
 import { groundOf } from './castle.ts';
 import { harm } from './harm.ts';
+import { NOBODY } from './mana.ts';
 import { type Spell } from './spells.ts';
 import { Body, Caster, isFallen, isMirrored, mostMana, Wizard } from './wizard.ts';
 
@@ -47,13 +48,28 @@ export function arc(world: World, id: string, spell: Spell, e: Entity, eye: Vec,
   world.emit(BoltHit, { spell: id, owner: player, target: hit, at: end.clone() });
   if (hit === 0) return undefined;
   if (!isMirrored(world, hit)) {
-    harm(world, hit, spell.harm, player);
+    harm(world, hit, spell.harm, player, true);
     return undefined;
   }
   const { player: other } = world.need(hit, Wizard);
-  harm(world, e, spell.harm, other);
+  harm(world, e, spell.harm, other, true);
   world.emit(ArcStruck, { owner: other, from: end.clone(), at: hands.clone() });
   return undefined;
+}
+
+/** Lightning from a creature at a wizard, which land and castles stop. A mirror sends it back to the creature. */
+export function lightning(world: World, e: Entity, from: Vec, target: Entity, amount: number): void {
+  const to = world.need(target, Transform).position, k = openTo(world, from, to);
+  const start = vec(from), end = vec({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, z: from.z + (to.z - from.z) * k });
+  world.emit(ArcStruck, { owner: NOBODY, from: start, at: end });
+  if (k < 1) return;
+  if (!isMirrored(world, target)) {
+    harm(world, target, amount, NOBODY, true);
+    return;
+  }
+  const { player } = world.need(target, Wizard);
+  harm(world, e, amount, player, true);
+  world.emit(ArcStruck, { owner: player, from: end.clone(), at: start.clone() });
 }
 
 /** Catches a rival wizard. `pullOf` does the pulling. */

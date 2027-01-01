@@ -11,21 +11,27 @@ import { ArcStruck, Grappled, Siphoned } from './duel.ts';
 import { Eruption, EruptionComing, eruptionSystem } from './eruption.ts';
 import { Carpet, Fly, flySystem, steerSystem } from './flight.ts';
 import { gatherSystem } from './gather.ts';
+import { Gulls, gullSystem } from './gulls.ts';
 import { BalanceNear, BalanceRestored, Goal, goalSystem } from './goal.ts';
-import { Creature, Hurt, Life } from './harm.ts';
+import { Creature, Hurt, Life, Shrugged } from './harm.ts';
+import { Eaten, Egg, EggHatched, EggsLaid, eggSystem, Hoarder, hoarderSystem } from './hoarder.ts';
 import { intakeSystem } from './intake.ts';
 import { IslandGen, Land } from './island.ts';
 import { LandEdits, LandRef, LandRulesKind } from './land.ts';
-import { BalloonLook, CarpetLook, CastleLook, GlobeLook, Sea, StoneLook } from './looks.ts';
+import { BalloonLook, CarpetLook, CastleLook, GlobeLook, HouseLook, Sea, StoneLook } from './looks.ts';
 import { Claimed, Globe, globeSystem, Purse } from './mana.ts';
 import { MindKind, Rival, rivalSystem } from './mind.ts';
+import { Mirage, MirageCame, mirageSystem } from './mirage.ts';
 import { LandShaped, LandToolKind, waterSystem } from './shaping.ts';
 import { Fish, fishSystem, Shoal, shoalSystem } from './shoal.ts';
 import { Shot, ShotHit, ShotKind, shotSystem } from './shots.ts';
 import { archerSystem, CastleBroken, CastleHurt, siegeSystem } from './siege.ts';
 import { Rock, RockLanded, skyfallSystem, squallSystem, Storm, StormStruck } from './sky.ts';
 import { castSystem, Choose, chooseSystem, Hands, SpellCast, SpellKind } from './spells.ts';
+import { Stinger, stingerSystem, Swarm, swarmSystem } from './stingers.ts';
 import { Stone, stoneSystem, StoneVisited } from './stones.ts';
+import { House, HouseClaimed, HouseLost, houseSystem, HouseWavers } from './village.ts';
+import { Warden, wardenSystem } from './warden.ts';
 import { washSystem, WaterRulesKind } from './water.ts';
 import { Body, bodySystem, Caster, refillSystem, Refused, Wizard, WizardBack, WizardFell, WizardHome } from './wizard.ts';
 
@@ -36,19 +42,21 @@ export const game: Plugin = {
   components: [
     Land, Wizard, Caster, Carpet, Hands, Purse, Globe, Life, Bolt, Keepstone, Castle, Balloon, Shoal, Fish, Goal,
     Body, Creature, Burrower, Shot, Rock, Storm, Rival, Eruption, Stone,
-    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook,
+    Gulls, Swarm, Stinger, Hoarder, Egg, Mirage, Warden, House,
+    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook,
   ],
   commands: [Fly, Choose],
   events: [LandShaped, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
     Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
-    ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited],
+    ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited,
+    Shrugged, Eaten, EggsLaid, EggHatched, MirageCame, HouseClaimed, HouseWavers, HouseLost],
   resources: [LandRef, LandEdits],
   kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind],
   generators: [IslandGen],
   systems: [
     steerSystem, chooseSystem, rivalSystem, launchSystem,
-    flySystem, castSystem, keepstoneSystem, boltSystem, burrowerSystem, archerSystem, shotSystem, skyfallSystem, squallSystem, eruptionSystem, siegeSystem,
-    stoneSystem,
+    flySystem, castSystem, keepstoneSystem, boltSystem, burrowerSystem, hoarderSystem, eggSystem, mirageSystem, wardenSystem, swarmSystem, stingerSystem, gullSystem, archerSystem, shotSystem, skyfallSystem, squallSystem, eruptionSystem, siegeSystem,
+    stoneSystem, houseSystem,
     deathSystem, shoalSystem, fishSystem,
     globeSystem, balloonSystem, intakeSystem, washSystem, gatherSystem, goalSystem, bodySystem, refillSystem, waterSystem,
   ],

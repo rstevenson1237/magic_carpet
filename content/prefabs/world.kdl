@@ -59,6 +59,20 @@ prefab "sparring-carpet" {
     carpet-look width=2.6 length=4 cloth="#3f9a5a" trim="#f0e6c0" robe="#4a3a2f" ripple=0.16
 }
 
+// The rival of the Wild Shore, who claims villages.
+prefab "wild-carpet" {
+    wizard player=1
+    rival "settler" name="rival-wild"
+    caster most=100 most-per-level=20 refill=2 refill-per-level=1 refill-at-home=8 mana=100
+    life points=100 most=100 size=1.6
+    body heal-at-home=10 back=5
+    carpet speed=37 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    hands left="spark" right="claim" aim-help=0 {
+        knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall"
+    }
+    carpet-look width=2.6 length=4 cloth="#7a4fc0" trim="#dfe6ee" robe="#3a3f4c" ripple=0.16
+}
+
 // The practice island's carpet: its hands dig and raise land, at no cost.
 prefab "practice-carpet" {
     wizard player=0

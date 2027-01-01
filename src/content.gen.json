@@ -493,6 +493,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "egg-hatches": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "egg-hatches",
+        "scale": 1,
+        "sprite": ""
+      },
       "fire-hit": {
         "anchor": "",
         "every": 0,
@@ -545,6 +558,32 @@
         "scale": 1,
         "sprite": ""
       },
+      "house-burns": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "house-burns",
+        "scale": 1,
+        "sprite": ""
+      },
+      "house-drowns": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "house-drowns",
+        "scale": 1,
+        "sprite": ""
+      },
       "keepstone-lands": {
         "anchor": "",
         "every": 0,
@@ -571,6 +610,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "mirage-comes": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "mirage-comes",
+        "scale": 1,
+        "sprite": ""
+      },
       "mirror-turns": {
         "anchor": "",
         "every": 0,
@@ -581,6 +633,19 @@
           0
         ],
         "particles": "mirror-turns",
+        "scale": 1,
+        "sprite": ""
+      },
+      "shrugs": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "shrugs",
         "scale": 1,
         "sprite": ""
       },
@@ -3536,6 +3601,1037 @@
             "spacing": 0
           }
         ]
+      },
+      "wild-shore": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11847884,
+              "intensity": 1.1
+            },
+            "background": 13227730,
+            "fog": {
+              "color": 13227730,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 13227730,
+              "horizon": 13227730,
+              "sunSize": 0.06981317007977318,
+              "top": 6260384
+            },
+            "sun": {
+              "color": 16769724,
+              "direction": [
+                0.5,
+                -0.6,
+                -0.4
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 10,
+              "feature": 170,
+              "height": 46,
+              "radius": 290,
+              "ragged": 0.8,
+              "seed": 3
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  -400
+                ]
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "wild-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 700
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "arc"
+              },
+              "Transform": {
+                "position": [
+                  50,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  -130,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  105,
+                  0,
+                  78
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "cloak"
+              },
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  272
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  166,
+                  0,
+                  262
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  178,
+                  0,
+                  276
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  160,
+                  0,
+                  246
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  258
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -246,
+                  0,
+                  -30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -230,
+                  0,
+                  -18
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -250,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -232,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -216,
+                  0,
+                  -4
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  196,
+                  0,
+                  -262
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  214,
+                  0,
+                  -254
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  230,
+                  0,
+                  -262
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  246,
+                  0,
+                  -252
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  296
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8,
+                  0,
+                  280
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  312
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  -116
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -80,
+                  0,
+                  -84
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  126,
+                  0,
+                  52
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -194,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  200,
+                  0,
+                  -230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -150,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -240,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  80,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  -70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
       }
     },
     "mind": {
@@ -3555,6 +4651,7 @@
         "raidLevel": 4,
         "speed": 1,
         "steals": 30,
+        "villages": 200,
         "wobble": 0.10471975511965977
       },
       "raider": {
@@ -3573,6 +4670,7 @@
         "raidLevel": 4,
         "speed": 0.85,
         "steals": 30,
+        "villages": 200,
         "wobble": 0.10471975511965977
       },
       "scripted": {
@@ -3591,7 +4689,27 @@
         "raidLevel": 4,
         "speed": 1,
         "steals": 60,
+        "villages": 250,
         "wobble": 0.05235987755982988
+      },
+      "settler": {
+        "balloons": 25,
+        "busy": 0.4,
+        "careful": 40,
+        "eager": 0.35,
+        "even": 4,
+        "every": 0.1,
+        "fights": 55,
+        "lift": 13,
+        "plot": 40,
+        "raidAfter": 480,
+        "raidEvery": 240,
+        "raidFor": 80,
+        "raidLevel": 4,
+        "speed": 0.85,
+        "steals": 30,
+        "villages": 250,
+        "wobble": 0.10471975511965977
       },
       "sparring": {
         "balloons": 0,
@@ -3609,6 +4727,7 @@
         "raidLevel": 99,
         "speed": 0.85,
         "steals": 0,
+        "villages": 0,
         "wobble": 0.10471975511965977
       }
     },
@@ -3767,6 +4886,28 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "egg-hatches": {
+        "blend": "normal",
+        "color": 15781792,
+        "colorEnd": 12076335,
+        "count": 24,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -9,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1,
+        "size": 0.7,
+        "sizeEnd": 0.2,
+        "speed": 6,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "fire-hit": {
         "blend": "add",
         "color": 16765066,
@@ -3855,6 +4996,50 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "house-burns": {
+        "blend": "add",
+        "color": 16760944,
+        "colorEnd": 9058844,
+        "count": 120,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2,
+        "life": 1.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 3,
+        "size": 1.8,
+        "sizeEnd": 0.3,
+        "speed": 11,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "house-drowns": {
+        "blend": "normal",
+        "color": 15135468,
+        "colorEnd": 5219226,
+        "count": 90,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -12,
+        "life": 1.3,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 3.5,
+        "size": 1.3,
+        "sizeEnd": 0.4,
+        "speed": 10,
+        "speedSpread": 0.3,
+        "spread": 1.2217304763960306
+      },
       "keepstone-lands": {
         "blend": "normal",
         "color": 14207920,
@@ -3899,6 +5084,28 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "mirage-comes": {
+        "blend": "add",
+        "color": 14676223,
+        "colorEnd": 5210056,
+        "count": 60,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 3,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.6,
+        "size": 0.9,
+        "sizeEnd": 0.1,
+        "speed": 5,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "mirror-turns": {
         "blend": "add",
         "color": 16777215,
@@ -3918,6 +5125,28 @@
         "size": 0.5,
         "sizeEnd": 0.05,
         "speed": 10,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "shrugs": {
+        "blend": "normal",
+        "color": 14673130,
+        "colorEnd": 8358552,
+        "count": 10,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -8,
+        "life": 0.4,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.4,
+        "sizeEnd": 0.1,
+        "speed": 8,
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
@@ -4142,6 +5371,7 @@
           },
           "Creature": {
             "crushable": true,
+            "grounded": true,
             "hidden": true,
             "hostile": true,
             "name": "creature-burrower"
@@ -4252,6 +5482,7 @@
           },
           "Creature": {
             "crushable": true,
+            "grounded": true,
             "hidden": true,
             "hostile": true,
             "name": "creature-burrower"
@@ -4505,6 +5736,150 @@
           }
         }
       },
+      "gulls": {
+        "children": [],
+        "components": {
+          "Gulls": {
+            "circle": 12,
+            "climb": 6,
+            "height": 20,
+            "senses": 220,
+            "speed": 14,
+            "turn": 0.7
+          },
+          "Shape": {
+            "batch": true,
+            "form": "gulls",
+            "kind": "box",
+            "size": [
+              12,
+              2,
+              9
+            ]
+          }
+        }
+      },
+      "hoarder": {
+        "children": [],
+        "components": {
+          "Creature": {
+            "grounded": true,
+            "hostile": true,
+            "name": "creature-hoarder"
+          },
+          "Hoarder": {
+            "arcAt": 40,
+            "arcEvery": 3,
+            "arcHarm": 10,
+            "arcReach": 45,
+            "egg": "hoarder-egg",
+            "eggMana": 20,
+            "eggs": 2,
+            "eggsAt": 120,
+            "fire": "hoarder-fire",
+            "fireEvery": 2,
+            "girth": 0.7,
+            "girthPerMana": 0.01,
+            "health": 30,
+            "healthPerMana": 1,
+            "most": 12,
+            "roams": 70,
+            "rock": "meteor",
+            "rockAt": 80,
+            "rockEvery": 6,
+            "sees": 60,
+            "smells": 130,
+            "speed": 5,
+            "wades": 1.5
+          },
+          "Life": {
+            "most": 50,
+            "points": 50,
+            "size": 2.3
+          },
+          "Purse": {
+            "mana": 20
+          },
+          "Shape": {
+            "form": "hoarder",
+            "kind": "box",
+            "size": [
+              6,
+              3.4,
+              4.4
+            ]
+          }
+        }
+      },
+      "hoarder-egg": {
+        "children": [],
+        "components": {
+          "Creature": {
+            "grounded": true,
+            "hostile": false,
+            "name": "creature-egg"
+          },
+          "Egg": {
+            "creature": "hoarder",
+            "hatches": 60
+          },
+          "Life": {
+            "most": 15,
+            "points": 15,
+            "size": 1.2
+          },
+          "Purse": {
+            "mana": 0
+          },
+          "Shape": {
+            "batch": true,
+            "color": 15781792,
+            "kind": "icosahedron",
+            "size": [
+              1.8,
+              2.4,
+              1.8
+            ]
+          }
+        }
+      },
+      "house": {
+        "children": [],
+        "components": {
+          "House": {
+            "drowns": 20,
+            "every": 60,
+            "forgets": 10,
+            "gives": 2,
+            "health": 60,
+            "loyal": 3,
+            "mends": 2,
+            "middle": 4.5,
+            "most": 60,
+            "size": 4.5,
+            "spillGlobe": 20,
+            "stands": 1.5
+          },
+          "HouseLook": {
+            "free": 15328470,
+            "height": 9,
+            "pole": 6112820
+          },
+          "Purse": {
+            "mana": 40
+          },
+          "Shape": {
+            "batch": true,
+            "form": "house",
+            "kind": "box",
+            "size": [
+              8,
+              9.5,
+              8
+            ]
+          }
+        }
+      },
       "keepstone": {
         "children": [],
         "components": {
@@ -4584,6 +5959,46 @@
           }
         }
       },
+      "mirage": {
+        "children": [],
+        "components": {
+          "Creature": {
+            "crushable": true,
+            "hostile": true,
+            "name": "creature-mirage"
+          },
+          "Life": {
+            "most": 120,
+            "points": 120,
+            "size": 2
+          },
+          "Mirage": {
+            "drains": 4,
+            "every": 8,
+            "fire": "mirage-fire",
+            "fireEvery": 1.2,
+            "first": 1,
+            "floats": 3.4,
+            "near": 22,
+            "reach": 45,
+            "roams": 200,
+            "senses": 85,
+            "takes": 5
+          },
+          "Purse": {
+            "mana": 30
+          },
+          "Shape": {
+            "form": "mirage",
+            "kind": "box",
+            "size": [
+              3.4,
+              6,
+              3
+            ]
+          }
+        }
+      },
       "practice-carpet": {
         "children": [],
         "components": {
@@ -4624,6 +6039,46 @@
           },
           "Wizard": {
             "player": 0
+          }
+        }
+      },
+      "ridge-warden": {
+        "children": [],
+        "components": {
+          "Creature": {
+            "hostile": false,
+            "name": "creature-warden",
+            "stony": true
+          },
+          "Life": {
+            "most": 150,
+            "points": 150,
+            "size": 2.6
+          },
+          "Purse": {
+            "mana": 60
+          },
+          "Shape": {
+            "form": "ridge-warden",
+            "kind": "box",
+            "size": [
+              9,
+              4,
+              6
+            ]
+          },
+          "Warden": {
+            "chases": 260,
+            "circle": 30,
+            "every": 1.6,
+            "flies": 14,
+            "harm": 10,
+            "looks": 5,
+            "nests": 130,
+            "rage": 20,
+            "reach": 55,
+            "sits": 2,
+            "speed": 26
           }
         }
       },
@@ -4857,6 +6312,134 @@
             "speed": 3
           }
         }
+      },
+      "stinger": {
+        "children": [],
+        "components": {
+          "Creature": {
+            "hostile": true,
+            "name": "creature-stinger"
+          },
+          "Life": {
+            "most": 10,
+            "points": 10,
+            "size": 1
+          },
+          "Purse": {
+            "mana": 0
+          },
+          "Shape": {
+            "batch": true,
+            "form": "stinger",
+            "kind": "box",
+            "size": [
+              2.4,
+              1.2,
+              2.6
+            ]
+          },
+          "Stinger": {
+            "circle": 4,
+            "every": 1.5,
+            "grip": 5,
+            "harm": 3,
+            "lag": 2.5,
+            "reach": 3,
+            "speed": 46,
+            "veers": 9
+          }
+        }
+      },
+      "stinger-swarm": {
+        "children": [],
+        "components": {
+          "Purse": {
+            "mana": 30
+          },
+          "Swarm": {
+            "chases": 260,
+            "count": 6,
+            "creature": "stinger",
+            "height": 7,
+            "roams": 30,
+            "senses": 75,
+            "speed": 5
+          }
+        }
+      },
+      "wild-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 8015808,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3817292,
+            "trim": 14673646,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "arc",
+              "furrow",
+              "upheave",
+              "skyfall",
+              "squall"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "settler",
+            "name": "rival-wild"
+          },
+          "Wizard": {
+            "player": 1
+          }
+        }
       }
     },
     "quality": {
@@ -5013,6 +6596,12 @@
             "do": "play",
             "target": "stone-ring",
             "text": "main-stones",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "wild-shore",
+            "text": "main-wild",
             "type": "button"
           },
           {
@@ -5496,6 +7085,606 @@
           2.4
         ]
       },
+      "gulls": {
+        "parts": [
+          {
+            "at": [
+              0,
+              -0.15,
+              3
+            ],
+            "color": 16053486,
+            "kind": "box",
+            "size": [
+              0.4,
+              0.3,
+              1.3
+            ]
+          },
+          {
+            "at": [
+              0.91,
+              0.26,
+              3.1
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              0.15643446504023087,
+              0.9876883405951377
+            ]
+          },
+          {
+            "at": [
+              -0.91,
+              0.26,
+              3.1
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              -0.15643446504023087,
+              0.9876883405951377
+            ]
+          },
+          {
+            "at": [
+              4,
+              0.45,
+              0
+            ],
+            "color": 16053486,
+            "kind": "box",
+            "size": [
+              0.4,
+              0.3,
+              1.3
+            ]
+          },
+          {
+            "at": [
+              4.89,
+              0.56,
+              0.1
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              -0.10452846326765347,
+              0.9945218953682734
+            ]
+          },
+          {
+            "at": [
+              3.11,
+              0.56,
+              0.1
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              0.10452846326765347,
+              0.9945218953682734
+            ]
+          },
+          {
+            "at": [
+              -4.2,
+              -0.55,
+              -0.6
+            ],
+            "color": 16053486,
+            "kind": "box",
+            "size": [
+              0.4,
+              0.3,
+              1.3
+            ]
+          },
+          {
+            "at": [
+              -3.29,
+              -0.14,
+              -0.5
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              0.17364817766693033,
+              0.9848077530122081
+            ]
+          },
+          {
+            "at": [
+              -5.11,
+              -0.14,
+              -0.5
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              -0.17364817766693033,
+              0.9848077530122081
+            ]
+          },
+          {
+            "at": [
+              1.4,
+              -0.85,
+              -3
+            ],
+            "color": 16053486,
+            "kind": "box",
+            "size": [
+              0.4,
+              0.3,
+              1.3
+            ]
+          },
+          {
+            "at": [
+              2.31,
+              -0.64,
+              -2.9
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              0.0697564737441253,
+              0.9975640502598242
+            ]
+          },
+          {
+            "at": [
+              0.49,
+              -0.64,
+              -2.9
+            ],
+            "color": 14672866,
+            "kind": "box",
+            "size": [
+              1.7,
+              0.08,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              -0.0697564737441253,
+              0.9975640502598242
+            ]
+          }
+        ],
+        "size": [
+          12,
+          2,
+          9
+        ]
+      },
+      "hoarder": {
+        "parts": [
+          {
+            "at": [
+              0,
+              0.6,
+              0
+            ],
+            "color": 12076335,
+            "kind": "icosahedron",
+            "size": [
+              4.4,
+              2.2,
+              3.4
+            ]
+          },
+          {
+            "at": [
+              0,
+              1.85,
+              -0.3
+            ],
+            "color": 14263361,
+            "kind": "icosahedron",
+            "size": [
+              2.6,
+              1.3,
+              2
+            ]
+          },
+          {
+            "at": [
+              2.3,
+              0.85,
+              1.9
+            ],
+            "color": 13918271,
+            "kind": "icosahedron",
+            "size": [
+              1.7,
+              1.3,
+              1.9
+            ]
+          },
+          {
+            "at": [
+              -2.3,
+              0.85,
+              1.9
+            ],
+            "color": 13918271,
+            "kind": "icosahedron",
+            "size": [
+              1.7,
+              1.3,
+              1.9
+            ]
+          },
+          {
+            "at": [
+              0.6,
+              2.35,
+              1.1
+            ],
+            "color": 9384740,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.25,
+              1.1,
+              0.25
+            ]
+          },
+          {
+            "at": [
+              -0.6,
+              2.35,
+              1.1
+            ],
+            "color": 9384740,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.25,
+              1.1,
+              0.25
+            ]
+          },
+          {
+            "at": [
+              0.6,
+              3.25,
+              1.1
+            ],
+            "color": 16774095,
+            "kind": "icosahedron",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "at": [
+              -0.6,
+              3.25,
+              1.1
+            ],
+            "color": 16774095,
+            "kind": "icosahedron",
+            "size": [
+              0.5,
+              0.5,
+              0.5
+            ]
+          },
+          {
+            "at": [
+              2.2,
+              0.46,
+              0.4
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              0,
+              0,
+              -0.3007057995042731,
+              0.9537169507482269
+            ]
+          },
+          {
+            "at": [
+              -2.2,
+              0.46,
+              0.4
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              0,
+              0,
+              0.3007057995042731,
+              0.9537169507482269
+            ]
+          },
+          {
+            "at": [
+              2.11,
+              0.46,
+              -0.67
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              -0.05221701409779435,
+              0.16561121050749114,
+              -0.2961374027275428,
+              0.9392278472760162
+            ]
+          },
+          {
+            "at": [
+              -2.11,
+              0.46,
+              -0.67
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              -0.05221701409779435,
+              -0.16561121050749114,
+              0.2961374027275428,
+              0.9392278472760162
+            ]
+          },
+          {
+            "at": [
+              1.72,
+              0.46,
+              -1.54
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              -0.10284744064531129,
+              0.3261904081870283,
+              -0.28257102082169233,
+              0.8962007809365465
+            ]
+          },
+          {
+            "at": [
+              -1.72,
+              0.46,
+              -1.54
+            ],
+            "color": 9384740,
+            "kind": "box",
+            "size": [
+              1.8,
+              0.35,
+              0.35
+            ],
+            "turn": [
+              -0.10284744064531129,
+              -0.3261904081870283,
+              0.28257102082169233,
+              0.8962007809365465
+            ]
+          }
+        ],
+        "size": [
+          6,
+          3.4,
+          4.4
+        ]
+      },
+      "house": {
+        "parts": [
+          {
+            "at": [
+              2.3,
+              -3.5,
+              2.3
+            ],
+            "color": 6112820,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              7,
+              0.6
+            ]
+          },
+          {
+            "at": [
+              -2.3,
+              -3.5,
+              2.3
+            ],
+            "color": 6112820,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              7,
+              0.6
+            ]
+          },
+          {
+            "at": [
+              2.3,
+              -3.5,
+              -2.3
+            ],
+            "color": 6112820,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              7,
+              0.6
+            ]
+          },
+          {
+            "at": [
+              -2.3,
+              -3.5,
+              -2.3
+            ],
+            "color": 6112820,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              7,
+              0.6
+            ]
+          },
+          {
+            "at": [
+              0,
+              2.8,
+              0
+            ],
+            "color": 8019010,
+            "kind": "box",
+            "size": [
+              7,
+              0.4,
+              7
+            ]
+          },
+          {
+            "at": [
+              0,
+              3.2,
+              0
+            ],
+            "color": 13215864,
+            "kind": "box",
+            "size": [
+              5.2,
+              3,
+              5.2
+            ]
+          },
+          {
+            "at": [
+              0,
+              3.3,
+              2.65
+            ],
+            "color": 4863270,
+            "kind": "box",
+            "size": [
+              1.3,
+              2,
+              0.2
+            ]
+          },
+          {
+            "at": [
+              0,
+              6.2,
+              0
+            ],
+            "color": 9067068,
+            "detail": 4,
+            "kind": "cone",
+            "size": [
+              8.4,
+              3,
+              8.4
+            ],
+            "turn": [
+              0,
+              0.3826834323650898,
+              0,
+              0.9238795325112867
+            ]
+          }
+        ],
+        "size": [
+          8,
+          9.5,
+          8
+        ]
+      },
       "keepstone": {
         "parts": [
           {
@@ -5539,6 +7728,406 @@
           6,
           9,
           6
+        ]
+      },
+      "mirage": {
+        "parts": [
+          {
+            "at": [
+              0,
+              0.2,
+              0
+            ],
+            "color": 5210056,
+            "detail": 7,
+            "kind": "cone",
+            "size": [
+              1.8,
+              3.4,
+              1.8
+            ],
+            "turn": [
+              1,
+              0,
+              0,
+              6.12323399538461e-17
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.2,
+              0
+            ],
+            "color": 7316704,
+            "kind": "icosahedron",
+            "size": [
+              2.4,
+              2.2,
+              1.6
+            ]
+          },
+          {
+            "at": [
+              0,
+              1.75,
+              0.1
+            ],
+            "color": 9421040,
+            "kind": "icosahedron",
+            "size": [
+              1.2,
+              1.3,
+              1.2
+            ]
+          },
+          {
+            "at": [
+              0,
+              2.85,
+              0
+            ],
+            "color": 15253865,
+            "detail": 5,
+            "kind": "cone",
+            "size": [
+              0.6,
+              0.9,
+              0.6
+            ]
+          },
+          {
+            "at": [
+              1.5,
+              0.4,
+              -0.17
+            ],
+            "color": 7316704,
+            "detail": 6,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              2,
+              0.6
+            ],
+            "turn": [
+              0.49999999999999994,
+              0,
+              0,
+              0.8660254037844387
+            ]
+          },
+          {
+            "at": [
+              -1.5,
+              0.4,
+              -0.17
+            ],
+            "color": 7316704,
+            "detail": 6,
+            "kind": "cylinder",
+            "size": [
+              0.6,
+              2,
+              0.6
+            ],
+            "turn": [
+              0.49999999999999994,
+              0,
+              0,
+              0.8660254037844387
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.38,
+              0
+            ],
+            "color": 15253865,
+            "detail": 8,
+            "kind": "cylinder",
+            "size": [
+              1.9,
+              0.35,
+              1.5
+            ]
+          }
+        ],
+        "size": [
+          3.4,
+          6,
+          3
+        ]
+      },
+      "ridge-warden": {
+        "parts": [
+          {
+            "at": [
+              0,
+              -1.1,
+              -0.2
+            ],
+            "color": 8358552,
+            "kind": "icosahedron",
+            "size": [
+              2.4,
+              2.2,
+              4
+            ]
+          },
+          {
+            "at": [
+              0,
+              0.45,
+              1.9
+            ],
+            "color": 14673130,
+            "kind": "icosahedron",
+            "size": [
+              1.6,
+              1.7,
+              1.7
+            ]
+          },
+          {
+            "at": [
+              0,
+              1.2,
+              2.46
+            ],
+            "color": 15249456,
+            "detail": 4,
+            "kind": "cone",
+            "size": [
+              0.6,
+              1.1,
+              0.6
+            ],
+            "turn": [
+              0.766044443118978,
+              0,
+              0,
+              0.6427876096865394
+            ]
+          },
+          {
+            "at": [
+              2.64,
+              0.91,
+              0
+            ],
+            "color": 11187392,
+            "kind": "box",
+            "size": [
+              3.8,
+              0.2,
+              1.9
+            ],
+            "turn": [
+              0,
+              0,
+              0.20791169081775934,
+              0.9781476007338056
+            ]
+          },
+          {
+            "at": [
+              -2.64,
+              0.91,
+              0
+            ],
+            "color": 11187392,
+            "kind": "box",
+            "size": [
+              3.8,
+              0.2,
+              1.9
+            ],
+            "turn": [
+              0,
+              0,
+              -0.20791169081775934,
+              0.9781476007338056
+            ]
+          },
+          {
+            "at": [
+              0.7,
+              -2.1,
+              1
+            ],
+            "color": 6121076,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              1.6,
+              0.5
+            ]
+          },
+          {
+            "at": [
+              -0.7,
+              -2.1,
+              1
+            ],
+            "color": 6121076,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              1.6,
+              0.5
+            ]
+          },
+          {
+            "at": [
+              0.7,
+              -2.1,
+              -1.4
+            ],
+            "color": 6121076,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              1.6,
+              0.5
+            ]
+          },
+          {
+            "at": [
+              -0.7,
+              -2.1,
+              -1.4
+            ],
+            "color": 6121076,
+            "detail": 5,
+            "kind": "cylinder",
+            "size": [
+              0.5,
+              1.6,
+              0.5
+            ]
+          }
+        ],
+        "size": [
+          9,
+          4,
+          6
+        ]
+      },
+      "stinger": {
+        "parts": [
+          {
+            "at": [
+              0,
+              -0.4,
+              0.6
+            ],
+            "color": 15249456,
+            "kind": "icosahedron",
+            "size": [
+              0.9,
+              0.8,
+              1
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.35,
+              -0.1
+            ],
+            "color": 3811882,
+            "kind": "icosahedron",
+            "size": [
+              0.8,
+              0.7,
+              0.7
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.35,
+              -0.7
+            ],
+            "color": 15249456,
+            "kind": "icosahedron",
+            "size": [
+              0.7,
+              0.6,
+              0.8
+            ]
+          },
+          {
+            "at": [
+              0,
+              -0.1,
+              -0.85
+            ],
+            "color": 2037016,
+            "detail": 4,
+            "kind": "cone",
+            "size": [
+              0.25,
+              0.9,
+              0.25
+            ],
+            "turn": [
+              -0.7071067811865475,
+              0,
+              0,
+              0.7071067811865476
+            ]
+          },
+          {
+            "at": [
+              0.81,
+              0.43,
+              0.2
+            ],
+            "color": 14676722,
+            "kind": "box",
+            "size": [
+              1.3,
+              0.05,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              0.17364817766693033,
+              0.9848077530122081
+            ]
+          },
+          {
+            "at": [
+              -0.81,
+              0.43,
+              0.2
+            ],
+            "color": 14676722,
+            "kind": "box",
+            "size": [
+              1.3,
+              0.05,
+              0.5
+            ],
+            "turn": [
+              0,
+              0,
+              -0.17364817766693033,
+              0.9848077530122081
+            ]
+          }
+        ],
+        "size": [
+          2.4,
+          1.2,
+          2.6
         ]
       },
       "storm": {
@@ -5654,6 +8243,28 @@
         "range": 300,
         "speed": 30,
         "spread": 0
+      },
+      "hoarder-fire": {
+        "burst": 0,
+        "effect": "fire-hit",
+        "gravity": 0,
+        "harm": 6,
+        "prefab": "burrower-fire",
+        "radius": 0.8,
+        "range": 65,
+        "speed": 36,
+        "spread": 5
+      },
+      "mirage-fire": {
+        "burst": 0,
+        "effect": "fire-hit",
+        "gravity": 0,
+        "harm": 6,
+        "prefab": "burrower-fire",
+        "radius": 0.8,
+        "range": 85,
+        "speed": 40,
+        "spread": 4
       }
     },
     "spell": {
@@ -6383,7 +8994,12 @@
       "controls-waiting": "Press a key",
       "creature-burrower": "Burrower",
       "creature-crushed": "Crushed! Claim its mana.",
+      "creature-egg": "Hoarder egg",
       "creature-fish": "Glimmer fish",
+      "creature-hoarder": "Hoarder",
+      "creature-mirage": "Mirage",
+      "creature-stinger": "Stinger",
+      "creature-warden": "Ridge warden",
       "delay-0": "None",
       "delay-3": "3 ticks (0.1 s)",
       "delay-6": "6 ticks (0.2 s)",
@@ -6397,12 +9013,19 @@
       "hint-held": "You are caught! Tailwind breaks the grapple",
       "hint-hunt": "Hunt the golden fish: left-click casts Spark",
       "hint-lost": "The rival has won this one.",
+      "hint-mirage": "A mirage is draining you! Fly off, or drop Keepstone (3) on it while it stands still",
       "hint-practice": "W and S fly, A and D slide, V changes the view, P pauses",
       "hint-raid": "Nothing left to hunt. Break the rival castle with Squall and Skyfall, then claim what it spills",
       "hint-raided": "The rival is at your castle! Drive them off with Spark",
       "hint-stone": "A standing stone blinks on the map. Fly close to it to learn a spell",
+      "hint-village": "Press 2, then right-click a house on stilts to claim it. It pays you mana every minute",
       "hint-wait": "Your balloons are bringing the mana home",
       "hint-won": "The balance is restored.",
+      "house-burned": "One of your houses burned down and spilled {mana} mana.",
+      "house-claimed": "The house is yours. It gives you mana every minute.",
+      "house-drowned": "The flood took one of your houses, which spilled {mana} mana.",
+      "house-taken": "Your rival has taken one of your houses.",
+      "house-wavers": "The house wavers. Claim it {left} more times.",
       "hud-aim": "+",
       "hud-health": "Health",
       "hud-mana": "Spell mana",
@@ -6422,10 +9045,13 @@
       "main-stones": "The Stone Ring: try all the spells",
       "main-story": "Raise a castle, hunt for mana, and bring home enough to restore the balance.",
       "main-title": "The Wind of Wadi Abqar",
+      "main-wild": "The Wild Shore: villages and new creatures",
+      "mana-eaten": "A hoarder is eating your mana! It drops it all when it dies.",
       "meter-castle": "castle level {level}",
       "meter-mana": "{banked} of {target} mana",
       "meter-no-castle": "no castle",
       "meter-you": "You",
+      "mirage-drains": "A mirage is draining your spell mana!",
       "pause-quit": "Quit to the main menu",
       "pause-resume": "Resume",
       "pause-title": "Paused",
@@ -6439,7 +9065,7 @@
       "refused-have-castle": "You have a castle already. Cast Keepstone on it to make it grow.",
       "refused-held": "A grapple holds you here. Tailwind breaks it.",
       "refused-mirror-up": "You cannot cast while the mirror is up.",
-      "refused-missed": "The tower missed. A burrower must be up when it lands, 1.5 seconds after you cast.",
+      "refused-missed": "The tower missed. It lands 1.5 seconds after you cast, and the creature must still be there.",
       "refused-near-castle": "Too close to another castle.",
       "refused-needs-level": "This spell needs a castle of level {level}.",
       "refused-needs-mana": "Your castle needs {needs} mana banked to grow.",
@@ -6447,6 +9073,7 @@
       "refused-no-mana": "Not enough spell mana. It comes back by itself, faster near your castle.",
       "refused-no-rival": "No rival wizard in reach there.",
       "refused-nothing-near": "No mana near enough to gather.",
+      "refused-on-village": "You cannot build this close to a village.",
       "refused-own-castle": "Not on your own castle!",
       "rival-broke": "The rival castle broke and spilled {spilled} mana. Claim it!",
       "rival-fell": "The rival castle has fallen and spilled {spilled} mana. Claim it!",
@@ -6454,6 +9081,7 @@
       "rival-near": "Hurry: the rival holds {mana} of the {target} mana they need!",
       "rival-raider": "The blue wizard",
       "rival-sparring": "The green wizard",
+      "rival-wild": "The violet wizard",
       "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
@@ -6499,6 +9127,7 @@
       "stone-smokes": "That stone smokes. Fire will fall there.",
       "stone-taught": "The stone teaches you {name}. Choose it with {key}.",
       "stone-taught-locked": "The stone teaches you {name}. It opens at castle level {level}.",
+      "warden-shrugs": "The ridge warden does not even notice. Only lightning harms it.",
       "way-castle": "Castle {metres} m {arrow}",
       "way-prey": "{name} {metres} m {arrow}",
       "way-rival": "Rival castle {metres} m {arrow}",

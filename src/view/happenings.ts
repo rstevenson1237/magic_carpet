@@ -12,13 +12,16 @@ import { BalloonLost } from '../sim/death.ts';
 import { ArcStruck, Grappled, Siphoned } from '../sim/duel.ts';
 import { EruptionComing } from '../sim/eruption.ts';
 import { BalanceNear, BalanceRestored, goalOf } from '../sim/goal.ts';
-import { Hurt } from '../sim/harm.ts';
+import { Hurt, Shrugged } from '../sim/harm.ts';
+import { Eaten, EggHatched, EggsLaid } from '../sim/hoarder.ts';
 import { LandRef } from '../sim/land.ts';
+import { drained, Mirage, MirageCame } from '../sim/mirage.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
 import { RockLanded, StormStruck } from '../sim/sky.ts';
 import { Hands, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone, StoneVisited } from '../sim/stones.ts';
+import { HouseClaimed, HouseLost, HouseWavers } from '../sim/village.ts';
 import { Body, isUnseen, Refused, spellLevel, Wizard, WizardBack, WizardFell, WizardHome } from '../sim/wizard.ts';
 import { raiderAt, type Panel } from './panel.ts';
 
@@ -51,10 +54,10 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     return { line, until: 0 };
   });
   let next = 0;
-  /** The beams of grapples, one for each wizard who is held. */
-  const beams = Array.from({ length: 2 }, () => {
+  /** The beams of grapples, one for each wizard who is held, and of mirages that drain a wizard. */
+  const beams = Array.from({ length: 6 }, () => {
     const line = new Line(new BufferGeometry().setAttribute('position', new BufferAttribute(new Float32Array(6), 3)),
-      new LineBasicMaterial({ color: 0x7fe09a, transparent: true, fog: false }));
+      new LineBasicMaterial({ transparent: true, fog: false }));
     line.frustumCulled = false;
     line.visible = false;
     e.scene.add(line);
@@ -125,6 +128,33 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play('crushed', at);
       if (mine(owner)) ui.caption('creature-crushed', 3);
     }),
+    e.sim.on(Shrugged, ({ by, at }) => {
+      play('shrugs', at);
+      if (mine(by)) warn('warden-shrugs');
+    }),
+    e.sim.on(Eaten, ({ owner, at }) => {
+      play('claim-hit', at);
+      if (mine(owner)) warn('mana-eaten');
+    }),
+    e.sim.on(EggsLaid, ({ at }) => play('egg-hatches', at)),
+    e.sim.on(EggHatched, ({ at }) => play('egg-hatches', at)),
+    e.sim.on(MirageCame, ({ from, at }) => {
+      play('mirage-comes', { ...from, y: from.y + 2 });
+      play('mirage-comes', { ...at, y: at.y + 3 });
+    }),
+    e.sim.on(HouseClaimed, ({ player, from, at }) => {
+      play('claim-hit', { ...at, y: at.y + 6 });
+      if (mine(player)) ui.caption('house-claimed', 4);
+      else if (mine(from)) warn('house-taken');
+    }),
+    e.sim.on(HouseWavers, ({ player, left, at }) => {
+      play('claim-hit', { ...at, y: at.y + 6 });
+      if (mine(player)) ui.caption('house-wavers', 2, { left });
+    }),
+    e.sim.on(HouseLost, ({ owner, flooded, mana, at }) => {
+      play(flooded ? 'house-drowns' : 'house-burns', { ...at, y: at.y + 4 });
+      if (mine(owner)) ui.caption(flooded ? 'house-drowned' : 'house-burned', 5, { mana });
+    }),
     e.sim.on(CastleRaised, (raised) => {
       play(ofSpell('keepstone'), raised.at);
       if (mine(raised.owner)) ui.caption(raised.level === 1 ? 'castle-built' : `castle-grew-${raised.level}`, 4);
@@ -186,20 +216,30 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
     }
   };
 
-  /** Joins each wizard who is held to who holds them, where both are drawn. */
+  /** Joins each wizard who is held or drained to who does it, where both are drawn. */
   const drawBeams = (): void => {
     for (const line of beams) line.visible = false;
     let used = 0;
-    for (const w of e.world.query(Body)) {
-      const { heldUntil, heldBy } = e.world.need(w, Body);
-      const from = e.views.rootOf(heldBy)?.position, to = e.views.rootOf(w)?.position, line = beams[used];
-      if (e.world.tick >= heldUntil || from === undefined || to === undefined || line === undefined) continue;
+    const join = (a: number, b: number, up: number, color: number): void => {
+      const from = e.views.rootOf(a)?.position, to = e.views.rootOf(b)?.position, line = beams[used];
+      if (from === undefined || to === undefined || line === undefined) return;
       used += 1;
       const at = line.geometry.getAttribute('position');
-      at.setXYZ(0, from.x, from.y + 1, from.z);
+      at.setXYZ(0, from.x, from.y + up, from.z);
       at.setXYZ(1, to.x, to.y + 0.5, to.z);
       at.needsUpdate = true;
+      line.material.color.setHex(color);
       line.visible = true;
+    };
+    for (const w of e.world.query(Body)) {
+      const { heldUntil, heldBy } = e.world.need(w, Body);
+      if (e.world.tick < heldUntil) join(heldBy, w, 1, 0x7fe09a);
+    }
+    for (const m of e.world.query(Mirage)) {
+      const victim = drained(e.world, m);
+      if (victim === 0) continue;
+      join(m, victim, 3, 0x9fd0ff);
+      if (mine(e.world.get(victim, Wizard)?.player ?? -2)) warn('mirage-drains');
     }
   };
 

@@ -1,0 +1,93 @@
+// The Wild Shore: a place to meet the land creatures of phase 5a and to hold villages. It is no level of the story: levels 4 to 6 will use them. Three villages
+// of stilt houses stand near the water, a ridge warden nests on the top, and the rival claims houses too. Its mana: 14 houses of 40,
+// 8 shoals of 80, 2 hoarders of 20, 2 swarms of 30, 2 mirages of 30, a warden of 60, 2 burrowers of 40 and 14 loose globes of 10.
+level "wild-shore" {
+    environment background="#c9d6d2" {
+        fog "#c9d6d2" near=250 far=500
+        ambient "#b4c8cc" intensity=1.1
+        sky top="#5f86a0" horizon="#c9d6d2" bottom="#c9d6d2" sun-size=4
+        sun "#ffe2bc" intensity=1.6 {
+            direction 0.5 -0.6 -0.4
+        }
+    }
+    generate "island" seed=3 radius=290 ragged=0.8 height=46 depth=10 feature=170
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
+        }
+    }
+    spawn "wild-carpet" name="rival" {
+        at 0 12 -400
+    }
+    spawn "balance" {
+        goal 700
+    }
+    spawn "spell-stone" {
+        at 50 0 250
+        stone spell="arc"
+    }
+    spawn "spell-stone" {
+        at -130 0 120
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 105 0 78
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at -90 0 -20
+        stone spell="cloak"
+    }
+    spawn "house" { at 150 0 272; }
+    spawn "house" { at 166 0 262; }
+    spawn "house" { at 178 0 276; }
+    spawn "house" { at 160 0 246; }
+    spawn "house" { at 140 0 258; }
+    spawn "house" { at -246 0 -30; }
+    spawn "house" { at -230 0 -18; }
+    spawn "house" { at -250 0 0; }
+    spawn "house" { at -232 0 10; }
+    spawn "house" { at -216 0 -4; }
+    spawn "house" { at 196 0 -262; }
+    spawn "house" { at 214 0 -254; }
+    spawn "house" { at 230 0 -262; }
+    spawn "house" { at 246 0 -252; }
+    spawn "globe" { at -20 0 300; }
+    spawn "globe" { at 4 0 310; }
+    spawn "globe" { at 24 0 296; }
+    spawn "globe" { at -8 0 280; }
+    spawn "globe" { at 40 0 312; }
+    spawn "globe" { at -60 0 -100; }
+    spawn "globe" { at -40 0 -116; }
+    spawn "globe" { at -20 0 -100; }
+    spawn "globe" { at -80 0 -84; }
+    spawn "globe" { at 110 0 40; }
+    spawn "globe" { at 126 0 52; }
+    spawn "globe" { at -180 0 150; }
+    spawn "globe" { at -194 0 160; }
+    spawn "globe" { at 200 0 -230; }
+    spawn "glimmer-shoal" { at -120 0 210; }
+    spawn "glimmer-shoal" { at 60 0 120; }
+    spawn "glimmer-shoal" { at -60 0 -60; }
+    spawn "glimmer-shoal" { at 130 0 0; }
+    spawn "glimmer-shoal" { at -200 0 60; }
+    spawn "glimmer-shoal" { at 120 0 -80; }
+    spawn "glimmer-shoal" { at 0 0 330; }
+    spawn "glimmer-shoal" { at -150 0 330; }
+    spawn "gulls" { at 40 0 360; }
+    spawn "gulls" { at -60 0 -180; }
+    spawn "gulls" { at -240 0 40; }
+    spawn "hoarder" { at -90 0 240; }
+    spawn "hoarder" { at 140 0 -10; }
+    spawn "stinger-swarm" { at -180 0 120; }
+    spawn "stinger-swarm" { at 80 0 -60; }
+    spawn "mirage" { at -40 0 100; }
+    spawn "mirage" { at 40 0 -70; }
+    spawn "ridge-warden" { at 0 0 10; }
+    spawn "burrower" { at 100 0 190; }
+    spawn "burrower" { at -120 0 -30; }
+}

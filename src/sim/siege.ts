@@ -3,7 +3,7 @@
 import { defineEvent, defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from 'display-engine/core';
 import { archerPosts, Castle, castleRules, halfOf, levelRecord, manaFor } from './castle.ts';
 import { Carpet } from './flight.ts';
-import { canHurt, Creature, Life } from './harm.ts';
+import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { dropGlobe, Purse, takeMana } from './mana.ts';
 import { fireShot } from './shots.ts';
 import { Caster, isUnseen, Wizard } from './wizard.ts';
@@ -103,7 +103,7 @@ function nearestFoe(world: World, owner: number, from: { x: number; z: number },
   let best = 0, least = reach * reach;
   for (const e of world.query(Life, Transform)) {
     if (!(world.has(e, Carpet) || world.get(e, Creature)?.hostile === true) || !canHurt(world, e, owner)) continue;
-    if (world.has(e, Wizard) && isUnseen(world, e, owner)) continue;
+    if ((world.has(e, Wizard) && isUnseen(world, e, owner)) || isProof(world, e, false)) continue;
     const { position } = world.need(e, Transform);
     const x = position.x - from.x, z = position.z - from.z, d = x * x + z * z;
     if (d < least) { best = e; least = d; }
