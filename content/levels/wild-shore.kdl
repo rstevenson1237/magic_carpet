@@ -1,12 +1,12 @@
 // The Wild Shore: a place to meet the land creatures of phase 5a and to hold villages. It is no level of the story: levels 4 to 6 will use them. Three villages
-// of stilt houses stand near the water, a ridge warden nests on the top, and the rival claims houses too. Its mana: 14 houses of 40,
+// of domed houses stand near the water, a ridge warden nests on the top, and the rival claims houses too. Its mana: 14 houses of 40,
 // 8 shoals of 80, 2 hoarders of 20, 2 swarms of 30, 2 mirages of 30, a warden of 60, 2 burrowers of 40 and 14 loose globes of 10.
 level "wild-shore" {
-    environment background="#c9d6d2" {
-        fog "#c9d6d2" near=250 far=500
-        ambient "#b4c8cc" intensity=1.1
-        sky top="#5f86a0" horizon="#c9d6d2" bottom="#c9d6d2" sun-size=4
-        sun "#ffe2bc" intensity=1.6 {
+    environment background="#f1ddbb" {
+        fog "#f1ddbb" near=250 far=500
+        ambient "#bcc4c6" intensity=1.25
+        sky top="#3a86b0" horizon="#f1ddbb" bottom="#f1ddbb" sun-size=4
+        sun "#ffe0ae" intensity=2.1 {
             direction 0.5 -0.6 -0.4
         }
     }

@@ -1,0 +1,12 @@
+// Textures that the game paints for itself when it starts (src/view/patterns.ts). `npm run dev` shows them at /review/. Each multiplies the colour
+// of what wears it: so sand and stone are near white here, and tiles carry their own colours.
+surface "ashlar" pattern="courses" size=4.8 depth=0.07 across=4 rows=8 seed=3 main="#ffffff" second="#dccbb0" line="#8d7a62"
+surface "plaster" pattern="plaster" size=5 depth=0.03 seed=8 main="#ffffff" second="#dfcdb2" line="#9a866c"
+surface "tile" pattern="stars" size=2.4 depth=0.02 across=4 rows=4 seed=5 main="#2fa9b4" second="#1f4f9a" line="#f4ecd6"
+surface "roof" pattern="stars" size=3 depth=0.03 across=4 rows=4 seed=6 main="#ffffff" second="#b9d4d8" line="#f6ecd0"
+surface "screen" pattern="screen" size=1.6 depth=0.06 across=6 rows=6 seed=7 main="#9a6a40" second="#6f4727" line="#1c120c"
+surface "planks" pattern="planks" size=2 depth=0.04 across=6 rows=1 seed=9 main="#ffffff" second="#b99a78" line="#4a3626"
+surface "cloth" pattern="weave" size=1.2 depth=0.008 across=32 rows=32 seed=11 main="#ffffff" second="#e0d8d0" line="#a89c94"
+surface "sand" pattern="ripples" size=9 depth=0.1 across=2 rows=11 seed=13 main="#f4ece2" second="#ffffff" line="#d3c2ae"
+surface "rock" pattern="beds" size=14 depth=0.6 across=1 rows=9 seed=17 main="#ffffff" second="#d8ab8c" line="#7d5846"
+surface "scrub" pattern="scrub" size=9 depth=0.16 seed=19 main="#b3b077" second="#7d8a4e" line="#f4ece2"

@@ -2,14 +2,14 @@
 
 prefab "spell-stone" {
     stone "spell" reach=30
-    stone-look marks="#7fe3e0"
+    stone-look stone="#c08a66" marks="#7fe3e0"
 }
 
 // Two burrowers lie in wait. The stone holds their mana from the start, so the level's total does not change.
 prefab "ambush-stone" {
     purse 80
     stone "ambush" reach=30 creature="ambush-burrower" count=2 ring=20
-    stone-look marks="#ff6a5a"
+    stone-look stone="#c08a66" marks="#ff6a5a"
 }
 prefab "ambush-burrower" {
     purse 0
@@ -23,7 +23,7 @@ prefab "ambush-burrower" {
 
 prefab "meteor-stone" {
     stone "meteors" reach=30 meteor="meteor" warn=2 lasts=8 every=0.4 spread=30
-    stone-look marks="#ffb04a"
+    stone-look stone="#c08a66" marks="#ffb04a"
     effects {
         always "stone-smoke"
     }

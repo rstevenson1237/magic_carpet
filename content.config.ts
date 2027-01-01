@@ -12,5 +12,6 @@ export default defineContentConfig({
   title: 'The Wind of Wadi Abqar',
   layers: [ENGINE_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, procgenContent, effectsContent, inputContent, uiContent, game],
+  pictures: './src/pictures.ts',
   art: { exportDir: 'public/assets' },
 });

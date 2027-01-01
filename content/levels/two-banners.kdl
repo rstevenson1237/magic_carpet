@@ -2,11 +2,11 @@
 // burrowers of 40 and twelve loose globes. One castle must hold 720 of it, so there is not enough for two.
 // Its three standing stones lie midway, and teach the rival as they teach the player.
 level "two-banners" {
-    environment background="#c4d9da" {
-        fog "#c4d9da" near=250 far=500
-        ambient "#b4c8cc" intensity=1.1
-        sky top="#6a7fa8" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
-        sun "#ffdcb0" intensity=1.6 {
+    environment background="#f4d3a6" {
+        fog "#f4d3a6" near=250 far=500
+        ambient "#bdb8c4" intensity=1.2
+        sky top="#4a78a8" horizon="#f4d3a6" bottom="#f4d3a6" sun-size=4
+        sun "#ffd294" intensity=2.2 {
             direction -0.5 -0.6 -0.4
         }
     }

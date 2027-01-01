@@ -2,11 +2,11 @@
 // shore, and a band of the Drowned comes out of the sea at each, one after another. Stones by both starts teach Raise the Dead. Its mana: 12 houses of 40,
 // bands of 60, 60 and 80, 6 shoals of 80, 2 hoarders of 20 and 20 loose globes of 10.
 level "drowned-coast" {
-    environment background="#b9cccb" {
-        fog "#b9cccb" near=230 far=480
-        ambient "#a9c4c8" intensity=1.05
-        sky top="#47707f" horizon="#b9cccb" bottom="#b9cccb" sun-size=4
-        sun "#f4dcb4" intensity=1.5 {
+    environment background="#cfdccb" {
+        fog "#cfdccb" near=230 far=480
+        ambient "#a8c0c0" intensity=1.2
+        sky top="#2f6f88" horizon="#cfdccb" bottom="#cfdccb" sun-size=4
+        sun "#f8e2b4" intensity=1.8 {
             direction -0.6 -0.5 -0.3
         }
     }

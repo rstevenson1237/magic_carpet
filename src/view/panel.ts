@@ -57,6 +57,9 @@ const CSS = `
 .game-hud.two ~ .de-layer-captions { padding-bottom: 10.6em; }
 .game-hud .hint { bottom: 4.6em; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 .game-hud .hurt { inset: 0; opacity: 0; box-shadow: inset 0 0 7em 1.5em #d02a1c; }
+.game-hud .box { outline: 1px solid color-mix(in srgb, var(--ui-accent) 55%, transparent); outline-offset: -1px; }
+.game-hud .bar > i { transition: filter 0.4s; }
+.game-hud .bar.flash > i { filter: brightness(1.9); transition: none; }
 .game-hud .warn { color: #ffb3a0; font-weight: 700; }
 .de-ui .de-layer-captions { padding-bottom: 7.4em; }
 @keyframes game-mark { 0% { opacity: 1; } 100% { opacity: 0.25; } }
@@ -73,6 +76,8 @@ const SEEN = 160, RAID = 130;
 const VILLAGE = 130;
 /** Metres from a village house at which the Drowned are a danger to it. */
 const MARCH = 200;
+/** Ticks that a bar flashes, and that a castle which was hit blinks on the map. */
+const FLASH = 5, BLINK = 60;
 /** Metres at which a great creature is worth a hint. */
 const GREAT = 110;
 
@@ -207,12 +212,14 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
   const mana = line(body), manaBar = bar(body, '#6fb7e8');
   const state = add(body, 'div');
 
-  interface Store { player: number; box: HTMLElement; name: HTMLElement; value: HTMLElement; fill: HTMLElement; walls: HTMLElement }
+  interface Store { player: number; box: HTMLElement; name: HTMLElement; value: HTMLElement; fill: HTMLElement; walls: HTMLElement; banked: number; grew: number }
   let stores: Store[] = [];
   interface Slot { id: string; box: HTMLElement; sub: HTMLElement; wait: HTMLElement; hand: HTMLElement }
   let slots: Slot[] = [];
   let landPicture: { land: LandGrid; revision: number; at: number; image: HTMLCanvasElement } | undefined;
   let glow = 0;
+
+  const lately = (tick: number): boolean => world.tick >= tick && world.tick - tick < FLASH;
 
   /** One row of the mana meter for each wizard in the level. The mark stands at the target. */
   const fillMeter = (player: number): void => {
@@ -223,7 +230,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
         const box = add(meter, 'div'), { name, value } = line(box);
         const fill = bar(box, css(colorOf(world, p)));
         add(fill.parentElement!, 'b').style.left = '92%';
-        return { player: p, box, name, value, fill, walls: bar(box, '#d8cbb0', 'bar thin') };
+        return { player: p, box, name, value, fill, walls: bar(box, '#d8cbb0', 'bar thin'), banked: 0, grew: -1e6 };
       });
     }
     const { target } = goalOf(world);
@@ -231,6 +238,11 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     for (const s of stores) {
       const home = castleOf(world, s.player);
       const banked = home === undefined ? 0 : world.need(home.e, Purse).mana;
+      // It flashes as mana comes in, and the bar of the walls as they are hit.
+      if (banked > s.banked) s.grew = world.tick;
+      s.banked = banked;
+      s.fill.parentElement!.classList.toggle('flash', lately(s.grew));
+      s.walls.parentElement!.classList.toggle('flash', home !== undefined && lately(home.castle.hurtAt));
       const rival = world.query(Wizard, Rival).entities().find((e) => world.need(e, Wizard).player === s.player);
       const who = rival === undefined ? 'meter-you' : world.need(rival, Rival).name;
       write(s.name, `${ui.text(who)} · ${home === undefined ? ui.text('meter-no-castle') : ui.text('meter-castle', { level: home.castle.level })}`);
@@ -285,12 +297,12 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     for (let z = 0; z < land.cells; z++) {
       for (let x = 0; x < land.cells; x++) {
         const i = z * land.posts + x, height = land.heights[i]! / 100;
-        let color = 0x2b7a80;
+        let color = 0x35aaa8;
         if (land.wet[i] === 0) {
-          color = 0x8f8a68;
+          color = 0xbfae86;
           for (const band of bands) if (height >= band.at) color = band.color;
         } else if (height < -5) {
-          color = 0x1f5a63;
+          color = 0x1a6a8c;
         }
         picture.data.set([color >> 16, (color >> 8) & 255, color & 255, 255], (z * land.cells + x) * 4);
       }
@@ -349,9 +361,10 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     for (const b of world.query(Balloon)) dot(placeOf(b), 3, css(colorOf(world, world.need(b, Balloon).owner)), '#ffffff');
     for (const c of world.query(Castle)) {
       const at = placeOf(c), { owner } = world.need(c, Castle), half = 6;
+      const struck = owner === player && world.tick >= world.need(c, Castle).hurtAt && world.tick - world.need(c, Castle).hurtAt < BLINK && world.tick % 10 < 5;
       pen.fillStyle = css(colorOf(world, owner));
-      pen.strokeStyle = '#ffffff';
-      pen.lineWidth = 2;
+      pen.strokeStyle = struck ? '#ff2a14' : '#ffffff';
+      pen.lineWidth = struck ? 5 : 2;
       pen.fillRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
       pen.strokeRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
     }

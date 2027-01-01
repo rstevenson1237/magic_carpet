@@ -1,20 +1,22 @@
-// The level's land, coloured by height in metres: sea bed, sand, moss, slate and coral peaks. `generate "island"` makes its shape.
+// The level's land, coloured by height in metres: sea bed, wet sand, pale dunes, then warmer ground up to the red tops. Steep ground is rock in beds of
+// `rock` and `bed`. `generate "island"` makes its shape.
 prefab "land" {
-    land settle=0.35 {
-        band -12 "#27484d"
-        band -1.5 "#8f8a68"
-        band 1.5 "#c9b98c"
-        band 4 "#6f8a5a"
-        band 16 "#56705a"
-        band 30 "#6d7480"
-        band 48 "#c98f78"
-        band 70 "#ead2c0"
+    land settle=0.35 rock="#c9744c" bed="#e6b48a" scrub=1 {
+        band -12 "#2f6f78"
+        band -1.5 "#bfae86"
+        band 1.5 "#f8ecd2"
+        band 8 "#f4dfba"
+        band 18 "#eec69a"
+        band 32 "#dda27a"
+        band 52 "#cc8460"
+        band 75 "#e2b594"
     }
+    groves most=340 cover=0.31 lowest=1.8 highest=13 steepest=0.32 short=5 tall=9
 }
 
 // The sea, at height 0.
 prefab "sea" {
-    sea size=2400 deep="#1f6a70" shallow="#4fa39a" foam="#e6f2ec" clear=6
+    sea size=2400 deep="#0f5f86" shallow="#3fc0b8" foam="#fbf4e4" sky="#d8e6e4" clear=7
 }
 
 // A wizard on a carpet, flown by player 0. Their colour is the cloth's, which their castle, balloons and globes take too.

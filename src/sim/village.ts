@@ -1,4 +1,4 @@
-// Village houses. Each stands on stilts and holds mana that counts in the level's total. A house that a wizard has claimed gives them a
+// Village houses. Each stands on a stone footing and holds mana that counts in the level's total. A house that a wizard has claimed gives them a
 // little of it every minute. Fire or a flood destroys a house, and what it still held falls as globes that anyone can claim.
 
 import { defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World } from 'display-engine/core';
@@ -19,7 +19,7 @@ export const House = defineComponent('House', {
   /** Claims that it takes to win it from a rival, and seconds after which it forgets one. */
   loyal: t.int(3),
   forgets: t.num(10),
-  /** The depth of water in metres that its stilts stand in, and the harm in a second of deeper water. */
+  /** The depth of water in metres that its footing stands in, and the harm in a second of deeper water. */
   stands: t.num(1.5),
   drowns: t.num(20),
   /** The most mana in each globe that it spills. */

@@ -7,13 +7,16 @@ import { type FrameInfo, type ViewContext } from 'display-engine/render';
 import { headlessGame } from '../headless.ts';
 import { Land } from '../sim/island.ts';
 import { landOf } from '../sim/land.ts';
+import { content } from '../content.gen.ts';
 import { landView } from './land.ts';
+import { Surfaces } from './surfaces.ts';
 
 /** A view of the land with nothing else round it, and a way to draw its next frame. */
 function drawing(world: World) {
   const ctx = { world } as unknown as ViewContext;
   const e = world.query(Land).first();
-  const view = landView.create(ctx, e) as ReturnType<typeof landView.create> & { redrawn: number };
+  const type = landView(new Surfaces(content));
+  const view = type.create(ctx, e) as ReturnType<typeof type.create> & { redrawn: number };
   let frame = 0;
   const draw = (): number => {
     const start = performance.now();

@@ -25,13 +25,13 @@ prefab "glimmer-fish" {
 prefab "castle" {
     purse 0
     castle
-    castle-look stone="#b9ab93" shade="#8f8272" roof="#3f6f74"
+    castle-look stone="#dcb684" shade="#ecd8b0" roof="#2f9aa6" door="#8a5a34" inside="#2a1a14" gold="#e8b64a"
 }
 prefab "balloon" {
     purse 0
     life points=20 most=20 size=2.6
     balloon speed=8 climb=6 carries=40 cruise=14 hang=4
-    balloon-look basket="#7a5636" cargo="#ffc933"
+    balloon-look basket="#a8743f" cargo="#ffc933" pale="#fff1d6" gold="#e8b64a"
 }
 
 // What a level is won by: the mana that one castle must hold.

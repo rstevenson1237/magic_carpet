@@ -363,6 +363,36 @@
         "spillGlobe": 20
       }
     },
+    "cloth": {
+      "carpet": {
+        "damping": 1.2,
+        "drag": 7,
+        "gustLength": 0.85,
+        "gustShare": 0.2,
+        "gustSpeed": 2.2,
+        "gusts": 0.34,
+        "hold": 500,
+        "looseHold": 14,
+        "rounds": 4,
+        "stiffness": 0.12,
+        "stillAir": 5,
+        "weight": 1.2
+      },
+      "scarf": {
+        "damping": 1.5,
+        "drag": 9,
+        "gustLength": 0.6,
+        "gustShare": 0.22,
+        "gustSpeed": 2.5,
+        "gusts": 0.25,
+        "hold": 0,
+        "looseHold": 0,
+        "rounds": 5,
+        "stiffness": 0.05,
+        "stillAir": 4,
+        "weight": 7
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -438,6 +468,45 @@
           0
         ],
         "particles": "castle-breaks",
+        "scale": 1,
+        "sprite": ""
+      },
+      "castle-dust": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "castle-dust",
+        "scale": 1,
+        "sprite": ""
+      },
+      "castle-fire": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "castle-fire",
+        "scale": 1,
+        "sprite": ""
+      },
+      "castle-smoke": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "castle-smoke",
         "scale": 1,
         "sprite": ""
       },
@@ -571,6 +640,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "hit-burst": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "hit-burst",
+        "scale": 1,
+        "sprite": ""
+      },
       "home-flash": {
         "anchor": "",
         "every": 0,
@@ -620,6 +702,32 @@
           0
         ],
         "particles": "keepstone-lands",
+        "scale": 1,
+        "sprite": ""
+      },
+      "kill-burst": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "kill-burst",
+        "scale": 1,
+        "sprite": ""
+      },
+      "mana-banked": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "mana-banked",
         "scale": 1,
         "sprite": ""
       },
@@ -1053,29 +1161,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11125960,
-              "intensity": 1.05
+              "color": 11059392,
+              "intensity": 1.2
             },
-            "background": 12176587,
+            "background": 13622475,
             "fog": {
-              "color": 12176587,
+              "color": 13622475,
               "far": 480,
               "near": 230
             },
             "sky": {
-              "bottom": 12176587,
-              "horizon": 12176587,
+              "bottom": 13622475,
+              "horizon": 13622475,
               "sunSize": 0.06981317007977318,
-              "top": 4681855
+              "top": 3108744
             },
             "sun": {
-              "color": 16047284,
+              "color": 16310964,
               "direction": [
                 -0.6,
                 -0.5,
                 -0.3
               ],
-              "intensity": 1.5
+              "intensity": 1.8
             }
           }
         },
@@ -2012,29 +2120,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 12174540,
+              "intensity": 1.25
             },
-            "background": 12900826,
+            "background": 15786180,
             "fog": {
-              "color": 12900826,
+              "color": 15786180,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 12900826,
-              "horizon": 12900826,
+              "bottom": 15786180,
+              "horizon": 15786180,
               "sunSize": 0.06981317007977318,
-              "top": 4886435
+              "top": 2918072
             },
             "sun": {
-              "color": 16771528,
+              "color": 16770748,
               "direction": [
                 -0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2.1
             }
           }
         },
@@ -2101,29 +2209,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 12174540,
+              "intensity": 1.25
             },
-            "background": 12900826,
+            "background": 15786180,
             "fog": {
-              "color": 12900826,
+              "color": 15786180,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 12900826,
-              "horizon": 12900826,
+              "bottom": 15786180,
+              "horizon": 15786180,
               "sunSize": 0.06981317007977318,
-              "top": 4886435
+              "top": 2918072
             },
             "sun": {
-              "color": 16771528,
+              "color": 16770748,
               "direction": [
                 -0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2.1
             }
           }
         },
@@ -2495,29 +2603,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 12175052,
+              "intensity": 1.25
             },
-            "background": 12900826,
+            "background": 15523784,
             "fog": {
-              "color": 12900826,
+              "color": 15523784,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 12900826,
-              "horizon": 12900826,
+              "bottom": 15523784,
+              "horizon": 15523784,
               "sunSize": 0.06981317007977318,
-              "top": 4886435
+              "top": 2785200
             },
             "sun": {
-              "color": 16771528,
+              "color": 16772300,
               "direction": [
                 -0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2
             }
           }
         },
@@ -3109,29 +3217,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 12105916,
-              "intensity": 1.05
+              "color": 12365480,
+              "intensity": 1.2
             },
-            "background": 13617858,
+            "background": 14726284,
             "fog": {
-              "color": 13617858,
+              "color": 14726284,
               "far": 490,
               "near": 240
             },
             "sky": {
-              "bottom": 13617858,
-              "horizon": 13617858,
+              "bottom": 14726284,
+              "horizon": 14726284,
               "sunSize": 0.06981317007977318,
-              "top": 7110546
+              "top": 8022648
             },
             "sun": {
-              "color": 16765600,
+              "color": 16758904,
               "direction": [
                 -0.5,
                 -0.55,
                 0.4
               ],
-              "intensity": 1.6
+              "intensity": 2
             }
           }
         },
@@ -3776,29 +3884,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 11841736,
+              "intensity": 1.2
             },
-            "background": 12900826,
+            "background": 15647656,
             "fog": {
-              "color": 12900826,
+              "color": 15647656,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 12900826,
-              "horizon": 12900826,
+              "bottom": 15647656,
+              "horizon": 15647656,
               "sunSize": 0.06981317007977318,
-              "top": 5930904
+              "top": 4872854
             },
             "sun": {
-              "color": 16771528,
+              "color": 16762258,
               "direction": [
                 -0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2
             }
           }
         },
@@ -4681,29 +4789,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 12433604,
+              "intensity": 1.2
             },
-            "background": 12900826,
+            "background": 16044966,
             "fog": {
-              "color": 12900826,
+              "color": 16044966,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 12900826,
-              "horizon": 12900826,
+              "bottom": 16044966,
+              "horizon": 16044966,
               "sunSize": 0.06981317007977318,
-              "top": 6979496
+              "top": 4880552
             },
             "sun": {
-              "color": 16768176,
+              "color": 16765588,
               "direction": [
                 -0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2.2
             }
           }
         },
@@ -5383,29 +5491,29 @@
         "blocks": {
           "environment": {
             "ambient": {
-              "color": 11847884,
-              "intensity": 1.1
+              "color": 12371142,
+              "intensity": 1.25
             },
-            "background": 13227730,
+            "background": 15850939,
             "fog": {
-              "color": 13227730,
+              "color": 15850939,
               "far": 500,
               "near": 250
             },
             "sky": {
-              "bottom": 13227730,
-              "horizon": 13227730,
+              "bottom": 15850939,
+              "horizon": 15850939,
               "sunSize": 0.06981317007977318,
-              "top": 6260384
+              "top": 3835568
             },
             "sun": {
-              "color": 16769724,
+              "color": 16769198,
               "direction": [
                 0.5,
                 -0.6,
                 -0.4
               ],
-              "intensity": 1.6
+              "intensity": 2.1
             }
           }
         },
@@ -6596,6 +6704,72 @@
         "speedSpread": 0.3,
         "spread": 1.4835298641951802
       },
+      "castle-dust": {
+        "blend": "normal",
+        "color": 15785144,
+        "colorEnd": 12162410,
+        "count": 16,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -6,
+        "life": 1.1,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.8,
+        "radius": 1.5,
+        "size": 1.8,
+        "sizeEnd": 0.6,
+        "speed": 7,
+        "speedSpread": 0.3,
+        "spread": 1.2217304763960306
+      },
+      "castle-fire": {
+        "blend": "add",
+        "color": 16765040,
+        "colorEnd": 14172186,
+        "count": 7,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 3,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.8,
+        "size": 3,
+        "sizeEnd": 0.3,
+        "speed": 5,
+        "speedSpread": 0.3,
+        "spread": 0.41887902047863906
+      },
+      "castle-smoke": {
+        "blend": "normal",
+        "color": 4865594,
+        "colorEnd": 2499110,
+        "count": 2,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 1,
+        "life": 4,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 0.8,
+        "radius": 1.2,
+        "size": 2.8,
+        "sizeEnd": 8,
+        "speed": 4.5,
+        "speedSpread": 0.3,
+        "spread": 0.24434609527920614
+      },
       "cinderwing-lost": {
         "blend": "normal",
         "color": 9076600,
@@ -6794,6 +6968,28 @@
         "speedSpread": 0.3,
         "spread": 0.5235987755982988
       },
+      "hit-burst": {
+        "blend": "add",
+        "color": 16777215,
+        "colorEnd": 16756810,
+        "count": 12,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -6,
+        "life": 0.35,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.5,
+        "sizeEnd": 0.05,
+        "speed": 11,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "home-flash": {
         "blend": "add",
         "color": 16777215,
@@ -6881,6 +7077,50 @@
         "speed": 16,
         "speedSpread": 0.3,
         "spread": 1.3962634015954636
+      },
+      "kill-burst": {
+        "blend": "add",
+        "color": 16774080,
+        "colorEnd": 16756768,
+        "count": 46,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": -5,
+        "life": 0.9,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 0,
+        "size": 0.8,
+        "sizeEnd": 0.05,
+        "speed": 13,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
+      "mana-banked": {
+        "blend": "add",
+        "color": 16771488,
+        "colorEnd": 16756768,
+        "count": 26,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 2,
+        "life": 1.6,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 5,
+        "size": 0.8,
+        "sizeEnd": 0.1,
+        "speed": 7,
+        "speedSpread": 0.3,
+        "spread": 0.41887902047863906
       },
       "maw-gathers": {
         "blend": "add",
@@ -7405,7 +7645,8 @@
             "ring": 20
           },
           "StoneLook": {
-            "marks": 16738906
+            "marks": 16738906,
+            "stone": 12618342
           }
         }
       },
@@ -7445,8 +7686,10 @@
             "speed": 8
           },
           "BalloonLook": {
-            "basket": 8017462,
-            "cargo": 16763187
+            "basket": 11039807,
+            "cargo": 16763187,
+            "gold": 15251018,
+            "pale": 16773590
           },
           "Life": {
             "most": 20,
@@ -7590,9 +7833,12 @@
         "components": {
           "Castle": {},
           "CastleLook": {
-            "roof": 4157300,
-            "shade": 9405042,
-            "stone": 12168083
+            "door": 9067060,
+            "gold": 15251018,
+            "inside": 2759188,
+            "roof": 3119782,
+            "shade": 15521968,
+            "stone": 14464644
           },
           "Purse": {
             "mana": 0
@@ -7997,22 +8243,18 @@
             "stands": 1.5
           },
           "HouseLook": {
+            "awning": 11880495,
+            "door": 8016436,
+            "foot": 13674616,
             "free": 15328470,
+            "gold": 15251018,
             "height": 9,
-            "pole": 6112820
+            "inside": 2759188,
+            "roof": 3119782,
+            "wall": 16050904
           },
           "Purse": {
             "mana": 40
-          },
-          "Shape": {
-            "batch": true,
-            "form": "house",
-            "kind": "box",
-            "size": [
-              8,
-              9.5,
-              8
-            ]
           }
         }
       },
@@ -8034,41 +8276,53 @@
       "land": {
         "children": [],
         "components": {
+          "Groves": {
+            "cover": 0.31,
+            "highest": 13,
+            "lowest": 1.8,
+            "most": 340,
+            "short": 5,
+            "steepest": 0.32,
+            "tall": 9
+          },
           "Land": {
             "bands": [
               {
                 "at": -12,
-                "color": 2574413
+                "color": 3108728
               },
               {
                 "at": -1.5,
-                "color": 9407080
+                "color": 12562054
               },
               {
                 "at": 1.5,
-                "color": 13220236
+                "color": 16313554
               },
               {
-                "at": 4,
-                "color": 7309914
+                "at": 8,
+                "color": 16048058
               },
               {
-                "at": 16,
-                "color": 5664858
+                "at": 18,
+                "color": 15648410
               },
               {
-                "at": 30,
-                "color": 7173248
+                "at": 32,
+                "color": 14525050
               },
               {
-                "at": 48,
-                "color": 13209464
+                "at": 52,
+                "color": 13403232
               },
               {
-                "at": 70,
-                "color": 15389376
+                "at": 75,
+                "color": 14857620
               }
             ],
+            "bed": 15119498,
+            "rock": 13202508,
+            "scrub": 1,
             "settle": 0.35
           }
         }
@@ -8091,7 +8345,8 @@
             "warn": 2
           },
           "StoneLook": {
-            "marks": 16756810
+            "marks": 16756810,
+            "stone": 12618342
           }
         }
       },
@@ -8367,11 +8622,12 @@
         "children": [],
         "components": {
           "Sea": {
-            "clear": 6,
-            "deep": 2058864,
-            "foam": 15135468,
-            "shallow": 5219226,
-            "size": 2400
+            "clear": 7,
+            "deep": 1007494,
+            "foam": 16512228,
+            "shallow": 4178104,
+            "size": 2400,
+            "sky": 14214884
           }
         }
       },
@@ -8544,7 +8800,8 @@
             "reach": 30
           },
           "StoneLook": {
-            "marks": 8381408
+            "marks": 8381408,
+            "stone": 12618342
           }
         }
       },
@@ -10297,138 +10554,6 @@
           4.4
         ]
       },
-      "house": {
-        "parts": [
-          {
-            "at": [
-              2.3,
-              -3.5,
-              2.3
-            ],
-            "color": 6112820,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              7,
-              0.6
-            ]
-          },
-          {
-            "at": [
-              -2.3,
-              -3.5,
-              2.3
-            ],
-            "color": 6112820,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              7,
-              0.6
-            ]
-          },
-          {
-            "at": [
-              2.3,
-              -3.5,
-              -2.3
-            ],
-            "color": 6112820,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              7,
-              0.6
-            ]
-          },
-          {
-            "at": [
-              -2.3,
-              -3.5,
-              -2.3
-            ],
-            "color": 6112820,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              7,
-              0.6
-            ]
-          },
-          {
-            "at": [
-              0,
-              2.8,
-              0
-            ],
-            "color": 8019010,
-            "kind": "box",
-            "size": [
-              7,
-              0.4,
-              7
-            ]
-          },
-          {
-            "at": [
-              0,
-              3.2,
-              0
-            ],
-            "color": 13215864,
-            "kind": "box",
-            "size": [
-              5.2,
-              3,
-              5.2
-            ]
-          },
-          {
-            "at": [
-              0,
-              3.3,
-              2.65
-            ],
-            "color": 4863270,
-            "kind": "box",
-            "size": [
-              1.3,
-              2,
-              0.2
-            ]
-          },
-          {
-            "at": [
-              0,
-              6.2,
-              0
-            ],
-            "color": 9067068,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              8.4,
-              3,
-              8.4
-            ],
-            "turn": [
-              0,
-              0.3826834323650898,
-              0,
-              0.9238795325112867
-            ]
-          }
-        ],
-        "size": [
-          8,
-          9.5,
-          8
-        ]
-      },
       "keepstone": {
         "parts": [
           {
@@ -11370,6 +11495,23 @@
         "spread": 7
       }
     },
+    "signs": {
+      "default": {
+        "arcLasts": 1.1,
+        "burns": 0.34,
+        "castStar": 8,
+        "castleShakes": 120,
+        "castleStar": 70,
+        "claimStar": 5,
+        "faint": 30,
+        "hitLasts": 0.25,
+        "houseStar": 15,
+        "rockShakes": 35,
+        "slowSpell": 0.6,
+        "smokes": 0.67,
+        "starLasts": 0.9
+      }
+    },
     "spell": {
       "arc": {
         "amount": 0,
@@ -12062,18 +12204,130 @@
         "wait": 20
       }
     },
+    "surface": {
+      "ashlar": {
+        "across": 4,
+        "depth": 0.07,
+        "line": 9271906,
+        "main": 16777215,
+        "pattern": "courses",
+        "rows": 8,
+        "second": 14470064,
+        "seed": 3,
+        "size": 4.8
+      },
+      "cloth": {
+        "across": 32,
+        "depth": 0.008,
+        "line": 11050132,
+        "main": 16777215,
+        "pattern": "weave",
+        "rows": 32,
+        "second": 14735568,
+        "seed": 11,
+        "size": 1.2
+      },
+      "planks": {
+        "across": 6,
+        "depth": 0.04,
+        "line": 4863526,
+        "main": 16777215,
+        "pattern": "planks",
+        "rows": 1,
+        "second": 12163704,
+        "seed": 9,
+        "size": 2
+      },
+      "plaster": {
+        "across": 4,
+        "depth": 0.03,
+        "line": 10126956,
+        "main": 16777215,
+        "pattern": "plaster",
+        "rows": 4,
+        "second": 14667186,
+        "seed": 8,
+        "size": 5
+      },
+      "rock": {
+        "across": 1,
+        "depth": 0.6,
+        "line": 8214598,
+        "main": 16777215,
+        "pattern": "beds",
+        "rows": 9,
+        "second": 14199692,
+        "seed": 17,
+        "size": 14
+      },
+      "roof": {
+        "across": 4,
+        "depth": 0.03,
+        "line": 16182480,
+        "main": 16777215,
+        "pattern": "stars",
+        "rows": 4,
+        "second": 12178648,
+        "seed": 6,
+        "size": 3
+      },
+      "sand": {
+        "across": 2,
+        "depth": 0.1,
+        "line": 13877934,
+        "main": 16051426,
+        "pattern": "ripples",
+        "rows": 11,
+        "second": 16777215,
+        "seed": 13,
+        "size": 9
+      },
+      "screen": {
+        "across": 6,
+        "depth": 0.06,
+        "line": 1839628,
+        "main": 10119744,
+        "pattern": "screen",
+        "rows": 6,
+        "second": 7292711,
+        "seed": 7,
+        "size": 1.6
+      },
+      "scrub": {
+        "across": 4,
+        "depth": 0.16,
+        "line": 16051426,
+        "main": 11776119,
+        "pattern": "scrub",
+        "rows": 4,
+        "second": 8227406,
+        "seed": 19,
+        "size": 9
+      },
+      "tile": {
+        "across": 4,
+        "depth": 0.02,
+        "line": 16051414,
+        "main": 3123636,
+        "pattern": "stars",
+        "rows": 4,
+        "second": 2051994,
+        "seed": 5,
+        "size": 2.4
+      }
+    },
     "theme": {
       "default": {
-        "accent": 8176800,
-        "accentText": 793106,
-        "background": 1053720,
+        "accent": 14265429,
+        "accentText": 1839622,
+        "background": 1183775,
         "colors": [],
         "focus": 16765562,
         "font": "system-ui, sans-serif",
         "light": null,
         "line": 1709088,
-        "muted": 11844806,
-        "panel": 1844011,
+        "muted": 13024680,
+        "panel": 1972787,
         "radius": 6,
         "shade": {
           "contrast": 1,
@@ -12085,7 +12339,7 @@
         },
         "size": 16,
         "sound": null,
-        "text": 15659250
+        "text": 16248800
       }
     },
     "third-person-camera": {
@@ -12205,7 +12459,7 @@
       "hint-raided": "The rival is at your castle! Drive them off with Spark",
       "hint-sleeper": "The mountain sleeper is awake! It burns whoever is nearest. Fly off, and it sleeps again",
       "hint-stone": "A standing stone blinks on the map. Fly close to it to learn a spell",
-      "hint-village": "Press 2, then right-click a house on stilts to claim it. It pays you mana every minute",
+      "hint-village": "Press 2, then right-click a domed house to claim it. It pays you mana every minute",
       "hint-wait": "Your balloons are bringing the mana home",
       "hint-won": "The balance is restored.",
       "house-burned": "One of your houses burned down and spilled {mana} mana.",

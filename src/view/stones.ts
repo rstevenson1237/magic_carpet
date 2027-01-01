@@ -1,13 +1,15 @@
 // Draws standing stones: a ring of slabs with marks cut into them, and over a stone that teaches, a jar in its spell's colour. The marks
 // glow while the stone has something for the player, and beat like a heart when something lies in wait.
 
-import { BoxGeometry, type BufferGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, SphereGeometry } from 'three';
+import { type BufferGeometry, CylinderGeometry, Mesh, MeshBasicMaterial, MeshLambertMaterial, Object3D, SphereGeometry } from 'three';
 import { type Entity } from 'display-engine/core';
 import { type FrameInfo, type View, type ViewContext, type ViewType } from 'display-engine/render';
 import { StoneLook } from '../sim/looks.ts';
 import { Hands, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone } from '../sim/stones.ts';
+import { Builder } from './build.ts';
 import { merged, painted } from './owned.ts';
+import { type Surfaces } from './surfaces.ts';
 
 const SLABS = 5, RING = 4.6;
 
@@ -27,14 +29,27 @@ class StoneView implements View {
   readonly #jar: Mesh<BufferGeometry, MeshLambertMaterial> | undefined;
   readonly #viewer: () => Entity;
 
-  constructor(ctx: ViewContext, e: Entity, viewer: () => Entity) {
+  constructor(surfaces: Surfaces, ctx: ViewContext, e: Entity, viewer: () => Entity) {
     this.#viewer = viewer;
     const look = ctx.world.need(e, StoneLook), { gives, spell } = ctx.world.need(e, Stone);
+    const made = new Builder(surfaces), stone = { color: look.stone, surface: 'rock' };
     // They reach below the ground, so that they meet it on a slope.
-    this.#stones = new Mesh(merged(slabs((i) => painted(new BoxGeometry(1.9, tall(i) + 3, 0.9).translate(0, tall(i) / 2 - 1.5, 0), look.stone))),
-      new MeshLambertMaterial({ vertexColors: true, flatShading: true }));
-    this.#marks = new Mesh(merged(slabs((i) => new BoxGeometry(0.35, tall(i) * 0.45, 1).translate(0, tall(i) * 0.55, 0))),
-      new MeshBasicMaterial({ color: look.marks, transparent: true }));
+    for (const g of slabs((i) => new CylinderGeometry(1.15, 1.75, tall(i) + 3, 4, 1).rotateY(Math.PI / 4).scale(1, 1, 0.55).translate(0, tall(i) / 2 - 1.5, 0))) made.add(g, stone);
+    this.#stones = new Mesh(made.done(), surfaces.material());
+    // On each, an eight-pointed star over a pointed niche.
+    const marks = new Builder(surfaces), glow = { color: 0xffffff };
+    for (let i = 0; i < SLABS; i++) {
+      const a = (i / SLABS) * Math.PI * 2;
+      for (const way of [0, Math.PI]) {
+        const put = (y: number): [number, number, number] => {
+          const out = RING + Math.cos(way) * (0.47 + 0.18 * (1 - y / tall(i)));
+          return [Math.sin(a) * out, y, Math.cos(a) * out];
+        };
+        marks.star(0.5, ...put(tall(i) * 0.76), a + way, glow);
+        marks.arch(0.55, tall(i) * 0.3, ...put(tall(i) * 0.3), a + way, glow);
+      }
+    }
+    this.#marks = new Mesh(marks.done(), new MeshBasicMaterial({ color: look.marks, transparent: true }));
     this.#stones.castShadow = true;
     this.object.name = 'stone';
     this.object.add(this.#stones, this.#marks);
@@ -69,6 +84,6 @@ class StoneView implements View {
 }
 
 /** The view of standing stones. `viewer` is the wizard whose player looks. */
-export const stoneView = (viewer: () => Entity): ViewType => ({
-  name: 'stone', needs: [StoneLook, Stone], create: (ctx, e) => new StoneView(ctx, e, viewer),
+export const stoneView = (surfaces: Surfaces, viewer: () => Entity): ViewType => ({
+  name: 'stone', needs: [StoneLook, Stone], create: (ctx, e) => new StoneView(surfaces, ctx, e, viewer),
 });

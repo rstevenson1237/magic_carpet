@@ -136,21 +136,7 @@ shape-form "ridge-warden" {
 prefab "house" {
     purse 40
     house size=4.5 middle=4.5 most=60 mends=2 gives=2 every=60 loyal=3 forgets=10 stands=1.5 drowns=20 spill-globe=20 health=60
-    house-look pole="#5d4634" free="#e9e4d6" height=9
-    shape "box" form="house" batch=#true {
-        size 8 9.5 8
-    }
-}
-shape-form "house" {
-    size 8 9.5 8
-    part "cylinder" detail=5 color="#5d4634" { size 0.6 7 0.6; at 2.3 -3.5 2.3; }
-    part "cylinder" detail=5 color="#5d4634" { size 0.6 7 0.6; at -2.3 -3.5 2.3; }
-    part "cylinder" detail=5 color="#5d4634" { size 0.6 7 0.6; at 2.3 -3.5 -2.3; }
-    part "cylinder" detail=5 color="#5d4634" { size 0.6 7 0.6; at -2.3 -3.5 -2.3; }
-    part "box" color="#7a5c42" { size 7 0.4 7; at 0 2.8 0; }
-    part "box" color="#c9a878" { size 5.2 3 5.2; at 0 3.2 0; }
-    part "box" color="#4a3526" { size 1.3 2 0.2; at 0 3.3 2.65; }
-    part "cone" detail=4 color="#8a5a3c" { size 8.4 3 8.4; at 0 6.2 0; turn 0 45 0; }
+    house-look wall="#f4ead8" foot="#d0a878" roof="#2f9aa6" door="#7a5234" inside="#2a1a14" awning="#b5482f" gold="#e8b64a" free="#e9e4d6" height=9
 }
 
 effect "shrugs" particles="shrugs"

@@ -1,0 +1,16 @@
+// What tells the player that something happened (docs/PLAN.md, "What the player sees when something happens"). None of it changes the game.
+signs "default" slow-spell=0.6 cast-star=8 claim-star=5 house-star=15 castle-star=70 star-lasts=0.9 hit-lasts=0.25 arc-lasts=1.1 faint=30 \
+    smokes=0.67 burns=0.34 castle-shakes=120 rock-shakes=35
+
+effect "hit-burst" particles="hit-burst"
+effect "kill-burst" particles="kill-burst"
+effect "mana-banked" particles="mana-banked"
+effect "castle-dust" particles="castle-dust"
+effect "castle-smoke" particles="castle-smoke"
+effect "castle-fire" particles="castle-fire"
+particles "hit-burst" count=12 life=0.35 speed=11 spread=180 gravity=-6 size=0.5 size-end=0.05 color="#ffffff" color-end="#ffb04a" blend="add"
+particles "kill-burst" count=46 life=0.9 speed=13 spread=180 gravity=-5 size=0.8 size-end=0.05 color="#fff3c0" color-end="#ffb020" blend="add"
+particles "mana-banked" count=26 life=1.6 speed=7 spread=24 radius=5 gravity=2 size=0.8 size-end=0.1 color="#ffe9a0" color-end="#ffb020" blend="add"
+particles "castle-dust" count=16 life=1.1 speed=7 spread=70 radius=1.5 gravity=-6 size=1.8 size-end=0.6 color="#f0dcb8" color-end="#b9956a" opacity=0.8 blend="normal"
+particles "castle-smoke" count=2 life=4 speed=4.5 spread=14 radius=1.2 gravity=1 size=2.8 size-end=8 color="#4a3e3a" color-end="#262226" opacity=0.8 blend="normal"
+particles "castle-fire" count=7 life=0.9 speed=5 spread=24 radius=1.8 gravity=3 size=3 size-end=0.3 color="#ffd070" color-end="#d8401a" blend="add"
