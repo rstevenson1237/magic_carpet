@@ -16,7 +16,8 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
   workers: 1,
   retries: 0,
-  timeout: 60_000,
+  // Long, because pictures drawn in software are slow: the textured land takes about twice as long as plain triangles did.
+  timeout: 120_000,
   reporter: CI ? [['list'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: `http://localhost:${PORT}`,

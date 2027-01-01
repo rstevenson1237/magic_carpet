@@ -1,6 +1,6 @@
 # The Wind of Wadi Abqar: game plan
 
-> A copy of [the plan document](https://claude.ai/artifact/WYd528vT2SVyqi9wKYrCgZ) at revision 118, 2026-12-30. Change the
+> A copy of [the plan document](https://claude.ai/artifact/WYd528vT2SVyqi9wKYrCgZ) at revision 176, 2027-01-01. Change the
 > document first, then export it here again, so that the two do not drift apart.
 
 ## Summary
@@ -77,7 +77,7 @@ Use the [GameFAQs screenshot gallery](https://gamefaqs.gamespot.com/pc/524288-ma
 
 Wadi Abqar, the valley of the jinn in Arabic legend, has drowned. Its hilltops are now a chain of islands. The tides have stopped, and mana is draining out of the sea into the creatures that live there. The wind under your carpet is the last thing that still moves. You are a young wizard. On each island group you raise a castle and gather mana until the balance is restored and the tide turns.
 
-The look: low-poly islands in slate, moss and coral, a dark teal sea, tall clouds, and stilt villages. The carpet is woven cloth that ripples and banks. Each wizard has a colour, worn on their carpet, balloons and castle banners.
+The look is medieval Arabic: pale dunes, banded red rock and date palms round a turquoise sea, castles of sandstone with tiled domes, pointed arches and wind towers, and villages of whitewashed houses. The carpet is woven cloth that the wind moves. Each wizard has a colour, worn on their carpet, balloons and castle banners.
 
 Free mana is the one bright gold in the scene. Claimed mana takes its owner’s colour, with a pattern as well for colour-blind players.
 
@@ -240,7 +240,7 @@ An ambush stone hums and a meteor stone smokes, so a careful player can tell. A 
 - **Stopping the leader:** when a castle holds 88% of the target, every rival of castle level 4 raids it. After 25 minutes they no longer do, and take no more rests, so that a match ends.
 - **Warnings:** the screen names the rival who sets out for your castle, who is near it, and who holds 75% of the target.
 - **Raids:** break a castle’s health, then claim the spilled globes before its owner’s balloons return.
-- **Village houses** stand on stilts, and each holds 40 mana that counts in the level’s total. A house you claim releases a globe of 2 in your colour every 60 seconds. That is steady income for 20 minutes, about the length of a match.
+- **Village houses** stand on stone footings, and each holds 40 mana that counts in the level’s total. A house you claim releases a globe of 2 in your colour every 60 seconds. That is steady income for 20 minutes, about the length of a match.
 - **Changing sides:** taking a house from a rival needs 3 casts of Claim. Burning or flooding a house destroys it and spills what is left as free globes. Siege spells and meteors burn it, and so do a dozen sparks. Nobody can build a castle where it would reach a house once full-grown.
 
 ### The 8 levels
@@ -252,7 +252,7 @@ Five levels add a rule. The other three mix rules the player knows. Later levels
 | 1 | First Flight | Fly, hunt, claim, build a castle | Tailwind | Yes | 0 |
 | 2 | Slack Water | Shaping land with trenches and ridges, and crushing burrowers | Mend, Furrow, Upheave | Yes | 0 |
 | 3 | Two Banners | A small island, one rival and a first raid | Ward, Skyfall, Squall | Yes | 1 |
-| 4 | Stilt Town | Villages, hoarders, stingers, and stones that ambush | Gather, Homeward, Lookout | Yes | 1 |
+| 4 | White Domes | Villages, hoarders, stingers, and stones that ambush | Gather, Homeward, Lookout | Yes | 1 |
 | 5 | The Narrows | A maw in the only harbour, mirages in the hills, and the Drowned marching on a village | Arc, Siphon, Raise the Dead | No | 1 |
 | 6 | High Nest | Ridge wardens, cinderwings and a choice of peaks | Grapple, Firemount, Cloak | No | 2 |
 | 7 | Spring Tide | The sea rises three times, and the Drowned come with it | Mirror | Yes | 2 |
@@ -266,6 +266,20 @@ Rivals use only spells that you have been taught by that level.
 - **Flight:** mouse aims, W and S set speed, A and D slide, and height follows the land plus your pitch.
 - **Screen:** health, personal mana, castle level, both spells and a map. The mana meter shows your store, each rival’s, and a flashing white mark at the target. All have text labels.
 - **Comfort:** settings for camera sway, flashes, colour-blind marks and rebinding.
+
+### What the player sees when something happens
+
+Each sign is for show: the rules never read it.
+
+| What happened | Sign |
+| --- | --- |
+| Your shot hits | A white cross at the aim, gold when it kills, and a burst where it lands |
+| You are hurt | A red arc on the side that it came from, and red edges. Below 30 health, the edges pulse |
+| You cast a spell | An eight-pointed star in the spell’s colour opens under the carpet |
+| Mana or a house is claimed | The star opens on the ground, in the colour of the wizard who claimed it |
+| Mana reaches your castle | Golden motes rise from it, and the mana meter flashes |
+| A castle is under attack | Dust flies from it. It smokes below two thirds of its health and burns below one third. Your own flashes on the map, and so does its bar |
+| A castle breaks, or a rock lands near you | The view shakes, unless reduced motion is on |
 
 ## How it sits on display\_engine
 
@@ -345,15 +359,16 @@ Each phase ends with a test that a machine can run, and three also need you to p
 | 5b. The undead | The Drowned and Raise the Dead, which share their soldiers | The Drowned have a test of their good answer, and Raise the Dead of its effect and weakness. Both kinds multiply and stop at their limits, and total mana still holds. The 30-second castle test passes again with 12 soldiers helping | M |
 | 5c. Great creatures | Harbour maw, cinderwing, mountain sleeper | Each has a test of its good answer. A destroyed balloon drops its whole cargo | M |
 | 6. Rivals | Three temperaments, raids, warnings | In 300 three-way matches run overnight, each wins 25% to 42%, half end within 25 minutes and none runs past 45 | M |
+| 6b. The look | Arabic buildings, land and sea, textures made in code, effects that tell the player what happened, and a carpet that moves as cloth. Drawing only: no rule changes | The scripted match gives the same state hashes as before, once the looks themselves are left out of them. Each texture repeats without a seam, and comes out the same every time. The budgets hold. You play it and approve the look | M |
 | 7. Levels | Levels 4 to 8, the rising tide, save anywhere, difficulty settings, and the scripted player’s skills for each | The scripted player finishes every level, and once more with balloons alone. A ridge holds back the tide, and the waterline shown matches the one that comes | L |
-| 8. Art and sound | Models, effects, music, menus | No placeholder left, budgets held on your computer. You approve the art and play it through | L |
+| 8. Art and sound | Models of the creatures, music, menus, and effects still missing | No placeholder left, budgets held on your computer. You approve the art and play it through | L |
 | 9. Two players | Rooms, QR pairing, network play | See Two players | L |
 
-Sizes follow the engine’s plan: S is about one working session, M is two or three, L is four or more. Together they come to at least 35 sessions, 31 of them before two-player. Expect 40 to 50 in all, because the L phases have no upper limit. The first playable arrives after about 10 to 12. They are guesses.
+Sizes follow the engine’s plan: S is about one working session, M is two or three, L is four or more. Together they come to at least 37 sessions, 33 of them before two-player. Expect 40 to 50 in all, because the L phases have no upper limit. The first playable arrives after about 10 to 12. They are guesses.
 
 **Later, phase 10: phone play.** Touch controls, a small-screen HUD and a low-power drawing mode. It is done when a phone scans the QR code and finishes a match against a computer.
 
-**Order.** Phases run one after another. None waits for an engine release.
+**Order.** Phases run one after another, except that 6 and 6b run side by side. None waits for an engine release.
 
 **Balance tests.** A 20-minute match is 36,000 ticks, or about 72 seconds at 2 ms a tick. The overnight 300 take about 1.5 hours across 4 parallel jobs. Each code change runs a short set of 6.
 

@@ -716,6 +716,61 @@ Written `undead "<id>"`.
 | `mana` | a whole number | 0 | config | property |
 | `per-house` | a whole number | 2 | config | property |
 
+### `surface`
+
+Written `surface "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `pattern` | one of "courses", "plaster", "stars", "screen", "planks", "weave", "ripples", "beds", "scrub" | "courses" | config | property |
+| `size` | a number | 4 | config | property |
+| `depth` | a number | 0.05 | config | property |
+| `across` | a whole number | 4 | config | property |
+| `rows` | a whole number | 4 | config | property |
+| `seed` | a whole number | 1 | config | property |
+| `main` | a colour written "#rrggbb" | "#ffffff" | config | property |
+| `second` | a colour written "#rrggbb" | "#d8d0c4" | config | property |
+| `line` | a colour written "#rrggbb" | "#8a8076" | config | property |
+
+### `cloth`
+
+Written `cloth "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `stiffness` | a number | 0.2 | config | property |
+| `drag` | a number | 6 | config | property |
+| `damping` | a number | 1.5 | config | property |
+| `weight` | a number | 1 | config | property |
+| `hold` | a number | 400 | config | property |
+| `loose-hold` | a number | 8 | config | property |
+| `gusts` | a number | 0.2 | config | property |
+| `still-air` | a number | 5 | config | property |
+| `gust-length` | a number | 1 | config | property |
+| `gust-speed` | a number | 2 | config | property |
+| `gust-share` | a number | 0.2 | config | property |
+| `rounds` | a whole number | 4 | config | property |
+
+### `signs`
+
+Written `signs "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `slow-spell` | a number | 1 | config | property |
+| `cast-star` | a number | 8 | config | property |
+| `claim-star` | a number | 5 | config | property |
+| `house-star` | a number | 15 | config | property |
+| `castle-star` | a number | 70 | config | property |
+| `star-lasts` | a number | 0.9 | config | property |
+| `hit-lasts` | a number | 0.25 | config | property |
+| `arc-lasts` | a number | 1.1 | config | property |
+| `faint` | a number | 30 | config | property |
+| `smokes` | a number | 0.67 | config | property |
+| `burns` | a number | 0.34 | config | property |
+| `castle-shakes` | a number | 120 | config | property |
+| `rock-shakes` | a number | 35 | config | property |
+
 ## Components
 
 ### `transform` (Transform)
@@ -887,6 +942,9 @@ No fields.
 | `bands` | a list of a child node | (empty) | config | one `band` child node per item |
 | `band › at` | a number | 0 | config | property, or argument 1 |
 | `band › color` | a colour written "#rrggbb" | "#ffffff" | config | property, or argument 2 |
+| `rock` | a colour written "#rrggbb" | "#c9764f" | config | property |
+| `bed` | a colour written "#rrggbb" | "#e3ab7c" | config | property |
+| `scrub` | a number | 1 | config | property |
 | `settle` | a number | 0.35 | config | property |
 
 ### `wizard` (Wizard)
@@ -1491,6 +1549,7 @@ No fields.
 | `deep` | a colour written "#rrggbb" | "#1f6a70" | config | property |
 | `shallow` | a colour written "#rrggbb" | "#4fa39a" | config | property |
 | `foam` | a colour written "#rrggbb" | "#e6f2ec" | config | property |
+| `sky` | a colour written "#rrggbb" | "#cfe3e6" | config | property |
 | `clear` | a number | 6 | config | property |
 
 ### `carpet-look` (CarpetLook)
@@ -1502,6 +1561,10 @@ No fields.
 | `cloth` | a colour written "#rrggbb" | "#a8324a" | config | property |
 | `trim` | a colour written "#rrggbb" | "#e8c169" | config | property |
 | `robe` | a colour written "#rrggbb" | "#2f4a8a" | config | property |
+| `skin` | a colour written "#rrggbb" | "#a8754e" | config | property |
+| `beard` | a colour written "#rrggbb" | "#3a2a22" | config | property |
+| `turban` | a colour written "#rrggbb" | "#f6efe0" | config | property |
+| `jewel` | a colour written "#rrggbb" | "#2fb0a0" | config | property |
 | `ripple` | a number | 0.16 | config | property |
 
 ### `globe-look` (GlobeLook)
@@ -1515,15 +1578,20 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `stone` | a colour written "#rrggbb" | "#b9ab93" | config | property |
-| `shade` | a colour written "#rrggbb" | "#8f8272" | config | property |
-| `roof` | a colour written "#rrggbb" | "#3f6f74" | config | property |
+| `stone` | a colour written "#rrggbb" | "#dcb684" | config | property |
+| `shade` | a colour written "#rrggbb" | "#e9d3a8" | config | property |
+| `roof` | a colour written "#rrggbb" | "#2f9aa6" | config | property |
+| `door` | a colour written "#rrggbb" | "#8a5a34" | config | property |
+| `inside` | a colour written "#rrggbb" | "#2a1a14" | config | property |
+| `gold` | a colour written "#rrggbb" | "#e8b64a" | config | property |
 
 ### `balloon-look` (BalloonLook)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `basket` | a colour written "#rrggbb" | "#7a5636" | config | property |
+| `basket` | a colour written "#rrggbb" | "#a8743f" | config | property |
+| `pale` | a colour written "#rrggbb" | "#fff1d6" | config | property |
+| `gold` | a colour written "#rrggbb" | "#e8b64a" | config | property |
 | `cargo` | a colour written "#rrggbb" | "#ffc933" | config | property |
 
 ### `stone-look` (StoneLook)
@@ -1537,7 +1605,13 @@ No fields.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `pole` | a colour written "#rrggbb" | "#5d4634" | config | property |
+| `wall` | a colour written "#rrggbb" | "#f4ead8" | config | property |
+| `foot` | a colour written "#rrggbb" | "#d0a878" | config | property |
+| `roof` | a colour written "#rrggbb" | "#2f9aa6" | config | property |
+| `door` | a colour written "#rrggbb" | "#7a5234" | config | property |
+| `inside` | a colour written "#rrggbb" | "#2a1a14" | config | property |
+| `awning` | a colour written "#rrggbb" | "#b5482f" | config | property |
+| `gold` | a colour written "#rrggbb" | "#e8b64a" | config | property |
 | `free` | a colour written "#rrggbb" | "#e9e4d6" | config | property |
 | `height` | a number | 9.5 | config | property |
 
@@ -1548,6 +1622,21 @@ No fields.
 | `bone` | a colour written "#rrggbb" | "#e8e0c8" | config | property |
 | `rags` | a colour written "#rrggbb" | "#5a4a42" | config | property |
 | `glow` | a colour written "#rrggbb" | "#ffb04a" | config | property |
+
+### `groves` (Groves)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `most` | a whole number | 420 | config | property |
+| `cover` | a number | 0.3 | config | property |
+| `lowest` | a number | 1.6 | config | property |
+| `highest` | a number | 13 | config | property |
+| `steepest` | a number | 0.35 | config | property |
+| `short` | a number | 5 | config | property |
+| `tall` | a number | 9 | config | property |
+| `trunk` | a colour written "#rrggbb" | "#8a6a48" | config | property |
+| `leaf` | a colour written "#rrggbb" | "#5f7f3a" | config | property |
+| `dates` | a colour written "#rrggbb" | "#b5622a" | config | property |
 
 ## Level blocks
 

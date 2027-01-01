@@ -2,11 +2,11 @@
 // the mana is over water, where balloons fetch it. It holds 1,420 mana: 14 shoals of 80, 6 burrowers of 40 and six loose globes.
 // Three standing stones teach its spells, and the player starts with what level 1 taught.
 level "slack-water" {
-    environment background="#c4d9da" {
-        fog "#c4d9da" near=250 far=500
-        ambient "#b4c8cc" intensity=1.1
-        sky top="#4a8fa3" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
-        sun "#ffe9c8" intensity=1.6 {
+    environment background="#ecdfc8" {
+        fog "#ecdfc8" near=250 far=500
+        ambient "#b9c6cc" intensity=1.25
+        sky top="#2a7fb0" horizon="#ecdfc8" bottom="#ecdfc8" sun-size=4
+        sun "#ffeccc" intensity=2.0 {
             direction -0.5 -0.6 -0.4
         }
     }

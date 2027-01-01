@@ -1,11 +1,11 @@
 // The Stone Ring: a place to try every spell. Ten standing stones round the first castle site teach the spells that levels 4 to 7 will teach,
 // one more hides an ambush and one a shower of meteors. The mana lies close, so that a castle soon opens them all, and the rival never raids.
 level "stone-ring" {
-    environment background="#c4d9da" {
-        fog "#c4d9da" near=250 far=500
-        ambient "#b4c8cc" intensity=1.1
-        sky top="#5a7f98" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
-        sun "#ffe9c8" intensity=1.6 {
+    environment background="#eec3a8" {
+        fog "#eec3a8" near=250 far=500
+        ambient "#b4b0c8" intensity=1.2
+        sky top="#4a5a96" horizon="#eec3a8" bottom="#eec3a8" sun-size=4
+        sun "#ffc592" intensity=2.0 {
             direction -0.5 -0.6 -0.4
         }
     }

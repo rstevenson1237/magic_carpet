@@ -93,7 +93,7 @@ export function launchBolt(world: World, id: string, spell: Spell, owner: number
   world.instantiate(spell.bolt, Transform.with({ position }), Bolt.with({ spell: id, owner, target, velocity, left: spell.range * 1.2 }));
 }
 
-/** Where a bolt flies to hit a thing: a house stands on stilts. */
+/** Where a bolt flies to hit a thing: a house stands on a tall footing. */
 function placeOf(world: World, e: Entity): Vec | undefined {
   const at = world.get(e, Transform)?.position, house = world.get(e, House);
   return at === undefined || house === undefined ? at : { x: at.x, y: at.y + house.middle, z: at.z };

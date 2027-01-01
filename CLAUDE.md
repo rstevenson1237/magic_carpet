@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 and 6b (the look) are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -68,6 +68,11 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/bot.ts` | The scripted player: the same mind, sent as commands. Teach the mind each new skill that a level needs |
 | `src/balance.*.test.ts`, `tools/balance.ts` | The matches and runs that show the balance |
 | `src/view/` | Drawing and controls: land, sea, carpet, aim, the input that becomes commands, `panel.ts` (everything on the screen) and `happenings.ts` (effects, captions, end screens) |
+| `content/surfaces.kdl`, `src/view/patterns.ts`, `src/view/surfaces.ts` | The textures that the game paints for itself (sand, cut stone, star tiles, lattice) and the one material that wears them. Each must repeat without a seam |
+| `src/view/build.ts` | What buildings are made of: boxes, posts, domes, pointed arches, stars. `castle.ts` and `village.ts` build with it |
+| `content/cloth.kdl`, `src/view/cloth.ts` | The carpet and the scarf as cloth in the wind. For show only: the rules never read it |
+| `content/signs.kdl`, `src/view/signs.ts` | What the player sees when something happens: stars, hit marks, smoke over a hurt castle, camera shake |
+| `src/view/groves.ts` | Date palms. For show: nothing hits them |
 | `src/match.ts` | The scripted match, on several levels, that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |
 | `src/worker.ts` | The background worker that makes land. List every generator of the game's own there too |

@@ -8,7 +8,7 @@ import { type InputPlugin } from 'display-engine/input';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { ThirdPersonCameraKind } from 'display-engine/scene';
 import { type UiPlugin } from 'display-engine/ui';
-import { FirstPersonCameras, ThirdPersonCameras } from '../content.gen.ts';
+import { content, FirstPersonCameras, ThirdPersonCameras } from '../content.gen.ts';
 import { groundOf, type Ground } from '../sim/castle.ts';
 import { Fly } from '../sim/flight.ts';
 import { LandRef } from '../sim/land.ts';
@@ -16,13 +16,18 @@ import { Choose, Hands, SpellKind } from '../sim/spells.ts';
 import { Caster, spellLevel, Wizard } from '../sim/wizard.ts';
 import { aimView, type Look } from './aim.ts';
 import { carpetView } from './carpet.ts';
+import { castleView } from './castle.ts';
+import { grovesView } from './groves.ts';
 import { happenings, type Happenings } from './happenings.ts';
 import { landView } from './land.ts';
-import { balloonView, castleView, flagView, globeView } from './owned.ts';
+import { balloonView, globeView } from './owned.ts';
 import { makePanel, type Panel } from './panel.ts';
 import { seaView } from './sea.ts';
 import { stoneView } from './stones.ts';
+import { makeSigns, type Signs } from './signs.ts';
+import { Surfaces } from './surfaces.ts';
 import { soldierView } from './undead.ts';
+import { houseView } from './village.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
 type Choice = DataOf<typeof Choose.schema>;
@@ -58,6 +63,7 @@ export interface FlightClient extends ClientPlugin {
 /** Draws the game and flies the entity named `player`. List it after `input` and before `ui`. */
 export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsPlugin): FlightClient {
   let engine: Engine | undefined;
+  const surfaces = new Surfaces(content);
   /** Commands to send, and the tick each is for. */
   let queue: { tick: number; wish: Wish | Choice }[] = [];
   let last = '';
@@ -71,6 +77,7 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   let wheel = 0;
   let panel: Panel | undefined;
   let shows: Happenings | undefined;
+  let signs: Signs | undefined;
 
   const player = (): number => (engine === undefined ? 0 : findByName(engine.world, 'player'));
   const inEyes = (): boolean => engine?.cameras.kind === 'first-person';
@@ -136,8 +143,10 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     if (engine !== undefined && panel === undefined) {
       panel = makePanel(engine, ui);
       shows = happenings(engine, ui, effects, panel, playerNumber);
+      signs = makeSigns(engine, ui, effects, player);
     }
     shows?.startAfresh();
+    signs?.startAfresh();
     tapped = { left: false, right: false };
     if (player() !== 0) useCamera(ThirdPersonCameras.behind, 0);
   };
@@ -173,7 +182,8 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   return {
     name: 'flight-client',
     requires: ['game', 'input'],
-    views: [landView, seaView, globeView, castleView, balloonView, flagView, soldierView, carpetView((e) => inEyes() && e === player(), () => playerNumber()), stoneView(() => player()),
+    views: [landView(surfaces), grovesView(surfaces), seaView, globeView, castleView(surfaces), balloonView(surfaces), houseView(surfaces), soldierView,
+      carpetView(surfaces, (e) => inEyes() && e === player(), () => playerNumber()), stoneView(surfaces, () => player()),
       aimView(look, (e) => engine?.views.rootOf(e))],
     get waiting() { return queue.length; },
     client(e) {
@@ -206,12 +216,15 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
         frameEnd() {
           if (player() !== 0) panel?.fill(player(), look(), delay());
           shows?.frame();
+          signs?.frame(look());
         },
         levelLoaded: startAfresh,
         restored: startAfresh,
         dispose() {
           shows?.dispose();
+          signs?.dispose();
           panel?.dispose();
+          surfaces.dispose();
           engine = undefined;
         },
       };

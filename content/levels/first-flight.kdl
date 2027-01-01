@@ -1,11 +1,11 @@
 // Level 1, First Flight: fly, hunt, claim and build a castle, with no rival (docs/PLAN.md, "The 8 levels"). It holds 860 mana: 10 shoals
 // of 80 and six loose globes near the start. Its standing stone teaches Tailwind.
 level "first-flight" {
-    environment background="#c4d9da" {
-        fog "#c4d9da" near=250 far=500
-        ambient "#b4c8cc" intensity=1.1
-        sky top="#4a8fa3" horizon="#c4d9da" bottom="#c4d9da" sun-size=4
-        sun "#ffe9c8" intensity=1.6 {
+    environment background="#f0e0c4" {
+        fog "#f0e0c4" near=250 far=500
+        ambient "#b9c4cc" intensity=1.25
+        sky top="#2c86b8" horizon="#f0e0c4" bottom="#f0e0c4" sun-size=4
+        sun "#ffe6bc" intensity=2.1 {
             direction -0.5 -0.6 -0.4
         }
     }

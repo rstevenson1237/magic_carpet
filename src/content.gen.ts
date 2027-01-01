@@ -81,6 +81,12 @@ export const CastleRules = {
 } as const;
 export type CastleRulesId = keyof typeof CastleRules;
 
+export const Cloths = {
+  "carpet": "carpet",
+  "scarf": "scarf",
+} as const;
+export type ClothId = keyof typeof Cloths;
+
 export const Displays = {
   "pixel": "pixel",
   "smooth": "smooth",
@@ -93,6 +99,9 @@ export const Effects = {
   "burrower-dust": "burrower-dust",
   "burrower-surfaces": "burrower-surfaces",
   "castle-breaks": "castle-breaks",
+  "castle-dust": "castle-dust",
+  "castle-fire": "castle-fire",
+  "castle-smoke": "castle-smoke",
   "cinderwing-lost": "cinderwing-lost",
   "claim-hit": "claim-hit",
   "claim-trail": "claim-trail",
@@ -103,10 +112,13 @@ export const Effects = {
   "fire-hit": "fire-hit",
   "fire-rock-lands": "fire-rock-lands",
   "firemount-smoke": "firemount-smoke",
+  "hit-burst": "hit-burst",
   "home-flash": "home-flash",
   "house-burns": "house-burns",
   "house-drowns": "house-drowns",
   "keepstone-lands": "keepstone-lands",
+  "kill-burst": "kill-burst",
+  "mana-banked": "mana-banked",
   "maw-gathers": "maw-gathers",
   "maw-mark": "maw-mark",
   "mend-glow": "mend-glow",
@@ -204,6 +216,9 @@ export const Particles = {
   "burrower-dust": "burrower-dust",
   "burrower-surfaces": "burrower-surfaces",
   "castle-breaks": "castle-breaks",
+  "castle-dust": "castle-dust",
+  "castle-fire": "castle-fire",
+  "castle-smoke": "castle-smoke",
   "cinderwing-lost": "cinderwing-lost",
   "claim-hit": "claim-hit",
   "claim-trail": "claim-trail",
@@ -213,10 +228,13 @@ export const Particles = {
   "fire-hit": "fire-hit",
   "fire-rock-lands": "fire-rock-lands",
   "firemount-smoke": "firemount-smoke",
+  "hit-burst": "hit-burst",
   "home-flash": "home-flash",
   "house-burns": "house-burns",
   "house-drowns": "house-drowns",
   "keepstone-lands": "keepstone-lands",
+  "kill-burst": "kill-burst",
+  "mana-banked": "mana-banked",
   "maw-gathers": "maw-gathers",
   "maw-mark": "maw-mark",
   "mend-glow": "mend-glow",
@@ -333,7 +351,6 @@ export const ShapeForms = {
   "gulls": "gulls",
   "harbour-maw": "harbour-maw",
   "hoarder": "hoarder",
-  "house": "house",
   "keepstone": "keepstone",
   "mirage": "mirage",
   "mountain-sleeper": "mountain-sleeper",
@@ -355,6 +372,11 @@ export const Shots = {
   "sleeper-fire": "sleeper-fire",
 } as const;
 export type ShotId = keyof typeof Shots;
+
+export const Signs = {
+  "default": "default",
+} as const;
+export type SignsId = keyof typeof Signs;
 
 export const Spells = {
   "arc": "arc",
@@ -382,6 +404,20 @@ export const Spells = {
   "ward": "ward",
 } as const;
 export type SpellId = keyof typeof Spells;
+
+export const Surfaces = {
+  "ashlar": "ashlar",
+  "cloth": "cloth",
+  "planks": "planks",
+  "plaster": "plaster",
+  "rock": "rock",
+  "roof": "roof",
+  "sand": "sand",
+  "screen": "screen",
+  "scrub": "scrub",
+  "tile": "tile",
+} as const;
+export type SurfaceId = keyof typeof Surfaces;
 
 export const Themes = {
   "default": "default",

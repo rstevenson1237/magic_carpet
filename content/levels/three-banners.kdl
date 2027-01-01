@@ -3,11 +3,11 @@
 // `npm run matches`, which give a seat to each temperament, are fair. Its mana: 9 houses of 40, 21 shoals of 80, 6 burrowers of 40, 3 hoarders of 20, 3 mirages
 // of 30 and 18 loose globes of 10.
 level "three-banners" {
-    environment background="#d2cfd8" {
-        fog "#d2cfd8" near=250 far=500
-        ambient "#b8bccc" intensity=1.1
-        sky top="#5f6a9c" horizon="#d2cfd8" bottom="#d2cfd8" sun-size=4
-        sun "#ffd9b8" intensity=1.6 {
+    environment background="#f0c8a4" {
+        fog "#f0c8a4" near=250 far=500
+        ambient "#bcb2c8" intensity=1.2
+        sky top="#5a6ca4" horizon="#f0c8a4" bottom="#f0c8a4" sun-size=4
+        sun "#ffd0a0" intensity=2 {
             direction -0.4 -0.6 0.5
         }
     }

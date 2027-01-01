@@ -9,6 +9,11 @@ import { LandEdits, LandGrid, LandRef, type LandResult } from './land.ts';
 export const Land = defineComponent('Land', {
   /** Colours by metres above the sea, lowest first. Heights between two bands blend them. */
   bands: t.list(t.struct({ at: t.num(), color: t.color() }, { args: ['at', 'color'] }), { each: 'band' }),
+  /** Steep ground is rock, in beds of these two colours. */
+  rock: t.color('#c9764f'),
+  bed: t.color('#e3ab7c'),
+  /** How much scrub grows, from 0 to 1. */
+  scrub: t.num(1),
   /** Seconds for a change to the land to show in full. */
   settle: t.num(0.35),
 });

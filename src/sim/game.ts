@@ -19,7 +19,7 @@ import { Eaten, Egg, EggHatched, EggsLaid, eggSystem, Hoarder, hoarderSystem } f
 import { intakeSystem } from './intake.ts';
 import { IslandGen, Land } from './island.ts';
 import { LandEdits, LandRef, LandRulesKind } from './land.ts';
-import { BalloonLook, CarpetLook, CastleLook, GlobeLook, HouseLook, Sea, SoldierLook, StoneLook } from './looks.ts';
+import { BalloonLook, CarpetLook, CastleLook, ClothKind, GlobeLook, Groves, HouseLook, Sea, SignsKind, SoldierLook, StoneLook, SurfaceKind } from './looks.ts';
 import { Maw, MawGathers, mawSystem } from './maw.ts';
 import { Claimed, Globe, globeSystem, Purse } from './mana.ts';
 import { MindKind, Rival, rivalSystem } from './mind.ts';
@@ -47,7 +47,7 @@ export const game: Plugin = {
     Land, Wizard, Caster, Carpet, Hands, Purse, Globe, Life, Bolt, Keepstone, Castle, Balloon, Shoal, Fish, Goal,
     Body, Creature, Burrower, Shot, Rock, Storm, Rival, Eruption, Stone,
     Gulls, Swarm, Stinger, Hoarder, Egg, Mirage, Warden, House, Soldier, Grave, Maw, Cinderwing, Sleeper,
-    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook, SoldierLook,
+    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook, SoldierLook, Groves,
   ],
   commands: [Fly, Choose],
   events: [LandShaped, CastleShaken, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
@@ -56,7 +56,7 @@ export const game: Plugin = {
     Shrugged, Eaten, EggsLaid, EggHatched, MirageCame, HouseClaimed, HouseWavers, HouseLost, UndeadRose, UndeadFell,
     MawGathers, CinderwingHunts, CinderwingLost, SleeperWoke, SleeperSettled],
   resources: [LandRef, LandEdits],
-  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind],
+  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind, SurfaceKind, ClothKind, SignsKind],
   generators: [IslandGen],
   systems: [
     steerSystem, chooseSystem, rivalSystem, launchSystem,

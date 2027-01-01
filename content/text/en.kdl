@@ -123,7 +123,7 @@ language "en" {
     text "hint-cinderwing" "A cinderwing hunts here. Fly low behind a ridge, and it loses sight of you"
     text "hint-cinderwing-lost" "The cinderwing has lost its prey. Strike now!"
     text "hint-sleeper" "The mountain sleeper is awake! It burns whoever is nearest. Fly off, and it sleeps again"
-    text "hint-village" "Press 2, then right-click a house on stilts to claim it. It pays you mana every minute"
+    text "hint-village" "Press 2, then right-click a domed house to claim it. It pays you mana every minute"
     text "hint-raided" "A rival is at your castle! Drive them off with Spark"
     text "hint-raid" "Nothing left to hunt. Break a rival's castle with Squall and Skyfall, then claim what it spills"
     text "hint-practice" "W and S fly, A and D slide, V changes the view, P pauses"

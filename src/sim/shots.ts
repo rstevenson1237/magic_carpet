@@ -59,7 +59,7 @@ export function passes(at: Vec, v: Vec, dt: number, to: Vec): [number, number] {
   return [Math.sqrt(ox * ox + oy * oy + oz * oz), k];
 }
 
-/** Where a shot is aimed: at a thing's middle, a house on its stilts, or the nearest of a castle's walls. */
+/** Where a shot is aimed: at a thing's middle, a house above its footing, or the nearest of a castle's walls. */
 export function aimPoint(world: World, e: Entity, from: { x: number; z: number }): Vec {
   const { x, y, z } = world.need(e, Transform).position, castle = world.get(e, Castle);
   if (castle === undefined) return { x, y: y + (world.get(e, House)?.middle ?? 0), z };
