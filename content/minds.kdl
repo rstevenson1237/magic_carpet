@@ -6,8 +6,8 @@
 // The scripted player that proves a level can be won.
 mind "scripted" every=0.1 wobble=3 eager=0.8 speed=1 lift=12 careful=35 raid-level=4 raid-after=240 raid-every=180 raid-for=120 steals=60 fights=70 balloons=30 villages=250
 
-// The rival of level 3. It hunts and builds like the player, and raids once its castle is at level 4.
-mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=200
+// The rival of level 3, an easier raider. It hunts and builds like the player, and raids once its castle is at level 4.
+mind "first-raider" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=200
 // A player at about a person's pace, for matches against a rival.
 mind "duelist" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=1 lift=12 careful=40 raid-level=4 raid-after=300 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=200
 
@@ -16,3 +16,11 @@ mind "sparring" every=0.1 wobble=6 eager=0.35 busy=0.6 speed=0.85 lift=13 carefu
 
 // The rival of the Wild Shore. It claims houses, and comes to raid late.
 mind "settler" every=0.1 wobble=6 eager=0.35 busy=0.4 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=480 raid-every=240 raid-for=80 steals=30 fights=55 balloons=25 villages=250
+
+// The three temperaments. Their hands are equally good (`every`, `wobble`, `eager`, `speed`), and they differ in what they care for.
+// The hunter goes after creatures, balloons and wizards, and raids the richest castle now and then.
+mind "hunter" every=0.1 wobble=6 eager=0.35 busy=0.33 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=480 raid-every=300 raid-for=60 raids="rich" alarm=0.88 defends=150 steals=40 hunts=40 fights=80 balloons=60 villages=100
+// The raider lives off other castles. It leaves its own to its archers.
+mind "raider" every=0.1 wobble=6 eager=0.35 busy=0.32 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=240 raid-every=170 raid-for=80 raids="near" alarm=0.88 steals=60 fights=55 balloons=25 villages=150
+// The builder claims villages and loose mana, hurries home when its castle is attacked, and raids only to stop a wizard who is about to win.
+mind "builder" every=0.1 wobble=6 eager=0.35 busy=0.3 speed=0.85 lift=13 careful=40 raid-level=4 raid-after=0 raid-every=240 raid-for=0 alarm=0.88 defends=600 steals=20 hunts=-80 fights=40 balloons=0 villages=400

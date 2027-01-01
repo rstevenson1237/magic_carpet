@@ -14,6 +14,7 @@
     "check": "tsc",
     "test": "vitest run",
     "balance": "node tools/balance.ts",
+    "matches": "node tools/matches.ts",
     "accept": "playwright test --trace off",
     "content:check": "display-engine content check && display-engine art check && display-engine contract check",
     "content:build": "display-engine content build",

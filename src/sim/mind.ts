@@ -11,7 +11,9 @@ import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
 import { castleOf, Castle, groundOf, halfOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
 import { Carpet, type Fly } from './flight.ts';
+import { goalOf } from './goal.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
+import { Hoarder } from './hoarder.ts';
 import { landOf } from './land.ts';
 import { Globe, NOBODY, Purse } from './mana.ts';
 import { isStranded, Maw } from './maw.ts';
@@ -47,8 +49,18 @@ export const MindKind = defineKind('mind', {
   /** Seconds from the start of one raid to the next, and how long one lasts at most. */
   raidEvery: t.num(240),
   raidFor: t.num(120),
+  /** Whose castle it raids: the nearest, or the one that holds the most. */
+  raids: t.oneOf('near', 'rich'),
+  /** The share of the target that another's castle must hold for it to raid that one at any time. Above 1, it never does. */
+  alarm: t.num(2),
+  /** Seconds of play after which it no longer does, so that two wizards cannot hold a third back for ever. */
+  alarmUntil: t.num(1500),
+  /** Metres from its castle at which it turns back when another wizard attacks that castle. 0 leaves the castle to its archers. */
+  defends: t.num(0),
   /** Metres from its own way at which it claims mana that another wizard has claimed. 0 leaves such mana alone. */
   steals: t.num(0),
+  /** Metres that it goes out of its way to hunt a creature rather than claim a globe. Below 0, it prefers the globe. */
+  hunts: t.num(-40),
   /** Metres at which it shoots at another wizard that it meets, and at a balloon. In a raid it shoots at any balloon near. */
   fights: t.num(0),
   balloons: t.num(0),
@@ -93,7 +105,7 @@ const flat = (a: { x: number; z: number }, b: { x: number; z: number }): number 
   return Math.sqrt(x * x + z * z);
 };
 
-function nearest(world: World, from: Vec, among: Iterable<Entity>, within = Infinity): Entity {
+function nearest(world: World, from: { x: number; z: number }, among: Iterable<Entity>, within = Infinity): Entity {
   let best = 0, least = within;
   for (const e of among) {
     const d = flat(from, world.need(e, Transform).position);
@@ -166,6 +178,15 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
     }
   }
 
+  const attacker = home === undefined ? 0 : attackerOf(world, player, home.castle, home.at);
+  if (home !== undefined && attacker !== 0 && mana > 20) {
+    const away = flat(at, home.at);
+    if (away > 60 && away < mind.defends) {
+      return canCast(world, e, 'homeward') && away > 150 ? { to: home.at, spell: 'homeward', within: Infinity, self: true } : { to: over(home.at), spell: undefined, within: 0 };
+    }
+    if (away <= 60 && mind.defends > 0) return duelPlan(world, e, at, attacker, health, mana);
+  }
+
   const raid = raidPlan(world, e, player, at, mind, home?.castle, health, mana);
   if (raid !== undefined) return raid;
   // It stands and fights near its castle. Elsewhere it breaks off now and then, or two of them would fight for ever while mana lies about.
@@ -205,12 +226,32 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
     const { x, y, z } = placeOf(world, house);
     return { to: { x, y: y + world.need(house, House).middle, z }, spell: 'claim', within: 90 };
   }
-  if (free !== 0 && toFree < toPrey + 40) return { to: placeOf(world, free), spell: 'claim', within: 80 };
-  if (prey !== 0) return { to: placeOf(world, prey), spell: 'spark', within: 70 };
+  if (free !== 0 && toFree < toPrey - mind.hunts) return { to: placeOf(world, free), spell: 'claim', within: 80 };
+  if (prey !== 0) {
+    const sees = world.get(prey, Hoarder)?.sees ?? 0;
+    return sees > 0 ? hoarderPlan(world, e, prey, sees, health, mana) : { to: placeOf(world, prey), spell: 'spark', within: 70 };
+  }
   // Creatures underground: it waits over the nearest for it to come up.
   const under = nearest(world, at, world.query(Creature, Life).entities().filter((o) => !isProof(world, o, false) && leaderOf(world, o) === NOBODY && !world.has(o, Maw) && !world.has(o, Sleeper)));
   if (under !== 0) return { to: over(placeOf(world, under)), spell: undefined, within: 0, circle: 30 };
   return wakePlan(world, e, at, health, mana, home?.castle.level ?? 0) ?? { to: home?.at ?? at, spell: undefined, within: 0, circle: 30 };
+}
+
+/** Mana that it keeps back when it spends a siege spell on hoarders. */
+const SPARE = 40;
+
+/**
+ * Hunts a hoarder. It sees less far than Spark reaches, so it is shot from outside its sight. In a pack, the others eat what one drops, so a pack gets
+ * a burning rock or a storm, which hurt them all.
+ */
+function hoarderPlan(world: World, e: Entity, prey: Entity, sees: number, health: number, mana: number): Plan {
+  const to = placeOf(world, prey), pack = world.query(Hoarder).entities().filter((o) => flat(to, placeOf(world, o)) < 25).length;
+  if (pack > 1 && health > 70) {
+    const { content } = contentOf(world);
+    const spell = ['firemount', 'skyfall', 'squall'].find((id) => canCast(world, e, id) && mana > costOf(world, e, content.get(SpellKind, id)) + SPARE);
+    if (spell !== undefined) return { to, spell, within: 56, half: 8 };
+  }
+  return { to, spell: 'spark', within: sees + 20, circle: sees + 8 };
 }
 
 /** The castle level from which it takes on a sleeper: it then has the mana for so long a fight. */
@@ -281,22 +322,49 @@ function stonePlan(world: World, e: Entity, at: Vec, castle: CastleData | undefi
   return stone === 0 ? undefined : { to: placeOf(world, stone), spell: undefined, within: 0 };
 }
 
-/** Raids another's castle: a siege spell whenever one is ready, and circling out of the arrows' way until the next. */
-function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, castle: CastleData | undefined, health: number, mana: number): Plan | undefined {
-  const since = world.tick * world.dt - mind.raidAfter;
-  if (castle === undefined || castle.level < mind.raidLevel || since < 0) return undefined;
-  // While all the mana lies in castles there is nothing else to do, and a raid goes on.
-  const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false) && leaderOf(world, c) === NOBODY) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
-  if (since % mind.raidEvery >= mind.raidFor && loose) return undefined;
-  const target = nearest(world, at, world.query(Castle).entities().filter((c) => {
+/** The other wizard who is attacking a player's castle now: one who stands near it while it is being hurt. 0 for none that the player can see. */
+function attackerOf(world: World, player: number, castle: CastleData, at: Vec): Entity {
+  if ((world.tick - castle.hurtAt) * world.dt > 8) return 0;
+  return nearest(world, at, world.query(Wizard, Life).entities().filter((o) => canHurt(world, o, player) && !isUnseen(world, o, player)), 130);
+}
+
+/** The castle that a wizard means to raid now, or 0: in its time for raids one that it likes, and at any time one that is close to winning. */
+export function raidTarget(world: World, player: number, at: { x: number; z: number }, mind: Mind, castle: CastleData | undefined): Entity {
+  const now = world.tick * world.dt, since = now - mind.raidAfter;
+  if (castle === undefined || castle.level < mind.raidLevel) return 0;
+  const others = world.query(Castle, Purse).entities().filter((c) => {
     const other = world.need(c, Castle);
     return other.owner !== player && world.tick >= other.guardUntil && world.need(c, Purse).mana > 0;
-  }));
+  });
+  if (others.length === 0) return 0;
+  const richest = others.reduce((a, b) => (world.need(b, Purse).mana > world.need(a, Purse).mana ? b : a));
+  if (now < mind.alarmUntil && world.need(richest, Purse).mana >= goalOf(world).target * mind.alarm) return richest;
+  if (since < 0) return 0;
+  // While all the mana lies in castles there is nothing else to do, and a raid goes on.
+  const loose = world.query(Creature).entities().some((c) => !isProof(world, c, false) && leaderOf(world, c) === NOBODY) || world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player);
+  if (since % mind.raidEvery >= mind.raidFor && loose) return 0;
+  return mind.raids === 'rich' ? richest : nearest(world, at, others);
+}
+
+/** True when a wizard is fit to set out on a raid, or to stay when they are there. */
+const isFit = (there: boolean, health: number, mana: number): boolean => (there ? mana >= 12 : health >= 85 && mana >= 95);
+
+/** The castle that a computer wizard is on its way to raid, or 0. The page warns a player whose castle it is. */
+export function raidOf(world: World, e: Entity): Entity {
+  const { player } = world.need(e, Wizard), mind = contentOf(world).content.get(MindKind, world.need(e, Rival).mind), at = placeOf(world, e);
+  if (isFallen(world, e)) return 0;
+  const target = raidTarget(world, player, at, mind, castleOf(world, player)?.castle);
+  return target !== 0 && isFit(flat(at, placeOf(world, target)) < 130, world.get(e, Life)?.points ?? 100, world.need(e, Caster).mana) ? target : 0;
+}
+
+/** Raids another's castle: a siege spell whenever one is ready, and circling out of the arrows' way until the next. */
+function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, castle: CastleData | undefined, health: number, mana: number): Plan | undefined {
+  const target = raidTarget(world, player, at, mind, castle);
   if (target === 0) return undefined;
   const to = placeOf(world, target), d = flat(at, to);
   // It sets out only when it is ready, and stays while it has health and mana.
   const there = d < 130;
-  if (there ? mana < 12 : health < 85 || mana < 95) return undefined;
+  if (!isFit(there, health, mana)) return undefined;
   const top = { x: to.x, y: to.y + 6, z: to.z };
   // Soldiers first: while the archers shoot at them, they shoot less at the wizard.
   const army = there && canCast(world, e, 'raise-the-dead') && mana > 110 ? armyPlan(world, player, at, to, halfOf(world, world.need(target, Castle))) : undefined;

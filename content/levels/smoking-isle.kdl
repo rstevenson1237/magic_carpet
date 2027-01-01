@@ -20,8 +20,9 @@ level "smoking-isle" {
             knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall"
         }
     }
-    spawn "wild-carpet" name="rival" {
+    spawn "hunter-carpet" name="rival" {
         at 0 12 -430
+        wizard player=1
     }
     spawn "balance" {
         goal 700

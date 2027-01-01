@@ -31,7 +31,7 @@ test('level 3: a match with raids keeps the budgets, and starting again frees wh
   test.slow();
   await open(page, '/?loop=manual&level=two-banners');
   const { info: before } = await step(page, 2);
-  await expect(page.getByText('The blue wizard · no castle')).toBeVisible();
+  await expect(page.getByText('The blue raider · no castle')).toBeVisible();
   let now = before;
   for (let i = 0; i < 60 && now.winner < 0; i++) {
     now = (await bot(page, 200)).info;
@@ -56,6 +56,6 @@ test('a player who does nothing loses to the rival, and the screen says so', asy
   let now = (await step(page, 2)).info;
   for (let i = 0; i < 80 && now.winner < 0; i++) now = (await step(page, 600)).info;
   expect(now.winner).toBe(1);
-  await expect(page.getByText('Your rival restored the balance')).toBeVisible();
+  await expect(page.getByText('A rival restored the balance')).toBeVisible();
   expect((await read(page)).warnings).toEqual([]);
 });

@@ -20,8 +20,9 @@ level "wild-shore" {
             knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall"
         }
     }
-    spawn "wild-carpet" name="rival" {
+    spawn "builder-carpet" name="rival" {
         at 0 12 -400
+        wizard player=1
     }
     spawn "balance" {
         goal 700
