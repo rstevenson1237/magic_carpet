@@ -98,12 +98,18 @@ function nearest(world: World, from: Place, among: Iterable<Entity>): Entity {
   return best;
 }
 
-/** The first rival wizard who is near a player's castle, or 0. */
-export function raiderAt(world: World, player: number): Entity {
+/** The rival wizards who are near a player's castle. */
+export function raidersAt(world: World, player: number): Entity[] {
   const home = castleOf(world, player);
-  if (home === undefined) return 0;
-  return world.query(Wizard, Rival).entities().find((e) =>
-    world.need(e, Wizard).player !== player && !isUnseen(world, e, player) && far(world.need(e, Transform).position, home.at) < RAID) ?? 0;
+  if (home === undefined) return [];
+  return world.query(Wizard, Rival).entities().filter((e) =>
+    world.need(e, Wizard).player !== player && !isUnseen(world, e, player) && far(world.need(e, Transform).position, home.at) < RAID);
+}
+
+/** The text id of what to call a wizard: `who-other` for one that no computer plays. */
+export function nameOf(world: World, player: number): string {
+  const rival = world.query(Wizard, Rival).entities().find((e) => world.need(e, Wizard).player === player);
+  return rival === undefined ? 'who-other' : world.need(rival, Rival).name;
 }
 
 /** The player that a creature fights for, or -1. */
@@ -139,7 +145,7 @@ function hintFor(world: World, e: Entity, player: number): string {
   if (isHeld(world, e)) return 'hint-held';
   const home = castleOf(world, player);
   if (home === undefined) return 'hint-build';
-  if (raiderAt(world, player) !== 0) return 'hint-raided';
+  if (raidersAt(world, player).length > 0) return 'hint-raided';
   const next = home.castle.level + 1;
   if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return 'hint-grow';
   const at = world.need(e, Transform).position;
@@ -231,8 +237,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     for (const s of stores) {
       const home = castleOf(world, s.player);
       const banked = home === undefined ? 0 : world.need(home.e, Purse).mana;
-      const rival = world.query(Wizard, Rival).entities().find((e) => world.need(e, Wizard).player === s.player);
-      const who = rival === undefined ? 'meter-you' : world.need(rival, Rival).name;
+      const who = s.player === player ? 'meter-you' : nameOf(world, s.player);
       write(s.name, `${ui.text(who)} · ${home === undefined ? ui.text('meter-no-castle') : ui.text('meter-castle', { level: home.castle.level })}`);
       write(s.value, ui.text('meter-mana', { banked, target }));
       share(s.fill, (banked / Math.max(1, target)) * 0.92);
@@ -355,7 +360,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       pen.fillRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
       pen.strokeRect(to(at.x) - half, to(at.z) - half, half * 2, half * 2);
     }
-    const here = placeOf(e), raider = raiderAt(world, player);
+    const here = placeOf(e), raiders = raidersAt(world, player);
     const arrow = (at: Place, way: number, color: string, size: number): void => {
       pen.save();
       pen.translate(to(at.x), to(at.z));
@@ -377,11 +382,11 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     const looksOut = world.tick < (world.get(e, Body)?.lookUntil ?? 0);
     for (const o of world.query(Wizard, Carpet)) {
       const { player: who } = world.need(o, Wizard);
-      if (o !== e && !isUnseen(world, o, player) && (looksOut || o === raider || far(placeOf(o), here) < SEEN)) arrow(placeOf(o), world.need(o, Carpet).yaw, css(colorOf(world, who)), 8);
+      if (o !== e && !isUnseen(world, o, player) && (looksOut || raiders.includes(o) || far(placeOf(o), here) < SEEN)) arrow(placeOf(o), world.need(o, Carpet).yaw, css(colorOf(world, who)), 8);
     }
     arrow(here, yaw, css(colorOf(world, player)), 9);
     const home = castleOf(world, player);
-    if (raider !== 0 && home !== undefined) {
+    if (raiders.length > 0 && home !== undefined) {
       const beat = (world.tick % 24) / 24;
       pen.beginPath();
       pen.arc(to(home.at.x), to(home.at.z), 10 + beat * 16, 0, Math.PI * 2);
@@ -402,8 +407,12 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     if (prey !== 0) out.push(ui.text('way-prey', { ...wayTo(at, world.need(prey, Transform).position, yaw), name: ui.text(world.need(prey, Creature).name) }));
     const wild = nearest(world, at, world.query(Soldier).entities().filter((s) => leaderOf(world, s) === NOBODY && !world.need(s, Creature).hidden));
     if (wild !== 0 && wild !== prey) out.push(ui.text('way-prey', { ...wayTo(at, world.need(wild, Transform).position, yaw), name: ui.text('creature-drowned') }));
-    const other = world.query(Castle).entities().find((c) => world.need(c, Castle).owner !== player);
-    if (other !== undefined) out.push(ui.text('way-rival', wayTo(at, world.need(other, Transform).position, yaw)));
+    const others = world.query(Castle).entities().filter((c) => world.need(c, Castle).owner !== player);
+    if (others.length > 0) out.push(ui.text('way-rivals'));
+    for (const c of others) {
+      const { owner } = world.need(c, Castle);
+      out.push(ui.text('way-rival', { ...wayTo(at, world.need(c, Transform).position, yaw), rival: ui.text(nameOf(world, owner)) }));
+    }
     ways.style.whiteSpace = 'pre-line';
     write(ways, out.join('\n'));
   };

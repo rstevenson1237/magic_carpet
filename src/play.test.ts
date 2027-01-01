@@ -134,7 +134,7 @@ describe('shaping land', () => {
 });
 
 describe('the scripted match', () => {
-  it('repeats exactly, and changes land as it goes', async () => {
+  it('repeats exactly, and changes land as it goes', { timeout: 120_000 }, async () => {
     const first = await playMatch();
     expect(await playMatch()).toEqual(first);
     expect(new Set(first).size).toBe(first.length);

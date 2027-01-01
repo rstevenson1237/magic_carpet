@@ -3218,11 +3218,14 @@
                   12,
                   -430
                 ]
+              },
+              "Wizard": {
+                "player": 1
               }
             },
             "count": 1,
             "name": "rival",
-            "prefab": "wild-carpet",
+            "prefab": "hunter-carpet",
             "spacing": 0
           },
           {
@@ -4676,6 +4679,1351 @@
           }
         ]
       },
+      "three-banners": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12106956,
+              "intensity": 1.1
+            },
+            "background": 13815768,
+            "fog": {
+              "color": 13815768,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 13815768,
+              "horizon": 13815768,
+              "sunSize": 0.06981317007977318,
+              "top": 6253212
+            },
+            "sun": {
+              "color": 16767416,
+              "direction": [
+                -0.4,
+                -0.6,
+                0.5
+              ],
+              "intensity": 1.6
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 11,
+              "feature": 170,
+              "height": 40,
+              "parts": 3,
+              "radius": 270,
+              "ragged": 0.5,
+              "seed": 24
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "arc",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  372,
+                  12,
+                  -215
+                ]
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "raider-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -372,
+                  12,
+                  -215
+                ]
+              }
+            },
+            "count": 1,
+            "name": "rival-2",
+            "prefab": "hunter-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "target": 850
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  173,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "cloak"
+              },
+              "Transform": {
+                "position": [
+                  -173,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "siphon"
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "raise-the-dead"
+              },
+              "Transform": {
+                "position": [
+                  125,
+                  0,
+                  -3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "lookout"
+              },
+              "Transform": {
+                "position": [
+                  -65,
+                  0,
+                  -107
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  232
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  166,
+                  0,
+                  222
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  160,
+                  0,
+                  246
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  126,
+                  0,
+                  -246
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  109,
+                  0,
+                  -255
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  133,
+                  0,
+                  -262
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -276,
+                  0,
+                  14
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -275,
+                  0,
+                  33
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -293,
+                  0,
+                  16
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  306
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  322
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  14,
+                  0,
+                  280
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  278,
+                  0,
+                  -138
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  275,
+                  0,
+                  -163
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  253,
+                  0,
+                  -174
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  255,
+                  0,
+                  -138
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  259,
+                  0,
+                  -196
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  235,
+                  0,
+                  -152
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -258,
+                  0,
+                  -172
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -279,
+                  0,
+                  -157
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -277,
+                  0,
+                  -132
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -247,
+                  0,
+                  -152
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -299,
+                  0,
+                  -126
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -249,
+                  0,
+                  -128
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  70,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  370
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  272,
+                  0,
+                  -30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  201,
+                  0,
+                  -232
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  145,
+                  0,
+                  -49
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  86,
+                  0,
+                  -131
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  232,
+                  0,
+                  62
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  320,
+                  0,
+                  -185
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  32,
+                  0,
+                  -65
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -162,
+                  0,
+                  -220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -301,
+                  0,
+                  -58
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -115,
+                  0,
+                  -101
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -156,
+                  0,
+                  -9
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -62,
+                  0,
+                  -232
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -320,
+                  0,
+                  -185
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -72,
+                  0,
+                  5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  80,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  -17
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  133,
+                  0,
+                  -169
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -173
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -213,
+                  0,
+                  -31
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -150,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  274,
+                  0,
+                  15
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -124,
+                  0,
+                  -245
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  30,
+                  0,
+                  110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  80,
+                  0,
+                  -81
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  -29
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  282,
+                  0,
+                  -232
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -342,
+                  0,
+                  -128
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          }
+        ]
+      },
       "two-banners": {
         "anchors": [],
         "blocks": {
@@ -5491,11 +6839,14 @@
                   12,
                   -400
                 ]
+              },
+              "Wizard": {
+                "player": 1
               }
             },
             "count": 1,
             "name": "rival",
-            "prefab": "wild-carpet",
+            "prefab": "builder-carpet",
             "spacing": 0
           },
           {
@@ -6411,96 +7762,193 @@
       }
     },
     "mind": {
+      "builder": {
+        "alarm": 0.88,
+        "balloons": 0,
+        "busy": 0.292,
+        "careful": 40,
+        "defends": 600,
+        "eager": 0.35,
+        "even": 4,
+        "every": 0.1,
+        "fights": 40,
+        "hunts": -80,
+        "hurries": 1500,
+        "lift": 13,
+        "plot": 40,
+        "raidAfter": 0,
+        "raidEvery": 240,
+        "raidFor": 0,
+        "raidLevel": 4,
+        "raids": "near",
+        "speed": 0.85,
+        "steals": 20,
+        "villages": 400,
+        "wobble": 0.10471975511965977
+      },
       "duelist": {
+        "alarm": 2,
         "balloons": 25,
         "busy": 0.3,
         "careful": 40,
+        "defends": 0,
         "eager": 0.35,
         "even": 4,
         "every": 0.1,
         "fights": 55,
+        "hunts": -40,
+        "hurries": 1500,
         "lift": 12,
         "plot": 40,
         "raidAfter": 300,
         "raidEvery": 240,
         "raidFor": 80,
         "raidLevel": 4,
+        "raids": "near",
         "speed": 1,
         "steals": 30,
         "villages": 200,
         "wobble": 0.10471975511965977
       },
-      "raider": {
+      "first-raider": {
+        "alarm": 2,
         "balloons": 25,
         "busy": 0.3,
         "careful": 40,
+        "defends": 0,
         "eager": 0.35,
         "even": 4,
         "every": 0.1,
         "fights": 55,
+        "hunts": -40,
+        "hurries": 1500,
         "lift": 13,
         "plot": 40,
         "raidAfter": 300,
         "raidEvery": 240,
         "raidFor": 80,
         "raidLevel": 4,
+        "raids": "near",
         "speed": 0.85,
         "steals": 30,
         "villages": 200,
         "wobble": 0.10471975511965977
       },
+      "hunter": {
+        "alarm": 0.88,
+        "balloons": 60,
+        "busy": 0.315,
+        "careful": 40,
+        "defends": 150,
+        "eager": 0.35,
+        "even": 4,
+        "every": 0.1,
+        "fights": 80,
+        "hunts": 40,
+        "hurries": 1500,
+        "lift": 13,
+        "plot": 40,
+        "raidAfter": 480,
+        "raidEvery": 300,
+        "raidFor": 60,
+        "raidLevel": 4,
+        "raids": "rich",
+        "speed": 0.85,
+        "steals": 40,
+        "villages": 100,
+        "wobble": 0.10471975511965977
+      },
+      "raider": {
+        "alarm": 0.88,
+        "balloons": 25,
+        "busy": 0.345,
+        "careful": 40,
+        "defends": 0,
+        "eager": 0.35,
+        "even": 4,
+        "every": 0.1,
+        "fights": 55,
+        "hunts": -40,
+        "hurries": 1500,
+        "lift": 13,
+        "plot": 40,
+        "raidAfter": 240,
+        "raidEvery": 170,
+        "raidFor": 80,
+        "raidLevel": 4,
+        "raids": "near",
+        "speed": 0.85,
+        "steals": 60,
+        "villages": 150,
+        "wobble": 0.10471975511965977
+      },
       "scripted": {
+        "alarm": 2,
         "balloons": 30,
         "busy": 1,
         "careful": 35,
+        "defends": 0,
         "eager": 0.8,
         "even": 4,
         "every": 0.1,
         "fights": 70,
+        "hunts": -40,
+        "hurries": 1500,
         "lift": 12,
         "plot": 40,
         "raidAfter": 240,
         "raidEvery": 180,
         "raidFor": 120,
         "raidLevel": 4,
+        "raids": "near",
         "speed": 1,
         "steals": 60,
         "villages": 250,
         "wobble": 0.05235987755982988
       },
       "settler": {
+        "alarm": 2,
         "balloons": 25,
         "busy": 0.4,
         "careful": 40,
+        "defends": 0,
         "eager": 0.35,
         "even": 4,
         "every": 0.1,
         "fights": 55,
+        "hunts": -40,
+        "hurries": 1500,
         "lift": 13,
         "plot": 40,
         "raidAfter": 480,
         "raidEvery": 240,
         "raidFor": 80,
         "raidLevel": 4,
+        "raids": "near",
         "speed": 0.85,
         "steals": 30,
         "villages": 250,
         "wobble": 0.10471975511965977
       },
       "sparring": {
+        "alarm": 2,
         "balloons": 0,
         "busy": 0.6,
         "careful": 30,
+        "defends": 0,
         "eager": 0.35,
         "even": 4,
         "every": 0.1,
         "fights": 60,
+        "hunts": -40,
+        "hurries": 1500,
         "lift": 13,
         "plot": 40,
         "raidAfter": 0,
         "raidEvery": 240,
         "raidFor": 120,
         "raidLevel": 99,
+        "raids": "near",
         "speed": 0.85,
         "steals": 0,
         "villages": 0,
@@ -7458,6 +8906,80 @@
           }
         }
       },
+      "builder-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 8015808,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3817292,
+            "trim": 14673646,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "arc",
+              "furrow",
+              "upheave",
+              "skyfall",
+              "squall"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "builder",
+            "name": "rival-builder"
+          },
+          "Wizard": {
+            "player": 3
+          }
+        }
+      },
       "burrower": {
         "children": [],
         "components": {
@@ -8016,6 +9538,80 @@
           }
         }
       },
+      "hunter-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 4168282,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 4864559,
+            "trim": 15787712,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "arc",
+              "furrow",
+              "upheave",
+              "skyfall",
+              "squall"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "hunter",
+            "name": "rival-hunter"
+          },
+          "Wizard": {
+            "player": 2
+          }
+        }
+      },
       "keepstone": {
         "children": [],
         "components": {
@@ -8222,6 +9818,80 @@
           }
         }
       },
+      "raider-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 3112912,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3817292,
+            "trim": 14673646,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "aimHelp": 0,
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone",
+              "tailwind",
+              "mend",
+              "ward",
+              "arc",
+              "furrow",
+              "upheave",
+              "skyfall",
+              "squall"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Rival": {
+            "mind": "raider",
+            "name": "rival-raider"
+          },
+          "Wizard": {
+            "player": 1
+          }
+        }
+      },
       "raised-soldier": {
         "children": [],
         "components": {
@@ -8355,7 +10025,7 @@
             "size": 1.6
           },
           "Rival": {
-            "mind": "raider",
+            "mind": "first-raider",
             "name": "rival-raider"
           },
           "Wizard": {
@@ -8869,6 +10539,12 @@
             "do": "play",
             "target": "smoking-isle",
             "text": "main-smoking",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "three-banners",
+            "text": "main-three",
             "type": "button"
           },
           {
@@ -12148,7 +13824,7 @@
       "action-view": "Change view",
       "balloon-lost": "One of your balloons was shot down. A new one leaves in 30 seconds.",
       "balloon-lost-cargo": "A balloon was shot down and dropped {mana} mana.",
-      "castle-broke": "Your castle broke and spilled {spilled} mana. It is level {level} now. Claim the mana before your rival does!",
+      "castle-broke": "Your castle broke and spilled {spilled} mana. It is level {level} now. Claim the mana before a rival does!",
       "castle-built": "Your castle stands. It draws in mana you claim near its walls, and balloons fetch the rest.",
       "castle-fell": "Your castle has fallen and spilled {spilled} mana. Build again!",
       "castle-grew-2": "Level 2: four towers rise round your castle. Walls come next.",
@@ -12196,13 +13872,13 @@
       "hint-grow": "Your castle can grow. Press 3, then right-click it",
       "hint-held": "You are caught! Tailwind breaks the grapple",
       "hint-hunt": "Hunt the golden fish: left-click casts Spark",
-      "hint-lost": "The rival has won this one.",
+      "hint-lost": "A rival has won this one.",
       "hint-maw": "A harbour maw! Keep moving at medium range, or raise the seabed under it with Upheave",
       "hint-maw-stranded": "The maw is stranded! Shoot it before it drags itself back to the water",
       "hint-mirage": "A mirage is draining you! Fly off, or drop Keepstone (3) on it while it stands still",
       "hint-practice": "W and S fly, A and D slide, V changes the view, P pauses",
-      "hint-raid": "Nothing left to hunt. Break the rival castle with Squall and Skyfall, then claim what it spills",
-      "hint-raided": "The rival is at your castle! Drive them off with Spark",
+      "hint-raid": "Nothing left to hunt. Break a rival's castle with Squall and Skyfall, then claim what it spills",
+      "hint-raided": "A rival is at your castle! Drive them off with Spark",
       "hint-sleeper": "The mountain sleeper is awake! It burns whoever is nearest. Fly off, and it sleeps again",
       "hint-stone": "A standing stone blinks on the map. Fly close to it to learn a spell",
       "hint-village": "Press 2, then right-click a house on stilts to claim it. It pays you mana every minute",
@@ -12211,7 +13887,7 @@
       "house-burned": "One of your houses burned down and spilled {mana} mana.",
       "house-claimed": "The house is yours. It gives you mana every minute.",
       "house-drowned": "The flood took one of your houses, which spilled {mana} mana.",
-      "house-taken": "Your rival has taken one of your houses.",
+      "house-taken": "{rival} has taken one of your houses.",
       "house-wavers": "The house wavers. Claim it {left} more times.",
       "hud-aim": "+",
       "hud-health": "Health",
@@ -12220,9 +13896,9 @@
       "key-once": "{key}",
       "key-twice": "{key}, pressed twice",
       "loading-title": "Loading",
-      "lost-story": "Their castle holds the mana, and the tide answers to them.",
+      "lost-story": "{winner} has won. Their castle holds the mana, and the tide answers to them.",
       "lost-time": "It took them {minutes} min {seconds} s.",
-      "lost-title": "Your rival restored the balance",
+      "lost-title": "A rival restored the balance",
       "main-controls": "Controls",
       "main-drowned": "The Drowned Coast: undead soldiers",
       "main-level-1": "1. First Flight: hunt, claim, build",
@@ -12233,6 +13909,7 @@
       "main-smoking": "The Smoking Isle: three great creatures",
       "main-stones": "The Stone Ring: try all the spells",
       "main-story": "Raise a castle, hunt for mana, and bring home enough to restore the balance.",
+      "main-three": "Three Banners: two rivals at once",
       "main-title": "The Wind of Wadi Abqar",
       "main-wild": "The Wild Shore: villages and new creatures",
       "mana-eaten": "A hoarder is eating your mana! It drops it all when it dies.",
@@ -12249,7 +13926,8 @@
       "quality-high": "High",
       "quality-low": "Low",
       "quality-medium": "Medium",
-      "raid-warning": "The rival is near your castle!",
+      "raid-coming": "{rival} is on the way to raid your castle!",
+      "raid-warning": "{rival} is near your castle!",
       "refused-edge": "Too close to the edge of the map for a castle.",
       "refused-enough-dead": "You have as many soldiers as you can lead.",
       "refused-full-grown": "Your castle is as large as it can be.",
@@ -12267,12 +13945,14 @@
       "refused-nothing-near": "No mana near enough to gather.",
       "refused-on-village": "You cannot build this close to a village.",
       "refused-own-castle": "Not on your own castle!",
-      "rival-broke": "The rival castle broke and spilled {spilled} mana. Claim it!",
-      "rival-dead-rise": "Your rival has raised the dead!",
-      "rival-fell": "The rival castle has fallen and spilled {spilled} mana. Claim it!",
-      "rival-fell-down": "The rival wizard fell!",
-      "rival-near": "Hurry: the rival holds {mana} of the {target} mana they need!",
-      "rival-raider": "The blue wizard",
+      "rival-broke": "{rival}'s castle broke and spilled {spilled} mana. Claim it!",
+      "rival-builder": "The violet builder",
+      "rival-dead-rise": "{rival} has raised the dead!",
+      "rival-fell": "{rival}'s castle has fallen and spilled {spilled} mana. Claim it!",
+      "rival-fell-down": "{rival} fell!",
+      "rival-hunter": "The green hunter",
+      "rival-near": "{rival} holds {mana} of the {target} mana needed to win! Raid their castle.",
+      "rival-raider": "The blue raider",
       "rival-sparring": "The green wizard",
       "rival-wild": "The violet wizard",
       "setting-delay": "Steering delay, to try how two-player will feel",
@@ -12328,8 +14008,10 @@
       "warden-shrugs": "The ridge warden does not even notice. Only lightning harms it.",
       "way-castle": "Castle {metres} m {arrow}",
       "way-prey": "{name} {metres} m {arrow}",
-      "way-rival": "Rival castle {metres} m {arrow}",
+      "way-rival": "{rival} {metres} m {arrow}",
+      "way-rivals": "Rival castles:",
       "way-stone": "Stone {metres} m {arrow}",
+      "who-other": "A rival",
       "won-next-2": "Next: Slack Water",
       "won-next-3": "Next: Two Banners",
       "won-stay": "Keep flying",
@@ -12337,8 +14019,8 @@
       "won-story-3": "Your castle holds {banked} mana, and your rival's banner comes down.",
       "won-time": "It took you {minutes} min {seconds} s.",
       "won-title": "The balance is restored",
-      "you-are-grappled": "The rival has grappled you! Tailwind breaks it.",
-      "you-are-siphoned": "The rival drained {mana} of your spell mana!",
+      "you-are-grappled": "{rival} has grappled you! Tailwind breaks it.",
+      "you-are-siphoned": "{rival} drained {mana} of your spell mana!",
       "you-fell": "You fell. You will be back in a moment.",
       "you-siphoned": "You drained {mana} spell mana from your rival."
     }
