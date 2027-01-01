@@ -61,7 +61,7 @@ describe('raids', () => {
 
 it('the builder turns back when its castle is attacked, and the raider leaves it to its archers', async () => {
   const sim = await arena(), { world } = sim, e = wizard(sim, 1);
-  const home = castle(sim, 1, 3, 150, 0, -150);
+  const home = castle(sim, 1, 3, 50, 0, -150);
   put(sim, 300, -150, 12, 1);
   put(sim, 0, -80, 12, 0);
   loose(sim, 380, -150, 10);
