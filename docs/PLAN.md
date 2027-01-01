@@ -25,13 +25,14 @@ This plan is for The Wind of Wadi Abqar, a modern take on Magic Carpet. You are 
 - The title is The Wind of Wadi Abqar.
 - Cloak and Raise the Dead are in, and undead soldiers are a key mechanic.
 - Shaping land, trenches included, is part of the strategy. Trenches are too much work just for collecting mana (2026-12-31).
+- Spells that move land are attacks on a castle. The land there changes as usual once the castle has lost a level or fallen (2027-01-01).
 
 ## What returns, what is new, what is left out
 
 | Part | Stays from the original | New in this version |
 | --- | --- | --- |
 | Player | A wizard on a flying carpet, with one spell on each mouse button | A view from behind the carpet, beside the first-person view |
-| Home | A castle on ground it levels itself, that grows tower by tower as mana is banked, heals you, and has archers on its walls | Its ground is fixed, and it can crush creatures even after you have built |
+| Home | A castle on ground it levels itself, that grows tower by tower as mana is banked, heals you, and has archers on its walls | Spells that move land attack it, and it can crush creatures even after you have built |
 | Mana | Golden globes that you claim, balloons that haul them home, a castle that draws in those nearby, and a share to bank | A total that never changes during a level |
 | Spells | 18, listed under Spells, including undead soldiers you can raise | 2: Furrow and Upheave |
 | Creatures | 10, listed under Creatures | 1: glimmer shoal. Several others gain a link to land or water |
@@ -129,7 +130,7 @@ Water is a new idea that gives every land change a second use. It is for defence
 - **Building:** cast Keepstone on any land or water. The spell levels a 24 m square at its average height, at least 2 m above the sea, with sloping banks round it. It must be 120 m from another castle and 56 m from the map’s edge, which leaves room to grow. Each wizard has one castle.
 - **Growing:** when the castle holds enough mana for the next level, cast Keepstone on it again. It starts as a lone tower. Level 2 puts four towers round it, on the diagonals. Level 3 joins them with walls and makes the middle a keep. Level 4 adds four outer towers, level 5 walls them in, and level 6 starts a third ring. The keep grows taller each time. The ground widens to 40, 56 and then 72 m, levelled at the height of the first square, and whatever is crushable there is crushed. A castle that loses a level loses what that level added. The land stays level, but can be dug again.
 - **Archers:** they come with the first walls. One stands on each wall, and one on each tower of the outer rings: 4 at level 3, 8 at level 4, 12 at level 5 and 16 at level 6. They shoot at the nearest rival wizard, undead soldier or hostile creature within 80 m of their post, so a castle with walls is never undefended while you are away. Each arrow does 2 damage every 2 seconds and flies slowly enough to dodge.
-- **Its ground is fixed.** Land spells cannot move the square under a castle, as wide as it is now, so digging cannot flood it. A rising tide can, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
+- **Land spells attack it.** A rival’s Furrow or Upheave that reaches the square under a castle, as wide as it is now, damages the castle and leaves that ground as it is. Furrow does 9 damage and Upheave 12, and less at the edge of the spell. Once the castle loses a level or falls, the ground it gives up can be dug and raised as usual, and the spell that broke it shapes that ground at once. Your own land spells do your castle no harm and do not move its ground. A rising tide can flood it, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
 - **Crushing:** cast Keepstone on a burrower on the surface, or on a mirage, to crush it at once. If you already have a castle, a tower falls and then crumbles. It costs the same.
 
 Levels open at a share of the target, so every map uses the full range. These are starting values, and all of them live in content files.
@@ -162,8 +163,8 @@ You hold two spells at once, one per mouse button, and swap from a wheel. You st
 | Tailwind | Accelerate, both ways | 10 | 8 | Doubles speed for 5 seconds, forwards or backwards, and breaks Grapple | Wide turns |
 | Mend | Heal | 30 | 10 | Turns personal mana into 40 health over 2 seconds | You fly at half speed while it works |
 | Arc | Lightning Bolt | 8 | 1 | Instant hit, and the way to hurt ridge wardens | Short range |
-| Furrow | New | 15 | 2 | Cuts a trench, which floods if it meets the sea. Does 20 damage to anything standing on it | The water stops your own soldiers too |
-| Upheave | New | 20 | 3 | Raises a ridge that blocks shots, walkers and water | Gives rivals cover too |
+| Furrow | New | 15 | 2 | Cuts a trench, which floods if it meets the sea. Does 20 damage to anything standing on it, and 9 to a rival’s castle | The water stops your own soldiers too |
+| Upheave | New | 20 | 3 | Raises a ridge that blocks shots, walkers and water. Does 12 damage to a rival’s castle | Gives rivals cover too |
 | Gather | Mana Magnet | 20 | 10 | Pulls free globes and your own within 60 m into one large globe | One hit of Claim takes it all |
 | Homeward | Teleport | 25 | 20 | Takes you to your castle after 1 second | Grapple blocks it |
 | Lookout | Beyond Sight | 10 | 30 | Shows every rival on the map for 30 seconds | Shows places, not plans |
@@ -175,11 +176,11 @@ You hold two spells at once, one per mouse button, and swap from a wheel. You st
 | Raise the Dead | Undead Army | 60 | 60 | Raises 8 undead soldiers from dry land within 60 m. They march and fight for you for 90 seconds | Slow on foot. Ridges and water stop them |
 | Mirror | Rebound | 30 | 10 | Turns shots back for 3 seconds | No casting while it is up |
 | Skyfall | Meteor | 40 | 20 | A burning rock that does up to 100 damage within 10 m and leaves a crater up to 4 m deep. Near the sea, the crater floods | Falls slowly, so moving targets dodge it |
-| Firemount | Volcano | 100 | 45 | Raises a cone that throws burning rock for 10 seconds. Cast on a castle, it erupts inside for up to 300 damage | A 3-second warning, and the cone stays as cover |
+| Firemount | Volcano | 100 | 45 | Raises a cone that throws burning rock for 10 seconds. Cast on a castle, it erupts inside for up to 300 damage, and the cone rises only on ground that the castle has lost | A 3-second warning, and the cone stays as cover |
 
 Costs are in personal mana, and the wait is the time before you can cast the same spell again. The names, numbers and most weaknesses are ours. If Gather pulls in any free globe, the large globe is free until someone claims it.
 
-The brief puts most siege spells at castle level 5. Here Squall opens at level 4, so raids start before the middle of a match. Firemount stays at level 5. Squall and Skyfall reach 60 m and Firemount reaches 70 m, all inside the archers’ 80 m. Casting any of the three makes the other two wait 15 seconds. Spark does 0.5 damage a shot to a castle, a tenth of what it does to a creature, so you can attack one from the start: alone it takes two to three minutes to bring down a level 1 castle. Arc does not harm castles.
+The brief puts most siege spells at castle level 5. Here Squall opens at level 4, so raids start before the middle of a match. Firemount stays at level 5. Squall and Skyfall reach 60 m and Firemount reaches 70 m, all inside the archers’ 80 m. Casting any of the three makes the other two wait 15 seconds. Spark does 0.5 damage a shot to a castle, a tenth of what it does to a creature, so you can attack one from the start: alone it takes two to three minutes to bring down a level 1 castle. Arc does not harm castles. Furrow and Upheave do about as much for their mana as Spark, so they add to a siege and do not replace the siege spells.
 
 **A raid takes time.** A lone level 4 wizard needs about 45 seconds to break an unattended level 4 castle, using Squall and Skyfall in turn. Time under arrow fire is the cost, not mana, so a raider needs Ward, Mend or good flying. No wizard alone should break a castle of their own level or higher in under 30 seconds, and a test checks this.
 
@@ -429,7 +430,7 @@ Cloudflare fits, though any host with the same parts would do.
 | Risk | Sign | What we do |
 | --- | --- | --- |
 | Steering delay spoils two-player | It feels bad in a real match (3 and 6 ticks seemed fine in phase 1) | Draw the local carpet ahead. If that fails, one computer runs the match |
-| Trenches have too little use | Your play tests, once villages and undead soldiers are in | Give them a use against a rival’s castle |
+| Trenches have too little use | Your play tests, now that they also damage a rival’s castle | Raise that damage, within the 30-second rule |
 | Water costs too much | Over 1 ms a tick in phase 1 | Spread the work over several ticks |
 | Large views run slowly | Budgets missed on your computer | Simpler distant land, then closer fog for everyone |
 | Browsers disagree on a result | Early network check fails | Fix it that week |

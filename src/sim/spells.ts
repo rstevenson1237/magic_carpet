@@ -14,7 +14,7 @@ import { Carpet, type CarpetData } from './flight.ts';
 import { gather } from './gather.ts';
 import { canHurt, Creature, harm, Life } from './harm.ts';
 import { landOf } from './land.ts';
-import { LandToolKind, shapeLand, strokeOf } from './shaping.ts';
+import { LandToolKind, shakeCastles, shapeLand, strokeOf } from './shaping.ts';
 import { dropRock, Storm } from './sky.ts';
 import { raiseDead } from './undead.ts';
 import { Body, Caster, isFallen, isHeld, isMirrored, mostMana, Refused, spellLevel, Wizard } from './wizard.ts';
@@ -59,7 +59,7 @@ export const SpellKind = defineKind('spell', {
   assistNear: t.angle(0),
   /** The harm it does: a bolt's hit, a rock's burst, one strike of a storm, or land that moves under a creature. */
   harm: t.num(0),
-  /** For `bolt`: the harm that a hit does to a castle. */
+  /** For `bolt` and `shape`: the harm that it does to a castle. */
   castleHarm: t.num(0),
   claims: t.bool(false),
   /** For spells that go on for a while: how long, in seconds. */
@@ -241,6 +241,7 @@ function cast(world: World, e: Entity, id: string, spell: Spell): string | undef
   const until = world.tick + Math.round(spell.lasts / world.dt);
   if (spell.does === 'shape') {
     if (spell.harm > 0) shake(world, spell, at, yaw, player);
+    if (spell.castleHarm > 0) shakeCastles(world, player, spell.tool, at, yaw, spell.castleHarm);
     shapeLand(world, e, spell.tool, at, yaw);
     return undefined;
   }

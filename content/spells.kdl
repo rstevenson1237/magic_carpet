@@ -1,7 +1,7 @@
 // The spells (docs/PLAN.md, "Spells"). `cost` is personal mana, and `wait` is the seconds before the same spell can be cast again.
 // `rapid-level` and `cheap-level` are the castle levels from which a spell fires faster (`rapid-wait`) or costs less (`cheaper`, as a share).
 // `assist-near` and `assist` are how many degrees off the aim a bolt still finds its target: right in front of the wizard, and at the end of
-// the spell's range. In between, it narrows evenly. `castle-harm` is what one bolt does to a castle.
+// the spell's range. In between, it narrows evenly. `castle-harm` is what one bolt, or one land spell that reaches its ground, does to a castle.
 spell "spark" name="spell-spark" does="bolt" cost=1 wait=0.15 rapid-level=4 rapid-wait=0.1 range=90 bolt="spark-bolt" speed=95 radius=1 assist-near=30 assist=4 harm=5 castle-harm=0.5 color="#ff9a4d" effect="spark-hit"
 spell "claim" name="spell-claim" does="bolt" cost=1 wait=0.165 range=110 bolt="claim-bolt" speed=95 radius=1.5 assist-near=30 assist=5 claims=#true color="#c9a4ff" effect="claim-hit"
 spell "keepstone" name="spell-keepstone" does="keepstone" cost=40 wait=3 range=90 delay=1.5 drop=60 color="#8fe39a" effect="keepstone-lands"
@@ -9,8 +9,8 @@ spell "keepstone" name="spell-keepstone" does="keepstone" cost=40 wait=3 range=9
 spell "tailwind" name="spell-tailwind" does="wind" level=1 cost=10 wait=8 lasts=5 amount=2 color="#d6f2ff"
 spell "mend" name="spell-mend" does="mend" level=2 cost=30 wait=10 lasts=2 amount=40 color="#8ff0a8"
 spell "ward" name="spell-ward" does="ward" level=2 cost=35 wait=20 lasts=10 amount=60 color="#9fd0ff"
-spell "furrow" name="spell-furrow" does="shape" level=2 tool="furrow" cost=15 wait=2 range=90 harm=20 color="#7fe3e0"
-spell "upheave" name="spell-upheave" does="shape" level=2 tool="upheave" cost=20 wait=3 range=90 harm=0 color="#ffc27a"
+spell "furrow" name="spell-furrow" does="shape" level=2 tool="furrow" cost=15 wait=2 range=90 harm=20 castle-harm=9 color="#7fe3e0"
+spell "upheave" name="spell-upheave" does="shape" level=2 tool="upheave" cost=20 wait=3 range=90 harm=0 castle-harm=12 color="#ffc27a"
 spell "arc" name="spell-arc" does="arc" level=2 cost=8 wait=1 range=45 assist-near=30 assist=6 harm=25 color="#e8f0ff" effect="arc-hit"
 
 spell "gather" name="spell-gather" does="gather" level=3 cost=20 wait=10 radius=60 lasts=3 color="#ffe08a"

@@ -1247,6 +1247,8 @@ No fields.
 | `spell` | the id of a spell | "" | state | property |
 | `owner` | a whole number | 0 | state | property |
 | `castle` | an entity's name | (none) | state | property |
+| `level` | a whole number | 0 | state | property |
+| `pushed` | a whole number | 0 | state | property |
 | `from` | a whole number | 0 | state | property |
 | `until` | a whole number | 0 | state | property |
 
@@ -1774,6 +1776,14 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `by` | an entity's name | (none) | state | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 | `posts` | a whole number | 0 | config | property |
+
+### `castle-shaken`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
+| `by` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
 
 ### `spell-cast`
 

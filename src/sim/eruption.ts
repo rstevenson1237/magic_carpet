@@ -1,5 +1,5 @@
-// Firemount: after a warning, a cone rises out of the ground and throws burning rocks. Cast on a rival's castle, whose ground no spell can
-// move, it erupts inside the walls and harms the castle instead.
+// Firemount: after a warning, a cone rises out of the ground and throws burning rocks. Cast on a rival's castle, it erupts
+// inside the walls and harms the castle instead. Once the castle has lost a level, the cone rises on the ground that it gave up.
 
 import { defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type Entity, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
@@ -25,6 +25,10 @@ export const Eruption = defineComponent('Eruption', {
   owner: t.int(0).state(),
   /** The castle it erupts in, or 0. */
   castle: t.entity(),
+  /** The level of that castle when it was cast. */
+  level: t.int(0).state(),
+  /** How many pushes the cone has had. */
+  pushed: t.int(0).state(),
   from: t.int(0).state(),
   until: t.int(0).state(),
 });
@@ -44,7 +48,7 @@ export function startEruption(world: World, id: string, spell: Spell, owner: num
   const position = Transform.schema.position.create().set(middle.x, groundOf(world).surfaceAt(middle.x, middle.z), middle.z);
   const from = world.tick + Math.round(spell.delay / world.dt);
   world.instantiate('firemount', Transform.with({ position }),
-    Eruption.with({ spell: id, owner, castle, from, until: from + Math.round(spell.lasts / world.dt) }));
+    Eruption.with({ spell: id, owner, castle, level: world.get(castle, Castle)?.level ?? 0, from, until: from + Math.round(spell.lasts / world.dt) }));
   world.emit(EruptionComing, { owner, castle: whose, at: position.clone() });
   return undefined;
 }
@@ -64,10 +68,12 @@ export const eruptionSystem = defineSystem({
       at.y = groundOf(world).surfaceAt(at.x, at.z);
       if (age < 0) continue;
       const push = Math.max(1, Math.round(it.pushEvery / dt)), second = Math.round(1 / dt);
-      if (it.castle === 0) {
-        if (age % push === 0 && age / push < it.pushes) shapeLand(world, 0, spell.tool, at, 0);
-      } else if (age % second === second - 1 && world.isAlive(it.castle)) {
-        harmCastle(world, it.castle, spell.harm / spell.lasts, it.owner);
+      const stands = world.get(it.castle, Castle);
+      if (stands !== undefined && age % second === second - 1) harmCastle(world, it.castle, spell.harm / spell.lasts, it.owner);
+      // While the castle covers all its ground, there is nowhere for the cone to rise.
+      if ((stands === undefined || stands.level < it.level) && it.pushed < it.pushes && age % push === 0) {
+        shapeLand(world, 0, spell.tool, at, 0);
+        it.pushed += 1;
       }
       if (age % Math.max(1, Math.round(it.every / dt)) === 0) throwRock(world, it, at);
     }
