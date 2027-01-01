@@ -134,23 +134,18 @@ export class LandGrid {
   shape(s: Stroke): number {
     const { step, posts, heights } = this;
     const half = this.size / 2;
+    const shareAt = shareOf(s);
     const first = (v: number): number => Math.max(1, Math.ceil((v - s.radius + half) / step));
     const last = (v: number): number => Math.min(posts - 2, Math.floor((v + s.radius + half) / step));
     const x0 = first(Math.min(s.ax, s.bx)), x1 = last(Math.max(s.ax, s.bx));
     const z0 = first(Math.min(s.az, s.bz)), z1 = last(Math.max(s.az, s.bz));
-    const lx = s.bx - s.ax, lz = s.bz - s.az;
-    const length2 = lx * lx + lz * lz;
     const lowest = Math.round(s.lowest * 100), highest = Math.round(s.highest * 100);
     let moved = 0;
     for (let z = z0; z <= z1; z++) {
       for (let x = x0; x <= x1; x++) {
-        const px = x * step - half - s.ax, pz = z * step - half - s.az;
-        const k = length2 > 0 ? Math.max(0, Math.min(1, (px * lx + pz * lz) / length2)) : 0;
-        const dx = px - lx * k, dz = pz - lz * k;
-        const off = Math.sqrt(dx * dx + dz * dz) / s.radius;
-        if (off >= 1 || s.fixed?.some((q) => inSquare(q, x * step - half, z * step - half))) continue;
-        const f = off <= s.flat ? 1 : (1 - off) / (1 - s.flat);
-        const change = Math.round(s.change * 100 * f * f * (3 - 2 * f));
+        const px = x * step - half, pz = z * step - half, share = shareAt(px, pz);
+        if (share === 0 || s.fixed?.some((q) => inSquare(q, px, pz))) continue;
+        const change = Math.round(s.change * 100 * share);
         const before = heights[z * posts + x]!;
         const after = change < 0 ? Math.min(before, Math.max(lowest, before + change)) : Math.max(before, Math.min(highest, before + change));
         if (this.#set(x, z, after)) moved += 1;
@@ -158,6 +153,16 @@ export class LandGrid {
     }
     if (moved > 0) this.#moved(x0, z0, x1, z1);
     return moved;
+  }
+
+  /** The greatest share of a stroke's change that would reach any post of a square, from 0 to 1. */
+  reach(s: Stroke, square: Square): number {
+    const shareAt = shareOf(s), { x0, z0, x1, z1 } = this.#postsOf(square, 0);
+    let most = 0;
+    for (let z = z0; z <= z1; z++) {
+      for (let x = x0; x <= x1; x++) most = Math.max(most, shareAt(x * this.step - this.size / 2, z * this.step - this.size / 2));
+    }
+    return most;
   }
 
   /** The square nearest a place whose middle is on a post. */
@@ -361,6 +366,20 @@ export class LandGrid {
       this.wet[i] = this.#baseWet[i]! ^ ((bytes[CHUNK * CHUNK * 2 + (k >> 3)]! >> (k & 7)) & 1);
     });
   }
+}
+
+/** The share of a stroke's change that each place gets: all of it near the line, easing to nothing at `radius`. */
+function shareOf(s: Stroke): (x: number, z: number) => number {
+  const lx = s.bx - s.ax, lz = s.bz - s.az, length2 = lx * lx + lz * lz;
+  return (x, z) => {
+    const px = x - s.ax, pz = z - s.az;
+    const k = length2 > 0 ? Math.max(0, Math.min(1, (px * lx + pz * lz) / length2)) : 0;
+    const dx = px - lx * k, dz = pz - lz * k;
+    const off = Math.sqrt(dx * dx + dz * dz) / s.radius;
+    if (off >= 1) return 0;
+    const f = off <= s.flat ? 1 : (1 - off) / (1 - s.flat);
+    return f * f * (3 - 2 * f);
+  };
 }
 
 const inSquare = (q: Square, x: number, z: number): boolean => Math.max(Math.abs(x - q.x), Math.abs(z - q.z)) <= q.half;

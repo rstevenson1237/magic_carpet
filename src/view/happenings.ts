@@ -20,6 +20,7 @@ import { NOBODY } from '../sim/mana.ts';
 import { MawGathers } from '../sim/maw.ts';
 import { drained, Mirage, MirageCame } from '../sim/mirage.ts';
 import { ShotHit, ShotKind } from '../sim/shots.ts';
+import { CastleShaken } from '../sim/shaping.ts';
 import { CastleBroken, CastleHurt } from '../sim/siege.ts';
 import { RockLanded, StormStruck } from '../sim/sky.ts';
 import { isAsleep, Sleeper, SleeperSettled, SleeperWoke } from '../sim/sleeper.ts';
@@ -192,6 +193,8 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play('castle-breaks', { ...at, y: at.y + 6 });
       ui.caption(`${mine(owner) ? 'castle' : 'rival'}-${level === 0 ? 'fell' : 'broke'}`, 6, { level, spilled });
     }),
+    // The ground that the castle covers does not move, so earth flies up to show that the spell struck.
+    e.sim.on(CastleShaken, ({ at }) => play('burrower-surfaces', at)),
     e.sim.on(CastleHurt, ({ owner }) => { if (mine(owner)) warn('castle-hurt'); }),
     e.sim.on(BalloonLost, ({ owner, mana, at }) => {
       play('wizard-falls', at);
