@@ -100,7 +100,7 @@ describe('loose mana', () => {
 });
 
 describe('the new spells', () => {
-  it('open with the castle, and stay open for a minute after it is lost', async () => {
+  it('open with the castle, and stay open for a minute after its level is lost', async () => {
     const sim = await arena(), { world } = sim;
     const why: string[] = [];
     sim.on(Refused, (r) => { why.push(`${r.spell} ${r.why}`); });
@@ -112,10 +112,10 @@ describe('the new spells', () => {
     expect(spellLevel(world, wizard(sim))).toBe(4);
     harmCastle(world, home, 1000, 1);
     sim.tick(1);
-    expect(castleOf(world, 0)).toBeUndefined();
+    expect(castleOf(world, 0)!.castle.level).toBe(3);
     expect(spellLevel(world, wizard(sim))).toBe(4);
     sim.tick(60 * SECOND);
-    expect(spellLevel(world, wizard(sim))).toBe(0);
+    expect(spellLevel(world, wizard(sim))).toBe(3);
   });
 
   it('Tailwind doubles speed for 5 seconds, forwards or backwards, and widens turns', async () => {
@@ -295,11 +295,11 @@ describe('burrowers', () => {
 });
 
 describe('a castle under attack', () => {
-  it('spills 20% of the target and drops to the level that fits, then cannot be hurt for 30 seconds', async () => {
-    const sim = await arena(), { world } = sim, { target } = goalOf(world);
-    const home = castle(sim, 0, 5, manaFor(world, 5));
+  it('drops one level, spills what it holds beyond that level, and then cannot be hurt for 30 seconds', async () => {
+    const sim = await arena(), { world } = sim;
+    const home = castle(sim, 0, 5, manaFor(world, 5) + 40);
     sim.tick(1);
-    const total = totalMana(world), kept = manaFor(world, 5) - Math.ceil(target * 0.2);
+    const total = totalMana(world), kept = manaFor(world, 4);
     const broken: { level: number; spilled: number }[] = [];
     sim.on(CastleBroken, ({ level, spilled }) => { broken.push({ level, spilled }); });
     harmCastle(world, home, 599, 1);
@@ -307,8 +307,7 @@ describe('a castle under attack', () => {
     expect(broken).toEqual([]);
     harmCastle(world, home, 5, 1);
     sim.tick(1);
-    // 50% less 20% leaves 30%, which is level 4.
-    expect(broken).toEqual([{ level: 4, spilled: Math.ceil(target * 0.2) }]);
+    expect(broken).toEqual([{ level: 4, spilled: manaFor(world, 5) + 40 - kept }]);
     expect(world.need(home, Purse).mana).toBe(kept);
     expect(world.need(home, Castle).health).toBe(500);
     expect(totalMana(world)).toBe(total);
@@ -320,9 +319,22 @@ describe('a castle under attack', () => {
     expect(world.need(home, Castle).health).toBe(400);
   });
 
-  it('falls when it holds less than that, and its balloons drop what they carry', async () => {
+  it.each([2, 3, 4, 5, 6])('of level %i drops exactly one level, however much or little it holds', async (level) => {
+    for (const mana of [0, 5000]) {
+      const sim = await arena(), { world } = sim, home = castle(sim, 0, level, mana);
+      sim.tick(1);
+      const total = totalMana(world);
+      harmCastle(world, home, 1000, 1);
+      sim.tick(1);
+      expect(world.need(home, Castle).level).toBe(level - 1);
+      expect(world.need(home, Purse).mana).toBe(Math.min(mana, manaFor(world, level - 1)));
+      expect(totalMana(world)).toBe(total);
+    }
+  });
+
+  it('falls at level 1 and spills everything, and its balloons drop what they carry', async () => {
     const sim = await arena(), { world } = sim;
-    const home = castle(sim, 0, 1, 30);
+    const home = castle(sim, 0, 1, 500);
     sim.tick(1);
     const balloon = world.query(Balloon).first();
     world.need(balloon, Purse).mana = 15;
@@ -426,17 +438,43 @@ describe('a castle under attack', () => {
     expect(broke).toBeLessThan(60);
   });
 
-  it('is not hurt by its own wizard, nor by Spark', async () => {
+  it('is hurt a little by another wizard’s Spark, and never by its own wizard', async () => {
     const sim = await arena(), { world } = sim;
     const home = castle(sim, 0, 3, 0), c = world.need(home, Castle);
+    // No balloons: Spark would turn to them.
+    c.waiting = [1e9, 1e9, 1e9];
     blast(world, { x: 0, y: 20, z: 150 }, 10, 100, 0);
     expect(c.health).toBe(400);
     blast(world, { x: 0, y: 20, z: 150 }, 10, 100, 1);
     expect(c.health).toBe(300);
-    put(sim, 0, 100, 12, 1);
-    sim.send(Fly, { yaw: 0, pitch: -0.1, leftHand: true }, { player: 1 });
-    sim.tick(2 * SECOND);
-    expect(c.health).toBe(300);
+    for (const player of [0, 1]) {
+      put(sim, 0, 100, 12, player);
+      sim.send(Fly, { yaw: 0, pitch: -0.25, leftHand: true }, { player });
+      sim.tick(2 * SECOND);
+      sim.send(Fly, { yaw: 0, pitch: -0.25 }, { player });
+      sim.tick(SECOND);
+      if (player === 0) expect(c.health).toBe(300);
+      // Out of the other's line of fire.
+      put(sim, 300, 300, 12, player);
+    }
+    expect(c.health).toBeLessThan(297);
+    expect(c.health).toBeGreaterThan(290);
+  });
+
+  it('of level 1 falls to Spark alone in two to three minutes, so a raid needs no siege spell', async () => {
+    const sim = await arena(), { world } = sim;
+    world.need(castle(sim, 1, 1, 40), Castle).waiting = [1e9];
+    sim.tick(1);
+    const start = world.tick;
+    while (castleOf(world, 1) !== undefined && world.tick - start < 200 * SECOND) {
+      if (world.tick % SECOND === 0) put(sim, 0, -95, 12);
+      sim.send(Fly, { yaw: Math.PI, pitch: -0.25, leftHand: true });
+      sim.tick();
+    }
+    const took = (world.tick - start) / SECOND;
+    console.log(`Spark alone: ${took.toFixed(0)} s`);
+    expect(took).toBeGreaterThan(120);
+    expect(took).toBeLessThan(180);
   });
 });
 

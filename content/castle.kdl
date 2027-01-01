@@ -1,7 +1,7 @@
 // Castles (docs/PLAN.md, "The castle"). A castle grows in the middle first and then outwards: a lone tower, a ring of four towers round it, walls
 // between them with archers, a second ring, its walls, and a third ring. `side` is the ground that Keepstone levels for it at each level.
 castle-rules "default" above-sea=2 bank=0.8 height=14 height-per-level=3 keep=6 rise=1.5 room=56 apart=120 \
-    repair-after=10 repair=5 spill=0.2 spill-globe=20 guard=30 keep-spells=60 new-balloon=30 \
+    repair-after=10 repair=5 spill-globe=20 guard=30 keep-spells=60 new-balloon=30 \
     archer-every=2 archer-reach=80 archer-shot="arrow" crush=9 intake=20 intake-speed=8
 
 // `share` is the part of the level's target that a castle must hold to reach a level.
