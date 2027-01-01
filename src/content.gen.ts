@@ -600,6 +600,7 @@ export const Texts = {
   "way-castle": "way-castle",
   "way-prey": "way-prey",
   "way-rival": "way-rival",
+  "way-rivals": "way-rivals",
   "way-stone": "way-stone",
   "who-other": "who-other",
   "won-next-2": "won-next-2",

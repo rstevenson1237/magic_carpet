@@ -407,9 +407,11 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     if (prey !== 0) out.push(ui.text('way-prey', { ...wayTo(at, world.need(prey, Transform).position, yaw), name: ui.text(world.need(prey, Creature).name) }));
     const wild = nearest(world, at, world.query(Soldier).entities().filter((s) => leaderOf(world, s) === NOBODY && !world.need(s, Creature).hidden));
     if (wild !== 0 && wild !== prey) out.push(ui.text('way-prey', { ...wayTo(at, world.need(wild, Transform).position, yaw), name: ui.text('creature-drowned') }));
-    for (const c of world.query(Castle)) {
+    const others = world.query(Castle).entities().filter((c) => world.need(c, Castle).owner !== player);
+    if (others.length > 0) out.push(ui.text('way-rivals'));
+    for (const c of others) {
       const { owner } = world.need(c, Castle);
-      if (owner !== player) out.push(ui.text('way-rival', { ...wayTo(at, world.need(c, Transform).position, yaw), rival: ui.text(nameOf(world, owner)) }));
+      out.push(ui.text('way-rival', { ...wayTo(at, world.need(c, Transform).position, yaw), rival: ui.text(nameOf(world, owner)) }));
     }
     ways.style.whiteSpace = 'pre-line';
     write(ways, out.join('\n'));

@@ -13,9 +13,10 @@ test('Three Banners: two rivals build and raid within the budgets, and starting 
   const { info: before } = await step(page, 2);
   await expect(page.getByText('The blue raider · no castle')).toBeVisible();
   await expect(page.getByText('The green hunter · no castle')).toBeVisible();
+  // The raider first sets out after four minutes. Short steps, because the page looks for raids only when it draws.
   let warned = false;
-  for (let i = 0; i < 30; i++) {
-    const { info: now } = await bot(page, 300, 'duelist');
+  for (let i = 0; i < 150 && !(warned && i >= 90); i++) {
+    const { info: now } = await bot(page, 100, 'duelist');
     warned ||= await page.getByText(/The (blue raider|green hunter) is (on the way|near)/).count() > 0;
     expect(now.mana).toBe(before.mana);
     expect(now.stats.calls).toBeLessThan(limit.calls);
@@ -24,7 +25,7 @@ test('Three Banners: two rivals build and raid within the budgets, and starting 
   }
   expect(warned).toBe(true);
   // Their castles, each with a way to it.
-  await expect(page.getByText(/The blue raider's castle \d+ m/)).toBeVisible();
+  await expect(page.getByText(/The blue raider \d+ m/)).toBeVisible();
   expect((await read(page)).warnings).toEqual([]);
   await expectNodeAgrees(page);
   const again = async (): Promise<Hook['info']> => {

@@ -73,7 +73,7 @@ export function summary(results: readonly Result[]): { won: Record<Temperament, 
   const median = minutes[Math.floor(minutes.length / 2)]!, longest = minutes.at(-1)!;
   const text = [
     `${results.length} matches. Won: ${TEMPERAMENTS.map((t) => `${t} ${won[t]} (${share(won[t])})`).join(', ')}; no winner in ${count((r) => r.winner === 'none')}`,
-    `half ended within ${median.toFixed(1)} minutes, the shortest took ${minutes[0]!.toFixed(1)} and the longest ${longest.toFixed(1)}`,
+    `half ended within ${median.toFixed(1)} minutes, the shortest took ${minutes[0]!.toFixed(1)} and the longest ${longest.toFixed(1)} (seed ${results.find((r) => r.minutes === longest)!.seed})`,
     `castle levels lost in a match: ${TEMPERAMENTS.map((t) => `${t} ${(broken[t] / results.length).toFixed(1)}`).join(', ')}`,
     `won by the first to castle level 4: ${share(count((r) => r.winner === r.firstToFour && r.winner !== 'none'))}; won from each seat: ${[0, 1, 2].map((s) => share(count((r) => r.seat === s))).join(', ')}`,
   ].join('\n');
