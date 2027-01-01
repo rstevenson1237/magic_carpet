@@ -31,7 +31,7 @@ This plan is for The Wind of Wadi Abqar, a modern take on Magic Carpet. You are 
 | Part | Stays from the original | New in this version |
 | --- | --- | --- |
 | Player | A wizard on a flying carpet, with one spell on each mouse button | A view from behind the carpet, beside the first-person view |
-| Home | A castle on ground it levels itself, that grows as mana is banked, heals you, and has archers | Its ground is fixed, and it can crush creatures even after you have built |
+| Home | A castle on ground it levels itself, that grows tower by tower as mana is banked, heals you, and has archers on its walls | Its ground is fixed, and it can crush creatures even after you have built |
 | Mana | Golden globes that you claim, balloons that haul them home, a castle that draws in those nearby, and a share to bank | A total that never changes during a level |
 | Spells | 18, listed under Spells, including undead soldiers you can raise | 2: Furrow and Upheave |
 | Creatures | 10, listed under Creatures | 1: glimmer shoal. Several others gain a link to land or water |
@@ -126,22 +126,22 @@ Water is a new idea that gives every land change a second use. It is for defence
 
 ### The castle
 
-- **Building:** cast Keepstone on any land or water. The spell levels a 40 m square at its average height, at least 2 m above the sea, with sloping banks round it. It must be 120 m from another castle and clear of the map’s edge. Each wizard has one castle.
-- **Growing:** when the castle holds enough mana for the next level, cast Keepstone on it again. It grows upward on the same ground.
-- **Archers:** a castle gets 2 at level 2, and 2 more for each level after that. They shoot at the nearest rival wizard, undead soldier or hostile creature within 80 m, so a castle is never undefended while you are away. Each arrow does 2 damage every 2 seconds and flies slowly enough to dodge.
-- **Its ground is fixed.** Land spells cannot move the square under a castle, so digging cannot flood it. A rising tide can, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
+- **Building:** cast Keepstone on any land or water. The spell levels a 24 m square at its average height, at least 2 m above the sea, with sloping banks round it. It must be 120 m from another castle and 56 m from the map’s edge, which leaves room to grow. Each wizard has one castle.
+- **Growing:** when the castle holds enough mana for the next level, cast Keepstone on it again. It starts as a lone tower. Level 2 puts four towers round it, on the diagonals. Level 3 joins them with walls and makes the middle a keep. Level 4 adds four outer towers, level 5 walls them in, and level 6 starts a third ring. The keep grows taller each time. The ground widens to 40, 56 and then 72 m, levelled at the height of the first square, and whatever is crushable there is crushed. A castle that loses a level loses what that level added. The land stays level, but can be dug again.
+- **Archers:** they come with the first walls. One stands on each wall, and one on each tower of the outer rings: 4 at level 3, 8 at level 4, 12 at level 5 and 16 at level 6. They shoot at the nearest rival wizard, undead soldier or hostile creature within 80 m of their post, so a castle with walls is never undefended while you are away. Each arrow does 2 damage every 2 seconds and flies slowly enough to dodge.
+- **Its ground is fixed.** Land spells cannot move the square under a castle, as wide as it is now, so digging cannot flood it. A rising tide can, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
 - **Crushing:** cast Keepstone on a burrower on the surface, or on a mirage, to crush it at once. If you already have a castle, a tower falls and then crumbles. It costs the same.
 
 Levels open at a share of the target, so every map uses the full range. These are starting values, and all of them live in content files.
 
-| Castle level | Share of target | Health | Balloons | Healing reach (m) | What opens |
-| --- | --- | --- | --- | --- | --- |
-| 1 | 0% | 200 | 1 | 30 | Tailwind |
-| 2 | 5% | 300 | 2 | 40 | Mend, Ward, Arc, Furrow, Upheave, first archers |
-| 3 | 15% | 400 | 3 | 50 | Skyfall, Gather, Homeward, Lookout, Cloak |
-| 4 | 30% | 500 | 4 | 60 | Grapple, Siphon, Squall, Raise the Dead, rapid Spark |
-| 5 | 50% | 600 | 5 | 70 | Mirror, Firemount |
-| 6 | 70% | 700 | 6 | 80 | Squall and Firemount cost a quarter less |
+| Castle level | What stands | Ground (m) | Archers | Share of target | Health | Balloons | Healing reach (m) | What opens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A lone tower | 24 | 0 | 0% | 200 | 1 | 30 | Tailwind |
+| 2 | Four towers round it | 40 | 0 | 5% | 300 | 2 | 40 | Mend, Ward, Arc, Furrow, Upheave |
+| 3 | Their walls, and a keep | 40 | 4 | 15% | 400 | 3 | 50 | Skyfall, Gather, Homeward, Lookout, Cloak |
+| 4 | Four outer towers | 56 | 8 | 30% | 500 | 4 | 60 | Grapple, Siphon, Squall, Raise the Dead, rapid Spark |
+| 5 | The outer walls | 56 | 12 | 50% | 600 | 5 | 70 | Mirror, Firemount |
+| 6 | A third ring of towers | 72 | 16 | 70% | 700 | 6 | 80 | Squall and Firemount cost a quarter less |
 
 - **Always ready:** Spark, Claim and Keepstone work without a castle, so you can never be stuck.
 - **Damage:** spells, creatures and a risen tide hurt a castle. After 10 seconds without a hit it repairs 5 health a second.
@@ -183,7 +183,7 @@ The brief puts most siege spells at castle level 5. Here Squall opens at level 4
 
 **A raid takes time.** A lone level 4 wizard needs about 45 seconds to break an unattended level 4 castle, using Squall and Skyfall in turn. Time under arrow fire is the cost, not mana, so a raider needs Ward, Mend or good flying. No wizard alone should break a castle of their own level or higher in under 30 seconds, and a test checks this.
 
-**Undead soldiers.** Raised soldiers march at 3 m a second to the nearest enemy and shoot burning arrows. Enemies are rival wizards, their castles, houses they have claimed, and hostile creatures. Unclaimed houses are left alone. Each soldier has 10 health, so the 8 archers of a level 5 castle can clear 12 of them in about 15 seconds.
+**Undead soldiers.** Raised soldiers march at 3 m a second to the nearest enemy and shoot burning arrows. Enemies are rival wizards, their castles, houses they have claimed, and hostile creatures. Unclaimed houses are left alone. Each soldier has 10 health, so the 12 archers of a level 5 castle can clear 12 of them in about 10 seconds.
 
 - **They multiply.** When they destroy a house, up to 2 more rise for you. They last only as long as the original cast. A wizard has at most 12 at once.
 - **They hold no mana.** You pay for them with personal mana, so a house they destroy spills all its mana as free globes, and the fixed total holds.
@@ -229,7 +229,7 @@ An ambush stone hums and a meteor stone smokes, so a careful player can tell. A 
 - **Rival wizards** play by your rules: a carpet, a castle, balloons and the same spells at the same castle levels. The hunter, the raider and the builder differ in how they weigh hunting, raiding and growing. Their names and looks are ours.
 - **Raids:** break a castle’s health, then claim the spilled globes before its owner’s balloons return.
 - **Village houses** stand on stilts, and each holds 40 mana that counts in the level’s total. A house you claim releases a globe of 2 in your colour every 60 seconds. That is steady income for 20 minutes, about the length of a match.
-- **Changing sides:** taking a house from a rival needs 3 casts of Claim. Burning or flooding a house destroys it and spills what is left as free globes. Siege spells and meteors burn it, and so do a dozen sparks. Nobody can build a castle on a village.
+- **Changing sides:** taking a house from a rival needs 3 casts of Claim. Burning or flooding a house destroys it and spills what is left as free globes. Siege spells and meteors burn it, and so do a dozen sparks. Nobody can build a castle where it would reach a house once full-grown.
 
 ### The 8 levels
 

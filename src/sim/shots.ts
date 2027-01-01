@@ -3,7 +3,7 @@
 import { defineComponent, defineEvent, defineKind, defineSystem, t, Transform, type Entity, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { Mirrored } from './bolts.ts';
-import { Castle, castleRules, groundOf } from './castle.ts';
+import { Castle, groundOf, halfOf } from './castle.ts';
 import { Carpet } from './flight.ts';
 import { blast, canHurt, harm, Life } from './harm.ts';
 import { landOf } from './land.ts';
@@ -90,7 +90,7 @@ export const shotSystem = defineSystem({
   run(world, dt) {
     const { content } = contentOf(world);
     if (world.query(Shot).size === 0) return;
-    const land = landOf(world), ground = groundOf(world), half = castleRules(world).side / 2;
+    const land = landOf(world), ground = groundOf(world);
     for (const e of world.query(Shot)) {
       const shot = world.need(e, Shot), kind = content.get(ShotKind, shot.shot), at = world.need(e, Transform).position;
       shot.velocity.y -= kind.gravity * dt;
@@ -116,7 +116,7 @@ export const shotSystem = defineSystem({
       }
       // An arrow flies out through its own castle. Another's castle stops it.
       else for (const c of world.query(Castle)) {
-        const p = world.need(c, Transform).position;
+        const p = world.need(c, Transform).position, half = halfOf(world, world.need(c, Castle));
         if (world.need(c, Castle).owner === shot.owner || c === shot.spares || Math.max(Math.abs(at.x - p.x), Math.abs(at.z - p.z)) > half) continue;
         if (at.y > ground.surfaceAt(at.x, at.z)) continue;
         if (kind.burst === 0) harmCastle(world, c, kind.harm, shot.owner);

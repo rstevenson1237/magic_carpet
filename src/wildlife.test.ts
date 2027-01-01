@@ -17,6 +17,7 @@ import { dropGlobe, Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
 import { drained, Mirage, MirageCame, standsFor } from './sim/mirage.ts';
 import { shapeLand } from './sim/shaping.ts';
 import { fireShot, Shot } from './sim/shots.ts';
+import { onCastle } from './sim/seek.ts';
 import { Rock } from './sim/sky.ts';
 import { Choose, SpellKind } from './sim/spells.ts';
 import { Stinger } from './sim/stingers.ts';
@@ -457,15 +458,35 @@ describe('village houses', () => {
     expect(drowned).toBe(true);
     expect(totalMana(world)).toBe(total);
   });
-  it('keep castles off their ground', async () => {
-    const sim = await plain(), why: string[] = [];
-    spawn(sim, 'house', 0, 80);
+  it('keep castles so far off that a full-grown one never reaches them', async () => {
+    const sim = await plain(), { world } = sim, why: string[] = [];
+    const house = spawn(sim, 'house', 0, 80);
     sim.on(Refused, (r) => { why.push(r.why); });
-    expect(keepstoneAt(sim.world, 0, 10, 80).does).toBe('on-village');
-    expect(keepstoneAt(sim.world, 0, 40, 80).does).toBe('build');
+    // A new castle would fit at 30 m, but not one of level 6.
+    expect(keepstoneAt(world, 0, 30, 80).does).toBe('on-village');
     cast(sim, 'keepstone', { x: 0, z: 80 });
     sim.tick(3 * SECOND);
     expect(why).toEqual(['on-village']);
+    const near = [32, 36, 40, 44, 48, 52].find((x) => keepstoneAt(world, 0, x, 80).does === 'build')!;
+    expect(near).toBeLessThanOrEqual(44);
+    castle(sim, 0, 6, 0, near, 80);
+    sim.tick(2 * SECOND);
+    expect(onCastle(world, at(sim, house), world.need(house, House).size)).toBe(false);
+    expect(world.need(house, House).health).toBe(world.need(house, House).most);
+  });
+});
+
+describe('a castle that grows over a creature', () => {
+  it('lets a hoarder walk out, and sends a ridge warden to another nest', async () => {
+    const sim = await plain(), { world } = sim;
+    const hoarder = spawn(sim, 'hoarder', 10, 0), warden = spawn(sim, 'ridge-warden', 0, -10);
+    sim.tick(1);
+    // Level 2 has no archers to shoot the hoarder first.
+    castle(sim, 0, 2, 0, 0, 0);
+    let out = false;
+    run(sim, 60, () => { out ||= !onCastle(world, at(sim, hoarder)); });
+    expect(out).toBe(true);
+    expect(onCastle(world, world.need(warden, Warden).nest)).toBe(false);
   });
 });
 

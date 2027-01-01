@@ -219,25 +219,25 @@ describe('the castle', () => {
     const { world } = sim, land = landOf(world);
     const { at, castle } = build(sim);
     expect(castle.level).toBe(1);
-    const survey = land.survey({ x: at.x, z: at.z, half: 20 });
+    const survey = land.survey({ x: at.x, z: at.z, half: 12 });
     expect(survey.lowest).toBe(survey.highest);
     expect(survey.highest).toBe(at.y);
-    shapeLand(world, wizardOf(sim), 'dig', { x: at.x + 22, z: at.z }, 0);
-    expect(land.groundAt(at.x + 28, at.z)).toBeLessThan(at.y - 1);
-    expect(land.survey({ x: at.x, z: at.z, half: 20 })).toEqual(survey);
+    shapeLand(world, wizardOf(sim), 'dig', { x: at.x + 14, z: at.z }, 0);
+    expect(land.groundAt(at.x + 20, at.z)).toBeLessThan(at.y - 1);
+    expect(land.survey({ x: at.x, z: at.z, half: 12 })).toEqual(survey);
   });
 
   /** Casts Keepstone at a place, and returns the castle and the land round it before. */
   async function buildAt(x: number, z: number) {
     const sim = await headlessGame('first-flight');
-    const land = landOf(sim.world), before = land.survey({ x, z, half: 20 });
+    const land = landOf(sim.world), before = land.survey({ x, z, half: 12 });
     sim.tick(1);
     put(sim, x, z + 45, 30);
     sim.send(Choose, { hand: 'right', spell: 'keepstone' });
     castKeepstone(sim, { x, z });
     const home = castleOf(sim.world, 0)!;
     expect(home).toBeDefined();
-    return { sim, land, before, home, after: land.survey({ x: home.at.x, z: home.at.z, half: 20 }) };
+    return { sim, land, before, home, after: land.survey({ x: home.at.x, z: home.at.z, half: 12 }) };
   }
   /** The steepest step between two posts next to each other, in metres for each metre, within 60 m of a place. */
   function steepest(land: ReturnType<typeof landOf>, at: { x: number; z: number }): number {
@@ -255,10 +255,10 @@ describe('the castle', () => {
     const probe = landOf((await headlessGame('first-flight')).world);
     let x = 0, rough = 0;
     for (let i = -160; i <= 160; i += 20) {
-      const { lowest, highest, wet } = probe.survey({ x: i, z: 0, half: 20 });
+      const { lowest, highest, wet } = probe.survey({ x: i, z: 0, half: 12 });
       if (!wet && highest - lowest > rough) { rough = highest - lowest; x = i; }
     }
-    expect(rough).toBeGreaterThan(8);
+    expect(rough).toBeGreaterThan(5);
     const { land, before, home, after } = await buildAt(x, 0);
     expect(after.lowest).toBe(after.highest);
     expect(home.at.y).toBe(after.highest);
@@ -272,8 +272,8 @@ describe('the castle', () => {
     expect(before.wet).toBe(true);
     expect(after).toEqual({ lowest: 2, highest: 2, wet: false });
     expect(steepest(land, home.at)).toBeLessThan(1);
-    expect(land.waterAt(home.at.x, home.at.z + 30)).toBe(true);
-    const e = dropGlobe(sim.world, { x: home.at.x, y: 1, z: home.at.z + 38 }, 20);
+    expect(land.waterAt(home.at.x, home.at.z + 24)).toBe(true);
+    const e = dropGlobe(sim.world, { x: home.at.x, y: 1, z: home.at.z + 30 }, 20);
     sim.world.need(e, Globe).owner = 0;
     let by = '';
     sim.on(Banked, (b) => { by = b.by; });
@@ -282,7 +282,7 @@ describe('the castle', () => {
     home.castle.waiting = [1e9];
     sim.tick(20 * content.game.tickRate);
     expect(by).toBe('castle');
-    expect(land.survey({ x: home.at.x, z: home.at.z, half: 20 })).toEqual(after);
+    expect(land.survey({ x: home.at.x, z: home.at.z, half: 12 })).toEqual(after);
   });
 
   it('is refused at the edge of the map, costs nothing then, and there is only one for each wizard', async () => {

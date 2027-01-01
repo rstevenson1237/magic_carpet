@@ -1,7 +1,7 @@
 // What the creatures share: how they find a wizard, and how they measure and cross the ground.
 
 import { Transform, type Entity, type World } from 'display-engine/core';
-import { castleRules, Castle } from './castle.ts';
+import { Castle, halfOf } from './castle.ts';
 import { canHurt, Life } from './harm.ts';
 import { NOBODY } from './mana.ts';
 import { isUnseen, Wizard } from './wizard.ts';
@@ -31,10 +31,9 @@ export function nearestPrey(world: World, at: Flat, within: number): Entity {
 
 /** True within a castle's square, or so many metres round it. */
 export function onCastle(world: World, { x, z }: Flat, past = 0): boolean {
-  const reach = castleRules(world).side / 2 + past;
   return world.query(Castle).entities().some((c) => {
     const { position } = world.need(c, Transform);
-    return Math.max(Math.abs(position.x - x), Math.abs(position.z - z)) < reach;
+    return Math.max(Math.abs(position.x - x), Math.abs(position.z - z)) < halfOf(world, world.need(c, Castle)) + past;
   });
 }
 

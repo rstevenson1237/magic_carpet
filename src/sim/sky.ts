@@ -2,7 +2,7 @@
 
 import { defineComponent, defineEvent, defineSystem, sameCos, sameSin, t, Transform, type World } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
-import { castleHeight, castleRules, Castle, groundOf } from './castle.ts';
+import { castleHeight, Castle, groundOf, halfOf } from './castle.ts';
 import { blast, canHurt, harm, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { shapeLand } from './shaping.ts';
@@ -106,9 +106,8 @@ function strikeTallest(world: World, id: string, owner: number, from: { x: numbe
     const p = world.need(e, Transform).position, x = p.x - from.x, z = p.z - from.z;
     if (x * x + z * z <= spell.radius * spell.radius && p.y > top) { best = e; top = p.y; }
   }
-  const half = castleRules(world).side / 2;
   for (const e of world.query(Castle)) {
-    const castle = world.need(e, Castle), p = world.need(e, Transform).position;
+    const castle = world.need(e, Castle), half = halfOf(world, castle), p = world.need(e, Transform).position;
     const x = Math.max(0, Math.abs(p.x - from.x) - half), z = Math.max(0, Math.abs(p.z - from.z) - half);
     const y = p.y + castleHeight(world, castle);
     if (castle.owner !== owner && x * x + z * z <= spell.radius * spell.radius && (!world.has(best, Castle) || y > top)) { best = e; top = y; }

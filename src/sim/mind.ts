@@ -9,7 +9,7 @@ import { contentOf } from 'display-engine/content';
 import { hash2 } from 'display-engine/procgen/gen';
 import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
-import { castleOf, castleRules, Castle, groundOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
+import { castleOf, Castle, groundOf, halfOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
 import { Carpet, type Fly } from './flight.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { landOf } from './land.ts';
@@ -53,6 +53,8 @@ export const MindKind = defineKind('mind', {
   villages: t.num(0),
   /** The most metres that the ground may differ in height where it builds its castle. It builds on dry land, unless it finds none so even. */
   even: t.num(4),
+  /** Metres along a side of the square that it wants so even. */
+  plot: t.num(40),
 });
 export type Mind = DataOf<typeof MindKind.schema>;
 
@@ -68,6 +70,8 @@ interface Plan {
   spell: string | undefined;
   /** Metres from which it casts. */
   within: number;
+  /** Metres from the place, to each side, where a spell for a castle or a castle's ground still counts. */
+  half?: number;
   /** Metres that it keeps from the place, circling it. 0 flies right to it. */
   circle?: number;
   /** True when the aim strays: at wizards and castles. */
@@ -99,7 +103,7 @@ const placeOf = (world: World, e: Entity): Vec => world.need(e, Transform).posit
 
 /** True where a castle would stand on even, dry land. Keepstone can build elsewhere too, but a computer wizard keeps to such land. */
 function isEven(world: World, mind: Mind, at: { x: number; z: number }): boolean {
-  const land = landOf(world), { lowest, highest, wet } = land.survey(siteAt(world, land, at.x, at.z).square);
+  const land = landOf(world), { lowest, highest, wet } = land.survey({ ...siteAt(world, land, at.x, at.z).square, half: mind.plot / 2 });
   return !wet && lowest >= 0 && highest - lowest <= mind.even;
 }
 
@@ -259,7 +263,7 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   if (there ? mana < 12 : health < 85 || mana < 95) return undefined;
   const top = { x: to.x, y: to.y + 6, z: to.z };
   for (const spell of ['firemount', 'squall', 'skyfall']) {
-    if (canCast(world, e, spell)) return { to: top, spell, within: 56, circle: 40, strays: true };
+    if (canCast(world, e, spell)) return { to: top, half: halfOf(world, world.need(target, Castle)), spell, within: 56, circle: 40, strays: true };
   }
   // Between two spells it takes the mana that lies about, and shoots at balloons with mana that the next spell does not need.
   const free = nearest(world, at, world.query(Globe, Purse).entities().filter((o) => world.need(o, Globe).owner !== player), there ? 70 : 0);
@@ -313,12 +317,12 @@ function lands(world: World, e: Entity, player: number, at: Vec, eye: Vec, yaw: 
   if (spell.does === 'keepstone') {
     const { does } = keepstoneAt(world, player, aim.x, aim.z);
     // On the way to its place, the look may cross a hill or water where a castle could stand but it does not want one.
-    if (does === 'build') return plan.rough === true ? flat(aim, plan.to) < castleRules(world).side / 2 : isEven(world, mind, aim);
+    if (does === 'build') return plan.rough === true ? flat(aim, plan.to) < mind.plot / 2 : isEven(world, mind, aim);
     return does === 'grow' || does === 'crush';
   }
   // Land spells and siege spells: only when the look really lands near where it is meant to, since a hill may be in the way.
-  if (spell.does === 'eruption') return Math.max(Math.abs(aim.x - plan.to.x), Math.abs(aim.z - plan.to.z)) < castleRules(world).side / 2;
-  return flat(aim, plan.to) < (spell.does === 'shape' ? 7 : castleRules(world).side / 2 + 6);
+  if (spell.does === 'eruption') return Math.max(Math.abs(aim.x - plan.to.x), Math.abs(aim.z - plan.to.z)) < (plan.half ?? 0);
+  return flat(aim, plan.to) < (spell.does === 'shape' ? 7 : (plan.half ?? 0) + 6);
 }
 
 /** Flies every wizard that has a `Rival` mind. */

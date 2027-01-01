@@ -52,7 +52,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | P or Escape | Pause |
 
 Keepstone levels the land where you aim, or raises it out of the water, and builds your castle there: its outline is green where it can stand. Cast it on the castle again, once enough
-mana is banked, to make it grow. A castle draws in mana that you have claimed within 20 m of its walls, on land or water. Balloons fetch the rest.
+mana is banked, to make it grow: a lone tower, four towers round it, walls with archers, then the next ring. A castle draws in mana that you have claimed within 20 m of its walls, on land or water. Balloons fetch the rest.
 Keepstone is also a weapon: it crushes a burrower that is above the ground.
 
 | Spell | Castle level | What it does |

@@ -1,5 +1,6 @@
 // Castles. Keepstone levels a square of land, or raises one out of the water, and builds a castle on it. It holds the mana that balloons bring, and cast on it again
-// once it holds enough, Keepstone makes it grow. Its ground is fixed: no spell that shapes land can move it.
+// once it holds enough, Keepstone makes it grow: first a lone tower, then rings of towers round it, each walled in at the next level, on ground
+// that widens with them. Its ground is fixed: no spell that shapes land can move it.
 
 import {
   defineComponent, defineEvent, defineKind, defineSystem, t, Transform, type DataOf, type Entity, type World,
@@ -13,8 +14,6 @@ import { House } from './village.ts';
 
 /** How castles stand on the land. The game reads the record `default`. */
 export const CastleRulesKind = defineKind('castle-rules', {
-  /** Metres along a side of the square that Keepstone levels. */
-  side: t.num(40),
   /** The least metres above the sea of the levelled ground. In water, the ground rises to this. */
   aboveSea: t.num(2),
   /** How steep the banks round the square are at most, in metres up or down for each metre along. */
@@ -22,10 +21,12 @@ export const CastleRulesKind = defineKind('castle-rules', {
   /** Metres of a castle of level 1 above its ground, and how much higher each level makes it. Carpets rise over it. */
   height: t.num(14),
   heightPerLevel: t.num(3),
-  /** Metres in from the edge of the square over which carpets rise to that height. */
-  approach: t.num(14),
+  /** Metres from its middle within which it is that high, at the most. Carpets rise evenly from the edge of its square to there. */
+  keep: t.num(6),
   /** Seconds that a new level takes to rise. */
   rise: t.num(1.5),
+  /** Metres that its middle must be from the edge of the map. */
+  room: t.num(50),
   /** Metres that the middles of two castles must be apart. */
   apart: t.num(120),
   /** Seconds without a hit after which a castle mends itself, and the health it gets back in a second. */
@@ -38,7 +39,7 @@ export const CastleRulesKind = defineKind('castle-rules', {
   keepSpells: t.num(60),
   /** Seconds until the castle sends a new balloon for one that was shot down. */
   newBalloon: t.num(30),
-  /** Archers: seconds between two arrows of one archer, the metres they reach, and what they shoot. */
+  /** Archers stand on the walls and towers of a `castle-ring`: seconds between two arrows of one archer, the metres they reach, and what they shoot. */
   archerEvery: t.num(2),
   archerReach: t.num(80),
   archerShot: t.ref('shot', ''),
@@ -57,7 +58,23 @@ export const CastleLevelKind = defineKind('castle-level', {
   /** Metres from its middle within which its wizard recovers faster. */
   reach: t.num(30),
   health: t.num(200),
-  archers: t.int(0),
+  /** Metres along a side of its square of level ground, which widens as it grows. */
+  side: t.num(40),
+  /** How many rings of four corner towers stand round its keep, and how many of those rings have walls between their towers. */
+  rings: t.int(0),
+  walls: t.int(0),
+});
+
+/** One ring round the keep, by its number from the inside: "1" to "3". */
+export const CastleRingKind = defineKind('castle-ring', {
+  /** Metres from the castle's middle to each of its walls. Its towers stand where the walls meet. */
+  at: t.num(16),
+  /** Metres from the ground to the top of a tower and of a wall. */
+  towerHeight: t.num(9),
+  wallHeight: t.num(5),
+  /** Archers on each tower, and on each wall once it is built. */
+  towerArchers: t.int(0),
+  wallArchers: t.int(0),
 });
 
 export const Castle = defineComponent('Castle', {
@@ -103,6 +120,38 @@ export const levelRecord = (world: World, level: number) => contentOf(world).con
 
 export const hasLevel = (world: World, level: number): boolean => contentOf(world).content.has(CastleLevelKind, String(level));
 
+/** Metres from a castle's middle to the edge of its square. */
+export const halfOf = (world: World, castle: { level: number }): number => levelRecord(world, castle.level).side / 2;
+
+/** Metres from a castle's middle to the edge of its square at its widest level. */
+function widestHalf(world: World): number {
+  let half = 0;
+  for (let level = 1; hasLevel(world, level); level++) half = Math.max(half, halfOf(world, { level }));
+  return half;
+}
+
+/** The rings that stand round a castle of a level, from the inside out. */
+export function ringsOf(world: World, level: number): { ring: DataOf<typeof CastleRingKind.schema>; walled: boolean }[] {
+  const { rings, walls } = levelRecord(world, level);
+  return Array.from({ length: rings }, (_, i) => ({ ring: contentOf(world).content.get(CastleRingKind, String(i + 1)), walled: i < walls }));
+}
+
+/** Where the archers of a castle of a level stand, in metres from its middle and its ground. */
+export function archerPosts(world: World, level: number): { x: number; y: number; z: number }[] {
+  const posts: { x: number; y: number; z: number }[] = [];
+  for (const { ring, walled } of ringsOf(world, level)) {
+    for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]] as const) {
+      for (let i = 0; i < ring.towerArchers; i++) posts.push({ x: x * ring.at, y: ring.towerHeight, z: z * ring.at });
+      // The wall that runs from this tower to the next, with its archers spread evenly along it.
+      for (let i = 0; walled && i < ring.wallArchers; i++) {
+        const along = ring.at * (1 - (2 * (i + 1)) / (ring.wallArchers + 1));
+        posts.push(x === z ? { x: x * ring.at, y: ring.wallHeight, z: z * along } : { x: x * along, y: ring.wallHeight, z: z * ring.at });
+      }
+    }
+  }
+  return posts;
+}
+
 /** The mana a castle must hold to grow to `level`. */
 export const manaFor = (world: World, level: number): number => Math.ceil(levelRecord(world, level).share * goalOf(world).target);
 
@@ -117,26 +166,29 @@ export function castleOf(world: World, player: number): { e: Entity; castle: Cas
 
 /** The castle whose square a place is on, or 0. */
 export function castleAt(world: World, x: number, z: number): Entity {
-  const half = castleRules(world).side / 2;
   return world.query(Castle, Transform).entities().find((e) => {
     const { position } = world.need(e, Transform);
-    return Math.max(Math.abs(x - position.x), Math.abs(z - position.z)) <= half;
+    return Math.max(Math.abs(x - position.x), Math.abs(z - position.z)) <= halfOf(world, world.need(e, Castle));
   }) ?? 0;
 }
 
 /** The squares that no spell may move. */
 export function fixedSquares(world: World): Square[] {
-  const half = castleRules(world).side / 2;
   return world.query(Castle).entities().map((e) => {
     const { x, z } = world.need(e, Transform).position;
-    return { x, z, half };
+    return { x, z, half: halfOf(world, world.need(e, Castle)) };
   });
+}
+
+/** How much of its newest level stands, from 0 to 1. */
+export function risen(world: World, castle: CastleData): number {
+  const { rise } = castleRules(world);
+  return rise > 0 ? Math.min(1, ((world.tick - castle.raised) * world.dt) / rise) : 1;
 }
 
 /** Metres that a castle stands above its ground now. It rises for a moment after it is raised. */
 export function castleHeight(world: World, castle: CastleData): number {
-  const { height, heightPerLevel, rise } = castleRules(world);
-  const done = rise > 0 ? Math.min(1, ((world.tick - castle.raised) * world.dt) / rise) : 1;
+  const { height, heightPerLevel } = castleRules(world), done = risen(world, castle);
   const step = castle.level === 1 ? height : heightPerLevel;
   return height + heightPerLevel * (castle.level - 1) - step * (1 - done);
 }
@@ -153,18 +205,19 @@ export function groundOf(world: World): Ground {
   const land = landOf(world);
   const castles = world.query(Castle).entities();
   if (castles.length === 0) return land;
-  const rules = castleRules(world);
+  const { keep } = castleRules(world);
   const hills = castles.map((e) => {
     const { x, y, z } = world.need(e, Transform).position;
-    return { x, y, z, height: castleHeight(world, world.need(e, Castle)) };
+    const castle = world.need(e, Castle), half = halfOf(world, castle);
+    return { x, y, z, half, slope: half - Math.min(keep, half / 2), height: castleHeight(world, castle) };
   });
   return {
     size: land.size,
     surfaceAt(x, z) {
       let top = land.surfaceAt(x, z);
       for (const h of hills) {
-        const out = Math.max(Math.abs(x - h.x), Math.abs(z - h.z)) - (rules.side / 2 - rules.approach);
-        if (out < rules.approach) top = Math.max(top, h.y + h.height * Math.min(1, 1 - out / rules.approach));
+        const inside = h.half - Math.max(Math.abs(x - h.x), Math.abs(z - h.z));
+        if (inside > 0) top = Math.max(top, h.y + h.height * Math.min(1, inside / h.slope));
       }
       return top;
     },
@@ -174,18 +227,19 @@ export function groundOf(world: World): Ground {
 /** The square that a keepstone aimed at a place would level, and what is wrong with it. */
 export function siteAt(world: World, land: LandGrid, x: number, z: number): { square: Square; wrong: KeepstoneRefusal | undefined } {
   const rules = castleRules(world);
-  const square = land.snap(x, z, rules.side / 2);
+  const square = land.snap(x, z, levelRecord(world, 1).side / 2);
   const near = world.query(Castle).entities().some((e) => {
     const { position } = world.need(e, Transform);
     return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.apart;
   });
-  // Half a side is left for the banks, because the rim of the map never moves.
-  // Nobody builds on top of a village.
+  // Nobody builds where the castle, once full-grown, would stand on a house. Houses stay where they are, so a castle never grows over one.
+  const widest = widestHalf(world);
   const village = world.query(House).entities().some((e) => {
     const { position } = world.need(e, Transform);
-    return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < rules.side / 2 + world.need(e, House).size;
+    return Math.max(Math.abs(position.x - square.x), Math.abs(position.z - square.z)) < widest + world.need(e, House).size;
   });
-  const edge = Math.max(Math.abs(square.x), Math.abs(square.z)) + rules.side > land.size / 2;
+  // There must be room for it at its widest and for the banks round it, because the rim of the map never moves.
+  const edge = Math.max(Math.abs(square.x), Math.abs(square.z)) + rules.room > land.size / 2;
   return { square, wrong: near ? 'near-castle' : edge ? 'edge' : village ? 'on-village' : undefined };
 }
 
@@ -209,12 +263,12 @@ export function keepstoneAt(world: World, player: number, x: number, z: number):
     const crush = wrong !== undefined && underKeepstone(world, x, z).next().done !== true;
     return { square, does: crush ? 'crush' : wrong ?? 'build' };
   }
-  const half = castleRules(world).side / 2;
+  // The square that it has, or that its next level would have.
+  const next = home.castle.level + 1, half = halfOf(world, hasLevel(world, next) ? { level: next } : home.castle);
   if (Math.max(Math.abs(x - home.at.x), Math.abs(z - home.at.z)) > half) {
     const crush = underKeepstone(world, x, z).next().done !== true;
     return { square: landOf(world).snap(x, z, half), does: crush ? 'crush' : 'have-castle' };
   }
-  const next = home.castle.level + 1;
   const does = !hasLevel(world, next) ? 'full-grown' : world.need(home.e, Purse).mana < manaFor(world, next) ? 'needs-mana' : 'grow';
   return { square: { x: home.at.x, z: home.at.z, half }, does };
 }
@@ -233,9 +287,9 @@ export const keepstoneSystem = defineSystem({
       if (position.y > land.surfaceAt(position.x, position.z) + 1e-6) continue;
       world.despawn(e);
       const { square, does } = keepstoneAt(world, stone.owner, position.x, position.z);
-      // What it lands on is crushed, whatever else it does. A new castle crushes everything under its square.
-      const { side, crush } = castleRules(world);
-      const crushed = [...underKeepstone(world, position.x, position.z, does === 'build' ? side / 2 : crush)];
+      // What it lands on is crushed, whatever else it does. A castle that is built or grows crushes everything under its new square.
+      const { aboveSea, bank, crush } = castleRules(world), raises = does === 'build' || (does === 'grow' && !stone.crushes);
+      const crushed = [...(raises ? underKeepstone(world, square.x, square.z, square.half) : underKeepstone(world, position.x, position.z, crush))];
       for (const under of crushed) {
         world.need(under, Life).points = 0;
         world.emit(Crushed, { owner: stone.owner, at: world.need(under, Transform).position.clone() });
@@ -249,18 +303,19 @@ export const keepstoneSystem = defineSystem({
       if (does === 'build' && !built.has(stone.owner)) {
         // The castle appears when this system ends, so a second stone in the same tick would not see it.
         built.add(stone.owner);
-        const { aboveSea, bank } = castleRules(world);
         at.y = land.level(square, aboveSea, bank, fixedSquares(world));
         world.instantiate('castle', Transform.with({ position: at }), Castle.with({
           owner: stone.owner, level: 1, raised: world.tick, health: levelRecord(world, 1).health,
         }));
         world.emit(CastleRaised, { owner: stone.owner, level: 1, at });
       } else if (does === 'grow') {
-        const { castle } = castleOf(world, stone.owner)!;
+        const { castle, at: stands } = castleOf(world, stone.owner)!;
+        // The ground that it has does not move. The land round it is levelled to the same height.
+        land.level(square, aboveSea, bank, fixedSquares(world), stands.y);
         castle.health += levelRecord(world, castle.level + 1).health - levelRecord(world, castle.level).health;
         castle.level += 1;
         castle.raised = world.tick;
-        at.y = land.surfaceAt(at.x, at.z);
+        at.y = stands.y;
         world.emit(CastleRaised, { owner: stone.owner, level: castle.level, at });
       } else {
         world.emit(KeepstoneLost, { owner: stone.owner, cost: stone.cost, why: does === 'build' ? 'have-castle' : does });

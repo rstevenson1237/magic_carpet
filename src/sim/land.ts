@@ -183,16 +183,16 @@ export class LandGrid {
 
   /**
    * Makes a square level at its average height, or at `least` metres above the sea when that is higher. The land round it is cut or
-   * filled to banks that rise or fall `bank` metres for each metre, out to where they meet it. Returns the level height in metres.
+   * filled to banks that rise or fall `bank` metres for each metre, out to where they meet it. `height` levels it at that height instead. Returns the level height in metres.
    */
-  level(square: Square, least: number, bank: number, fixed: readonly Square[] = []): number {
+  level(square: Square, least: number, bank: number, fixed: readonly Square[] = [], height?: number): number {
     const { posts, heights, step } = this;
     const inner = this.#postsOf(square, 0);
     let sum = 0, count = 0;
     for (let z = inner.z0; z <= inner.z1; z++) {
       for (let x = inner.x0; x <= inner.x1; x++) { sum += heights[z * posts + x]!; count += 1; }
     }
-    const flat = Math.max(Math.round(least * 100), Math.round(sum / count));
+    const flat = height !== undefined ? Math.round(height * 100) : Math.max(Math.round(least * 100), Math.round(sum / count));
     // Banks end where they meet the land, which is no further than the most that any land differs from the square.
     let most = 0;
     for (const h of heights) most = Math.max(most, Math.abs(h - flat));

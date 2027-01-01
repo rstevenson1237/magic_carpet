@@ -5,7 +5,7 @@ import { type Sim } from 'display-engine/core';
 import { arena, at, cast, castle, put, SECOND, SPELLS, wizard } from './arena.ts';
 import { content } from './content.gen.ts';
 import { findTarget, Mirrored } from './sim/bolts.ts';
-import { Castle, castleOf, groundOf, siteAt } from './sim/castle.ts';
+import { Castle, castleOf, groundOf, siteAt, levelRecord } from './sim/castle.ts';
 import { Grappled } from './sim/duel.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { Life } from './sim/harm.ts';
@@ -398,7 +398,7 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
       const can = (id: string): boolean => spell(id).level <= level && world.tick >= readyAt(hands, id) && manaOf(sim, 0).mana >= costOf(world, wizard(sim), spell(id));
       const next = order.find(can) ?? (can('spark') && manaOf(sim, 0).mana > keep ? 'spark' : undefined);
       // Beside the castle, a firemount's cone throws its rocks over the walls instead.
-      if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? 24 : 12) });
+      if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? levelRecord(world, level).side / 2 + 4 : 12) });
       else sim.tick();
     }
     return broke;

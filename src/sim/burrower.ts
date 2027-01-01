@@ -5,7 +5,7 @@ import {
   defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameSin, setYaw, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
-import { Castle, castleRules } from './castle.ts';
+import { Castle, halfOf } from './castle.ts';
 import { canHurt, Creature, Life } from './harm.ts';
 import { landOf, type LandGrid } from './land.ts';
 import { NOBODY } from './mana.ts';
@@ -127,7 +127,7 @@ function tunnelOn(world: World, land: LandGrid, e: Entity, b: BurrowerData, at: 
   const x = b.goal.x - at.x, z = b.goal.z - at.z, length = Math.max(0.001, Math.sqrt(x * x + z * z));
   const step = Math.min(length, b.speed * dt);
   const nx = at.x + (x / length) * step, nz = at.z + (z / length) * step;
-  if (!canTunnel(world, land, nx, nz)) {
+  if (!canTunnel(world, land, at, nx, nz)) {
     b.goal.copy(b.home);
     // Water or a castle all round it leaves it where it is, which is how a trench strands one.
     return;
@@ -140,11 +140,12 @@ function tunnelOn(world: World, land: LandGrid, e: Entity, b: BurrowerData, at: 
   shapeLand(world, e, b.tunnel, at, sameAtan2(x, z));
 }
 
-function canTunnel(world: World, land: LandGrid, x: number, z: number): boolean {
+/** True where a burrower at a place can dig on to another. One that a castle grew over can always dig its way out. */
+function canTunnel(world: World, land: LandGrid, from: { x: number; z: number }, x: number, z: number): boolean {
   if (land.groundAt(x, z) < 0.3) return false;
-  const reach = castleRules(world).side / 2 + 4;
   return !world.query(Castle).entities().some((c) => {
     const { position } = world.need(c, Transform);
-    return Math.max(Math.abs(position.x - x), Math.abs(position.z - z)) < reach;
+    const off = Math.max(Math.abs(position.x - x), Math.abs(position.z - z));
+    return off < halfOf(world, world.need(c, Castle)) + 4 && off <= Math.max(Math.abs(position.x - from.x), Math.abs(position.z - from.z));
   });
 }

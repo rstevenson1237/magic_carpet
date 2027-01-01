@@ -4,7 +4,7 @@ import { type DataOf, type Entity, type Sim, Transform } from 'display-engine/co
 import { findByName } from 'display-engine/content';
 import { content } from './content.gen.ts';
 import { headlessGame } from './headless.ts';
-import { Castle, groundOf, levelRecord } from './sim/castle.ts';
+import { Castle, groundOf, halfOf, levelRecord } from './sim/castle.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { Creature } from './sim/harm.ts';
 import { landOf } from './sim/land.ts';
@@ -43,7 +43,7 @@ export function put(sim: Sim, x: number, z: number, above = 12, player = 0): voi
 /** Makes a castle of a level, holding so much mana, on level ground. */
 export function castle(sim: Sim, owner: number, level: number, mana: number, x = 0, z = owner === 0 ? 150 : -150): Entity {
   const { world } = sim;
-  const y = landOf(world).level({ x, z, half: 20 }, 2, 0.8);
+  const y = landOf(world).level({ x, z, half: halfOf(world, { level }) }, 2, 0.8);
   const e = world.instantiate('castle', Transform.with({ position: Transform.schema.position.create().set(x, y, z) }),
     Castle.with({ owner, level, raised: -1000, health: levelRecord(world, level).health }), Purse.with({ mana }));
   return e;

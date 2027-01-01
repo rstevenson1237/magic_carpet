@@ -9,7 +9,7 @@ import { Transform, type Entity } from 'display-engine/core';
 import { findTarget } from '../sim/bolts.ts';
 import { Life } from '../sim/harm.ts';
 import { House } from '../sim/village.ts';
-import { Castle, castleRules, groundOf, keepstoneAt, type Ground } from '../sim/castle.ts';
+import { Castle, castleRules, groundOf, halfOf, keepstoneAt, type Ground } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
 import { LandRef, type Square } from '../sim/land.ts';
 import { Globe, globeRadius, Purse } from '../sim/mana.ts';
@@ -176,9 +176,8 @@ class AimView implements View {
     }
     if (spell.does === 'eruption') {
       // On a castle it erupts inside, wherever on it the wizard looks.
-      const half = castleRules(world).side / 2;
       for (const c of world.query(Castle)) {
-        const { x, z } = world.need(c, Transform).position;
+        const { x, z } = world.need(c, Transform).position, half = halfOf(world, world.need(c, Castle));
         if (Math.max(Math.abs(x - at.x), Math.abs(z - at.z)) > half) continue;
         this.#outlines[hand].square(ground, { x, z, half }, world.need(c, Castle).owner === player ? REFUSED : spell.color, ready);
         return;

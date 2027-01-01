@@ -9,7 +9,7 @@ import { createGameSim, headlessGame } from './headless.ts';
 import { Balloon, Banked } from './sim/balloons.ts';
 import { findTarget } from './sim/bolts.ts';
 import { Burrower } from './sim/burrower.ts';
-import { Castle, castleOf, Crushed, groundOf, keepstoneAt, levelRecord, manaFor } from './sim/castle.ts';
+import { archerPosts, Castle, castleOf, Crushed, groundOf, halfOf, keepstoneAt, levelRecord, manaFor } from './sim/castle.ts';
 import { BalloonLost } from './sim/death.ts';
 import { Carpet, Fly } from './sim/flight.ts';
 import { BalanceNear, BalanceRestored, goalOf } from './sim/goal.ts';
@@ -48,29 +48,29 @@ describe('loose mana', () => {
 
   it('rolls into its owner\'s castle from 20 m off the walls, on land, and lies still farther out', async () => {
     const sim = await arena(), { world } = sim, home = alone(sim), total = totalMana(world);
-    const near = own(sim, 38, 150, 20), past = own(sim, -42, 150, 10);
+    const near = own(sim, 30, 150, 20), past = own(sim, -34, 150, 10);
     const banked: { by: string; mana: number }[] = [];
     sim.on(Banked, ({ by, mana }) => { banked.push({ by, mana }); });
     sim.tick(SECOND);
-    expect(at(sim, near).x).toBeLessThan(38);
+    expect(at(sim, near).x).toBeLessThan(30);
     sim.tick(5 * SECOND);
     expect(banked).toEqual([{ by: 'castle', mana: 20 }]);
     expect(world.isAlive(near)).toBe(false);
     expect(world.need(home, Purse).mana).toBe(20);
-    expect(at(sim, past).x).toBe(-42);
+    expect(at(sim, past).x).toBe(-34);
     expect(totalMana(world)).toBe(total + 30);
   });
 
   it('is not drawn in while it is free or a rival\'s, and turns away when a rival claims it', async () => {
     const sim = await arena(), { world } = sim, home = alone(sim);
-    const free = own(sim, 35, 150, 10, NOBODY), theirs = own(sim, -35, 150, 10, 1), taken = own(sim, 0, 188, 10);
+    const free = own(sim, 27, 150, 10, NOBODY), theirs = own(sim, -27, 150, 10, 1), taken = own(sim, 0, 180, 10);
     sim.tick(SECOND / 2);
     expect(world.need(taken, Globe).drawn).toBe(true);
     world.need(taken, Globe).owner = 1;
     sim.tick(1);
     const { z } = at(sim, taken);
     sim.tick(5 * SECOND);
-    expect([at(sim, free).x, at(sim, theirs).x]).toEqual([35, -35]);
+    expect([at(sim, free).x, at(sim, theirs).x]).toEqual([27, -27]);
     expect(at(sim, taken).z).toBe(z);
     expect(world.need(taken, Globe).drawn).toBe(false);
     expect(world.need(home, Purse).mana).toBe(0);
@@ -356,7 +356,44 @@ describe('a castle under attack', () => {
     expect(c.health).toBeLessThan(235);
   });
 
-  it('is defended by archers, 2 for each level above the first, whose arrows a moving wizard can dodge', async () => {
+  it('starts as a lone tower and grows ring by ring: towers, then their walls with archers', async () => {
+    const { world } = await arena();
+    const stages = [1, 2, 3, 4, 5, 6].map((level) => {
+      const { side, rings, walls } = levelRecord(world, level);
+      return [rings, walls, archerPosts(world, level).length, side];
+    });
+    expect(stages).toEqual([[0, 0, 0, 24], [1, 0, 0, 40], [1, 1, 4, 40], [2, 1, 8, 56], [2, 2, 12, 56], [3, 2, 16, 72]]);
+    for (const level of [3, 4, 5, 6]) {
+      const posts = archerPosts(world, level), half = halfOf(world, { level });
+      expect(new Set(posts.map((p) => `${p.x} ${p.z}`)).size).toBe(posts.length);
+      for (const p of posts) expect(Math.max(Math.abs(p.x), Math.abs(p.z))).toBeLessThan(half);
+    }
+  });
+
+  it('widens its level ground as it grows, and crushes what stands there; when it breaks, the ground stays but can be dug', async () => {
+    const sim = await arena(), { world } = sim, land = landOf(world);
+    // A hillside, so that there is land to level.
+    const home = castle(sim, 0, 3, 1000, 0, -40), c = world.need(home, Castle), { y } = at(sim, home);
+    const wide = { x: 0, z: -40, half: 28 };
+    expect(land.survey(wide).highest - land.survey(wide).lowest).toBeGreaterThan(0.5);
+    const worm = world.instantiate('burrower', Transform.with({ position: Transform.schema.position.create().set(24, y, -40) }), Creature.with({ hostile: true, crushable: true, hidden: false }));
+    sim.tick(1);
+    put(sim, 0, 20, 30);
+    cast(sim, 'keepstone', { x: 0, z: -40 });
+    sim.tick(3 * SECOND);
+    expect(c.level).toBe(4);
+    expect(land.survey(wide)).toMatchObject({ lowest: y, highest: y });
+    expect(at(sim, home).y).toBe(y);
+    expect(world.isAlive(worm)).toBe(false);
+    shapeLand(world, 0, 'dig', { x: 26, z: -40 }, 0);
+    expect(land.groundAt(26, -40)).toBe(y);
+    c.level = 3;
+    shapeLand(world, 0, 'dig', { x: 26, z: -40 }, 0);
+    expect(land.groundAt(26, -40)).toBeLessThan(y);
+    expect(land.survey({ ...wide, half: 20 })).toMatchObject({ lowest: y, highest: y });
+  });
+
+  it('is defended by the archers on its walls and towers, whose arrows a moving wizard can dodge', async () => {
     const harmed = async (level: number, right: number): Promise<number> => {
       const sim = await arena(), { world } = sim;
       castle(sim, 1, level, 0);
@@ -368,11 +405,13 @@ describe('a castle under attack', () => {
       }
       return 100 - world.need(wizard(sim), Life).points;
     };
-    expect(await harmed(1, 0)).toBe(0);
-    const still = await harmed(4, 0);
-    // 6 archers, 2 harm each, once every 2 seconds.
+    expect([await harmed(1, 0), await harmed(2, 0)]).toEqual([0, 0]);
+    const few = await harmed(3, 0), still = await harmed(4, 0);
+    expect(few).toBeGreaterThan(0);
+    expect(still).toBeGreaterThan(few);
+    // 8 archers, 2 harm each, once every 2 seconds.
     expect(still).toBeGreaterThan(25);
-    expect(still).toBeLessThanOrEqual(48);
+    expect(still).toBeLessThanOrEqual(64);
     expect(await harmed(4, 1)).toBeLessThan(still * 0.6);
   });
 

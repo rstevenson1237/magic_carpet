@@ -49,7 +49,7 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/` | The game's components, commands and systems |
 | `src/sim/land.ts` | The land that spells change: heights, water, and how both are saved |
 | `src/sim/mana.ts` | The level's mana: whole numbers that only move from `Purse` to `Purse`. Never make or destroy any |
-| `src/sim/castle.ts` | Castles, and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
+| `src/sim/castle.ts` | Castles, their rings and `halfOf` (how wide one is at its level), and `groundOf`: the land with castles on it, which anything that flies, rests or aims must use |
 | `src/sim/harm.ts` | `Life` and `harm`: the one way to hurt a wizard, balloon or creature. Say when it is lightning: only that harms a ridge warden. Castles take theirs in `siege.ts` |
 | `src/sim/spells.ts` | Every spell: what each hand holds, costs, waits and casting. The new kinds are in `duel.ts` (Arc, Grapple, Siphon), `gather.ts`, `eruption.ts` (Firemount) and `sky.ts` |
 | `src/sim/stones.ts` | Standing stones: spells, ambushes and meteor showers. A level's `knows` holds what earlier levels teach |
