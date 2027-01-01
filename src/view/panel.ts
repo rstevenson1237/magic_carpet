@@ -7,7 +7,7 @@ import { contentOf } from 'display-engine/content';
 import { type Engine } from 'display-engine/render';
 import { type UiPlugin } from 'display-engine/ui';
 import { Balloon } from '../sim/balloons.ts';
-import { Castle, castleOf, groundOf, hasLevel, levelRecord, manaFor, underKeepstone } from '../sim/castle.ts';
+import { Castle, castleOf, groundOf, hasLevel, levelRecord, manaFor, mostFor, roomIn, underKeepstone } from '../sim/castle.ts';
 import { Carpet } from '../sim/flight.ts';
 import { goalOf } from '../sim/goal.ts';
 import { Creature, Life } from '../sim/harm.ts';
@@ -35,6 +35,7 @@ const CSS = `
 .game-hud .bar { position: relative; height: 0.7em; background: var(--ui-background); border-radius: 0.35em; margin: 0.15em 0 0.4em; }
 .game-hud .bar > i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0.35em; }
 .game-hud .bar > b { position: absolute; top: -0.25em; bottom: -0.25em; width: 0.22em; background: #fff; animation: game-mark 1s steps(2, jump-none) infinite; }
+.game-hud .bar > em { position: absolute; top: 0; bottom: 0; background: rgb(255 255 255 / 0.38); border-radius: 0.2em; }
 .game-hud .bar.thin { height: 0.3em; margin-top: -0.2em; }
 .game-hud .row { display: flex; justify-content: space-between; gap: 1em; }
 .game-hud .body { left: 0.6em; top: 0.6em; width: 13em; }
@@ -152,7 +153,7 @@ function hintFor(world: World, e: Entity, player: number): string {
   if (home === undefined) return 'hint-build';
   if (raidersAt(world, player).length > 0) return 'hint-raided';
   const next = home.castle.level + 1;
-  if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return 'hint-grow';
+  if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return roomIn(world, home.e) === 0 ? 'hint-full' : 'hint-grow';
   const at = world.need(e, Transform).position;
   for (const near of underKeepstone(world, at.x, at.z, 90)) {
     if (!world.has(near, Mirage)) return 'hint-crush';
@@ -218,7 +219,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
   const mana = line(body), manaBar = bar(body, '#6fb7e8');
   const state = add(body, 'div');
 
-  interface Store { player: number; box: HTMLElement; name: HTMLElement; value: HTMLElement; fill: HTMLElement; walls: HTMLElement; banked: number; grew: number }
+  interface Store { player: number; box: HTMLElement; name: HTMLElement; value: HTMLElement; fill: HTMLElement; band: HTMLElement; walls: HTMLElement; room: HTMLElement; banked: number; grew: number }
   let stores: Store[] = [];
   interface Slot { id: string; box: HTMLElement; sub: HTMLElement; wait: HTMLElement; hand: HTMLElement }
   let slots: Slot[] = [];
@@ -227,7 +228,8 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
 
   const lately = (tick: number): boolean => world.tick >= tick && world.tick - tick < FLASH;
 
-  /** One row of the mana meter for each wizard in the level. The mark stands at the target. */
+  /** One row of the mana meter for each wizard in the level. The mark stands at the target, and the player's own pale band runs from what the next castle
+   * level needs to the most that the castle holds. */
   const fillMeter = (player: number): void => {
     const wizards = world.query(Wizard, Caster).entities().map((e) => world.need(e, Wizard).player).sort((a, b) => (a === player ? -1 : b === player ? 1 : a - b));
     if (stores.map((s) => s.player).join() !== wizards.join()) {
@@ -236,7 +238,9 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
         const box = add(meter, 'div'), { name, value } = line(box);
         const fill = bar(box, css(colorOf(world, p)));
         add(fill.parentElement!, 'b').style.left = '92%';
-        return { player: p, box, name, value, fill, walls: bar(box, '#d8cbb0', 'bar thin'), banked: 0, grew: -1e6 };
+        const band = add(fill.parentElement!, 'em'), walls = bar(box, '#d8cbb0', 'bar thin'), room = add(box, 'div');
+        band.hidden = room.hidden = true;
+        return { player: p, box, name, value, fill, band, walls, room, banked: 0, grew: -1e6 };
       });
     }
     const { target } = goalOf(world);
@@ -255,8 +259,24 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       share(s.fill, (banked / Math.max(1, target)) * 0.92);
       s.walls.parentElement!.hidden = home === undefined;
       if (home !== undefined) share(s.walls, home.castle.health / levelRecord(world, home.castle.level).health);
-      if (s.player === player) ui.values.set('banked', banked);
+      if (s.player === player) {
+        ui.values.set('banked', banked);
+        s.room.hidden = home === undefined;
+        s.band.hidden = home === undefined || !hasLevel(world, home.castle.level + 1);
+        if (home !== undefined) fillRoom(s, home.castle.level, banked, target);
+      }
     }
+  };
+
+  /** Shows what a player's own castle needs to grow and the most that it holds. */
+  const fillRoom = (s: Store, level: number, banked: number, target: number): void => {
+    const needs = manaFor(world, level + 1), most = mostFor(world, level), full = banked >= most;
+    const id = !hasLevel(world, level + 1) ? 'meter-grown' : full ? 'meter-full' : banked >= needs ? 'meter-ready' : 'meter-grows';
+    write(s.room, ui.text(id, { needs, most }));
+    s.room.classList.toggle('warn', id === 'meter-full');
+    const along = (mana: number): number => Math.min(100, (mana / Math.max(1, target)) * 92);
+    s.band.style.left = `${along(needs)}%`;
+    s.band.style.width = `${along(most) - along(needs)}%`;
   };
 
   const fillSpells = (e: Entity): void => {
@@ -474,7 +494,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       fillWays(e, at, player, look.yaw);
       const id = hintFor(world, e, player);
       write(hint, ui.text(id));
-      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-held' || id === 'hint-lost');
+      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-full' || id === 'hint-held' || id === 'hint-lost');
       glow *= 0.9;
       red.style.opacity = glow < 0.02 ? '0' : glow.toFixed(2);
     },

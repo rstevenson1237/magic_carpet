@@ -87,7 +87,7 @@ Free mana is the one bright gold in the scene. Claimed mana takes its owner’s 
 2. **Hunt** creatures. They drop golden globes of mana.
 3. **Claim** the globes to make them yours.
 4. **Bring the mana home.** Balloons haul it, and your castle draws in what lies near its walls.
-5. **Grow the castle.** Each level adds health, a balloon and stronger spells.
+5. **Grow the castle.** Each level adds health, a balloon and stronger spells, and needs twice as much mana as the last. A full castle takes in no more until it grows.
 6. **Visit standing stones** for new spells, ready to flee an ambush.
 7. **Shape land** to steer water, block shots and strand creatures.
 8. **Raid** villages and rival wizards, and defend against them.
@@ -133,20 +133,28 @@ Water is a new idea that gives every land change a second use. It is for defence
 - **Land spells attack it.** A rival’s Furrow or Upheave that reaches the square under a castle, as wide as it is now, damages the castle and leaves that ground as it is. Furrow does 9 damage and Upheave 12, and less at the edge of the spell. Once the castle loses a level or falls, the ground it gives up can be dug and raised as usual, and the spell that broke it shapes that ground at once. Your own land spells do your castle no harm and do not move its ground. A rising tide can flood it, at 10 damage a second. In a level with a tide, the map and the aiming marker show the highest waterline to come before you build. A ridge that closes off the shore holds the tide back.
 - **Crushing:** cast Keepstone on a burrower on the surface, or on a mirage, to crush it at once. If you already have a castle, a tower falls and then crumbles. It costs the same.
 
-Levels open at a share of the target, so every map uses the full range. These are starting values, and all of them live in content files.
+**Mana bands (2027-01-01).** Each castle level has a band of mana: what it takes to build, and the most that it can hold.
 
-| Castle level | What stands | Ground (m) | Archers | Share of target | Health | Balloons | Healing reach (m) | What opens |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | A lone tower | 24 | 0 | 0% | 200 | 1 | 30 | Tailwind |
-| 2 | Four towers round it | 40 | 0 | 5% | 300 | 2 | 40 | Mend, Ward, Arc, Furrow, Upheave |
-| 3 | Their walls, and a keep | 40 | 4 | 15% | 400 | 3 | 50 | Skyfall, Gather, Homeward, Lookout, Cloak |
-| 4 | Four outer towers | 56 | 8 | 30% | 500 | 4 | 60 | Grapple, Siphon, Squall, Raise the Dead, rapid Spark |
-| 5 | The outer walls | 56 | 12 | 50% | 600 | 5 | 70 | Mirror, Firemount |
-| 6 | A third ring of towers | 72 | 16 | 70% | 700 | 6 | 80 | Squall and Firemount cost a quarter less |
+- **Doubling:** level 2 needs a first amount that each island sets, and every level after that needs twice as much as the one before.
+- **The most it holds:** 25% more than its next level needs. That is the time you have to make it grow.
+- **Full:** a full castle takes in nothing. Balloons wait over it with their cargo and globes wait at its walls, where rivals can take them.
+- **Winning needs growth:** the target is more than a small castle can hold. On levels 1 and 2 a castle of level 5 wins, and on islands with rivals one of level 6.
+- **Pace:** with no rival and no great creature, a castle level takes 2 to 5 minutes. On those islands most shoals come only as the castle grows, and later ones hold more. Their mana counts in the total from the start.
+
+All of these values live in content files. The table shows an island whose first amount is 120, as on levels 1 and 2.
+
+| Castle level | What stands | Ground (m) | Archers | Mana to build | Most it holds | Health | Balloons | Healing reach (m) | What opens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | A lone tower | 24 | 0 | 0 | 150 | 200 | 1 | 30 | Tailwind |
+| 2 | Four towers round it | 40 | 0 | 120 | 300 | 300 | 2 | 40 | Mend, Ward, Arc, Furrow, Upheave |
+| 3 | Their walls, and a keep | 40 | 4 | 240 | 600 | 400 | 3 | 50 | Skyfall, Gather, Homeward, Lookout, Cloak |
+| 4 | Four outer towers | 56 | 8 | 480 | 1,200 | 500 | 4 | 60 | Grapple, Siphon, Squall, Raise the Dead, rapid Spark |
+| 5 | The outer walls | 56 | 12 | 960 | 2,400 | 600 | 5 | 70 | Mirror, Firemount |
+| 6 | A third ring of towers | 72 | 16 | 1,920 | 4,800 | 700 | 6 | 80 | Squall and Firemount cost a quarter less |
 
 - **Always ready:** Spark, Claim and Keepstone work without a castle, so you can never be stuck.
 - **Damage:** spells, creatures and a risen tide hurt a castle. After 10 seconds without a hit it repairs 5 health a second.
-- **At zero health:** it drops exactly one level. It keeps the mana that the lower level needs and spills the rest round its walls as free globes, for anyone to claim. Its health returns to full for the lower level. A level 6 castle that breaks at 99% keeps 50%, at level 5, and spills 49%.
+- **At zero health:** it drops exactly one level. It keeps the mana that the lower level needs and spills the rest round its walls as free globes, for anyone to claim. Its health returns to full for the lower level. A level 5 castle that breaks with 1,000 mana keeps 480, at level 4, and spills 520.
 - **Losing it all:** a level 1 castle that breaks spills everything and falls, and you build again.
 - **Guard:** a castle that has just spilled cannot be hurt for 30 seconds. This also stops one Firemount from taking several levels in a row, as its model could in the original.
 - **Comeback:** spells from a lost castle level stay usable for 60 seconds, so one raid does not decide the match.

@@ -25,7 +25,7 @@ level "wild-shore" {
         wizard player=1
     }
     spawn "balance" {
-        goal 700
+        goal 700 first=28
     }
     spawn "spell-stone" {
         at 50 0 250

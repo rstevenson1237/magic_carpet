@@ -28,7 +28,7 @@ level "three-banners" {
         at -372 12 -215
     }
     spawn "balance" {
-        goal 850
+        goal 850 first=34
     }
     spawn "spell-stone" {
         at 0 0 200

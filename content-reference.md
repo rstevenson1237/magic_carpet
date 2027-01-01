@@ -620,6 +620,7 @@ Written `castle-rules "<id>"`.
 | `archer-shot` | the id of a shot | "" | config | property |
 | `intake` | a number | 20 | config | property |
 | `intake-speed` | a number | 8 | config | property |
+| `grace` | a number | 0.25 | config | property |
 | `crush` | a number | 9 | config | property |
 
 ### `castle-level`
@@ -628,7 +629,6 @@ Written `castle-level "<id>"`.
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `share` | a number | 0 | config | property |
 | `balloons` | a whole number | 1 | config | property |
 | `reach` | a number | 30 | config | property |
 | `health` | a number | 200 | config | property |
@@ -1084,6 +1084,7 @@ No fields.
 | `carries` | a whole number | 40 | config | property |
 | `cruise` | a number | 14 | config | property |
 | `hang` | a number | 4 | config | property |
+| `queue` | a number | 6 | config | property |
 | `home` | an entity's name | (none) | state | property |
 | `target` | an entity's name | (none) | state | property |
 | `owner` | a whole number | 0 | state | property |
@@ -1099,6 +1100,7 @@ No fields.
 | `wary` | a number | 32 | config | property |
 | `height` | a number | 8 | config | property |
 | `climb` | a number | 4 | config | property |
+| `castle` | a whole number | 0 | config | property |
 | `released` | #true or #false | #false | state | property |
 | `home` | 3 numbers | 0 0 0 | state | child node |
 | `goal` | 3 numbers | 0 0 0 | state | child node |
@@ -1126,6 +1128,7 @@ No fields.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `target` | a whole number | 100 | config | property, or argument 1 |
+| `first` | a whole number | 4 | config | property |
 | `winner` | a whole number | -1 | state | property |
 | `won-at` | a whole number | -1 | state | property |
 | `warn-at` | a number | 0.75 | config | property |
