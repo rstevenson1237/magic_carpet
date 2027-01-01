@@ -1391,6 +1391,91 @@ No fields.
 | `owner` | a whole number | -1 | state | property |
 | `until` | a whole number | 0 | state | property |
 
+### `maw` (Maw)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 7 | config | property |
+| `crawls` | a number | 0.8 | config | property |
+| `needs` | a number | 2.5 | config | property |
+| `roams` | a number | 90 | config | property |
+| `senses` | a number | 95 | config | property |
+| `near` | a number | 20 | config | property |
+| `grip` | a number | 38 | config | property |
+| `holds` | a number | 3 | config | property |
+| `pull` | a number | 14 | config | property |
+| `grip-every` | a number | 10 | config | property |
+| `every` | a number | 2 | config | property |
+| `gathers` | a number | 0.8 | config | property |
+| `wide` | a number | 6 | config | property |
+| `harm` | a number | 14 | config | property |
+| `rides` | a number | 1.5 | config | property |
+| `eyes` | a number | 6 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `goal` | 3 numbers | 0 0 0 | state | child node |
+| `prey` | an entity's name | (none) | state | property |
+| `grip-at` | a whole number | 0 | state | property |
+| `gather-at` | a whole number | 0 | state | property |
+| `strike-at` | a whole number | 0 | state | property |
+| `aim` | 3 numbers | 0 0 0 | state | child node |
+
+### `cinderwing` (Cinderwing)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `speed` | a number | 30 | config | property |
+| `flies` | a number | 14 | config | property |
+| `circle` | a number | 32 | config | property |
+| `swoops` | a number | 13 | config | property |
+| `roams` | a number | 300 | config | property |
+| `hunts` | a number | 240 | config | property |
+| `sees` | a number | 60 | config | property |
+| `rests` | a number | 25 | config | property |
+| `first` | a number | 0 | config | property |
+| `fire` | the id of a shot | "" | config | property |
+| `breath` | a whole number | 3 | config | property |
+| `gap` | a number | 0.25 | config | property |
+| `every` | a number | 2.4 | config | property |
+| `reach` | a number | 55 | config | property |
+| `loses` | a number | 0.8 | config | property |
+| `searches` | a number | 6 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `prey` | an entity's name | (none) | state | property |
+| `seen` | a whole number | 0 | state | property |
+| `search-until` | a whole number | 0 | state | property |
+| `rest-until` | a whole number | 0 | state | property |
+
+### `sleeper` (Sleeper)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `dens` | a number | 100 | config | property |
+| `depth` | a number | 14 | config | property |
+| `hears` | a number | 90 | config | property |
+| `rises` | a number | 4 | config | property |
+| `speed` | a number | 24 | config | property |
+| `flies` | a number | 20 | config | property |
+| `circle` | a number | 38 | config | property |
+| `sees` | a number | 140 | config | property |
+| `roams` | a number | 240 | config | property |
+| `anger` | a number | 8 | config | property |
+| `calms` | a number | 12 | config | property |
+| `fire` | the id of a shot | "" | config | property |
+| `breath` | a whole number | 5 | config | property |
+| `gap` | a number | 0.15 | config | property |
+| `every` | a number | 3 | config | property |
+| `reach` | a number | 75 | config | property |
+| `started` | #true or #false | #false | state | property |
+| `home` | 3 numbers | 0 0 0 | state | child node |
+| `does` | one of "sleeps", "rises", "hunts", "returns" | "sleeps" | state | property |
+| `since` | a whole number | 0 | state | property |
+| `busy-at` | a whole number | 0 | state | property |
+| `prey` | an entity's name | (none) | state | property |
+| `foe` | an entity's name | (none) | state | property |
+| `foe-until` | a whole number | 0 | state | property |
+
 ### `sea` (Sea)
 
 | Name | Type | Default | Kind | Written as |
@@ -1893,6 +1978,40 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `owner` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `maw-gathers`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `from` | 3 numbers | 0 0 0 | config | child node |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `cinderwing-hunts`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `balloon` | #true or #false | #false | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `cinderwing-lost`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `player` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `sleeper-woke`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `sleeper-settled`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ## Actions

@@ -14,8 +14,11 @@ import { Creature, Life } from '../sim/harm.ts';
 import { Land } from '../sim/island.ts';
 import { LandRef, type LandGrid } from '../sim/land.ts';
 import { Globe, NOBODY, Purse } from '../sim/mana.ts';
+import { isStranded, Maw } from '../sim/maw.ts';
 import { drained, Mirage } from '../sim/mirage.ts';
+import { Cinderwing, isSearching } from '../sim/cinderwing.ts';
 import { Rival } from '../sim/mind.ts';
+import { isAsleep, Sleeper } from '../sim/sleeper.ts';
 import { costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone } from '../sim/stones.ts';
 import { Soldier } from '../sim/undead.ts';
@@ -70,6 +73,8 @@ const SEEN = 160, RAID = 130;
 const VILLAGE = 130;
 /** Metres from a village house at which the Drowned are a danger to it. */
 const MARCH = 200;
+/** Metres at which a great creature is worth a hint. */
+const GREAT = 110;
 
 interface Place { x: number; z: number }
 
@@ -117,6 +122,16 @@ function teaches(world: World, stone: Entity, wizard: Entity, level: number): bo
   return gives === 'spell' && isUnvisited(world, stone, wizard) && contentOf(world).content.get(SpellKind, spell).level <= level;
 }
 
+/** What to do about the great creature that is near a wizard, or ''. */
+function greatHint(world: World, at: Place): string {
+  const near = world.query(Creature, Life).entities().filter((c) => far(at, world.need(c, Transform).position) < GREAT);
+  if (near.some((c) => world.has(c, Sleeper) && !isAsleep(world, c))) return 'hint-sleeper';
+  if (near.some((c) => isSearching(world, c))) return 'hint-cinderwing-lost';
+  if (near.some((c) => world.get(c, Cinderwing)?.prey)) return 'hint-cinderwing';
+  const maw = near.find((c) => world.has(c, Maw)) ?? 0;
+  return maw === 0 ? '' : isStranded(world, maw) ? 'hint-maw-stranded' : 'hint-maw';
+}
+
 function hintFor(world: World, e: Entity, player: number): string {
   const goal = goalOf(world);
   if (goal.target === 0) return 'hint-practice';
@@ -132,6 +147,8 @@ function hintFor(world: World, e: Entity, player: number): string {
     if (!world.has(near, Mirage)) return 'hint-crush';
     if (drained(world, near) === e) return 'hint-mirage';
   }
+  const great = greatHint(world, at);
+  if (great !== '') return great;
   if (drownedNear(world)) return 'hint-drowned';
   const castle = home.castle.level;
   if (world.query(Stone).entities().some((s) => teaches(world, s, e, castle))) return 'hint-stone';
@@ -317,6 +334,8 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       pen.fillRect(to(x) - 2.5, to(z) - 2.5, 5, 5);
       pen.strokeRect(to(x) - 2.5, to(z) - 2.5, 5, 5);
     }
+    // A mountain that smokes: its sleeper does not show, but nobody should wake one without knowing.
+    for (const s of world.query(Sleeper)) if (isAsleep(world, s)) dot(placeOf(s), 5, '#8d8a86', '#2a1c12');
     for (const c of world.query(Creature, Life)) {
       const { hostile, hidden } = world.need(c, Creature);
       const leader = leaderOf(world, c);

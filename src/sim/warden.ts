@@ -8,7 +8,7 @@ import { groundOf } from './castle.ts';
 import { lightning } from './duel.ts';
 import { Creature, Hurt, Life } from './harm.ts';
 import { landOf } from './land.ts';
-import { flat, type Flat, isPrey, moveTo, onCastle } from './seek.ts';
+import { flat, flyTo, highestGround, isPrey, onCastle } from './seek.ts';
 import { Wizard } from './wizard.ts';
 
 export const Warden = defineComponent('Warden', {
@@ -71,12 +71,12 @@ export const wardenSystem = defineSystem({
       creature.hostile = w.foe !== 0;
       if (w.foe === 0 || foe === undefined) {
         if ((world.tick + e) % Math.max(1, Math.round(w.looks / dt)) === 0) nestOn(world, e, w);
-        fly(world, w, place, w.nest, w.nest.y + w.sits, dt);
+        flyTo(world, place, w.nest, w.nest.y + w.sits, w.speed, w.flies, dt);
         continue;
       }
       const angle = world.tick * dt * 0.7;
       const to = { x: foe.x + sameSin(angle) * w.circle, z: foe.z + sameCos(angle) * w.circle };
-      fly(world, w, place, to, groundOf(world).surfaceAt(at.x, at.z) + w.flies, dt);
+      flyTo(world, place, to, groundOf(world).surfaceAt(at.x, at.z) + w.flies, w.speed, w.flies, dt);
       setYaw(place.rotation, sameAtan2(foe.x - at.x, foe.z - at.z));
       if ((world.tick + e) % Math.max(1, Math.round(w.every / dt)) === 0 && flat(at, foe) < w.reach) {
         lightning(world, e, { x: at.x, y: at.y + 2.5, z: at.z }, w.foe, w.harm);
@@ -85,34 +85,12 @@ export const wardenSystem = defineSystem({
   },
 });
 
-function fly(world: World, w: WardenData, place: DataOf<typeof Transform.schema>, to: Flat, y: number, dt: number): void {
-  const at = place.position, far = flat(at, to);
-  if (far > 1) setYaw(place.rotation, sameAtan2(to.x - at.x, to.z - at.z));
-  moveTo(at, to, w.speed * dt);
-  // On a long way it keeps clear of the land between.
-  const want = far > 20 ? Math.max(y, groundOf(world).surfaceAt(at.x, at.z) + w.flies) : y;
-  at.y += Math.max(-w.speed * dt, Math.min(w.speed * dt, want - at.y));
-  at.y = Math.max(at.y, groundOf(world).surfaceAt(at.x, at.z));
-}
-
 /** Chooses the highest ground near its home that is no castle's and no other warden's. It stays unless another is a metre higher. */
 function nestOn(world: World, e: Entity, w: WardenData): void {
-  const land = landOf(world), { posts, heights, step, size } = land;
   const others = world.query(Warden).entities().filter((o) => o !== e && world.need(o, Warden).started).map((o) => world.need(o, Warden).nest);
-  const along = (v: number): number => Math.max(1, Math.min(posts - 2, Math.round((v + size / 2) / step)));
-  let top = -Infinity, best: Flat | undefined;
-  for (let pz = along(w.home.z - w.nests); pz <= along(w.home.z + w.nests); pz++) {
-    for (let px = along(w.home.x - w.nests); px <= along(w.home.x + w.nests); px++) {
-      const height = heights[pz * posts + px]!;
-      if (height <= top) continue;
-      const at = { x: px * step - size / 2, z: pz * step - size / 2 };
-      if (flat(at, w.home) > w.nests || onCastle(world, at, 4) || others.some((o) => flat(o, at) < 40)) continue;
-      top = height;
-      best = at;
-    }
-  }
+  const best = highestGround(world, w.home, w.nests, (at) => !onCastle(world, at, 4) && !others.some((o) => flat(o, at) < 40));
   if (best === undefined) return;
-  const now = onCastle(world, w.nest, 4) ? -Infinity : land.groundAt(w.nest.x, w.nest.z);
-  if (top / 100 > now + 1) w.nest.set(best.x, top / 100, best.z);
+  const now = onCastle(world, w.nest, 4) ? -Infinity : landOf(world).groundAt(w.nest.x, w.nest.z);
+  if (best.y > now + 1) w.nest.set(best.x, best.y, best.z);
   else w.nest.y = now;
 }

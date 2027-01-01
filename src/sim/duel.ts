@@ -4,7 +4,7 @@
 import { defineEvent, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World } from 'display-engine/core';
 import { BoltHit } from './bolts.ts';
 import { groundOf } from './castle.ts';
-import { harm } from './harm.ts';
+import { canHurt, harm, Life } from './harm.ts';
 import { NOBODY } from './mana.ts';
 import { type Spell } from './spells.ts';
 import { Body, Caster, isFallen, isMirrored, mostMana, Wizard } from './wizard.ts';
@@ -12,7 +12,7 @@ import { Body, Caster, isFallen, isMirrored, mostMana, Wizard } from './wizard.t
 /** Raised when lightning jumps, from a wizard's hands to where it ends. */
 export const ArcStruck = defineEvent('arc-struck', { owner: t.int(), from: t.vec3(), at: t.vec3() });
 
-/** Raised when a wizard is caught by a grapple. */
+/** Raised when a wizard is caught by a grapple. `by` is the player who cast it, or -1 for a creature. */
 export const Grappled = defineEvent('wizard-grappled', { player: t.int(), by: t.int() });
 
 /** Raised when a wizard loses personal mana to another. */
@@ -24,7 +24,7 @@ interface Vec { x: number; y: number; z: number }
 const STRIDE = 2, CLOSE = 12, TEARS = 110;
 
 /** The share of the way from one place to another at which land or a castle is in the way, or 1 when nothing is. */
-function openTo(world: World, from: Vec, to: Vec): number {
+export function openTo(world: World, from: Vec, to: Vec): number {
   const ground = groundOf(world), x = to.x - from.x, y = to.y - from.y, z = to.z - from.z;
   const steps = Math.ceil(Math.sqrt(x * x + y * y + z * z) / STRIDE);
   for (let i = 1; i < steps; i++) {
@@ -72,13 +72,34 @@ export function lightning(world: World, e: Entity, from: Vec, target: Entity, am
   world.emit(ArcStruck, { owner: player, from: end.clone(), at: start.clone() });
 }
 
+/** Lightning from a creature at a place, which hurts every wizard within `radius` metres of where it ends. A wizard who has moved on is missed. */
+export function strikeAt(world: World, e: Entity, from: Vec, to: Vec, radius: number, amount: number): void {
+  const k = openTo(world, from, to), end = vec({ x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, z: from.z + (to.z - from.z) * k });
+  const hit = world.query(Wizard, Life).entities().filter((w) => canHurt(world, w, NOBODY) && world.need(w, Transform).position.distanceTo(end) <= radius);
+  if (hit.length === 0) world.emit(ArcStruck, { owner: NOBODY, from: vec(from), at: end });
+  for (const w of hit) lightning(world, e, from, w, amount);
+}
+
+/** A creature catches a wizard. Returns false when land or a castle is in the way. */
+export function seize(world: World, e: Entity, from: Vec, target: Entity, seconds: number, pull: number): boolean {
+  const body = world.get(target, Body);
+  if (body === undefined || openTo(world, from, world.need(target, Transform).position) < 1) return false;
+  hold(world, body, e, seconds, pull);
+  world.emit(Grappled, { player: world.need(target, Wizard).player, by: NOBODY });
+  return true;
+}
+
+function hold(world: World, body: DataOf<typeof Body.schema>, by: Entity, seconds: number, pull: number): void {
+  body.heldBy = by;
+  body.heldUntil = world.tick + Math.round(seconds / world.dt);
+  body.heldPull = pull;
+}
+
 /** Catches a rival wizard. `pullOf` does the pulling. */
 export function grapple(world: World, spell: Spell, e: Entity, eye: Vec, target: Entity): string | undefined {
   const body = world.get(target, Body);
   if (body === undefined || openTo(world, eye, world.need(target, Transform).position) < 1) return 'no-rival';
-  body.heldBy = e;
-  body.heldUntil = world.tick + Math.round(spell.lasts / world.dt);
-  body.heldPull = spell.amount;
+  hold(world, body, e, spell.lasts, spell.amount);
   world.emit(Grappled, { player: world.need(target, Wizard).player, by: world.need(e, Wizard).player });
   return undefined;
 }

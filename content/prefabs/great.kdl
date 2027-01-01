@@ -1,0 +1,108 @@
+// The great creatures of phase 5c (docs/PLAN.md, "Creatures"): hard to beat, and rich in mana.
+
+// 200 mana in deep water. It seizes who comes close, and its lightning strikes where a wizard was a moment before.
+prefab "harbour-maw" {
+    purse 200
+    life points=300 most=300 size=4.5
+    creature name="creature-maw"
+    maw speed=7 crawls=0.8 needs=2.5 roams=90 senses=95 near=20 grip=38 holds=3 pull=14 grip-every=10 every=2 gathers=0.8 wide=6 harm=14 rides=1.5 eyes=6
+    shape "box" form="harbour-maw" {
+        size 16 12 16
+    }
+}
+shape-form "harbour-maw" {
+    size 16 12 16
+    part "icosahedron" color="#5b3f78" { size 8 8 8; at 0 0.5 -0.5; }
+    part "cone" detail=7 color="#4a3364" { size 6 5 6; at 0 4.6 -1.5; turn -18 0 0; }
+    part "cylinder" detail=8 color="#2a1420" { size 4 1 4; at 0 1 3.2; turn 80 0 0; }
+    part "cone" detail=4 color="#f0e6cc" { size 0.8 1.6 0.8; at 1.1 2.4 3.9; turn 170 0 0; }
+    part "cone" detail=4 color="#f0e6cc" { size 0.8 1.6 0.8; at -1.1 2.4 3.9; turn 170 0 0; }
+    part "cone" detail=4 color="#f0e6cc" { size 0.8 1.6 0.8; at 0 -0.3 4.1; }
+    part "icosahedron" color="#ffe36a" { size 1.3 1.3 1.3; at 2 3.3 2.4; }
+    part "icosahedron" color="#ffe36a" { size 1.3 1.3 1.3; at -2 3.3 2.4; }
+    part "cone" detail=6 color="#7a569c" { size 1.8 8 1.8; at 6 1 3.6; turn 14 0 -12; }
+    part "cone" detail=6 color="#7a569c" { size 1.8 8 1.8; at -6 1 3.6; turn 14 0 12; }
+    part "cone" detail=6 color="#6a4a8a" { size 1.7 7 1.7; at 6.6 0.2 -2.5; turn -12 0 -16; }
+    part "cone" detail=6 color="#6a4a8a" { size 1.7 7 1.7; at -6.6 0.2 -2.5; turn -12 0 16; }
+    part "cone" detail=6 color="#7a569c" { size 1.6 6 1.6; at 2.6 0 -6.6; turn -20 0 -6; }
+    part "cone" detail=6 color="#7a569c" { size 1.6 6 1.6; at -2.6 0 -6.6; turn -20 0 6; }
+}
+
+// 150 mana in the air. It shoots down balloons, and loses prey that gets behind a ridge.
+prefab "cinderwing" {
+    purse 150
+    life points=200 most=200 size=3
+    creature name="creature-cinderwing"
+    cinderwing speed=30 flies=14 circle=32 swoops=13 roams=300 hunts=240 sees=60 rests=25 fire="cinder-fire" breath=3 gap=0.25 every=2.4 reach=55 loses=0.8 searches=6
+    shape "box" form="cinderwing" {
+        size 14 4 11
+    }
+}
+shape-form "cinderwing" {
+    size 14 4 11
+    part "icosahedron" color="#a8341e" { size 2.4 2 5; at 0 0 0; }
+    part "cone" detail=5 color="#c24a26" { size 1.2 4.4 1.2; at 0 0.1 -3.6; turn -90 0 0; }
+    part "cone" detail=5 color="#c24a26" { size 1.3 2.6 1.3; at 0 0.5 2.9; turn 70 0 0; }
+    part "icosahedron" color="#a8341e" { size 1.3 1.2 2; at 0 1 4.3; }
+    part "cone" detail=4 color="#2e1a18" { size 0.3 1.2 0.3; at 0.45 1.7 3.7; turn -40 0 0; }
+    part "cone" detail=4 color="#2e1a18" { size 0.3 1.2 0.3; at -0.45 1.7 3.7; turn -40 0 0; }
+    part "box" color="#e07a32" { size 3.4 0.2 3.4; at 2.5 0.8 0.3; turn 0 0 18; }
+    part "box" color="#e07a32" { size 3.4 0.2 3.4; at -2.5 0.8 0.3; turn 0 0 -18; }
+    part "box" color="#f0a04a" { size 3 0.2 2.2; at 5.4 1.1 0; turn 0 0 -10; }
+    part "box" color="#f0a04a" { size 3 0.2 2.2; at -5.4 1.1 0; turn 0 0 10; }
+}
+
+// 400 mana inside a mountain. A change of the land near it wakes it.
+prefab "mountain-sleeper" {
+    purse 400
+    life points=800 most=800 size=6
+    creature hidden=#true name="creature-sleeper"
+    sleeper dens=100 depth=14 hears=90 rises=4 speed=24 flies=20 circle=38 sees=140 roams=240 anger=8 calms=12 fire="sleeper-fire" breath=5 gap=0.15 every=3 reach=75
+    shape "box" form="mountain-sleeper" {
+        size 32 9 26
+    }
+}
+shape-form "mountain-sleeper" {
+    size 32 9 26
+    part "icosahedron" color="#4c5a50" { size 7 6 12; at 0 0 0; }
+    part "icosahedron" color="#c9a25a" { size 5 3.5 9; at 0 -1.7 0.4; }
+    part "cone" detail=6 color="#4c5a50" { size 4 11 4; at 0 0 -8.5; turn -90 0 0; }
+    part "cylinder" detail=6 color="#5a6a5c" { size 3 6 3; at 0 1.8 6.4; turn 60 0 0; }
+    part "icosahedron" color="#4c5a50" { size 3.4 3 5; at 0 3.6 9.6; }
+    part "cone" detail=4 color="#e8dcc0" { size 0.8 3 0.8; at 1.1 5.4 8.1; turn -45 0 0; }
+    part "cone" detail=4 color="#e8dcc0" { size 0.8 3 0.8; at -1.1 5.4 8.1; turn -45 0 0; }
+    part "icosahedron" color="#ff9a3a" { size 0.7 0.7 0.7; at 1.3 4.2 10.8; }
+    part "icosahedron" color="#ff9a3a" { size 0.7 0.7 0.7; at -1.3 4.2 10.8; }
+    part "box" color="#6d7f6c" { size 7.5 0.4 8; at 5.9 2 0.5; turn 0 0 16; }
+    part "box" color="#6d7f6c" { size 7.5 0.4 8; at -5.9 2 0.5; turn 0 0 -16; }
+    part "box" color="#86987c" { size 6.5 0.4 5.5; at 12.4 2.6 -0.2; turn 0 0 -8; }
+    part "box" color="#86987c" { size 6.5 0.4 5.5; at -12.4 2.6 -0.2; turn 0 0 8; }
+    part "cone" detail=4 color="#39443d" { size 0.9 2 2; at 0 3.4 2.4; }
+    part "cone" detail=4 color="#39443d" { size 0.9 2 2; at 0 3.4 -0.6; }
+    part "cone" detail=4 color="#39443d" { size 0.9 1.7 1.7; at 0 2.8 -3.4; }
+}
+
+shot "cinder-fire" prefab="burrower-fire" speed=46 range=80 radius=0.9 harm=6 house-harm=3 spread=4 effect="fire-hit"
+shot "sleeper-fire" prefab="sleeper-fire" speed=44 range=110 radius=1.4 harm=10 castle-harm=3 house-harm=8 spread=7 effect="sleeper-fire-hit"
+prefab "sleeper-fire" {
+    shot
+    shape "icosahedron" color="#ffb04a" cast-shadow=#false batch=#true {
+        size 2.2 2.2 2.2
+    }
+    effects {
+        always "spark-trail"
+    }
+}
+
+effect "maw-gathers" particles="maw-gathers"
+effect "maw-mark" particles="maw-mark"
+effect "cinderwing-lost" particles="cinderwing-lost"
+effect "sleeper-smoke" particles="sleeper-smoke"
+effect "sleeper-wakes" particles="sleeper-wakes"
+effect "sleeper-fire-hit" particles="sleeper-fire-hit"
+particles "maw-gathers" count=24 life=0.8 speed=3 spread=180 radius=2.5 gravity=0 size=0.6 size-end=0.1 color="#ffffff" color-end="#a98aff" blend="add"
+particles "maw-mark" count=40 life=0.8 speed=1.5 spread=180 radius=5 gravity=0 size=0.7 size-end=0.15 color="#d8c8ff" color-end="#8f6aff" blend="add"
+particles "cinderwing-lost" count=30 life=1.2 speed=4 spread=180 radius=1.5 gravity=2 size=0.9 size-end=0.3 color="#8a7f78" color-end="#4a423e" opacity=0.8 blend="normal"
+particles "sleeper-smoke" count=1 life=4 speed=3 spread=25 radius=3 gravity=1 size=2.4 size-end=6 color="#8d8a86" color-end="#c4c6c4" opacity=0.45 blend="normal"
+particles "sleeper-wakes" count=220 life=2.6 speed=18 spread=80 radius=14 gravity=-9 size=3 size-end=0.8 color="#8f8272" color-end="#5a5148" opacity=0.9 blend="normal"
+particles "sleeper-fire-hit" count=36 life=0.8 speed=11 spread=180 gravity=-8 size=1.3 size-end=0.2 color="#ffe0a0" color-end="#e04a1a" blend="add"
