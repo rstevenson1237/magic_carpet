@@ -1,6 +1,6 @@
 // Castles. Keepstone levels a square of land, or raises one out of the water, and builds a castle on it. It holds the mana that balloons bring, and cast on it again
 // once it holds enough, Keepstone makes it grow: first a lone tower, then rings of towers round it, each walled in at the next level, on ground
-// that widens with them. Its ground is fixed: no spell that shapes land can move it.
+// that widens with them. No spell that shapes land can move that ground while the castle covers it: a rival's harms the castle instead.
 
 import {
   defineComponent, defineEvent, defineKind, defineSystem, t, Transform, type DataOf, type Entity, type World,
@@ -172,11 +172,12 @@ export function castleAt(world: World, x: number, z: number): Entity {
   }) ?? 0;
 }
 
-/** The squares that no spell may move. */
+/** The squares that no spell may move. A castle that is breaking in this tick already gives up the ground of the level it loses. */
 export function fixedSquares(world: World): Square[] {
-  return world.query(Castle).entities().map((e) => {
-    const { x, z } = world.need(e, Transform).position;
-    return { x, z, half: halfOf(world, world.need(e, Castle)) };
+  return world.query(Castle).entities().flatMap((e) => {
+    const { x, z } = world.need(e, Transform).position, castle = world.need(e, Castle);
+    const level = castle.health > 0 ? castle.level : castle.level - 1;
+    return level === 0 ? [] : [{ x, z, half: halfOf(world, { level }) }];
   });
 }
 

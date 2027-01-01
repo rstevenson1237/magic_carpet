@@ -393,6 +393,49 @@ describe('a castle under attack', () => {
     expect(land.survey({ ...wide, half: 20 })).toMatchObject({ lowest: y, highest: y });
   });
 
+  it('takes a rival’s land spells as attacks, and its ground moves only once it no longer covers it', async () => {
+    const sim = await arena(), { world } = sim, land = landOf(world);
+    castle(sim, 0, 3, 0, -250, 400);
+    const other = castle(sim, 1, 2, 60), c = world.need(other, Castle), { y } = at(sim, other);
+    c.waiting = [1e9, 1e9];
+    sim.tick(1);
+    const inner = { x: 0, z: -150, half: 12 }, edge = { x: 0, z: -133 };
+    const strike = (spell: string, to = edge, player = 0): number => {
+      const before = c.health;
+      world.need(wizard(sim, player), Caster).mana = 100;
+      put(sim, 0, -80, 20, player);
+      cast(sim, spell, to, {}, player);
+      const lost = before - c.health;
+      sim.tick(4 * SECOND);
+      return lost;
+    };
+    expect(strike('furrow')).toBe(9);
+    expect(strike('upheave')).toBe(12);
+    expect(land.survey({ ...inner, half: 20 })).toMatchObject({ lowest: y, highest: y });
+    // At its tip a trench does less, and out of reach nothing. Its own wizard never harms it.
+    const graze = strike('furrow', { x: 0, z: -105 });
+    expect(graze).toBeGreaterThan(0);
+    expect(graze).toBeLessThan(9);
+    expect(strike('furrow', { x: 0, z: -95 })).toBe(0);
+    put(sim, 300, 300);
+    expect(strike('furrow', edge, 1)).toBe(0);
+    put(sim, 300, 300, 12, 1);
+    // The blow that breaks it digs the ground that it gives up, and no more.
+    c.health = 5;
+    strike('furrow');
+    expect(c.level).toBe(1);
+    expect(land.groundAt(edge.x, edge.z)).toBeLessThan(y - 5);
+    expect(land.survey(inner)).toMatchObject({ lowest: y, highest: y });
+    // While it is on its guard it is not harmed, but its ground still holds.
+    expect(strike('furrow', { x: 0, z: -145 })).toBe(0);
+    expect(land.survey(inner)).toMatchObject({ lowest: y, highest: y });
+    sim.tick(30 * SECOND);
+    c.health = 5;
+    strike('furrow', { x: 0, z: -145 });
+    expect(castleOf(world, 1)).toBeUndefined();
+    expect(land.groundAt(0, -150)).toBeLessThan(y - 5);
+  });
+
   it('is defended by the archers on its walls and towers, whose arrows a moving wizard can dodge', async () => {
     const harmed = async (level: number, right: number): Promise<number> => {
       const sim = await arena(), { world } = sim;

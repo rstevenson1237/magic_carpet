@@ -324,6 +324,20 @@ describe('Firemount', () => {
     weak.tick(14 * SECOND);
     expect(broke).toBe(1);
   });
+  it('raises its cone where a castle stood once that castle has fallen', async () => {
+    const sim = await arena(), { world } = sim, land = landOf(world);
+    castle(sim, 0, 5, 0, -250, 400);
+    world.need(castle(sim, 1, 1, 0), Castle).health = 60;
+    const before = land.groundAt(0, -150);
+    sim.tick(1);
+    put(sim, 0, -85, 20);
+    cast(sim, 'firemount', { x: 0, z: -145 });
+    sim.tick(4.5 * SECOND);
+    expect(land.groundAt(0, -150)).toBe(before);
+    sim.tick(4 * SECOND);
+    expect(castleOf(world, 1)).toBeUndefined();
+    expect(land.groundAt(0, -150) - before).toBeGreaterThan(18);
+  });
   it('is refused on the wizard’s own castle, and costs a quarter less at level 6, as Squall does', async () => {
     const sim = await arena(), why = refusals(sim);
     const home = castle(sim, 0, 5, 0);
@@ -353,7 +367,7 @@ it('Spark fires ten times a second from castle level 4, and six below it', async
   expect([await shots(3), await shots(4)]).toEqual([6, 10]);
 });
 
-describe('a lone wizard with full mana, who fires Spark at the walls between siege spells', () => {
+describe('a lone wizard with full mana, who fires Spark and land spells at the walls between siege spells', () => {
   const SIEGE = ['firemount', 'squall', 'skyfall'];
   const orders = SIEGE.flatMap((a) => SIEGE.filter((b) => b !== a).map((b) => [a, b, SIEGE.find((c) => c !== a && c !== b)!]));
 
@@ -377,14 +391,16 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
     return { hill, sea };
   }
 
-  /** Personal mana below which Spark is not fired: none kept back, and enough for each siege spell. */
+  /** The land spells cast between siege spells, which share Spark's mana. */
+  const LANDS = [[], ['furrow', 'upheave']];
+  /** Personal mana below which Spark and the land spells are not cast: none kept back, and enough for each siege spell. */
   const KEEPS = [0, 50, 75, 100];
 
   /**
-   * Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `keep` is the mana that Spark leaves.
+   * Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `keep` is the mana that Spark and the land spells leave.
    * `side` is 1 or -1 along z.
    */
-  async function siege(level: number, order: string[], keep: number, beside = false, place = LEVEL, side = 1, soldiers = 0): Promise<number> {
+  async function siege(level: number, order: string[], keep: number, beside = false, place = LEVEL, side = 1, soldiers = 0, lands: string[] = ['furrow', 'upheave']): Promise<number> {
     const sim = await arena(), { world } = sim;
     castle(sim, 0, level, 0, -250, 400);
     // Its balloons are down, or one that waits over the castle would take the sparks.
@@ -403,7 +419,7 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
       life(sim, 0).points = 100;
       put(sim, place.x, place.z + side * 60, 20);
       const can = (id: string): boolean => spell(id).level <= level && world.tick >= readyAt(hands, id) && manaOf(sim, 0).mana >= costOf(world, wizard(sim), spell(id));
-      const next = order.find(can) ?? (can('spark') && manaOf(sim, 0).mana > keep ? 'spark' : undefined);
+      const next = order.find(can) ?? lands.find((id) => can(id) && manaOf(sim, 0).mana >= keep + spell(id).cost) ?? (can('spark') && manaOf(sim, 0).mana > keep ? 'spark' : undefined);
       // Beside the castle, a firemount's cone throws its rocks over the walls instead.
       if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? levelRecord(world, level).side / 2 + 4 : Math.min(12, levelRecord(world, level).side / 2 - 4)) });
       else sim.tick();
@@ -414,13 +430,17 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
   it.each([1, 2, 3, 4, 5, 6])('takes at least 30 seconds to break a castle of level %i', async (level) => {
     const times: number[] = [];
     for (const keep of KEEPS) {
-      for (const order of level < 3 ? [[]] : orders) times.push(await siege(level, order, keep), ...(level >= 5 ? [await siege(level, order, keep, true)] : []));
+      for (const order of level < 3 ? [[]] : orders) {
+        for (const lands of level < 2 ? [[]] : LANDS) {
+          for (const beside of level >= 5 ? [false, true] : [false]) times.push(await siege(level, order, keep, beside, LEVEL, 1, 0, lands));
+        }
+      }
     }
     console.log(`level ${level}: ${Math.min(...times).toFixed(1)} s at the quickest`);
     expect(Math.min(...times)).toBeGreaterThanOrEqual(30);
     // The siege spells do bite: from level 4 a wizard gets there within the minute.
     if (level >= 4) expect(Math.min(...times)).toBeLessThan(60);
-  });
+  }, 90_000);
 
   it.each([1, 2, 3, 4, 5, 6])('takes at least 30 seconds to break a castle of level %i with 12 undead soldiers helping', async (level) => {
     const times: number[] = [];

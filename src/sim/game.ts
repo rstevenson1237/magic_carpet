@@ -24,7 +24,7 @@ import { Maw, MawGathers, mawSystem } from './maw.ts';
 import { Claimed, Globe, globeSystem, Purse } from './mana.ts';
 import { MindKind, Rival, rivalSystem } from './mind.ts';
 import { Mirage, MirageCame, mirageSystem } from './mirage.ts';
-import { LandShaped, LandToolKind, waterSystem } from './shaping.ts';
+import { CastleShaken, LandShaped, LandToolKind, waterSystem } from './shaping.ts';
 import { Fish, fishSystem, Shoal, shoalSystem } from './shoal.ts';
 import { Shot, ShotHit, ShotKind, shotSystem } from './shots.ts';
 import { archerSystem, CastleBroken, CastleHurt, siegeSystem } from './siege.ts';
@@ -50,7 +50,7 @@ export const game: Plugin = {
     Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook, SoldierLook,
   ],
   commands: [Fly, Choose],
-  events: [LandShaped, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
+  events: [LandShaped, CastleShaken, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
     Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
     ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited,
     Shrugged, Eaten, EggsLaid, EggHatched, MirageCame, HouseClaimed, HouseWavers, HouseLost, UndeadRose, UndeadFell,

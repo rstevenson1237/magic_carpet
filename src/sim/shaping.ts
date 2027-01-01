@@ -1,11 +1,12 @@
 // Shaping land: the tools that raise it or dig it, and the water that runs into what they dig.
 
 import {
-  defineEvent, defineKind, defineSystem, sameCos, sameSin, t, type DataOf, type Entity, type World,
+  defineEvent, defineKind, defineSystem, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
-import { fixedSquares } from './castle.ts';
+import { Castle, fixedSquares, groundOf, halfOf } from './castle.ts';
 import { LandRef, landOf, landRules, saveLand, type Stroke } from './land.ts';
+import { harmCastle } from './siege.ts';
 
 /** A tool that raises land or digs it. */
 export const LandToolKind = defineKind('land-tool', {
@@ -26,11 +27,31 @@ export type LandTool = DataOf<typeof LandToolKind.schema>;
 /** Raised when a tool changed the land. */
 export const LandShaped = defineEvent('land-shaped', { tool: t.str(), by: t.entity(), at: t.vec3(), posts: t.int() });
 
+/** Raised when a land spell strikes a rival's castle, at the place it was aimed at. */
+export const CastleShaken = defineEvent('castle-shaken', { owner: t.int(), by: t.int(), at: t.vec3() });
+
 /** The line that a tool draws on the land, for a wizard looking `yaw` and aiming at `at`. */
 export function strokeOf(tool: LandTool, at: { x: number; z: number }, yaw: number): Omit<Stroke, 'lowest' | 'highest'> {
   const s = sameSin(yaw), c = sameCos(yaw), half = tool.length / 2;
   const x = (tool.across ? -c : s) * half, z = (tool.across ? s : c) * half;
   return { ax: at.x - x, az: at.z - z, bx: at.x + x, bz: at.z + z, radius: tool.radius, flat: tool.flat, change: tool.change };
+}
+
+/**
+ * Harms every rival castle whose ground a tool would move: in full where the whole change reaches it, and less at the tool's edge.
+ * Call it before `shapeLand`, so that the blow that breaks a castle also shapes the ground that the castle gives up.
+ */
+export function shakeCastles(world: World, player: number, tool: string, at: { x: number; z: number }, yaw: number, amount: number): void {
+  const land = landOf(world);
+  const stroke: Stroke = { ...strokeOf(contentOf(world).content.get(LandToolKind, tool), at, yaw), ...landRules(world) };
+  for (const e of world.query(Castle)) {
+    const castle = world.need(e, Castle), { x, z } = world.need(e, Transform).position;
+    if (castle.owner === player) continue;
+    const share = land.reach(stroke, { x, z, half: halfOf(world, castle) });
+    if (share === 0) continue;
+    harmCastle(world, e, amount * share, player);
+    world.emit(CastleShaken, { owner: castle.owner, by: player, at: CastleShaken.schema.at.create().set(at.x, groundOf(world).surfaceAt(at.x, at.z), at.z) });
+  }
 }
 
 /** Uses a tool at a place on the land. The ground under castles stays as it is. */
