@@ -317,6 +317,8 @@
         "guard": 30,
         "height": 14,
         "heightPerLevel": 3,
+        "intake": 20,
+        "intakeSpeed": 8,
         "keepSpells": 60,
         "newBalloon": 30,
         "repair": 5,
@@ -3506,7 +3508,6 @@
       "duelist": {
         "balloons": 25,
         "busy": 0.3,
-        "canals": false,
         "careful": 40,
         "eager": 0.35,
         "even": 4,
@@ -3524,7 +3525,6 @@
       "raider": {
         "balloons": 25,
         "busy": 0.3,
-        "canals": false,
         "careful": 40,
         "eager": 0.35,
         "even": 4,
@@ -3542,25 +3542,6 @@
       "scripted": {
         "balloons": 30,
         "busy": 1,
-        "canals": false,
-        "careful": 35,
-        "eager": 0.8,
-        "even": 4,
-        "every": 0.1,
-        "fights": 70,
-        "lift": 12,
-        "raidAfter": 240,
-        "raidEvery": 180,
-        "raidFor": 120,
-        "raidLevel": 4,
-        "speed": 1,
-        "steals": 60,
-        "wobble": 0.05235987755982988
-      },
-      "scripted-canal": {
-        "balloons": 30,
-        "busy": 1,
-        "canals": true,
         "careful": 35,
         "eager": 0.8,
         "even": 4,
@@ -3578,7 +3559,6 @@
       "sparring": {
         "balloons": 0,
         "busy": 0.6,
-        "canals": false,
         "careful": 30,
         "eager": 0.35,
         "even": 4,
@@ -6312,8 +6292,6 @@
     "water-rules": {
       "default": {
         "ashore": 60,
-        "intake": 20,
-        "reach": 300,
         "speed": 4
       }
     }
@@ -6331,7 +6309,7 @@
       "balloon-lost": "One of your balloons was shot down. A new one leaves in 30 seconds.",
       "balloon-lost-cargo": "A balloon was shot down and dropped {mana} mana.",
       "castle-broke": "Your castle broke and spilled {spilled} mana. It is level {level} now. Claim the mana before your rival does!",
-      "castle-built": "Your castle stands. Balloons will bring home the mana you claim.",
+      "castle-built": "Your castle stands. It draws in mana you claim near its walls, and balloons fetch the rest.",
       "castle-fell": "Your castle has fallen and spilled {spilled} mana. Build again!",
       "castle-grew": "Your castle has grown to level {level}.",
       "castle-hurt": "Your castle is under attack!",
@@ -6373,7 +6351,7 @@
       "lost-title": "Your rival restored the balance",
       "main-controls": "Controls",
       "main-level-1": "1. First Flight: hunt, claim, build",
-      "main-level-2": "2. Slack Water: canals and burrowers",
+      "main-level-2": "2. Slack Water: trenches, ridges and burrowers",
       "main-level-3": "3. Two Banners: a rival wizard",
       "main-practice": "Practice island: shape land",
       "main-settings": "Settings",

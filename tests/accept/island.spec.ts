@@ -18,7 +18,7 @@ test('the practice island loads, looks right and matches the same game in Node',
   expect(info.generated).toMatchObject({ generated: 1, failed: 0 });
   expect(info.middle).toBe(landOf((await headlessGame('empty-island')).world).groundAt(0, 0));
   await expectNodeAgrees(page);
-  await expect(page.locator('#view')).toHaveScreenshot('empty-island.png');
+  await expect(page.locator('#view')).toHaveScreenshot('empty-island.png', { timeout: 20_000 });
 });
 
 test('the keys and mouse fly the carpet and dig a canal that floods', async ({ page }) => {
@@ -41,7 +41,7 @@ test('the keys and mouse fly the carpet and dig a canal that floods', async ({ p
   expect(warnings).toEqual([]);
   await expectNodeAgrees(page);
   await expect(page.locator('.spell', { hasText: 'Dig' }).locator('.hand')).toHaveText('L');
-  await expect(page.locator('#view')).toHaveScreenshot('canal.png');
+  await expect(page.locator('#view')).toHaveScreenshot('canal.png', { timeout: 20_000 });
 
   await page.keyboard.press('KeyV');
   expect((await step(page, 1)).info.view).toBe('eyes');

@@ -267,13 +267,13 @@ describe('the castle', () => {
     expect(steepest(land, home.at)).toBeLessThan(1);
   });
 
-  it('raises an island for itself in the sea, which stays dry, and claimed mana drifts to it', async () => {
+  it('raises an island for itself in the sea, which stays dry, and draws in claimed mana from the water', async () => {
     const { sim, land, before, home, after } = await buildAt(0, 330);
     expect(before.wet).toBe(true);
     expect(after).toEqual({ lowest: 2, highest: 2, wet: false });
     expect(steepest(land, home.at)).toBeLessThan(1);
     expect(land.waterAt(home.at.x, home.at.z + 30)).toBe(true);
-    const e = dropGlobe(sim.world, { x: home.at.x, y: 1, z: home.at.z + 70 }, 20);
+    const e = dropGlobe(sim.world, { x: home.at.x, y: 1, z: home.at.z + 38 }, 20);
     sim.world.need(e, Globe).owner = 0;
     let by = '';
     sim.on(Banked, (b) => { by = b.by; });
@@ -281,7 +281,7 @@ describe('the castle', () => {
     for (const b of sim.world.query(Balloon).entities()) sim.world.despawn(b);
     home.castle.waiting = [1e9];
     sim.tick(20 * content.game.tickRate);
-    expect(by).toBe('water');
+    expect(by).toBe('castle');
     expect(land.survey({ x: home.at.x, z: home.at.z, half: 20 })).toEqual(after);
   });
 
@@ -372,16 +372,17 @@ describe('balloons', () => {
       world.need(dropGlobe(world, { x: at.x + dx, y: 60, z: at.z + dz }, mana), Globe).owner = owner;
     };
     for (const g of globes(sim)) world.despawn(g.e);
-    place(0, 40, 90, 0);
-    place(40, 0, 10, NOBODY);
+    // Too far off for the castle to draw them in.
+    place(0, 60, 90, 0);
+    place(60, 0, 10, NOBODY);
     const loads: number[] = [];
     sim.on(Banked, ({ mana }) => { loads.push(mana); });
     sim.tick(2 * MINUTE);
     expect(loads).toEqual([40, 40, 10]);
     expect(world.need(e, Purse).mana).toBe(90);
-    place(36, 0, 10, 0);
-    place(38, 6, 10, 0);
-    place(40, 12, 10, 0);
+    place(56, 0, 10, 0);
+    place(58, 6, 10, 0);
+    place(60, 12, 10, 0);
     sim.tick(MINUTE);
     expect(loads.at(-1)).toBe(30);
     expect(globes(sim).map((g) => g.owner)).toEqual([NOBODY]);

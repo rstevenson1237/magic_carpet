@@ -132,8 +132,8 @@ function strike(world: World, bolt: DataOf<typeof Bolt.schema>, spell: Spell, ta
   }
   const globe = world.need(target, Globe);
   globe.owner = bolt.owner;
-  // It may have a way home now.
-  globe.ashore = globe.drifting = false;
+  // Its new owner's castle may be near, and the last one's lets go.
+  globe.ashore = globe.drawn = false;
   globe.adrift = 0;
   world.emit(Claimed, { player: bolt.owner, mana: world.need(target, Purse).mana, at: world.need(target, Transform).position.clone() });
 }

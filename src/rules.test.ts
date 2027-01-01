@@ -1,4 +1,4 @@
-// The rules of phase 3 in Node: mana on water, the seven new spells, burrowers, castles under attack, and falling (docs/PLAN.md).
+// The rules of phase 3 in Node: loose mana, the seven new spells, burrowers, castles under attack, and falling (docs/PLAN.md).
 
 import { describe, expect, it } from 'vitest';
 import { type DataOf, type Entity, type Sim, Transform } from 'display-engine/core';
@@ -22,7 +22,6 @@ import { Shot } from './sim/shots.ts';
 import { CastleBroken, harmCastle } from './sim/siege.ts';
 import { Storm } from './sim/sky.ts';
 import { Choose, Hands, readyAt, SpellCast, SpellKind } from './sim/spells.ts';
-import { fieldOf, wayHome } from './sim/water.ts';
 import { Body, Caster, Refused, spellLevel, WizardFell, Wizard } from './sim/wizard.ts';
 
 const own = (sim: Sim, x: number, z: number, mana: number, owner = 0): Entity => {
@@ -37,50 +36,59 @@ function sea(sim: Sim, x: number, z: number, on = 0): { x: number; z: number } {
   return { x, z: z + on };
 }
 
-describe('mana on water', () => {
-  it('floats home by a canal at 4 m a second, and stays where it is without one', async () => {
-    const sim = await arena(), { world } = sim, land = landOf(world);
-    const home = castle(sim, 0, 1, 0);
+describe('loose mana', () => {
+  /** A castle whose balloons stay away, so that a test is about the castle alone. */
+  const alone = (sim: Sim, owner = 0): Entity => {
+    const home = castle(sim, owner, 1, 0);
     sim.tick(1);
-    // No balloon takes it: this is about the water.
-    world.need(home, Castle).waiting = [1e9];
-    for (const b of world.query(Balloon).entities()) world.despawn(b);
-    const out = sea(sim, 0, 150, 60);
-    const globe = own(sim, out.x, out.z, 20);
-    sim.tick(5 * SECOND);
-    expect(wayHome(fieldOf(world, 0)!, out.x, out.z)).toBeUndefined();
-    expect(at(sim, globe).z).toBe(out.z);
-    for (let z = out.z - 60; z > 180; z -= 12) for (let i = 0; i < 4; i++) shapeLand(world, 0, 'furrow', { x: 0, z }, 0);
-    sim.tick(4 * SECOND);
-    expect(land.waterAt(0, 192)).toBe(true);
-    const from = at(sim, globe).z;
-    sim.tick(SECOND);
-    expect(from - at(sim, globe).z).toBeGreaterThan(3);
-    expect(from - at(sim, globe).z).toBeLessThan(4.1);
+    sim.world.need(home, Castle).waiting = [1e9];
+    for (const b of sim.world.query(Balloon).entities()) sim.world.despawn(b);
+    return home;
+  };
+
+  it('rolls into its owner\'s castle from 20 m off the walls, on land, and lies still farther out', async () => {
+    const sim = await arena(), { world } = sim, home = alone(sim), total = totalMana(world);
+    const near = own(sim, 38, 150, 20), past = own(sim, -42, 150, 10);
     const banked: { by: string; mana: number }[] = [];
     sim.on(Banked, ({ by, mana }) => { banked.push({ by, mana }); });
-    sim.tick(60 * SECOND);
-    expect(banked).toEqual([{ by: 'water', mana: 20 }]);
+    sim.tick(SECOND);
+    expect(at(sim, near).x).toBeLessThan(38);
+    sim.tick(5 * SECOND);
+    expect(banked).toEqual([{ by: 'castle', mana: 20 }]);
+    expect(world.isAlive(near)).toBe(false);
     expect(world.need(home, Purse).mana).toBe(20);
+    expect(at(sim, past).x).toBe(-42);
+    expect(totalMana(world)).toBe(total + 30);
   });
 
-  it('is stopped by a ridge across the canal, and a free globe never drifts', async () => {
-    const sim = await arena(), { world } = sim;
-    castle(sim, 0, 1, 0);
+  it('is not drawn in while it is free or a rival\'s, and turns away when a rival claims it', async () => {
+    const sim = await arena(), { world } = sim, home = alone(sim);
+    const free = own(sim, 35, 150, 10, NOBODY), theirs = own(sim, -35, 150, 10, 1), taken = own(sim, 0, 188, 10);
+    sim.tick(SECOND / 2);
+    expect(world.need(taken, Globe).drawn).toBe(true);
+    world.need(taken, Globe).owner = 1;
     sim.tick(1);
+    const { z } = at(sim, taken);
+    sim.tick(5 * SECOND);
+    expect([at(sim, free).x, at(sim, theirs).x]).toEqual([35, -35]);
+    expect(at(sim, taken).z).toBe(z);
+    expect(world.need(taken, Globe).drawn).toBe(false);
+    expect(world.need(home, Purse).mana).toBe(0);
+  });
+
+  it('is not carried along a trench, which leaves it to the balloons', async () => {
+    const sim = await arena(), { world } = sim, land = landOf(world);
+    alone(sim);
     const out = sea(sim, 0, 150, 30);
     for (let z = out.z - 30; z > 180; z -= 12) for (let i = 0; i < 4; i++) shapeLand(world, 0, 'furrow', { x: 0, z }, 0);
     sim.tick(4 * SECOND);
-    expect(wayHome(fieldOf(world, 0)!, out.x, out.z)).toBeDefined();
-    const free = own(sim, out.x, out.z, 10, NOBODY);
-    sim.tick(3 * SECOND);
-    expect(at(sim, free).z).toBe(out.z);
-    for (let i = 0; i < 2; i++) shapeLand(world, 0, 'upheave', { x: 0, z: 215 }, Math.PI);
-    sim.tick(SECOND);
-    expect(wayHome(fieldOf(world, 0)!, out.x, out.z)).toBeUndefined();
+    expect(land.waterAt(0, 192)).toBe(true);
+    const globe = own(sim, out.x, out.z, 20);
+    sim.tick(10 * SECOND);
+    expect(at(sim, globe).z).toBe(out.z);
   });
 
-  it('washes ashore after a minute with no way home', async () => {
+  it('washes ashore after a minute at sea', async () => {
     const sim = await arena(), { world } = sim;
     const out = sea(sim, 0, 150, 40);
     const globe = own(sim, out.x, out.z, 10, NOBODY);
@@ -455,7 +463,7 @@ it('two castles stand well apart', async () => {
   expect(keepstoneAt(world, 0, 0, -110).does).toBe('near-castle');
 });
 
-it('a match in progress plays on the same from a save, with drifting mana, storms and a raid', async () => {
+it('a match in progress plays on the same from a save, with loose mana, storms and a raid', async () => {
   const { playAsBot } = await import('./bot.ts');
   const play = (sim: Sim, ticks: number): string => {
     for (let i = 0; i < ticks; i++) { playAsBot(sim, 0, 'duelist'); sim.tick(); }

@@ -1,5 +1,5 @@
-// Level 2, Slack Water: dig canals, and crush burrowers (docs/PLAN.md, "The 8 levels"). The flat ground lies back from the sea, and most of
-// the mana is over water, where a canal can bring it home. It holds 1,420 mana: 14 shoals of 80, 6 burrowers of 40 and six loose globes.
+// Level 2, Slack Water: shape land with trenches and ridges, and crush burrowers (docs/PLAN.md, "The 8 levels"). The flat ground lies back from the sea, and most of
+// the mana is over water, where balloons fetch it. It holds 1,420 mana: 14 shoals of 80, 6 burrowers of 40 and six loose globes.
 // Three standing stones teach its spells, and the player starts with what level 1 taught.
 level "slack-water" {
     environment background="#c4d9da" {

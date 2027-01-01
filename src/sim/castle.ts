@@ -42,6 +42,9 @@ export const CastleRulesKind = defineKind('castle-rules', {
   archerEvery: t.num(2),
   archerReach: t.num(80),
   archerShot: t.ref('shot', ''),
+  /** Metres from its walls within which a castle draws in its owner's globes, and the metres a second at which they roll to it. */
+  intake: t.num(20),
+  intakeSpeed: t.num(8),
   /** Metres from where a falling keepstone lands within which it crushes a creature. */
   crush: t.num(9),
 });

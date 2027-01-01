@@ -15,7 +15,6 @@ import { canHurt, Creature, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { Globe, Purse } from './mana.ts';
 import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
-import { afloat, fieldOf, wayHome, waterRules } from './water.ts';
 import { isUnvisited, Stone } from './stones.ts';
 import { atHome, Body, Caster, isFallen, isHeld, isUnseen, mostMana, spellLevel, Wizard } from './wizard.ts';
 
@@ -48,8 +47,6 @@ export const MindKind = defineKind('mind', {
   balloons: t.num(0),
   /** The most metres that the ground may differ in height where it builds its castle. It builds on dry land, unless it finds none so even. */
   even: t.num(4),
-  /** Digs a canal from its castle to the sea, once it has the spell. */
-  canals: t.bool(false),
 });
 export type Mind = DataOf<typeof MindKind.schema>;
 
@@ -166,10 +163,6 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   }
   const stone = stonePlan(world, e, at, home?.castle);
   if (stone !== undefined) return stone;
-  if (mind.canals && home !== undefined) {
-    const dig = canalPlan(world, e, player, home.at);
-    if (dig !== undefined) return dig;
-  }
 
   // Each stretch of 15 seconds is for hunting or for rest.
   if (home !== undefined && hash2(world.seed + 7 * player, Math.floor((world.tick * world.dt) / 15), 4) >= mind.busy) {
@@ -239,45 +232,6 @@ function raidPlan(world: World, e: Entity, player: number, at: Vec, mind: Mind, 
   const balloon = nearest(world, at, world.query(Balloon, Life).entities().filter((o) => canHurt(world, o, player)), there && mana > 75 ? 50 : 0);
   if (balloon !== 0) return { to: placeOf(world, balloon), spell: 'spark', within: 80, circle: 45 };
   return { to: top, spell: undefined, within: 0, circle: 70 };
-}
-
-/** Metres between two looks for the sea, and the longest canal worth its mana. */
-const LOOK = 4, LONGEST = 110;
-
-/** The next stretch of a canal that joins the castle to the sea, or undefined when it is joined already or the sea is too far. */
-function canalPlan(world: World, e: Entity, player: number, home: Vec): Plan | undefined {
-  if (!world.need(e, Hands).knows.includes('furrow') || spellLevel(world, e) < contentOf(world).content.get(SpellKind, 'furrow').level) return undefined;
-  const land = landOf(world), reach = castleRules(world).side / 2 + waterRules(world).intake;
-  const field = fieldOf(world, player)!;
-  const line = shoreLine(world, home);
-  if (line === undefined) return undefined;
-  const { dx, dz, far } = line;
-  // Joined when the sea at its mouth knows the way home.
-  if (wayHome(field, home.x + dx * far, home.z + dz * far) !== undefined) return undefined;
-  // From the sea inwards, so that each stretch floods as it is dug.
-  for (let s = far; s >= reach - 14; s -= LOOK) {
-    const x = home.x + dx * s, z = home.z + dz * s;
-    if (land.groundAt(x, z) < -1) continue;
-    const to = { x, y: land.groundAt(x, z), z };
-    return { to, spell: 'furrow', within: 50, circle: 0 };
-  }
-  return undefined;
-}
-
-/** The way from a castle to the nearest wide water, along one of 32 straight lines. */
-function shoreLine(world: World, home: Vec): { dx: number; dz: number; far: number } | undefined {
-  const land = landOf(world), reach = castleRules(world).side / 2;
-  let best: { dx: number; dz: number; far: number } | undefined;
-  for (let i = 0; i < 32; i++) {
-    const dx = sameSin((i / 32) * 2 * Math.PI), dz = sameCos((i / 32) * 2 * Math.PI);
-    // Open sea here and for a stretch beyond, as the level was made.
-    for (let s = reach; s <= LONGEST && s < (best?.far ?? Infinity); s += LOOK) {
-      let sea = true;
-      for (const on of [0, 12, 24, 36]) sea &&= land.isSea(home.x + dx * (s + on), home.z + dz * (s + on));
-      if (sea) { best = { dx, dz, far: s }; break; }
-    }
-  }
-  return best;
 }
 
 /** What a computer wizard does now. */

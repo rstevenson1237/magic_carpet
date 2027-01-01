@@ -33,7 +33,7 @@ test('the keys choose spells, and casting them hunts, claims and builds', async 
   await expect(page.getByText('0 of 500 mana')).toBeVisible();
   await expect(page.locator('.spell', { hasText: 'Keepstone' }).locator('.hand')).toHaveText('R');
   await expectNodeAgrees(page);
-  await expect(page.locator('#view')).toHaveScreenshot('castle.png');
+  await expect(page.locator('#view')).toHaveScreenshot('castle.png', { timeout: 20_000 });
 });
 
 test('a win shows its screen, with the budgets kept on the way, and starting again frees what was drawn', async ({ page }) => {

@@ -13,6 +13,7 @@ import { Carpet, Fly, flySystem, steerSystem } from './flight.ts';
 import { gatherSystem } from './gather.ts';
 import { BalanceNear, BalanceRestored, Goal, goalSystem } from './goal.ts';
 import { Creature, Hurt, Life } from './harm.ts';
+import { intakeSystem } from './intake.ts';
 import { IslandGen, Land } from './island.ts';
 import { LandEdits, LandRef, LandRulesKind } from './land.ts';
 import { BalloonLook, CarpetLook, CastleLook, GlobeLook, Sea, StoneLook } from './looks.ts';
@@ -25,7 +26,7 @@ import { archerSystem, CastleBroken, CastleHurt, siegeSystem } from './siege.ts'
 import { Rock, RockLanded, skyfallSystem, squallSystem, Storm, StormStruck } from './sky.ts';
 import { castSystem, Choose, chooseSystem, Hands, SpellCast, SpellKind } from './spells.ts';
 import { Stone, stoneSystem, StoneVisited } from './stones.ts';
-import { DriftFields, driftSystem, WaterRulesKind } from './water.ts';
+import { washSystem, WaterRulesKind } from './water.ts';
 import { Body, bodySystem, Caster, refillSystem, Refused, Wizard, WizardBack, WizardFell, WizardHome } from './wizard.ts';
 
 /** The game's plugin: every component, command, generator and system it adds. content.config.ts and the page both list it. */
@@ -41,7 +42,7 @@ export const game: Plugin = {
   events: [LandShaped, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
     Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
     ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited],
-  resources: [LandRef, LandEdits, DriftFields],
+  resources: [LandRef, LandEdits],
   kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, ShotKind, WaterRulesKind, MindKind],
   generators: [IslandGen],
   systems: [
@@ -49,6 +50,6 @@ export const game: Plugin = {
     flySystem, castSystem, keepstoneSystem, boltSystem, burrowerSystem, archerSystem, shotSystem, skyfallSystem, squallSystem, eruptionSystem, siegeSystem,
     stoneSystem,
     deathSystem, shoalSystem, fishSystem,
-    globeSystem, balloonSystem, driftSystem, gatherSystem, goalSystem, bodySystem, refillSystem, waterSystem,
+    globeSystem, balloonSystem, intakeSystem, washSystem, gatherSystem, goalSystem, bodySystem, refillSystem, waterSystem,
   ],
 };
