@@ -22,6 +22,7 @@ import { balloonView, castleView, flagView, globeView } from './owned.ts';
 import { makePanel, type Panel } from './panel.ts';
 import { seaView } from './sea.ts';
 import { stoneView } from './stones.ts';
+import { soldierView } from './undead.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
 type Choice = DataOf<typeof Choose.schema>;
@@ -172,7 +173,7 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   return {
     name: 'flight-client',
     requires: ['game', 'input'],
-    views: [landView, seaView, globeView, castleView, balloonView, flagView, carpetView((e) => inEyes() && e === player(), () => playerNumber()), stoneView(() => player()),
+    views: [landView, seaView, globeView, castleView, balloonView, flagView, soldierView, carpetView((e) => inEyes() && e === player(), () => playerNumber()), stoneView(() => player()),
       aimView(look, (e) => engine?.views.rootOf(e))],
     get waiting() { return queue.length; },
     client(e) {

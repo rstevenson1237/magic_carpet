@@ -35,6 +35,10 @@ export const House = defineComponent('House', {
   /** The tick of its next gift, and the globe of the last one. */
   next: t.int(0).state(),
   gift: t.entity(),
+  /** Once undead have burned it down: the kind that rises from it, for which player, and until which tick. */
+  raises: t.ref('undead', '').state(),
+  raisesFor: t.int(NOBODY).state(),
+  raisesUntil: t.int(0).state(),
 });
 type HouseData = DataOf<typeof House.schema>;
 
@@ -79,7 +83,7 @@ export function claimHouse(world: World, e: Entity, player: number): void {
 export const houseSystem = defineSystem({
   name: 'houses',
   stage: 'step',
-  after: ['bolts', 'shots', 'skyfall', 'squall', 'eruptions'],
+  after: ['bolts', 'shots', 'skyfall', 'squall', 'eruptions', 'rising'],
   run(world, dt) {
     if (world.query(House).size === 0) return;
     const land = landOf(world);

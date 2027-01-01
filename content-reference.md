@@ -567,7 +567,7 @@ Written `spell "<id>"`.
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `name` | the id of a text | "" | config | property |
-| `does` | one of "bolt", "keepstone", "shape", "rock", "storm", "eruption", "arc", "grapple", "siphon", "wind", "mend", "ward", "mirror", "cloak", "lookout", "home", "gather" | "bolt" | config | property |
+| `does` | one of "bolt", "keepstone", "shape", "rock", "storm", "eruption", "dead", "arc", "grapple", "siphon", "wind", "mend", "ward", "mirror", "cloak", "lookout", "home", "gather" | "bolt" | config | property |
 | `level` | a whole number | 0 | config | property |
 | `group` | text | "" | config | property |
 | `group-wait` | a number | 0 | config | property |
@@ -592,6 +592,7 @@ Written `spell "<id>"`.
 | `delay` | a number | 1.5 | config | property |
 | `drop` | a number | 60 | config | property |
 | `tool` | the id of a land-tool | "" | config | property |
+| `undead` | the id of a undead | "" | config | property |
 | `effect` | the id of a effect | "" | config | property |
 
 ### `castle-rules`
@@ -658,6 +659,9 @@ Written `shot "<id>"`.
 | `range` | a number | 100 | config | property |
 | `radius` | a number | 0.8 | config | property |
 | `harm` | a number | 2 | config | property |
+| `castle-harm` | a number or #null | #null | config | property |
+| `house-harm` | a number | 0 | config | property |
+| `raises` | the id of a undead | "" | config | property |
 | `spread` | a number | 0 | config | property |
 | `gravity` | a number | 0 | config | property |
 | `burst` | a number | 0 | config | property |
@@ -695,6 +699,17 @@ Written `mind "<id>"`.
 | `villages` | a number | 0 | config | property |
 | `even` | a number | 4 | config | property |
 | `plot` | a number | 40 | config | property |
+
+### `undead`
+
+Written `undead "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `prefab` | the id of a prefab | "" | config | property |
+| `most` | a whole number | 12 | config | property |
+| `mana` | a whole number | 0 | config | property |
+| `per-house` | a whole number | 2 | config | property |
 
 ## Components
 
@@ -1087,6 +1102,7 @@ No fields.
 | `crushable` | #true or #false | #false | config | property |
 | `name` | the id of a text | "" | config | property |
 | `hidden` | #true or #false | #false | state | property |
+| `velocity` | 3 numbers | 0 0 0 | state | child node |
 
 ### `burrower` (Burrower)
 
@@ -1123,6 +1139,7 @@ No fields.
 | `velocity` | 3 numbers | 0 0 0 | state | child node |
 | `left` | a number | 0 | state | property |
 | `spares` | an entity's name | (none) | state | property |
+| `until` | a whole number | 0 | state | property |
 
 ### `rock` (Rock)
 
@@ -1339,6 +1356,40 @@ No fields.
 | `hurt-at` | a whole number | -100000 | state | property |
 | `next` | a whole number | 0 | state | property |
 | `gift` | an entity's name | (none) | state | property |
+| `raises` | the id of a undead | "" | state | property |
+| `raises-for` | a whole number | -1 | state | property |
+| `raises-until` | a whole number | 0 | state | property |
+
+### `soldier` (Soldier)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `undead` | the id of a undead | "" | config | property |
+| `speed` | a number | 3 | config | property |
+| `reach` | a number | 35 | config | property |
+| `shot` | the id of a shot | "" | config | property |
+| `every` | a number | 2.5 | config | property |
+| `wades` | a number | 1 | config | property |
+| `climbs` | a number | 1 | config | property |
+| `rises` | a number | 1.5 | config | property |
+| `apart` | a number | 2.4 | config | property |
+| `middle` | a number | 1.4 | config | property |
+| `owner` | a whole number | -1 | state | property |
+| `until` | a whole number | 0 | state | property |
+| `since` | a whole number | 0 | state | property |
+| `landed` | #true or #false | #false | state | property |
+| `foe` | an entity's name | (none) | state | property |
+
+### `grave` (Grave)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `undead` | the id of a undead | "" | state | property, or argument 1 |
+| `after` | a number | 0 | config | property |
+| `spread` | a number | 9 | config | property |
+| `count` | a whole number | 0 | state | property |
+| `owner` | a whole number | -1 | state | property |
+| `until` | a whole number | 0 | state | property |
 
 ### `sea` (Sea)
 
@@ -1397,6 +1448,14 @@ No fields.
 | `pole` | a colour written "#rrggbb" | "#5d4634" | config | property |
 | `free` | a colour written "#rrggbb" | "#e9e4d6" | config | property |
 | `height` | a number | 9.5 | config | property |
+
+### `soldier-look` (SoldierLook)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bone` | a colour written "#rrggbb" | "#e8e0c8" | config | property |
+| `rags` | a colour written "#rrggbb" | "#5a4a42" | config | property |
+| `glow` | a colour written "#rrggbb" | "#ffb04a" | config | property |
 
 ## Level blocks
 
@@ -1817,6 +1876,23 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `owner` | a whole number | 0 | config | property |
 | `flooded` | #true or #false | #false | config | property |
 | `mana` | a whole number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `undead-rose`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `undead` | text | "" | config | property |
+| `owner` | a whole number | 0 | config | property |
+| `count` | a whole number | 0 | config | property |
+| `house` | #true or #false | #false | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `undead-fell`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `owner` | a whole number | 0 | config | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ## Actions

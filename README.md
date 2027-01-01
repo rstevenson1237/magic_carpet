@@ -3,8 +3,9 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 4 and 5a are built. A practice
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 4, 5a and 5b are built. A practice
 island has land to dig and raise, the Stone Ring is a place to try every spell, the Wild Shore has the land creatures and villages,
+the Drowned Coast has the undead,
 and there are three levels:
 
 1. **First Flight.** Hunt fish, claim their mana, raise a castle and let balloons bring the mana home.

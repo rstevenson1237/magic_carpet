@@ -18,6 +18,7 @@ import { drained, Mirage } from '../sim/mirage.ts';
 import { Rival } from '../sim/mind.ts';
 import { costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone } from '../sim/stones.ts';
+import { Soldier } from '../sim/undead.ts';
 import { House } from '../sim/village.ts';
 import { Body, Caster, isHeld, isUnseen, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
 import { type Look } from './aim.ts';
@@ -40,6 +41,8 @@ const CSS = `
 .game-hud .map p { margin: 0.3em 0 0; font-size: 0.9em; }
 .game-hud .spells { bottom: 0.6em; left: 50%; transform: translateX(-50%); display: flex; gap: 0.3em; max-width: 98%; }
 .game-hud .spell { position: relative; width: 6.1em; height: 3.2em; box-sizing: border-box; padding: 0.25em 0.4em; overflow: hidden; border: 2px solid transparent; font-size: 0.88em; }
+.game-hud .spell > span:first-of-type { white-space: nowrap; }
+.game-hud .spell.long > span:first-of-type { font-size: 0.8em; letter-spacing: -0.03em; line-height: 1.5; }
 .game-hud .spell small { display: block; color: var(--ui-muted); }
 .game-hud .spell small b { color: var(--ui-text); margin-right: 0.5em; }
 .game-hud .spell.locked { opacity: 0.45; }
@@ -65,6 +68,8 @@ const MAP = 256;
 const SEEN = 160, RAID = 130;
 /** Metres at which a village house that nobody has claimed is worth a hint. */
 const VILLAGE = 130;
+/** Metres from a village house at which the Drowned are a danger to it. */
+const MARCH = 200;
 
 interface Place { x: number; z: number }
 
@@ -96,6 +101,16 @@ export function raiderAt(world: World, player: number): Entity {
     world.need(e, Wizard).player !== player && !isUnseen(world, e, player) && far(world.need(e, Transform).position, home.at) < RAID) ?? 0;
 }
 
+/** The player that a creature fights for, or -1. */
+const leaderOf = (world: World, e: Entity): number => world.get(e, Soldier)?.owner ?? NOBODY;
+
+/** True when one of the Drowned is out of the sea and near a house. */
+function drownedNear(world: World): boolean {
+  const houses = world.query(House).entities();
+  return world.query(Soldier).entities().some((s) => leaderOf(world, s) === NOBODY && !world.need(s, Creature).hidden
+    && houses.some((h) => far(world.need(h, Transform).position, world.need(s, Transform).position) < MARCH));
+}
+
 /** True when a stone teaches a wizard a spell that a castle of this level opens. */
 function teaches(world: World, stone: Entity, wizard: Entity, level: number): boolean {
   const { gives, spell } = world.need(stone, Stone);
@@ -117,11 +132,12 @@ function hintFor(world: World, e: Entity, player: number): string {
     if (!world.has(near, Mirage)) return 'hint-crush';
     if (drained(world, near) === e) return 'hint-mirage';
   }
+  if (drownedNear(world)) return 'hint-drowned';
   const castle = home.castle.level;
   if (world.query(Stone).entities().some((s) => teaches(world, s, e, castle))) return 'hint-stone';
   if (world.query(House).entities().some((h) => world.need(h, House).owner === NOBODY && far(at, world.need(h, Transform).position) < VILLAGE)) return 'hint-village';
   if (world.query(Globe).entities().some((g) => world.need(g, Globe).owner !== player)) return 'hint-claim';
-  if (world.query(Creature, Life).size > 0) return 'hint-hunt';
+  if (world.query(Creature, Life).entities().some((c) => leaderOf(world, c) === NOBODY)) return 'hint-hunt';
   return world.query(Castle).size > 1 ? 'hint-raid' : 'hint-wait';
 }
 
@@ -219,6 +235,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
         box.style.boxShadow = `inset 0 0.22em 0 ${css(spell.color)}`;
         const wait = add(box, 'div', 'wait');
         add(box, 'span').textContent = ui.text(spell.name);
+        box.classList.toggle('long', ui.text(spell.name).length > 12);
         const under = add(box, 'small');
         add(under, 'b').textContent = String((i + 1) % 10).repeat(i < 10 ? 1 : 2);
         return { id, box, wait, sub: add(under, 'span'), hand: add(box, 'span', 'hand') };
@@ -302,7 +319,9 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     }
     for (const c of world.query(Creature, Life)) {
       const { hostile, hidden } = world.need(c, Creature);
-      if (!hidden) dot(placeOf(c), hostile ? 4 : 1.8, hostile ? '#ff6a3a' : '#fff6c0', hostile ? '#3a1008' : '');
+      const leader = leaderOf(world, c);
+      if (leader !== NOBODY) dot(placeOf(c), 2.6, css(colorOf(world, leader)), '#f4ecd0');
+      else if (!hidden) dot(placeOf(c), hostile ? 4 : 1.8, hostile ? '#ff6a3a' : '#fff6c0', hostile ? '#3a1008' : '');
     }
     for (const g of world.query(Globe)) {
       const { owner } = world.need(g, Globe);
@@ -360,8 +379,10 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     if (home !== undefined) out.push(ui.text('way-castle', wayTo(at, home.at, yaw)));
     const stone = nearest(world, at, world.query(Stone).entities().filter((s) => isUnvisited(world, s, e)));
     if (stone !== 0) out.push(ui.text('way-stone', wayTo(at, world.need(stone, Transform).position, yaw)));
-    const prey = nearest(world, at, world.query(Creature, Life).entities().filter((c) => !world.need(c, Creature).hidden));
+    const prey = nearest(world, at, world.query(Creature, Life).entities().filter((c) => !world.need(c, Creature).hidden && leaderOf(world, c) !== player));
     if (prey !== 0) out.push(ui.text('way-prey', { ...wayTo(at, world.need(prey, Transform).position, yaw), name: ui.text(world.need(prey, Creature).name) }));
+    const wild = nearest(world, at, world.query(Soldier).entities().filter((s) => leaderOf(world, s) === NOBODY && !world.need(s, Creature).hidden));
+    if (wild !== 0 && wild !== prey) out.push(ui.text('way-prey', { ...wayTo(at, world.need(wild, Transform).position, yaw), name: ui.text('creature-drowned') }));
     const other = world.query(Castle).entities().find((c) => world.need(c, Castle).owner !== player);
     if (other !== undefined) out.push(ui.text('way-rival', wayTo(at, world.need(other, Transform).position, yaw)));
     ways.style.whiteSpace = 'pre-line';
@@ -398,6 +419,8 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
           [state3.lookUntil, 'state-lookout']] as const) if (world.tick < until) states.push(ui.text(id, { seconds: seconds(until) }));
         if (state3.homeAt > 0) states.push(ui.text('state-home'));
       }
+      const dead = world.query(Soldier).entities().filter((s) => leaderOf(world, s) === player);
+      if (dead.length > 0) states.push(ui.text('state-dead', { count: dead.length, seconds: seconds(Math.max(...dead.map((s) => world.need(s, Soldier).until))) }));
       if (caster === undefined) {
         states.push(ui.text('status-flight', {
           speed: Math.round(Math.hypot(carpet.velocity.x, carpet.velocity.z)), height: Math.round(at.y - groundOf(world).surfaceAt(at.x, at.z)), delay,

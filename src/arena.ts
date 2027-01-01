@@ -1,20 +1,21 @@
 // What the tests of the rules share: an empty level 3 with two wizards who know every spell and do only what a test tells them.
 
+import { expect } from 'vitest';
 import { type DataOf, type Entity, type Sim, Transform } from 'display-engine/core';
 import { findByName } from 'display-engine/content';
 import { content } from './content.gen.ts';
 import { headlessGame } from './headless.ts';
 import { Castle, groundOf, halfOf, levelRecord } from './sim/castle.ts';
 import { Carpet, Fly } from './sim/flight.ts';
-import { Creature } from './sim/harm.ts';
+import { Creature, Life } from './sim/harm.ts';
 import { landOf } from './sim/land.ts';
-import { Globe, Purse } from './sim/mana.ts';
+import { dropGlobe, Globe, NOBODY, Purse, totalMana } from './sim/mana.ts';
 import { Rival } from './sim/mind.ts';
 import { Choose, Hands } from './sim/spells.ts';
 import { Stone } from './sim/stones.ts';
 
 export const SPELLS = ['spark', 'claim', 'keepstone', 'tailwind', 'mend', 'ward', 'arc', 'furrow', 'upheave', 'skyfall', 'gather', 'homeward', 'lookout',
-  'cloak', 'grapple', 'siphon', 'squall', 'mirror', 'firemount'];
+  'cloak', 'grapple', 'siphon', 'squall', 'mirror', 'firemount', 'raise-the-dead'];
 
 export const SECOND = content.game.tickRate;
 
@@ -60,4 +61,33 @@ export function cast(sim: Sim, spell: string, to?: { x: number; z: number; y?: n
   sim.send(Fly, { ...look, ...over, rightHand: true }, { player });
   sim.tick(1);
   sim.send(Fly, { ...look, ...over }, { player });
+}
+
+/** Level 3 with its middle made flat and dry. */
+export async function plain(): Promise<Sim> {
+  const sim = await arena();
+  landOf(sim.world).level({ x: 0, z: 0, half: 140 }, 8, 0.8);
+  put(sim, 0, 130);
+  put(sim, 380, -380, 12, 1);
+  sim.tick(1);
+  return sim;
+}
+export const spawn = (sim: Sim, prefab: string, x: number, z: number, mana?: number): Entity => sim.world.instantiate(prefab,
+  Transform.with({ position: Transform.schema.position.create().set(x, landOf(sim.world).surfaceAt(x, z), z) }), ...(mana === undefined ? [] : [Purse.with({ mana })]));
+export const loose = (sim: Sim, x: number, z: number, mana: number, owner = NOBODY): Entity => {
+  const e = dropGlobe(sim.world, { x, y: groundOf(sim.world).surfaceAt(x, z) + 1, z }, mana);
+  sim.world.need(e, Globe).owner = owner;
+  return e;
+};
+export const life = (sim: Sim, e = wizard(sim)) => sim.world.need(e, Life);
+export const all = (sim: Sim, c: Parameters<Sim['world']['query']>[0]): Entity[] => [...sim.world.query(c).entities()];
+export const between = (sim: Sim, a: Entity, b: Entity): number => Math.hypot(at(sim, a).x - at(sim, b).x, at(sim, a).z - at(sim, b).z);
+/** Ticks, and checks the mana after each. */
+export function run(sim: Sim, seconds: number, each?: () => void): void {
+  const total = totalMana(sim.world);
+  for (let i = 0; i < Math.round(seconds * SECOND); i++) {
+    sim.tick();
+    expect(totalMana(sim.world)).toBe(total);
+    each?.();
+  }
 }

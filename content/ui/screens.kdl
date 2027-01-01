@@ -11,6 +11,7 @@ screen "main" title="main-title" {
     item "button" text="main-level-3" do="play" target="two-banners"
     item "button" text="main-stones" do="play" target="stone-ring"
     item "button" text="main-wild" do="play" target="wild-shore"
+    item "button" text="main-drowned" do="play" target="drowned-coast"
     item "button" text="main-practice" do="play" target="empty-island"
     item "button" text="main-settings" do="open" target="settings"
     item "button" text="main-controls" do="open" target="controls"

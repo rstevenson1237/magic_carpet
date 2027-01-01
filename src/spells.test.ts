@@ -1,7 +1,7 @@
 // The spells of phase 4 in Node: what each does, and its weakness. And no wizard breaks a castle of their own level in under 30 seconds.
 
 import { describe, expect, it } from 'vitest';
-import { type Sim } from 'display-engine/core';
+import { type Sim, Transform } from 'display-engine/core';
 import { arena, at, cast, castle, put, SECOND, SPELLS, wizard } from './arena.ts';
 import { content } from './content.gen.ts';
 import { findTarget, Mirrored } from './sim/bolts.ts';
@@ -15,6 +15,7 @@ import { shapeLand } from './sim/shaping.ts';
 import { fireShot, Shot } from './sim/shots.ts';
 import { CastleBroken } from './sim/siege.ts';
 import { Choose, costOf, Hands, readyAt, SpellCast, SpellKind } from './sim/spells.ts';
+import { Soldier } from './sim/undead.ts';
 import { Body, Caster, isHeld, isUnseen, Refused } from './sim/wizard.ts';
 
 const spell = (id: string) => content.get(SpellKind, id);
@@ -383,10 +384,16 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
    * Seconds until the castle breaks, casting the first ready spell of an order, or 60 when it stands that long. `keep` is the mana that Spark leaves.
    * `side` is 1 or -1 along z.
    */
-  async function siege(level: number, order: string[], keep: number, beside = false, place = LEVEL, side = 1): Promise<number> {
+  async function siege(level: number, order: string[], keep: number, beside = false, place = LEVEL, side = 1, soldiers = 0): Promise<number> {
     const sim = await arena(), { world } = sim;
     castle(sim, 0, level, 0, -250, 400);
-    castle(sim, 1, level, 600, place.x, place.z);
+    // Its balloons are down, or one that waits over the castle would take the sparks.
+    world.need(castle(sim, 1, level, 600, place.x, place.z), Castle).waiting = Array.from({ length: level }, () => 1e9);
+    // They stand before the walls from the start, in two rows, and the wizard has all their mana left.
+    for (let i = 0; i < soldiers; i++) {
+      const x = place.x + ((i % 6) - 2.5) * 4, z = place.z + side * (levelRecord(world, level).side / 2 + 26 + Math.floor(i / 6) * 4);
+      world.instantiate('raised-soldier', Soldier.with({ undead: 'raised', owner: 0 }), Transform.with({ position: Transform.schema.position.create().set(x, landOf(world).groundAt(x, z), z) }));
+    }
     sim.tick(1);
     const start = world.tick, hands = world.need(wizard(sim), Hands);
     manaOf(sim, 0).mana = 100 + 20 * (level - 1);
@@ -398,7 +405,7 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
       const can = (id: string): boolean => spell(id).level <= level && world.tick >= readyAt(hands, id) && manaOf(sim, 0).mana >= costOf(world, wizard(sim), spell(id));
       const next = order.find(can) ?? (can('spark') && manaOf(sim, 0).mana > keep ? 'spark' : undefined);
       // Beside the castle, a firemount's cone throws its rocks over the walls instead.
-      if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? levelRecord(world, level).side / 2 + 4 : 12) });
+      if (next !== undefined) cast(sim, next, { x: place.x, z: place.z + side * (beside && next === 'firemount' ? levelRecord(world, level).side / 2 + 4 : Math.min(12, levelRecord(world, level).side / 2 - 4)) });
       else sim.tick();
     }
     return broke;
@@ -413,6 +420,17 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
     expect(Math.min(...times)).toBeGreaterThanOrEqual(30);
     // The siege spells do bite: from level 4 a wizard gets there within the minute.
     if (level >= 4) expect(Math.min(...times)).toBeLessThan(60);
+  });
+
+  it.each([1, 2, 3, 4, 5, 6])('takes at least 30 seconds to break a castle of level %i with 12 undead soldiers helping', async (level) => {
+    const times: number[] = [];
+    for (const keep of KEEPS) {
+      for (const order of level < 3 ? [[]] : orders) {
+        for (const beside of level >= 5 ? [false, true] : [false]) times.push(await siege(level, order, keep, beside, LEVEL, 1, 12));
+      }
+    }
+    console.log(`level ${level}, with 12 soldiers: ${Math.min(...times).toFixed(1)} s at the quickest`);
+    expect(Math.min(...times)).toBeGreaterThanOrEqual(30);
   });
 
   // The levels that come nearest to 30 seconds on level ground.
@@ -432,6 +450,6 @@ describe('a lone wizard with full mana, who fires Spark at the walls between sie
 });
 
 it('every spell that a wizard can learn is tried here', () => {
-  expect(SPELLS.length).toBe(19);
+  expect(SPELLS.length).toBe(20);
   expect(content.ids('spell').filter((id) => !['dig', 'raise', 'meteor'].includes(id)).sort()).toEqual([...SPELLS].sort());
 });

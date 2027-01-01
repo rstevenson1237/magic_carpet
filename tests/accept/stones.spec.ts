@@ -1,4 +1,4 @@
-// The Stone Ring in a real browser: stones teach nine spells, a key pressed twice reaches them, each can be cast, and Node agrees.
+// The Stone Ring in a real browser: stones teach ten spells, a key pressed twice reaches them, each can be cast, and Node agrees.
 
 import { expect, test } from '@playwright/test';
 import { BudgetKind } from 'display-engine/scene';
@@ -15,11 +15,11 @@ test('the Stone Ring: stones teach the new spells, casting them keeps the budget
   let now = before;
   for (let i = 0; i < 80 && (now.castle?.level ?? 0) < 5; i++) now = (await bot(page, 100)).info;
   expect(now.castle!.level).toBe(5);
-  await expect(page.locator('.spell')).toHaveCount(19);
+  await expect(page.locator('.spell')).toHaveCount(20);
   await step(page, 300);
   await look(page, 300, 60);
   await step(page, 5);
-  for (const name of ['Arc', 'Lookout', 'Firemount', 'Gather', 'Mirror', 'Cloak', 'Grapple', 'Siphon', 'Homeward']) {
+  for (const name of ['Arc', 'Lookout', 'Firemount', 'Gather', 'Mirror', 'Cloak', 'Grapple', 'Siphon', 'Raise the Dead', 'Homeward']) {
     // The number of a spell in the second row is written twice, and pressed twice.
     const slot = page.locator('.spell', { hasText: name });
     for (const digit of (await slot.locator('small b').textContent())!) {
@@ -27,7 +27,7 @@ test('the Stone Ring: stones teach the new spells, casting them keeps the budget
       await step(page, 1);
       await step(page, 1);
     }
-    expect((await read(page)).info.hands![1]).toBe(name.toLowerCase());
+    expect((await read(page)).info.hands![1]).toBe(name.toLowerCase().replaceAll(' ', '-'));
     await page.keyboard.down('KeyE');
     await step(page, 2);
     await page.keyboard.up('KeyE');

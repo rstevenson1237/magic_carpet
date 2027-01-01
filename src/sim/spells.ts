@@ -16,6 +16,7 @@ import { canHurt, Creature, harm, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { LandToolKind, shapeLand, strokeOf } from './shaping.ts';
 import { dropRock, Storm } from './sky.ts';
+import { raiseDead } from './undead.ts';
 import { Body, Caster, isFallen, isHeld, isMirrored, mostMana, Refused, spellLevel, Wizard } from './wizard.ts';
 
 /** One spell. */
@@ -24,11 +25,12 @@ export const SpellKind = defineKind('spell', {
   /**
    * `bolt` flies to what it is aimed at, and harms or claims it. `keepstone` builds a castle, makes it grow or crushes a creature. `shape`
    * uses a land tool. `rock` falls on a place and bursts. `storm` rolls over the land and strikes. `eruption` raises a burning mountain.
+   * `dead` raises undead soldiers out of dry ground.
    * `arc` strikes a target at once, and `grapple` and `siphon` pull a rival wizard and their mana. The others work on the wizard who
    * casts them: `wind` carries them faster, `mend` heals, `ward` takes harm, `mirror` turns shots back, `cloak` hides them, `lookout` shows
    * them their rivals, `home` takes them to their castle, and `gather` pulls the globes near them together.
    */
-  does: t.oneOf('bolt', 'keepstone', 'shape', 'rock', 'storm', 'eruption', 'arc', 'grapple', 'siphon',
+  does: t.oneOf('bolt', 'keepstone', 'shape', 'rock', 'storm', 'eruption', 'dead', 'arc', 'grapple', 'siphon',
     'wind', 'mend', 'ward', 'mirror', 'cloak', 'lookout', 'home', 'gather'),
   /** The castle level that opens it. 0 needs no castle. */
   level: t.int(0),
@@ -65,6 +67,7 @@ export const SpellKind = defineKind('spell', {
   /**
    * For `wind`, times the usual speed. For `mend`, the health it gives in all. For `ward`, the harm it takes.
    * For `siphon`, the most mana it moves. For `grapple`, metres a second that it pulls.
+   * For `dead`, how many soldiers rise.
    */
   amount: t.num(0),
   /** Seconds until it does what it does, and for `keepstone` and `rock` the metres that it falls in that time. */
@@ -72,6 +75,8 @@ export const SpellKind = defineKind('spell', {
   drop: t.num(60),
   /** For `shape`, for the hole that a `rock` leaves, and for each push of an `eruption`: the land tool. */
   tool: t.ref('land-tool', ''),
+  /** For `dead`: what rises. */
+  undead: t.ref('undead', ''),
   /** What shows where it hits or lands. */
   effect: t.ref('effect', ''),
 });
@@ -123,7 +128,7 @@ export function aimAt(ground: Pick<Ground, 'surfaceAt'>, from: { x: number; y: n
 export function aimOf(spell: Spell): 'target' | 'place' | 'none' {
   switch (spell.does) {
     case 'bolt': case 'arc': case 'grapple': case 'siphon': return 'target';
-    case 'keepstone': case 'shape': case 'rock': case 'storm': case 'eruption': return 'place';
+    case 'keepstone': case 'shape': case 'rock': case 'storm': case 'eruption': case 'dead': return 'place';
     default: return 'none';
   }
 }
@@ -240,6 +245,7 @@ function cast(world: World, e: Entity, id: string, spell: Spell): string | undef
     return undefined;
   }
   if (spell.does === 'eruption') return startEruption(world, id, spell, player, at);
+  if (spell.does === 'dead') return raiseDead(world, spell, player, at);
   if (spell.does === 'rock') {
     dropRock(world, id, player, at);
     return undefined;

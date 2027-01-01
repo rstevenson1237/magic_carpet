@@ -5,6 +5,7 @@ import { Balloon } from './balloons.ts';
 import { Castle, castleRules } from './castle.ts';
 import { Life } from './harm.ts';
 import { dropGlobe, Purse, takeMana } from './mana.ts';
+import { Soldier, UndeadFell } from './undead.ts';
 import { Wizard } from './wizard.ts';
 
 export const Slain = defineEvent('creature-slain', { mana: t.int(), at: t.vec3() });
@@ -26,6 +27,8 @@ export const deathSystem = defineSystem({
       const balloon = world.get(e, Balloon), castle = world.get(balloon?.home ?? 0, Castle);
       if (balloon === undefined) world.emit(Slain, { mana, at: at.clone() });
       else world.emit(BalloonLost, { owner: balloon.owner, mana, at: at.clone() });
+      const soldier = world.get(e, Soldier);
+      if (soldier !== undefined) world.emit(UndeadFell, { owner: soldier.owner, at: at.clone() });
       castle?.waiting.push(world.tick + Math.round(castleRules(world).newBalloon / world.dt));
       world.despawn(e);
     }
