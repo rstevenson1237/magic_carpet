@@ -5,11 +5,12 @@ import {
   defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameSin, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
-import { groundOf } from './castle.ts';
+import { Castle, castleAt, groundOf } from './castle.ts';
 import { Carpet } from './flight.ts';
 import { canHurt, harm, Life } from './harm.ts';
 import { Claimed, Globe, globeRadius, Purse } from './mana.ts';
 import { leadTo, passes } from './shots.ts';
+import { harmCastle } from './siege.ts';
 import { Hands, SpellKind, type Spell } from './spells.ts';
 import { isMirrored, isUnseen, Wizard } from './wizard.ts';
 
@@ -118,6 +119,10 @@ export const boltSystem = defineSystem({
       }
       if (hit !== 0) strike(world, bolt, spell, hit);
       const grounded = hit === 0 && at.y <= ground.surfaceAt(at.x, at.z);
+      if (grounded && spell.castleHarm > 0) {
+        const castle = castleAt(world, at.x, at.z);
+        if (castle !== 0 && world.need(castle, Castle).owner !== bolt.owner) harmCastle(world, castle, spell.castleHarm, bolt.owner);
+      }
       if (hit !== 0 || grounded) world.emit(BoltHit, { spell: bolt.spell, owner: bolt.owner, target: hit, at: at.clone() });
       if (hit !== 0 || grounded || bolt.left <= 0) world.despawn(e);
     }

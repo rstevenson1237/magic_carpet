@@ -145,8 +145,8 @@ Levels open at a share of the target, so every map uses the full range. These ar
 
 - **Always ready:** Spark, Claim and Keepstone work without a castle, so you can never be stuck.
 - **Damage:** spells, creatures and a risen tide hurt a castle. After 10 seconds without a hit it repairs 5 health a second.
-- **At zero health:** it spills mana worth 20% of the target as free globes. If what remains is too little for its level, it drops to the highest level that fits. Its health returns to full for that level. From 99%, one lost defence leaves 79% and keeps level 6.
-- **Losing it all:** a castle holding less than 20% spills everything and falls, and you build again.
+- **At zero health:** it drops exactly one level. It keeps the mana that the lower level needs and spills the rest round its walls as free globes, for anyone to claim. Its health returns to full for the lower level. A level 6 castle that breaks at 99% keeps 50%, at level 5, and spills 49%.
+- **Losing it all:** a level 1 castle that breaks spills everything and falls, and you build again.
 - **Guard:** a castle that has just spilled cannot be hurt for 30 seconds. This also stops one Firemount from taking several levels in a row, as its model could in the original.
 - **Comeback:** spells from a lost castle level stay usable for 60 seconds, so one raid does not decide the match.
 
@@ -179,7 +179,7 @@ You hold two spells at once, one per mouse button, and swap from a wheel. You st
 
 Costs are in personal mana, and the wait is the time before you can cast the same spell again. The names, numbers and most weaknesses are ours. If Gather pulls in any free globe, the large globe is free until someone claims it.
 
-The brief puts most siege spells at castle level 5. Here Squall opens at level 4, so raids start before the middle of a match. Firemount stays at level 5. Squall and Skyfall reach 60 m and Firemount reaches 70 m, all inside the archers’ 80 m. Casting any of the three makes the other two wait 15 seconds. Spark and Arc do not harm castles.
+The brief puts most siege spells at castle level 5. Here Squall opens at level 4, so raids start before the middle of a match. Firemount stays at level 5. Squall and Skyfall reach 60 m and Firemount reaches 70 m, all inside the archers’ 80 m. Casting any of the three makes the other two wait 15 seconds. Spark does 0.5 damage a shot to a castle, a tenth of what it does to a creature, so you can attack one from the start: alone it takes two to three minutes to bring down a level 1 castle. Arc does not harm castles.
 
 **A raid takes time.** A lone level 4 wizard needs about 45 seconds to break an unattended level 4 castle, using Squall and Skyfall in turn. Time under arrow fire is the cost, not mana, so a raider needs Ward, Mend or good flying. No wizard alone should break a castle of their own level or higher in under 30 seconds, and a test checks this.
 
@@ -328,7 +328,7 @@ Each phase ends with a test that a machine can run, and three also need you to p
 | 1. Fly and dig | Carpet flight, land edits, chunk drawing, sea | 1,000 random edits, saved and loaded, give the same hash and the same heights. The hash takes under 8 ms. You fly it with 0, 3 and 6 ticks of added delay | M |
 | 2. The loop | Mana globes, Spark, Claim, Keepstone and castle levels, balloons, glimmer shoal, winning | A scripted player wins level 1 in under 20 minutes. Total mana is the same on every tick | M |
 | 3. First playable | Castles that draw in mana, Furrow, Upheave, Tailwind, Mend, Ward, Skyfall, Squall, the burrower, HUD, castle archers, one rival, losing | The scripted player and the rival each win some of 20 seeded matches. Level 2 is won in each of 20 runs. The test reports mana banked by balloon and drawn in by the castle, and balloons bring at least half. You play levels 1 to 3, with a raid in level 3, and say go or rethink | L |
-| 4. All spells | 9 more spells, including Cloak, rapid Spark, and standing stones with their ambushes and meteors. Until then, levels hand out their spells at the start | Each spell has a test of its effect and its weakness. At every castle level, a lone wizard with full mana, firing Spark and Arc between siege spells, takes at least 30 seconds to break a castle of that level or higher. Every stone event replays the same | L |
+| 4. All spells | 9 more spells, including Cloak, rapid Spark, and standing stones with their ambushes and meteors. Until then, levels hand out their spells at the start | Each spell has a test of its effect and its weakness. At every castle level, a lone wizard with full mana, firing Spark at its walls between siege spells, takes at least 30 seconds to break a castle of that level or higher. Every stone event replays the same | L |
 | 5a. Land creatures and villages | Gulls, stingers, hoarder, mirage, ridge warden, and villages | Each creature has a test of its good answer. Hoarders eat, grow, lay eggs and stop at their limit. Ridge wardens see through Cloak. Total mana still holds | L |
 | 5b. The undead | The Drowned and Raise the Dead, which share their soldiers | The Drowned have a test of their good answer, and Raise the Dead of its effect and weakness. Both kinds multiply and stop at their limits, and total mana still holds. The 30-second castle test passes again with 12 soldiers helping | M |
 | 5c. Great creatures | Harbour maw, cinderwing, mountain sleeper | Each has a test of its good answer. A destroyed balloon drops its whole cargo | M |
