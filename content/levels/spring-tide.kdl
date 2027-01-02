@@ -1,0 +1,161 @@
+// Level 7, Spring Tide: the sea rises three times and stays up, and the Drowned come with it (docs/PLAN.md, "The 8 levels"). Low villages drown
+// unless a ridge keeps the water out. The rivals are the builder and the raider. Each wizard has a third of the island, and what lies on one third
+// lies on the others too. It holds 2,610 mana, of which one castle must hold 850.
+level "spring-tide" {
+    environment background="#cfdcd8" {
+        fog "#cfdcd8" near=250 far=500
+        ambient "#aebfc8" intensity=1.2
+        sky top="#3c7396" horizon="#cfdcd8" bottom="#cfdcd8" sun-size=4
+        sun "#fdeed0" intensity=2.0 {
+            direction 0.5 -0.55 0.4
+        }
+    }
+    generate "island" seed=58 radius=300 ragged=0.6 height=34 depth=10 feature=160 parts=3
+    spawn "land"
+    spawn "sea"
+    spawn "tide" {
+        tide {
+            rise at=240 to=2 over=40
+            rise at=480 to=4 over=40
+            rise at=720 to=6 over=40
+        }
+    }
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak"
+        }
+    }
+    spawn "builder-carpet" name="rival" {
+        at 372 12 -215
+        wizard player=1
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak"
+        }
+    }
+    spawn "raider-carpet" name="rival-2" {
+        at -372 12 -215
+        wizard player=2
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout" "arc" "siphon" "raise-the-dead" "grapple" "firemount" "cloak"
+        }
+    }
+    spawn "balance" {
+        goal 850 first=34
+    }
+    spawn "spell-stone" {
+        at 0 0 150
+        stone spell="mirror"
+    }
+    spawn "spell-stone" {
+        at 130 0 -75
+        stone spell="mirror"
+    }
+    spawn "spell-stone" {
+        at -130 0 -75
+        stone spell="mirror"
+    }
+    spawn "drowned-band" {
+        at -59 0 383
+        purse 40
+        grave after=250
+    }
+    spawn "drowned-band" {
+        at 361 0 -140
+        purse 40
+        grave after=250
+    }
+    spawn "drowned-band" {
+        at -314 0 -240
+        purse 40
+        grave after=250
+    }
+    spawn "drowned-band" {
+        at 98 0 355
+        purse 40
+        grave after=490
+    }
+    spawn "drowned-band" {
+        at 264 0 -263
+        purse 40
+        grave after=490
+    }
+    spawn "drowned-band" {
+        at -356 0 -92
+        purse 40
+        grave after=490
+    }
+    spawn "drowned-band" {
+        at -90 0 367
+        purse 40
+        grave after=730
+    }
+    spawn "drowned-band" {
+        at 366 0 -92
+        purse 40
+        grave after=730
+    }
+    spawn "drowned-band" {
+        at -262 0 -271
+        purse 40
+        grave after=730
+    }
+    spawn "house" { at -110 0 239; }
+    spawn "house" { at -131 0 234; }
+    spawn "house" { at -148 0 237; }
+    spawn "house" { at 265 0 -12; }
+    spawn "house" { at 264 0 -28; }
+    spawn "house" { at 273 0 2; }
+    spawn "house" { at -146 0 -218; }
+    spawn "house" { at -137 0 -233; }
+    spawn "house" { at -161 0 -209; }
+    spawn "house" { at 60 0 140; }
+    spawn "house" { at 91 0 -122; }
+    spawn "house" { at -151 0 -18; }
+    spawn "globe" { at 0 0 300; }
+    spawn "globe" { at 17 0 290; }
+    spawn "globe" { at -17 0 290; }
+    spawn "globe" { at 0 0 320; }
+    spawn "globe" { at 17 0 290; }
+    spawn "globe" { at -18 0 290; }
+    spawn "globe" { at 260 0 -150; }
+    spawn "globe" { at 277 0 -160; }
+    spawn "globe" { at 243 0 -160; }
+    spawn "globe" { at 260 0 -130; }
+    spawn "globe" { at 277 0 -160; }
+    spawn "globe" { at 242 0 -160; }
+    spawn "globe" { at -260 0 -150; }
+    spawn "globe" { at -243 0 -160; }
+    spawn "globe" { at -277 0 -160; }
+    spawn "globe" { at -260 0 -130; }
+    spawn "globe" { at -243 0 -160; }
+    spawn "globe" { at -278 0 -160; }
+    spawn "glimmer-shoal" { at -120 0 240; }
+    spawn "glimmer-shoal" { at 268 0 -16; }
+    spawn "glimmer-shoal" { at -148 0 -224; }
+    spawn "glimmer-shoal" { at 110 0 260; }
+    spawn "glimmer-shoal" { at 170 0 -225; }
+    spawn "glimmer-shoal" { at -280 0 -35; }
+    spawn "glimmer-shoal" { at -40 0 180; }
+    spawn "glimmer-shoal" { at 176 0 -55; }
+    spawn "glimmer-shoal" { at -136 0 -125; }
+    spawn "glimmer-shoal" { at 90 0 150; }
+    spawn "glimmer-shoal" { at 85 0 -153; }
+    spawn "glimmer-shoal" { at -175 0 3; }
+    spawn "glimmer-shoal" { at 0 0 380; }
+    spawn "glimmer-shoal" { at 329 0 -190; }
+    spawn "glimmer-shoal" { at -329 0 -190; }
+    spawn "glimmer-shoal" { at 40 0 60; }
+    spawn "glimmer-shoal" { at 32 0 -65; }
+    spawn "glimmer-shoal" { at -72 0 5; }
+    spawn "hoarder" { at -90 0 150; }
+    spawn "hoarder" { at 175 0 3; }
+    spawn "hoarder" { at -85 0 -153; }
+    spawn "stinger-swarm" { at 100 0 200; }
+    spawn "stinger-swarm" { at 123 0 -187; }
+    spawn "stinger-swarm" { at -223 0 -13; }
+    spawn "gulls" { at 60 0 350; }
+    spawn "gulls" { at 273 0 -227; }
+    spawn "gulls" { at -333 0 -123; }
+}

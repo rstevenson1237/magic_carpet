@@ -6,21 +6,57 @@ screen "loading" title="loading-title" {
 
 screen "main" title="main-title" {
     item "label" text="main-story"
+    item "button" text="main-continue" do="load" target="auto"
+    item "button" text="main-levels" do="open" target="levels"
+    item "button" text="games-load" do="open" target="load"
+    item "button" text="main-islands" do="open" target="islands"
+    item "setting" target="difficulty"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+}
+
+screen "levels" title="main-levels" {
     item "button" text="main-level-1" do="play" target="first-flight"
     item "button" text="main-level-2" do="play" target="slack-water"
     item "button" text="main-level-3" do="play" target="two-banners"
+    item "button" text="main-level-4" do="play" target="white-domes"
+    item "button" text="main-level-5" do="play" target="the-narrows"
+    item "button" text="main-level-6" do="play" target="high-nest"
+    item "button" text="main-level-7" do="play" target="spring-tide"
+    item "button" text="main-level-8" do="play" target="old-mountain"
+    item "button" text="common-back" do="back"
+}
+
+// Places to try something out. They are no levels of the story.
+screen "islands" title="main-islands" {
+    item "button" text="main-practice" do="play" target="empty-island"
     item "button" text="main-stones" do="play" target="stone-ring"
     item "button" text="main-wild" do="play" target="wild-shore"
     item "button" text="main-drowned" do="play" target="drowned-coast"
     item "button" text="main-smoking" do="play" target="smoking-isle"
     item "button" text="main-three" do="play" target="three-banners"
-    item "button" text="main-practice" do="play" target="empty-island"
-    item "button" text="main-settings" do="open" target="settings"
-    item "button" text="main-controls" do="open" target="controls"
+    item "button" text="common-back" do="back"
+}
+
+// `auto` is the slot that the page fills by itself every few minutes (src/view/games.ts).
+screen "save" title="games-save" {
+    item "button" text="slot-1" do="save" target="1"
+    item "button" text="slot-2" do="save" target="2"
+    item "button" text="slot-3" do="save" target="3"
+    item "button" text="common-back" do="back"
+}
+screen "load" title="games-load" {
+    item "button" text="slot-auto" do="load" target="auto"
+    item "button" text="slot-1" do="load" target="1"
+    item "button" text="slot-2" do="load" target="2"
+    item "button" text="slot-3" do="load" target="3"
+    item "button" text="common-back" do="back"
 }
 
 screen "pause" title="pause-title" {
     item "button" text="pause-resume" do="resume"
+    item "button" text="games-save" do="open" target="save"
+    item "button" text="games-load" do="open" target="load"
     item "button" text="play-again" do="restart"
     item "button" text="main-settings" do="open" target="settings"
     item "button" text="main-controls" do="open" target="controls"
@@ -54,6 +90,46 @@ screen "won-slack-water" title="won-title" {
 screen "won-two-banners" title="won-title" {
     item "label" text="won-story-3"
     item "label" text="won-time"
+    item "button" text="won-next-4" do="play" target="white-domes"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-white-domes" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-5" do="play" target="the-narrows"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-the-narrows" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-6" do="play" target="high-nest"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-high-nest" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-7" do="play" target="spring-tide"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-spring-tide" title="won-title" {
+    item "label" text="won-story"
+    item "label" text="won-time"
+    item "button" text="won-next-8" do="play" target="old-mountain"
+    item "button" text="play-again" do="restart"
+    item "button" text="won-stay" do="resume"
+    item "button" text="pause-quit" do="menu"
+}
+screen "won-old-mountain" title="won-title" {
+    item "label" text="won-story-last"
+    item "label" text="won-time"
     item "button" text="play-again" do="restart"
     item "button" text="won-stay" do="resume"
     item "button" text="pause-quit" do="menu"
@@ -62,11 +138,13 @@ screen "won-two-banners" title="won-title" {
 screen "lost" title="lost-title" {
     item "label" text="lost-story"
     item "label" text="lost-time"
+    item "button" text="games-load" do="open" target="load"
     item "button" text="play-again" do="restart"
     item "button" text="pause-quit" do="menu"
 }
 
 screen "settings" title="settings-title" {
+    item "setting" target="difficulty"
     item "setting" target="quality"
     item "setting" target="interface-scale"
     item "setting" target="reduced-motion"

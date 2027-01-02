@@ -53,7 +53,7 @@ export const MawGathers = defineEvent('maw-gathers', { from: t.vec3(), at: t.vec
 
 /** True where a maw has the water to swim in. */
 const canSwim = (world: World, land: LandGrid, m: MawData, at: Flat): boolean =>
-  land.waterAt(at.x, at.z) && land.groundAt(at.x, at.z) <= -m.needs && !onCastle(world, at, 2);
+  land.depthAt(at.x, at.z) >= m.needs && !onCastle(world, at, 2);
 
 /** True for a maw that lies on ground that has risen under it. */
 export const isStranded = (world: World, e: Entity): boolean => !canSwim(world, landOf(world), world.need(e, Maw), world.need(e, Transform).position);

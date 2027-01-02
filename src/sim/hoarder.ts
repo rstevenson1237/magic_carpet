@@ -98,7 +98,7 @@ export const hoarderSystem = defineSystem({
       eat(world, h, e, at);
       if (purse.mana >= h.eggsAt) count += lay(world, h, e, at, Math.min(h.eggs, h.most - count));
       grow(h, life, place, purse.mana);
-      at.y = Math.max(land.groundAt(at.x, at.z), -h.wades);
+      at.y = Math.max(land.groundAt(at.x, at.z), land.surfaceAt(at.x, at.z) - h.wades);
       if (!attack(world, h, e, place, purse.mana) && flat(from, at) > 0.001) setYaw(place.rotation, sameAtan2(at.x - from.x, at.z - from.z));
     }
   },
@@ -113,7 +113,7 @@ function grow(h: HoarderData, life: DataOf<typeof Life.schema>, place: DataOf<ty
   place.scale.set(girth, girth, girth);
 }
 
-const canStand = (world: World, h: HoarderData, to: Flat): boolean => landOf(world).groundAt(to.x, to.z) >= -h.wades && !onCastle(world, to, 2);
+const canStand = (world: World, h: HoarderData, to: Flat): boolean => landOf(world).depthAt(to.x, to.z) <= h.wades && !onCastle(world, to, 2);
 
 /** Goes to the nearest loose mana, or wanders round its home. Deep water and castles are in its way. */
 function walk(world: World, h: HoarderData, at: { x: number; z: number }, dt: number): void {

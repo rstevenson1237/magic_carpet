@@ -3,14 +3,21 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 6 are built. A practice
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 7 are built. A practice
 island has land to dig and raise, the Stone Ring is a place to try every spell, the Wild Shore has the land creatures and villages,
 the Drowned Coast has the undead, the Smoking Isle has the great creatures,
-and there are three levels:
+and there are eight levels:
 
 1. **First Flight.** Hunt fish, claim their mana, raise a castle and let balloons bring the mana home.
 2. **Slack Water.** Shape the land with trenches and ridges, and beware the burrowers under the ground.
 3. **Two Banners.** A rival wizard hunts, builds and raids you. You can lose.
+4. **White Domes.** Villages to claim and defend, hoarders, stingers, and stones that lie in wait.
+5. **The Narrows.** A maw in the only harbour, mirages in the hills, and the Drowned marching on a village.
+6. **High Nest.** Cinderwings and ridge wardens among the peaks, and two rivals.
+7. **Spring Tide.** The sea rises three times. Build high, or hold it back with a ridge.
+8. **Old Mountain.** Three rivals and every creature, round a mountain that should not be woken.
+
+You can save at any moment from the pause menu, and the game saves by itself every two minutes. Settings has three difficulties: gentle, fair and hard.
 
 There is no sound yet: that is phase 8.
 
@@ -31,6 +38,7 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm test` | Plays the game in Node and checks it repeats |
 | `npm run balance` | Plays 20 matches against the rival and 20 runs each of levels 1 and 2, and prints the figures (about 3 minutes) |
 | `npm run matches` | Plays 300 matches between the three kinds of rival on every processor, and checks them against the plan (about 20 minutes; `npm run matches -- 24` plays 24) |
+| `npm run levels` | The scripted player plays every level 4 times, and 4 times with balloons alone |
 | `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |
 | `npm run content:check` | Checks every KDL file, that the generated files are current, and the copies of the engine's contracts |
 | `npm run content:build` | Writes the generated content files |

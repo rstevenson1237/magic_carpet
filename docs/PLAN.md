@@ -112,7 +112,9 @@ Water is a new idea that gives every land change a second use. It is for defence
 - **Trenches:** a flooded trench stops burrowers and undead soldiers, and floods a rival’s village houses.
 - **Ridges:** a raised ridge stops shots, storms, soldiers and a rising tide.
 - **Cut-off water:** a raised ridge can turn a bay into a lake. The lake stays full.
-- **Tide:** the sea rises in one level only, as a set event.
+- **Tide:** the sea rises in one level only, as a set event. In Spring Tide it rises 2 m at minutes 4, 8 and 12, over 40 seconds each time, and stays up. Water that a ridge cuts off keeps its height, and land behind a ridge stays dry.
+- **Warnings of the tide:** the screen counts down to each rise. A blue line on the map shows the highest tide to come, worked out from the land as it is now, so it moves when you raise a ridge. Keepstone’s aiming marker turns blue where the tide will reach.
+- **What the tide does:** it floods village houses, carries globes, and harms castles that stand in it. Palms that stand in more than 2 m of water fall.
 - **Wind** is left out of the first release. It is an idea to try later if water alone is not enough.
 
 ### Mana
@@ -122,6 +124,8 @@ Water is a new idea that gives every land change a second use. It is for defence
 - **Health:** you have 100. It returns at 10 a second near your castle, or by casting Mend anywhere.
 - **Winning:** your castle holds the level’s target, which is at most 60% of the total. That proves enough mana exists. A scripted player finishing the level is the proof that it can be won.
 - **Losing:** a rival’s castle reaches the same target first. You can then load any save or start again. A warning sounds when a rival passes 75% of the target.
+- **Saves:** you can save at any moment of a flight, in three slots. The game also saves by itself every 2 minutes, in a slot of its own. A save brings back the whole level: land, water, creatures and rivals.
+- **Difficulty:** gentle, fair or hard, in the settings, and you can change it in the middle of a level. It sets how often rivals rest, how eager they are to raid, when they start, and how much harm you take (60%, 100% or 125%). Mana, targets and creatures stay the same.
 - **Lost mana:** a globe at sea washes ashore after 60 seconds.
 - **Falling:** you return at your castle after 5 seconds, or at the start point if you have none.
 
@@ -253,7 +257,7 @@ An ambush stone hums and a meteor stone smokes, so a careful player can tell. A 
 
 ### The 8 levels
 
-Five levels add a rule. The other three mix rules the player knows. Later levels come from seeds and content files, with no new code.
+Five levels add a rule. The other three mix rules the player knows. Later levels come from seeds and content files, with no new code. Winning a level opens the next from its end screen, and every level can be picked from the main menu.
 
 | # | Level | What it is about | Spells taught | New rule | Rivals |
 | --- | --- | --- | --- | --- | --- |

@@ -388,6 +388,26 @@
         "weight": 7
       }
     },
+    "difficulty": {
+      "fair": {
+        "busy": 1,
+        "eager": 1,
+        "harm": 1,
+        "later": 0
+      },
+      "gentle": {
+        "busy": 0.7,
+        "eager": 0.7,
+        "harm": 0.6,
+        "later": 120
+      },
+      "hard": {
+        "busy": 1.4,
+        "eager": 1.5,
+        "harm": 1.25,
+        "later": -60
+      }
+    },
     "display": {
       "pixel": {
         "antialias": false,
@@ -3070,6 +3090,3311 @@
           }
         ]
       },
+      "high-nest": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12104904,
+              "intensity": 1.2
+            },
+            "background": 15257016,
+            "fog": {
+              "color": 15257016,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 15257016,
+              "horizon": 15257016,
+              "sunSize": 0.06981317007977318,
+              "top": 5927080
+            },
+            "sun": {
+              "color": 16768176,
+              "direction": [
+                -0.45,
+                -0.5,
+                0.45
+              ],
+              "intensity": 2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 14,
+              "feature": 170,
+              "height": 80,
+              "parts": 3,
+              "radius": 300,
+              "ragged": 0.6,
+              "seed": 9
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  372,
+                  12,
+                  -215
+                ]
+              },
+              "Wizard": {
+                "player": 1
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "builder-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -372,
+                  12,
+                  -215
+                ]
+              },
+              "Wizard": {
+                "player": 2
+              }
+            },
+            "count": 1,
+            "name": "rival-2",
+            "prefab": "hunter-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 34,
+                "target": 850
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "grapple"
+              },
+              "Transform": {
+                "position": [
+                  -70,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "firemount"
+              },
+              "Transform": {
+                "position": [
+                  191,
+                  0,
+                  -29
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "cloak"
+              },
+              "Transform": {
+                "position": [
+                  -121,
+                  0,
+                  -151
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Cinderwing": {
+                "first": 150
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -215
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cinderwing",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Cinderwing": {
+                "first": 210
+              },
+              "Transform": {
+                "position": [
+                  186,
+                  0,
+                  108
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cinderwing",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Cinderwing": {
+                "first": 270
+              },
+              "Transform": {
+                "position": [
+                  -186,
+                  0,
+                  108
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cinderwing",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  117,
+                  0,
+                  189
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  132,
+                  0,
+                  184
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  93,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  105,
+                  0,
+                  -196
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  99,
+                  0,
+                  -228
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  94,
+                  0,
+                  -207
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -222,
+                  0,
+                  7
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -207,
+                  0,
+                  -2
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -247,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -18,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  -130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  242,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -260,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -260,
+                  0,
+                  -130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -278,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  272,
+                  0,
+                  -30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -162,
+                  0,
+                  -220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  189,
+                  0,
+                  -213
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -279,
+                  0,
+                  -57
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  180,
+                  0,
+                  -69
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -150,
+                  0,
+                  -121
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  51,
+                  0,
+                  -191
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -191,
+                  0,
+                  51
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  370
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  320,
+                  0,
+                  -185
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -320,
+                  0,
+                  -185
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  32,
+                  0,
+                  -65
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -72,
+                  0,
+                  5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  207,
+                  0,
+                  19
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -87,
+                  0,
+                  -189
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  85,
+                  0,
+                  -72
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -105,
+                  0,
+                  -38
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  30,
+                  0,
+                  130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  98,
+                  0,
+                  -91
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -128,
+                  0,
+                  -39
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  73,
+                  0,
+                  211
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  145,
+                  0,
+                  -168
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -217,
+                  0,
+                  -44
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  266,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -306,
+                  0,
+                  -130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          }
+        ]
+      },
+      "old-mountain": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12101804,
+              "intensity": 1.2
+            },
+            "background": 14462608,
+            "fog": {
+              "color": 14462608,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 14462608,
+              "horizon": 14462608,
+              "sunSize": 0.06981317007977318,
+              "top": 7102584
+            },
+            "sun": {
+              "color": 16760452,
+              "direction": [
+                -0.5,
+                -0.5,
+                -0.4
+              ],
+              "intensity": 2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 14,
+              "feature": 190,
+              "height": 95,
+              "parts": 4,
+              "radius": 300,
+              "ragged": 0.5,
+              "seed": 33
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak",
+                  "mirror"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak",
+                  "mirror"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  430,
+                  12,
+                  0
+                ]
+              },
+              "Wizard": {
+                "player": 1
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "hunter-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak",
+                  "mirror"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  -430
+                ]
+              },
+              "Wizard": {
+                "player": 2
+              }
+            },
+            "count": 1,
+            "name": "rival-2",
+            "prefab": "raider-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak",
+                  "mirror"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -430,
+                  12,
+                  0
+                ]
+              },
+              "Wizard": {
+                "player": 3
+              }
+            },
+            "count": 1,
+            "name": "rival-3",
+            "prefab": "builder-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 36,
+                "target": 900
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  -190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -190,
+                  0,
+                  -110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  180,
+                  0,
+                  -120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Sleeper": {
+                "dens": 45
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mountain-sleeper",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  315,
+                  0,
+                  315
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "harbour-maw",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -315,
+                  0,
+                  -315
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "harbour-maw",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Cinderwing": {
+                "first": 210
+              },
+              "Transform": {
+                "position": [
+                  170,
+                  0,
+                  -170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cinderwing",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Cinderwing": {
+                "first": 240
+              },
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "cinderwing",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 300
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  417
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 300
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  417,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 300
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -417
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 300
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -417,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  70,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  81,
+                  0,
+                  257
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  53,
+                  0,
+                  271
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  270,
+                  0,
+                  -70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  281,
+                  0,
+                  -83
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  253,
+                  0,
+                  -69
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -70,
+                  0,
+                  -270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -59,
+                  0,
+                  -283
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -87,
+                  0,
+                  -269
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -270,
+                  0,
+                  70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -259,
+                  0,
+                  57
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -287,
+                  0,
+                  71
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -17,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  350
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -18,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  330,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  347,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  313,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  330,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  347,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  312,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  -340
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -17,
+                  0,
+                  -340
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  -340
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -18,
+                  0,
+                  -340
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -330,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -313,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -347,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -330,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -313,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -348,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  270,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  -270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -270,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  310,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -100,
+                  0,
+                  -310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -310,
+                  0,
+                  100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  30,
+                  0,
+                  -210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -210,
+                  0,
+                  -30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  200,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  390
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  390,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -390
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -390,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -80,
+                  0,
+                  210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  80,
+                  0,
+                  -210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -210,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  240,
+                  0,
+                  -120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -240,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  160,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -160,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  140,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ridge-warden",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -50,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  300,
+                  0,
+                  50
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  50,
+                  0,
+                  -300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -300,
+                  0,
+                  -50
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  360,
+                  0,
+                  -40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  -360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -360,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          }
+        ]
+      },
       "slack-water": {
         "anchors": [],
         "blocks": {
@@ -4485,6 +7810,1492 @@
           }
         ]
       },
+      "spring-tide": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11452360,
+              "intensity": 1.2
+            },
+            "background": 13622488,
+            "fog": {
+              "color": 13622488,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 13622488,
+              "horizon": 13622488,
+              "sunSize": 0.06981317007977318,
+              "top": 3961750
+            },
+            "sun": {
+              "color": 16641744,
+              "direction": [
+                0.5,
+                -0.55,
+                0.4
+              ],
+              "intensity": 2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 10,
+              "feature": 160,
+              "height": 34,
+              "parts": 3,
+              "radius": 300,
+              "ragged": 0.6,
+              "seed": 58
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Tide": {
+                "rises": [
+                  {
+                    "at": 240,
+                    "over": 40,
+                    "to": 2
+                  },
+                  {
+                    "at": 480,
+                    "over": 40,
+                    "to": 4
+                  },
+                  {
+                    "at": 720,
+                    "over": 40,
+                    "to": 6
+                  }
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "tide",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  372,
+                  12,
+                  -215
+                ]
+              },
+              "Wizard": {
+                "player": 1
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "builder-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout",
+                  "arc",
+                  "siphon",
+                  "raise-the-dead",
+                  "grapple",
+                  "firemount",
+                  "cloak"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -372,
+                  12,
+                  -215
+                ]
+              },
+              "Wizard": {
+                "player": 2
+              }
+            },
+            "count": 1,
+            "name": "rival-2",
+            "prefab": "raider-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 34,
+                "target": 850
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "mirror"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "mirror"
+              },
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  -75
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "mirror"
+              },
+              "Transform": {
+                "position": [
+                  -130,
+                  0,
+                  -75
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 250
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -59,
+                  0,
+                  383
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 250
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  361,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 250
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -314,
+                  0,
+                  -240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 490
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  98,
+                  0,
+                  355
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 490
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  264,
+                  0,
+                  -263
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 490
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -356,
+                  0,
+                  -92
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 730
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  367
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 730
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  366,
+                  0,
+                  -92
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 730
+              },
+              "Purse": {
+                "mana": 40
+              },
+              "Transform": {
+                "position": [
+                  -262,
+                  0,
+                  -271
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  239
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -131,
+                  0,
+                  234
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -148,
+                  0,
+                  237
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  265,
+                  0,
+                  -12
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  264,
+                  0,
+                  -28
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  273,
+                  0,
+                  2
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -146,
+                  0,
+                  -218
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -137,
+                  0,
+                  -233
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -161,
+                  0,
+                  -209
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  91,
+                  0,
+                  -122
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -151,
+                  0,
+                  -18
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  17,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -18,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  -130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  242,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -260,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -277,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -260,
+                  0,
+                  -130
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -243,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -278,
+                  0,
+                  -160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  268,
+                  0,
+                  -16
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -148,
+                  0,
+                  -224
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  260
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  170,
+                  0,
+                  -225
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -280,
+                  0,
+                  -35
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  176,
+                  0,
+                  -55
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -136,
+                  0,
+                  -125
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  85,
+                  0,
+                  -153
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -175,
+                  0,
+                  3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  329,
+                  0,
+                  -190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -329,
+                  0,
+                  -190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  32,
+                  0,
+                  -65
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -72,
+                  0,
+                  5
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  175,
+                  0,
+                  3
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -85,
+                  0,
+                  -153
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  123,
+                  0,
+                  -187
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -223,
+                  0,
+                  -13
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  350
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  273,
+                  0,
+                  -227
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -333,
+                  0,
+                  -123
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          }
+        ]
+      },
       "stone-ring": {
         "anchors": [],
         "blocks": {
@@ -5387,6 +10198,1096 @@
             "count": 1,
             "name": null,
             "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
+      },
+      "the-narrows": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 11584708,
+              "intensity": 1.2
+            },
+            "background": 14212292,
+            "fog": {
+              "color": 14212292,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 14212292,
+              "horizon": 14212292,
+              "sunSize": 0.06981317007977318,
+              "top": 3437196
+            },
+            "sun": {
+              "color": 16508600,
+              "direction": [
+                -0.5,
+                -0.55,
+                -0.4
+              ],
+              "intensity": 2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 20,
+              "feature": 170,
+              "height": 42,
+              "radius": 290,
+              "ragged": 0.8,
+              "seed": 43
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  430,
+                  12,
+                  -20
+                ],
+                "rotation": [
+                  0,
+                  0.6883545756937539,
+                  0,
+                  -0.7253743710122876
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "gather",
+                  "homeward",
+                  "lookout"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -450,
+                  12,
+                  10
+                ]
+              },
+              "Wizard": {
+                "player": 1
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "hunter-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 32,
+                "target": 800
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "arc"
+              },
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "siphon"
+              },
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  -110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "raise-the-dead"
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -180,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  315
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "harbour-maw",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 210
+              },
+              "Purse": {
+                "mana": 60
+              },
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  333
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 420
+              },
+              "Purse": {
+                "mana": 60
+              },
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Grave": {
+                "after": 630
+              },
+              "Purse": {
+                "mana": 80
+              },
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  333
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "drowned-band",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  215
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  101,
+                  0,
+                  202
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  73,
+                  0,
+                  216
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  103,
+                  0,
+                  225
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  87,
+                  0,
+                  198
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -129,
+                  0,
+                  217
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -157,
+                  0,
+                  231
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -127,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  310,
+                  0,
+                  -70
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  327,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  293,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  310,
+                  0,
+                  -50
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  327,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  292,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -360,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -343,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -377,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -360,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -343,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -378,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -3,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -37,
+                  0,
+                  240
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  270
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  290,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  200,
+                  0,
+                  -180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  -210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -100,
+                  0,
+                  -170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -230,
+                  0,
+                  -110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -300,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -210,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  250,
+                  0,
+                  -120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -200,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  -80
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  160,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -250,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  320,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
             "spacing": 0
           }
         ]
@@ -7436,6 +13337,1164 @@
             "count": 1,
             "name": null,
             "prefab": "burrower",
+            "spacing": 0
+          }
+        ]
+      },
+      "white-domes": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12633292,
+              "intensity": 1.2
+            },
+            "background": 16179136,
+            "fog": {
+              "color": 16179136,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 16179136,
+              "horizon": 16179136,
+              "sunSize": 0.06981317007977318,
+              "top": 3902136
+            },
+            "sun": {
+              "color": 16770746,
+              "direction": [
+                0.5,
+                -0.6,
+                -0.35
+              ],
+              "intensity": 2
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 11,
+              "feature": 170,
+              "height": 42,
+              "radius": 290,
+              "ragged": 0.8,
+              "seed": 42
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -20,
+                  12,
+                  455
+                ],
+                "rotation": [
+                  0,
+                  0.9996573249755574,
+                  0,
+                  0.02617694830787314
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "aimHelp": 0,
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  12,
+                  -420
+                ]
+              },
+              "Wizard": {
+                "player": 1
+              }
+            },
+            "count": 1,
+            "name": "rival",
+            "prefab": "builder-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 32,
+                "target": 780
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  -90,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "lookout"
+              },
+              "Transform": {
+                "position": [
+                  -120,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Purse": {
+                "mana": 60
+              },
+              "Stone": {
+                "count": 2,
+                "creature": "stinger-swarm"
+              },
+              "Transform": {
+                "position": [
+                  -221,
+                  0,
+                  152
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "ambush-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  250,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "meteor-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  31,
+                  0,
+                  317
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  3,
+                  0,
+                  331
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  33,
+                  0,
+                  340
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  170,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  181,
+                  0,
+                  157
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  153,
+                  0,
+                  171
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  183,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  167,
+                  0,
+                  153
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -233,
+                  0,
+                  -95
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -227,
+                  0,
+                  -110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -225,
+                  0,
+                  -75
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -219,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -218,
+                  0,
+                  -126
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -70,
+                  0,
+                  -230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -59,
+                  0,
+                  -243
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -87,
+                  0,
+                  -229
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -57,
+                  0,
+                  -220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  390
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -3,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -37,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  410
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -3,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -38,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -43,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -77,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -43,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -78,
+                  0,
+                  -330
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  290,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  307,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  273,
+                  0,
+                  -10
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -130,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  130,
+                  0,
+                  300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  260,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  -60
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  120,
+                  0,
+                  -100
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -190,
+                  0,
+                  -190
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  -210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  170
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  210,
+                  0,
+                  -20
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -140,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  90,
+                  0,
+                  230
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -240,
+                  0,
+                  30
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "stinger-swarm",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  380
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -100,
+                  0,
+                  -300
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  230,
+                  0,
+                  160
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
             "spacing": 0
           }
         ]
@@ -11157,6 +18216,15 @@
           }
         }
       },
+      "tide": {
+        "children": [],
+        "components": {
+          "Tide": {
+            "harm": 10,
+            "step": 0.2
+          }
+        }
+      },
       "wild-carpet": {
         "children": [],
         "components": {
@@ -11324,62 +18392,12 @@
         "layer": "menu",
         "title": "controls-title"
       },
-      "loading": {
+      "islands": {
         "items": [
           {
-            "type": "bar",
-            "value": "progress"
-          }
-        ],
-        "layer": "menu",
-        "title": "loading-title"
-      },
-      "lost": {
-        "items": [
-          {
-            "text": "lost-story",
-            "type": "label"
-          },
-          {
-            "text": "lost-time",
-            "type": "label"
-          },
-          {
-            "do": "restart",
-            "text": "play-again",
-            "type": "button"
-          },
-          {
-            "do": "menu",
-            "text": "pause-quit",
-            "type": "button"
-          }
-        ],
-        "layer": "menu",
-        "title": "lost-title"
-      },
-      "main": {
-        "items": [
-          {
-            "text": "main-story",
-            "type": "label"
-          },
-          {
             "do": "play",
-            "target": "first-flight",
-            "text": "main-level-1",
-            "type": "button"
-          },
-          {
-            "do": "play",
-            "target": "slack-water",
-            "text": "main-level-2",
-            "type": "button"
-          },
-          {
-            "do": "play",
-            "target": "two-banners",
-            "text": "main-level-3",
+            "target": "empty-island",
+            "text": "main-practice",
             "type": "button"
           },
           {
@@ -11413,10 +18431,181 @@
             "type": "button"
           },
           {
-            "do": "play",
-            "target": "empty-island",
-            "text": "main-practice",
+            "do": "back",
+            "text": "common-back",
             "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-islands"
+      },
+      "levels": {
+        "items": [
+          {
+            "do": "play",
+            "target": "first-flight",
+            "text": "main-level-1",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "slack-water",
+            "text": "main-level-2",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "two-banners",
+            "text": "main-level-3",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "white-domes",
+            "text": "main-level-4",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "the-narrows",
+            "text": "main-level-5",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "high-nest",
+            "text": "main-level-6",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "spring-tide",
+            "text": "main-level-7",
+            "type": "button"
+          },
+          {
+            "do": "play",
+            "target": "old-mountain",
+            "text": "main-level-8",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "main-levels"
+      },
+      "load": {
+        "items": [
+          {
+            "do": "load",
+            "target": "auto",
+            "text": "slot-auto",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "1",
+            "text": "slot-1",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "2",
+            "text": "slot-2",
+            "type": "button"
+          },
+          {
+            "do": "load",
+            "target": "3",
+            "text": "slot-3",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "games-load"
+      },
+      "loading": {
+        "items": [
+          {
+            "type": "bar",
+            "value": "progress"
+          }
+        ],
+        "layer": "menu",
+        "title": "loading-title"
+      },
+      "lost": {
+        "items": [
+          {
+            "text": "lost-story",
+            "type": "label"
+          },
+          {
+            "text": "lost-time",
+            "type": "label"
+          },
+          {
+            "do": "open",
+            "target": "load",
+            "text": "games-load",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "lost-title"
+      },
+      "main": {
+        "items": [
+          {
+            "text": "main-story",
+            "type": "label"
+          },
+          {
+            "do": "load",
+            "target": "auto",
+            "text": "main-continue",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "levels",
+            "text": "main-levels",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "load",
+            "text": "games-load",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "islands",
+            "text": "main-islands",
+            "type": "button"
+          },
+          {
+            "target": "difficulty",
+            "type": "setting"
           },
           {
             "do": "open",
@@ -11439,6 +18628,18 @@
           {
             "do": "resume",
             "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "save",
+            "text": "games-save",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "load",
+            "text": "games-load",
             "type": "button"
           },
           {
@@ -11467,8 +18668,41 @@
         "layer": "menu",
         "title": "pause-title"
       },
+      "save": {
+        "items": [
+          {
+            "do": "save",
+            "target": "1",
+            "text": "slot-1",
+            "type": "button"
+          },
+          {
+            "do": "save",
+            "target": "2",
+            "text": "slot-2",
+            "type": "button"
+          },
+          {
+            "do": "save",
+            "target": "3",
+            "text": "slot-3",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "games-save"
+      },
       "settings": {
         "items": [
+          {
+            "target": "difficulty",
+            "type": "setting"
+          },
           {
             "target": "quality",
             "type": "setting"
@@ -11558,6 +18792,70 @@
         "layer": "menu",
         "title": "won-title"
       },
+      "won-high-nest": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "spring-tide",
+            "text": "won-next-7",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
+      "won-old-mountain": {
+        "items": [
+          {
+            "text": "won-story-last",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
       "won-slack-water": {
         "items": [
           {
@@ -11593,6 +18891,76 @@
         "layer": "menu",
         "title": "won-title"
       },
+      "won-spring-tide": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "old-mountain",
+            "text": "won-next-8",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
+      "won-the-narrows": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "high-nest",
+            "text": "won-next-6",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
       "won-two-banners": {
         "items": [
           {
@@ -11602,6 +18970,47 @@
           {
             "text": "won-time",
             "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "white-domes",
+            "text": "won-next-4",
+            "type": "button"
+          },
+          {
+            "do": "restart",
+            "text": "play-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "menu",
+            "text": "pause-quit",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "won-title"
+      },
+      "won-white-domes": {
+        "items": [
+          {
+            "text": "won-story",
+            "type": "label"
+          },
+          {
+            "text": "won-time",
+            "type": "label"
+          },
+          {
+            "do": "play",
+            "target": "the-narrows",
+            "text": "won-next-5",
+            "type": "button"
           },
           {
             "do": "restart",
@@ -11624,6 +19033,32 @@
       }
     },
     "setting": {
+      "difficulty": {
+        "actions": [],
+        "bus": "",
+        "choice": "fair",
+        "effect": "none",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "gentle",
+            "text": "difficulty-gentle"
+          },
+          {
+            "id": "fair",
+            "text": "difficulty-fair"
+          },
+          {
+            "id": "hard",
+            "text": "difficulty-hard"
+          }
+        ],
+        "step": 0.1,
+        "text": "setting-difficulty",
+        "type": "choice",
+        "value": 0
+      },
       "interface-scale": {
         "actions": [],
         "bus": "",
@@ -14720,12 +22155,19 @@
       "delay-0": "None",
       "delay-3": "3 ticks (0.1 s)",
       "delay-6": "6 ticks (0.2 s)",
+      "difficulty-fair": "Fair",
+      "difficulty-gentle": "Gentle",
+      "difficulty-hard": "Hard",
       "drowned-multiply": "The Drowned burned a house, and more of them rise from it.",
       "drowned-rise": "The Drowned are walking out of the sea! They burn houses and castles.",
       "firemount-coming": "The ground shakes under your castle!",
+      "games-load": "Load a game",
+      "games-save": "Save the game",
       "hand-left": "L",
       "hand-right": "R",
       "hint-build": "Press 3, then right-click land or water to build your castle there",
+      "hint-build-floods": "The tide will reach a castle here. Build higher, or behind high ground",
+      "hint-build-tide": "Press 3, then right-click to build your castle. The blue line on the map is how far the tide will come",
       "hint-cinderwing": "A cinderwing hunts here. Fly low behind a ridge, and it loses sight of you",
       "hint-cinderwing-lost": "The cinderwing has lost its prey. Strike now!",
       "hint-claim": "Press 2, then right-click gold globes to claim them",
@@ -14758,15 +22200,38 @@
       "hud-of": "{now} of {most}",
       "key-once": "{key}",
       "key-twice": "{key}, pressed twice",
+      "level-drowned-coast": "The Drowned Coast",
+      "level-empty-island": "Practice island",
+      "level-first-flight": "First Flight",
+      "level-high-nest": "High Nest",
+      "level-old-mountain": "Old Mountain",
+      "level-slack-water": "Slack Water",
+      "level-smoking-isle": "The Smoking Isle",
+      "level-spring-tide": "Spring Tide",
+      "level-stone-ring": "The Stone Ring",
+      "level-the-narrows": "The Narrows",
+      "level-three-banners": "Three Banners",
+      "level-two-banners": "Two Banners",
+      "level-white-domes": "White Domes",
+      "level-wild-shore": "The Wild Shore",
+      "load-failed": "Not loaded: {reason}",
       "loading-title": "Loading",
       "lost-story": "{winner} has won. Their castle holds the mana, and the tide answers to them.",
       "lost-time": "It took them {minutes} min {seconds} s.",
       "lost-title": "A rival restored the balance",
+      "main-continue": "Continue: {slot-auto}",
       "main-controls": "Controls",
       "main-drowned": "The Drowned Coast: undead soldiers",
+      "main-islands": "Try-out islands",
       "main-level-1": "1. First Flight: hunt, claim, build",
       "main-level-2": "2. Slack Water: trenches, ridges and burrowers",
       "main-level-3": "3. Two Banners: a rival wizard",
+      "main-level-4": "4. White Domes: villages, hoarders and ambushes",
+      "main-level-5": "5. The Narrows: a maw in the harbour, and the Drowned",
+      "main-level-6": "6. High Nest: wardens, cinderwings and two rivals",
+      "main-level-7": "7. Spring Tide: the sea rises three times",
+      "main-level-8": "8. Old Mountain: three rivals round a sleeper",
+      "main-levels": "Play a level",
       "main-practice": "Practice island: shape land",
       "main-settings": "Settings",
       "main-smoking": "The Smoking Isle: three great creatures",
@@ -14822,7 +22287,10 @@
       "rival-raider": "The blue raider",
       "rival-sparring": "The green wizard",
       "rival-wild": "The violet wizard",
+      "save-done": "Saved.",
+      "save-failed": "Not saved: {reason}",
       "setting-delay": "Steering delay, to try how two-player will feel",
+      "setting-difficulty": "Difficulty",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
@@ -14830,6 +22298,12 @@
       "sleeper-near": "This mountain smokes. Something huge sleeps in it: do not dig, raise or build near it.",
       "sleeper-settles": "The mountain sleeper has gone back to sleep.",
       "sleeper-wakes": "The ground shakes. The mountain sleeper is awake!",
+      "slot-1": "1: {slot-1}",
+      "slot-2": "2: {slot-2}",
+      "slot-3": "3: {slot-3}",
+      "slot-auto": "Saved by itself: {slot-auto}",
+      "slot-empty": "empty",
+      "slot-holds": "{level}, {minutes} min",
       "spell-arc": "Arc",
       "spell-claim": "Claim",
       "spell-cloak": "Cloak",
@@ -14872,6 +22346,13 @@
       "stone-smokes": "That stone smokes. Fire will fall there.",
       "stone-taught": "The stone teaches you {name}. Choose it with {key}.",
       "stone-taught-locked": "The stone teaches you {name}. It opens at castle level {level}.",
+      "tide-line": "Blue line: highest tide",
+      "tide-next": "The sea rises in {time}",
+      "tide-now": "The sea is rising!",
+      "tide-rises": "The sea is rising! Rises still to come: {left}.",
+      "tide-rises-last": "The sea is rising for the last time!",
+      "tide-stands": "The sea stands still, for now.",
+      "tide-stands-last": "The tide has come to its highest.",
       "warden-shrugs": "The ridge warden does not even notice. Only lightning harms it.",
       "way-castle": "Castle {metres} m {arrow}",
       "way-prey": "{name} {metres} m {arrow}",
@@ -14881,9 +22362,15 @@
       "who-other": "A rival",
       "won-next-2": "Next: Slack Water",
       "won-next-3": "Next: Two Banners",
+      "won-next-4": "Next: White Domes",
+      "won-next-5": "Next: The Narrows",
+      "won-next-6": "Next: High Nest",
+      "won-next-7": "Next: Spring Tide",
+      "won-next-8": "Next: Old Mountain",
       "won-stay": "Keep flying",
       "won-story": "Your castle holds {banked} mana. The tide begins to turn.",
       "won-story-3": "Your castle holds {banked} mana, and your rival's banner comes down.",
+      "won-story-last": "Your castle holds {banked} mana. The tide turns over the whole of Wadi Abqar, and the wind carries you home.",
       "won-time": "It took you {minutes} min {seconds} s.",
       "won-title": "The balance is restored",
       "you-are-grappled": "{rival} has grappled you! Tailwind breaks it.",

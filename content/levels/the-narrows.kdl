@@ -1,0 +1,106 @@
+// Level 5, The Narrows: a harbour maw lies in the only deep bay, mirages walk the hills, and the Drowned march on the village beside the bay
+// (docs/PLAN.md, "The 8 levels"). The rival is the hunter. It holds 2,010 mana, of which one castle must hold 800.
+level "the-narrows" {
+    environment background="#d8dcc4" {
+        fog "#d8dcc4" near=250 far=500
+        ambient "#b0c4c4" intensity=1.2
+        sky top="#34728c" horizon="#d8dcc4" bottom="#d8dcc4" sun-size=4
+        sun "#fbe6b8" intensity=2.0 {
+            direction -0.5 -0.55 -0.4
+        }
+    }
+    generate "island" seed=43 radius=290 ragged=0.8 height=42 depth=20 feature=170
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 430 12 -20
+        facing 273
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout"
+        }
+    }
+    spawn "hunter-carpet" name="rival" {
+        at -450 12 10
+        wizard player=1
+        hands left="spark" right="claim" aim-help=0 {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "furrow" "upheave" "skyfall" "squall" "gather" "homeward" "lookout"
+        }
+    }
+    spawn "balance" {
+        goal 800 first=32
+    }
+    spawn "spell-stone" {
+        at 110 0 -60
+        stone spell="arc"
+    }
+    spawn "spell-stone" {
+        at -20 0 -110
+        stone spell="siphon"
+    }
+    spawn "spell-stone" {
+        at -60 0 120
+        stone spell="raise-the-dead"
+    }
+    spawn "meteor-stone" { at -180 0 -90; }
+    spawn "harbour-maw" { at -20 0 315; }
+    spawn "drowned-band" {
+        at 130 0 333
+        purse 60
+        grave after=210
+    }
+    spawn "drowned-band" {
+        at -170 0 360
+        purse 60
+        grave after=420
+    }
+    spawn "drowned-band" {
+        at 130 0 333
+        purse 80
+        grave after=630
+    }
+    spawn "house" { at 90 0 215; }
+    spawn "house" { at 101 0 202; }
+    spawn "house" { at 73 0 216; }
+    spawn "house" { at 103 0 225; }
+    spawn "house" { at 87 0 198; }
+    spawn "house" { at -140 0 230; }
+    spawn "house" { at -129 0 217; }
+    spawn "house" { at -157 0 231; }
+    spawn "house" { at -127 0 240; }
+    spawn "globe" { at 310 0 -70; }
+    spawn "globe" { at 327 0 -80; }
+    spawn "globe" { at 293 0 -80; }
+    spawn "globe" { at 310 0 -50; }
+    spawn "globe" { at 327 0 -80; }
+    spawn "globe" { at 292 0 -80; }
+    spawn "globe" { at -360 0 40; }
+    spawn "globe" { at -343 0 30; }
+    spawn "globe" { at -377 0 30; }
+    spawn "globe" { at -360 0 60; }
+    spawn "globe" { at -343 0 30; }
+    spawn "globe" { at -378 0 30; }
+    spawn "globe" { at -20 0 250; }
+    spawn "globe" { at -3 0 240; }
+    spawn "globe" { at -37 0 240; }
+    spawn "globe" { at -20 0 270; }
+    spawn "glimmer-shoal" { at 290 0 60; }
+    spawn "glimmer-shoal" { at 200 0 -180; }
+    spawn "glimmer-shoal" { at 190 0 40; }
+    spawn "glimmer-shoal" { at 60 0 -210; }
+    spawn "glimmer-shoal" { at -100 0 -170; }
+    spawn "glimmer-shoal" { at 40 0 40; }
+    spawn "glimmer-shoal" { at -230 0 -110; }
+    spawn "glimmer-shoal" { at -300 0 90; }
+    spawn "glimmer-shoal" { at -210 0 120; }
+    spawn "glimmer-shoal" { at -60 0 10; }
+    spawn "glimmer-shoal" { at 250 0 -120; }
+    spawn "hoarder" { at 150 0 120; }
+    spawn "hoarder" { at -200 0 20; }
+    spawn "mirage" { at 40 0 -80; }
+    spawn "mirage" { at -90 0 60; }
+    spawn "mirage" { at -30 0 -20; }
+    spawn "burrower" { at 160 0 -100; }
+    spawn "burrower" { at -250 0 60; }
+    spawn "gulls" { at -30 0 330; }
+    spawn "gulls" { at 320 0 -60; }
+}

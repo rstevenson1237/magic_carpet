@@ -19,8 +19,9 @@ import { drained, Mirage } from '../sim/mirage.ts';
 import { Cinderwing, isSearching } from '../sim/cinderwing.ts';
 import { Rival } from '../sim/mind.ts';
 import { isAsleep, Sleeper } from '../sim/sleeper.ts';
-import { costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
+import { aimAt, costOf, Hands, readyAt, SpellKind } from '../sim/spells.ts';
 import { isUnvisited, Stone } from '../sim/stones.ts';
+import { nextRise, tideTop, waterline, willFloodAt } from '../sim/tide.ts';
 import { Soldier } from '../sim/undead.ts';
 import { House } from '../sim/village.ts';
 import { Body, Caster, isHeld, isUnseen, mostMana, spellLevel, Wizard } from '../sim/wizard.ts';
@@ -144,13 +145,20 @@ function greatHint(world: World, at: Place): string {
   return maw === 0 ? '' : isStranded(world, maw) ? 'hint-maw-stranded' : 'hint-maw';
 }
 
-function hintFor(world: World, e: Entity, player: number): string {
+/** True when a wizard holds Keepstone and looks at a place for a castle that the tide will reach. */
+function buildsLow(world: World, e: Entity, look: Look): boolean {
+  const { left, right } = world.need(e, Hands), { content } = contentOf(world);
+  const stone = [left, right].map((id) => content.get(SpellKind, id)).find((s) => s.does === 'keepstone');
+  return stone !== undefined && willFloodAt(world, aimAt(groundOf(world), world.need(e, Transform).position, world.need(e, Carpet).eye, look.yaw, look.pitch, stone.range));
+}
+
+function hintFor(world: World, e: Entity, player: number, look: Look): string {
   const goal = goalOf(world);
   if (goal.target === 0) return 'hint-practice';
   if (goal.winner >= 0) return goal.winner === player ? 'hint-won' : 'hint-lost';
   if (isHeld(world, e)) return 'hint-held';
   const home = castleOf(world, player);
-  if (home === undefined) return 'hint-build';
+  if (home === undefined) return tideTop(world) === 0 ? 'hint-build' : buildsLow(world, e, look) ? 'hint-build-floods' : 'hint-build-tide';
   if (raidersAt(world, player).length > 0) return 'hint-raided';
   const next = home.castle.level + 1;
   if (hasLevel(world, next) && world.need(home.e, Purse).mana >= manaFor(world, next)) return roomIn(world, home.e) === 0 ? 'hint-full' : 'hint-grow';
@@ -223,6 +231,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
   let stores: Store[] = [];
   interface Slot { id: string; box: HTMLElement; sub: HTMLElement; wait: HTMLElement; hand: HTMLElement }
   let slots: Slot[] = [];
+  let linePicture: { land: LandGrid; revision: number; at: number; path: Path2D } | undefined;
   let landPicture: { land: LandGrid; revision: number; at: number; image: HTMLCanvasElement } | undefined;
   let glow = 0;
 
@@ -326,7 +335,7 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
         if (land.wet[i] === 0) {
           color = 0xbfae86;
           for (const band of bands) if (height >= band.at) color = band.color;
-        } else if (height < -5) {
+        } else if (land.levelAt(i) - land.heights[i]! > 500) {
           color = 0x1a6a8c;
         }
         picture.data.set([color >> 16, (color >> 8) & 255, color & 255, 255], (z * land.cells + x) * 4);
@@ -337,9 +346,30 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
     return image;
   };
 
+  /** Where the shore will run once the tide has come to its highest, over the land as it is now. */
+  const highLine = (land: LandGrid): Path2D | undefined => {
+    const wet = waterline(world), now = world.tick;
+    if (wet === undefined) return undefined;
+    if (linePicture !== undefined && linePicture.land === land && (linePicture.revision === land.revision || Math.abs(now - linePicture.at) < 12)) return linePicture.path;
+    const path = new Path2D(), px = MAP / land.cells;
+    for (let z = 0; z < land.cells; z++) {
+      for (let x = 0; x < land.cells; x++) {
+        const i = z * land.posts + x;
+        if (wet[i] !== wet[i + 1] || wet[i] !== wet[i + land.posts]) path.rect(x * px, z * px, px, px);
+      }
+    }
+    linePicture = { land, revision: land.revision, at: now, path };
+    return path;
+  };
+
   const fillMap = (e: Entity, player: number, yaw: number): void => {
     const land = world.resource(LandRef).grid!;
     pen.drawImage(landFrom(land), 0, 0, MAP, MAP);
+    const line = highLine(land);
+    if (line !== undefined) {
+      pen.fillStyle = '#1f49c8';
+      pen.fill(line);
+    }
     const to = (v: number): number => ((v + land.size / 2) / land.size) * MAP;
     const dot = (at: Place, r: number, color: string, ring = ''): void => {
       pen.beginPath();
@@ -432,6 +462,12 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
   /** The ways to what matters, which a map alone does not give at a glance. */
   const fillWays = (e: Entity, at: Place, player: number, yaw: number): void => {
     const out: string[] = [];
+    const rise = nextRise(world);
+    if (rise !== undefined) {
+      const seconds = Math.ceil(rise.starts);
+      out.push(seconds > 0 ? ui.text('tide-next', { time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}` }) : ui.text('tide-now'));
+      out.push(ui.text('tide-line'));
+    }
     const home = castleOf(world, player);
     if (home !== undefined) out.push(ui.text('way-castle', wayTo(at, home.at, yaw)));
     const stone = nearest(world, at, world.query(Stone).entities().filter((s) => isUnvisited(world, s, e)));
@@ -492,9 +528,9 @@ export function makePanel(engine: Engine, ui: UiPlugin): Panel {
       fillSpells(e);
       fillMap(e, player, look.yaw);
       fillWays(e, at, player, look.yaw);
-      const id = hintFor(world, e, player);
+      const id = hintFor(world, e, player, look);
       write(hint, ui.text(id));
-      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-full' || id === 'hint-held' || id === 'hint-lost');
+      hint.classList.toggle('warn', id === 'hint-raided' || id === 'hint-full' || id === 'hint-held' || id === 'hint-lost' || id === 'hint-build-floods');
       glow *= 0.9;
       red.style.opacity = glow < 0.02 ? '0' : glow.toFixed(2);
     },

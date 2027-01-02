@@ -716,6 +716,17 @@ Written `undead "<id>"`.
 | `mana` | a whole number | 0 | config | property |
 | `per-house` | a whole number | 2 | config | property |
 
+### `difficulty`
+
+Written `difficulty "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `busy` | a number | 1 | config | property |
+| `eager` | a number | 1 | config | property |
+| `later` | a number | 0 | config | property |
+| `harm` | a number | 1 | config | property |
+
 ### `surface`
 
 Written `surface "<id>"`.
@@ -1544,6 +1555,17 @@ No fields.
 | `foe` | an entity's name | (none) | state | property |
 | `foe-until` | a whole number | 0 | state | property |
 
+### `tide` (Tide)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rises` | a list of a child node | (empty) | config | one `rise` child node per item |
+| `rise › at` | a number | 0 | config | property |
+| `rise › to` | a number | 0 | config | property |
+| `rise › over` | a number | 40 | config | property |
+| `step` | a number | 0.2 | config | property |
+| `harm` | a number | 10 | config | property |
+
 ### `sea` (Sea)
 
 | Name | Type | Default | Kind | Written as |
@@ -2121,6 +2143,20 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
 | `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `tide-rises`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `to` | a number | 0 | config | property |
+| `left` | a whole number | 0 | config | property |
+
+### `tide-stands`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `to` | a number | 0 | config | property |
+| `left` | a whole number | 0 | config | property |
 
 ## Actions
 

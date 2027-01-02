@@ -142,7 +142,7 @@ function tunnelOn(world: World, land: LandGrid, e: Entity, b: BurrowerData, at: 
 
 /** True where a burrower at a place can dig on to another. One that a castle grew over can always dig its way out. */
 function canTunnel(world: World, land: LandGrid, from: { x: number; z: number }, x: number, z: number): boolean {
-  if (land.groundAt(x, z) < 0.3) return false;
+  if (land.groundAt(x, z) < 0.3 || land.waterAt(x, z)) return false;
   return !world.query(Castle).entities().some((c) => {
     const { position } = world.need(c, Transform);
     const off = Math.max(Math.abs(position.x - x), Math.abs(position.z - z));

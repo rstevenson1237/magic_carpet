@@ -10,6 +10,7 @@ import { hash2 } from 'display-engine/procgen/gen';
 import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
 import { castleOf, Castle, groundOf, halfOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
+import { difficultyOf } from './difficulty.ts';
 import { Carpet, type Fly } from './flight.ts';
 import { goalOf } from './goal.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
@@ -22,6 +23,7 @@ import { isAsleep, Sleeper } from './sleeper.ts';
 import { aimAt, aimOf, costOf, Hands, readyAt, SpellKind } from './spells.ts';
 import { Stinger, Swarm } from './stingers.ts';
 import { isUnvisited, Stone } from './stones.ts';
+import { willFloodAt } from './tide.ts';
 import { canRise, Soldier, soldiersOf } from './undead.ts';
 import { House } from './village.ts';
 import { Warden } from './warden.ts';
@@ -76,6 +78,12 @@ export type Mind = DataOf<typeof MindKind.schema>;
 /** A wizard that the computer plays. */
 export const Rival = defineComponent('Rival', { mind: t.ref('mind'), name: t.ref('text', '') }, { args: ['mind'] });
 
+/** How a rival plays at the difficulty that the player chose. */
+export function mindOf(world: World, e: Entity): Mind {
+  const mind = contentOf(world).content.get(MindKind, world.need(e, Rival).mind), { busy, eager, later } = difficultyOf(world);
+  return { ...mind, busy: mind.busy * busy, eager: Math.min(1, mind.eager * eager), raidAfter: mind.raidAfter + later };
+}
+
 interface Vec { x: number; y: number; z: number }
 
 /** What a wizard is about to do. */
@@ -116,10 +124,10 @@ function nearest(world: World, from: { x: number; z: number }, among: Iterable<E
 
 const placeOf = (world: World, e: Entity): Vec => world.need(e, Transform).position;
 
-/** True where a castle would stand on even, dry land. Keepstone can build elsewhere too, but a computer wizard keeps to such land. */
+/** True where a castle would stand on even, dry land that no tide will reach. Keepstone can build elsewhere too, but a computer wizard keeps to such land. */
 function isEven(world: World, mind: Mind, at: { x: number; z: number }): boolean {
   const land = landOf(world), { lowest, highest, wet } = land.survey({ ...siteAt(world, land, at.x, at.z).square, half: mind.plot / 2 });
-  return !wet && lowest >= 0 && highest - lowest <= mind.even;
+  return !wet && lowest >= 0 && highest - lowest <= mind.even && !willFloodAt(world, at);
 }
 
 /** The nearest place, looking outwards ring by ring, where a castle can stand: on even, dry land, or anywhere when there is none. */
@@ -367,7 +375,7 @@ const isFit = (there: boolean, health: number, mana: number): boolean => (there 
 
 /** The castle that a computer wizard is on its way to raid, or 0. The page warns a player whose castle it is. */
 export function raidOf(world: World, e: Entity): Entity {
-  const { player } = world.need(e, Wizard), mind = contentOf(world).content.get(MindKind, world.need(e, Rival).mind), at = placeOf(world, e);
+  const { player } = world.need(e, Wizard), mind = mindOf(world, e), at = placeOf(world, e);
   if (isFallen(world, e)) return 0;
   const target = raidTarget(world, player, at, mind, castleOf(world, player)?.castle);
   return target !== 0 && isFit(flat(at, placeOf(world, target)) < 130, world.get(e, Life)?.points ?? 100, world.need(e, Caster).mana) ? target : 0;
@@ -464,7 +472,7 @@ export const rivalSystem = defineSystem({
   after: ['steer', 'choose'],
   run(world, dt) {
     for (const e of world.query(Rival, Wizard, Carpet, Hands, Caster)) {
-      const mind = contentOf(world).content.get(MindKind, world.need(e, Rival).mind);
+      const mind = mindOf(world, e);
       if (world.tick % Math.max(1, Math.round(mind.every / dt)) !== 0) continue;
       const { fly, hold } = decide(world, e, mind);
       const hands = world.need(e, Hands);

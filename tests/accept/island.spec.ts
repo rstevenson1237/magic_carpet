@@ -75,6 +75,7 @@ test('starting again frees what the last game drew, and puts the land back', asy
 test('Practice on the main menu opens the island, and it flies', async ({ page }) => {
   await open(page, '/');
   await expect(page.getByText(content.game.title)).toBeVisible();
+  await page.getByText('Try-out islands').click();
   // In two steps, as a hand does it: a pointer that jumps and clicks within one frame would turn the camera by the jump.
   await page.getByText('Practice island: shape land').hover();
   await page.waitForTimeout(200);

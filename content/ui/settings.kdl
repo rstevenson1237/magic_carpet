@@ -1,4 +1,10 @@
 // Settings. Only changed values are saved.
+// Takes effect at once, also in a game that is under way.
+setting "difficulty" type="choice" choice="fair" text="setting-difficulty" {
+    option "gentle" text="difficulty-gentle"
+    option "fair" text="difficulty-fair"
+    option "hard" text="difficulty-hard"
+}
 setting "quality" type="choice" effect="quality" choice="medium" text="setting-quality" {
     option "low" text="quality-low"
     option "medium" text="quality-medium"

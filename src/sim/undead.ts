@@ -89,7 +89,8 @@ export const soldiersOf = (world: World, undead: string, owner: number): Entity[
 
 /** True where undead can rise out of the ground: on dry land with no castle on it. */
 export function canRise(world: World, at: Flat): boolean {
-  return landOf(world).groundAt(at.x, at.z) > 0.3 && !onCastle(world, at, CLEAR);
+  const land = landOf(world);
+  return land.groundAt(at.x, at.z) > 0.3 && !land.waterAt(at.x, at.z) && !onCastle(world, at, CLEAR);
 }
 
 /** Casts Raise the Dead at a place. Returns why it could not, if it could not. */
@@ -216,8 +217,9 @@ export const soldierSystem = defineSystem({
         }
       }
       const ground = land.groundAt(at.x, at.z);
-      s.landed ||= ground > 0.3;
-      creature.hidden = !s.landed && ground < -2 * s.middle;
+      const depth = land.depthAt(at.x, at.z);
+      s.landed ||= ground > 0.3 && depth === 0;
+      creature.hidden = !s.landed && depth > 2 * s.middle;
       at.y = ground + s.middle - 2 * s.middle * (1 - up);
       if (up === 1 && s.landed && (world.tick + e * 7) % Math.max(1, Math.round(s.every / dt)) === 0) shoot(world, s, at);
     }
@@ -264,7 +266,7 @@ function canStep(world: World, s: SoldierData, at: Flat, x: number, z: number): 
   const here = land.groundAt(at.x, at.z), there = land.groundAt(to.x, to.z);
   if (there - here > s.climbs * AHEAD) return false;
   // One that a flood came over may wade out.
-  if (s.landed && there < -s.wades && there < here && land.waterAt(to.x, to.z)) return false;
+  if (s.landed && there < here && land.depthAt(to.x, to.z) > s.wades) return false;
   return !onCastle(world, to, CLEAR - AHEAD) || onCastle(world, at, CLEAR - AHEAD);
 }
 

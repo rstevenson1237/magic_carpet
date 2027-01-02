@@ -149,7 +149,7 @@ vSwept = smoothstep(0.45, 0.85, textureLod(surfaces, vec3(position.zx / 139.0 + 
 const HEAD = /* glsl */ `
 uniform sampler2DArray surfaces;
 uniform vec3 landLayers, landSizes, landDepths, landRock, landBed;
-uniform float landScrub;
+uniform float landScrub, landSea;
 in vec3 vLand, vLandNormal;
 /** Worked out at the corners of the land, because they change slowly over it. */
 in float vSlow, vSwept;
@@ -178,7 +178,7 @@ const PAINT = /* glsl */ `
     color *= mix(mix(near.rgb, vec3(0.95), 0.25 + 0.6 * swept), wide.rgb, 0.4) * (0.9 + 0.16 * slow);
     high = near.a * landDepths.x * (1.0 - 0.8 * swept) + wide.a * landDepths.x * 2.0;
     // Scrub grows in patches, above the spray and below the bare heights.
-    float grows = smoothstep(0.56, 0.92, slow) * smoothstep(1.6, 4.0, vLand.y) * smoothstep(30.0, 14.0, vLand.y) * landScrub;
+    float grows = smoothstep(0.56, 0.92, slow) * smoothstep(1.6, 4.0, vLand.y - landSea) * smoothstep(30.0, 14.0, vLand.y) * landScrub;
     if (grows > 0.0) {
       vec4 bush = textureLod(surfaces, vec3(vLand.xz / landSizes.z, landLayers.z), fine.z);
       color = mix(color, bush.rgb * (0.72 + 0.3 * wide.g), grows * 0.85 * smoothstep(0.02, 0.4, bush.a));
@@ -196,18 +196,18 @@ const PAINT = /* glsl */ `
     high = mix(high, cliff.a * landDepths.y, steep);
   }
   // The sand that waves have just left is dark.
-  color *= mix(0.62, 1.0, smoothstep(0.15, 0.9, vLand.y + (slow - 0.7) * 0.5));
+  color *= mix(0.62, 1.0, smoothstep(0.15, 0.9, vLand.y - landSea + (slow - 0.7) * 0.5));
   diffuseColor.rgb = color;
   landHigh = high;
 }
 `;
 
-function landMaterial(surfaces: Surfaces, look: DataOf<typeof Land.schema>): MeshLambertMaterial {
+function landMaterial(surfaces: Surfaces, look: DataOf<typeof Land.schema>, sea: IUniform<number>): MeshLambertMaterial {
   const material = new MeshLambertMaterial({ vertexColors: true }), ids = ['sand', 'rock', 'scrub'] as const;
   const each = (of: (id: string) => number): Vector3 => new Vector3(...ids.map(of));
   const uniforms: Record<string, IUniform> = {
     landLayers: { value: each((id) => Math.max(0, surfaces.layer(id))) }, landSizes: { value: each((id) => surfaces.sizeOf(id)) },
-    landDepths: { value: each((id) => surfaces.depthOf(id)) }, landRock: { value: new Color(look.rock) }, landBed: { value: new Color(look.bed) }, landScrub: { value: look.scrub },
+    landDepths: { value: each((id) => surfaces.depthOf(id)) }, landRock: { value: new Color(look.rock) }, landBed: { value: new Color(look.bed) }, landScrub: { value: look.scrub }, landSea: sea,
   };
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms, { surfaces: { value: surfaces.texture } });
@@ -228,6 +228,8 @@ class LandView implements View {
   /** Chunks redrawn so far, for checks. */
   redrawn = 0;
   readonly #material: MeshLambertMaterial;
+  /** The height of the sea, which wets the sand beside it. */
+  readonly #sea: IUniform<number> = { value: 0 };
   readonly #index = chunkIndex();
   #chunks: Chunk[] = [];
   #land: LandGrid | undefined;
@@ -235,7 +237,7 @@ class LandView implements View {
 
   constructor(surfaces: Surfaces, ctx: ViewContext, e: number) {
     this.object.name = 'land';
-    this.#material = landMaterial(surfaces, ctx.world.need(e, Land));
+    this.#material = landMaterial(surfaces, ctx.world.need(e, Land), this.#sea);
   }
 
   update(ctx: ViewContext, e: number, frame: FrameInfo): void {
@@ -244,6 +246,7 @@ class LandView implements View {
     const time = (frame.tick + frame.alpha) * frame.dt;
     const passed = Math.max(0, time - this.#time);
     this.#time = time;
+    this.#sea.value = (land?.sea ?? 0) / 100;
     if (land !== this.#land) {
       this.#clear();
       this.#land = land;

@@ -19,6 +19,8 @@ const APART = 7;
 const HOLDS = 0.6;
 /** Metres from a house's middle in which none stands. */
 const CLEAR = 8;
+/** Metres of water in which one falls. */
+const DROWNS = 2;
 
 /** One leaf: a strip that rises from the crown and bends down to its tip, folded along its middle. */
 function leaf(long: number, turn: number, lift: number): BufferGeometry {
@@ -114,7 +116,7 @@ transformed.y += rustle * 0.03 * length(transformed.xz);`);
     const homes = houses.map((h) => world.need(h, Transform).position), matrix = new Matrix4(), turn = new Quaternion(), lean = new Euler(), at = new Vector3(), size = new Vector3();
     let count = 0;
     // One that has fallen does not stand up again when its ground is put back.
-    this.#palms = this.#palms.filter((p) => Math.abs(land.groundAt(p.x, p.z) - p.y) < HOLDS
+    this.#palms = this.#palms.filter((p) => Math.abs(land.groundAt(p.x, p.z) - p.y) < HOLDS && land.depthAt(p.x, p.z) < DROWNS
       && !squares.some((s) => Math.max(Math.abs(p.x - s.x), Math.abs(p.z - s.z)) < s.half + 2) && !homes.some((h) => Math.hypot(p.x - h.x, p.z - h.z) < CLEAR));
     for (const p of this.#palms) {
       turn.setFromEuler(lean.set(0.05 * Math.sin(p.turn * 3), p.turn, 0.07 * Math.cos(p.turn * 5)));

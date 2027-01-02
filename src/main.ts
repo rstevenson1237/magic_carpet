@@ -11,6 +11,7 @@ import { createEngine, type Engine } from 'display-engine/render';
 import { effectsPlugin } from 'display-engine/effects';
 import { inputPlugin } from 'display-engine/input';
 import { procgenPlugin } from 'display-engine/procgen';
+import { saveSlots } from 'display-engine/save';
 import { uiPlugin } from 'display-engine/ui';
 import { artgenPlugin } from 'display-engine/artgen';
 import { playAsBot } from './bot.ts';
@@ -24,6 +25,7 @@ import { Life } from './sim/harm.ts';
 import { LandEdits, LandRef } from './sim/land.ts';
 import { Purse, totalMana } from './sim/mana.ts';
 import { Hands } from './sim/spells.ts';
+import { chosenDifficulty, savedGames } from './view/games.ts';
 import { flightClient } from './view/flight.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
@@ -51,7 +53,8 @@ const manual = params.get('loop') === 'manual';
 const menus = params.get('menus') === null ? !manual : params.get('menus') === '1';
 
 const input = inputPlugin();
-const ui = uiPlugin({ input });
+const saves = saveSlots({ game: HEADLESS.id });
+const ui = uiPlugin({ input, saves });
 const effects = effectsPlugin();
 const flight = flightClient(input, ui, effects);
 const procgen = procgenPlugin({
@@ -100,7 +103,7 @@ async function start(): Promise<void> {
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
     // Order matters: input before what reads it, and flight before the ui, whose HUD shows its values.
-    plugins: [scenePlugin, budgets, panel, procgen, effects, game, input, flight, ui, artgenPlugin()],
+    plugins: [scenePlugin, budgets, panel, saves, procgen, effects, game, input, flight, chosenDifficulty(ui), ui, savedGames(ui, saves), artgenPlugin()],
     seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,
