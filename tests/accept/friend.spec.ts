@@ -94,7 +94,12 @@ test('one player wins, the other sees it, and both play again', async ({ browser
   await play(...pages);
   for (const page of pages) await until(page, (i) => i.winner >= 0 && i.ui.state !== 'play', 150_000);
   const [a, b] = [(await read(pages[0])).info, (await read(pages[1])).info];
-  expect([b.winner, b.tick]).toEqual([a.winner, a.tick]);
+  expect(b.winner).toBe(a.winner);
+  // A computer that runs several ticks between two pictures may be a few past the win when its end screen opens. The win itself is at one time.
+  expect(Math.abs(b.tick - a.tick)).toBeLessThanOrEqual(6);
+  const took = await pages[0].getByText(/The match took/).textContent();
+  expect(took).toMatch(/\d+ min \d+ s/);
+  await expect(pages[1].getByText(took!)).toBeVisible();
   expect([a.friend.mended, b.friend.mended]).toEqual([0, 0]);
   const winner = pages[a.winner]!, loser = pages[1 - a.winner]!;
   await expect(winner.getByText('You restored the balance')).toBeVisible();
