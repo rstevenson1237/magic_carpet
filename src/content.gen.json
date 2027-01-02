@@ -197,6 +197,22 @@
         ]
       }
     },
+    "arrow": {
+      "arrow": {
+        "fletch": "#c0392b",
+        "head": "#fff3cf",
+        "long": 2.2,
+        "shaft": "#d8b98a"
+      }
+    },
+    "audio-settings": {
+      "default": {
+        "captionTime": 2.5,
+        "loops": 8,
+        "sampleRate": 44100,
+        "voices": 24
+      }
+    },
     "axis": {
       "right-spell": {
         "context": "play",
@@ -232,6 +248,336 @@
           "LeftStick"
         ],
         "scale": 1
+      }
+    },
+    "brief": {
+      "arrow": {
+        "asset": "",
+        "facings": 0,
+        "height": 0.27,
+        "level": "",
+        "of": "model",
+        "pixels": 20,
+        "reads": "An arrow, and which way it flies",
+        "sockets": [],
+        "states": [],
+        "triangles": 90
+      },
+      "burrower": {
+        "asset": "",
+        "facings": 0,
+        "height": 10.9,
+        "level": "",
+        "of": "model",
+        "pixels": 160,
+        "reads": "A great worm that stands out of the sand: where its open mouth points is clear",
+        "sockets": [],
+        "states": [
+          "idle",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 2600
+      },
+      "cinderwing": {
+        "asset": "",
+        "facings": 0,
+        "height": 3.9,
+        "level": "",
+        "of": "model",
+        "pixels": 130,
+        "reads": "A lean red drake on wide wings: which way it flies is clear at once",
+        "sockets": [],
+        "states": [
+          "idle",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 6000
+      },
+      "claim-bolt": {
+        "asset": "",
+        "facings": 0,
+        "height": 0.92,
+        "level": "",
+        "of": "model",
+        "pixels": 14,
+        "reads": "A dart of violet light with eight points",
+        "sockets": [],
+        "states": [],
+        "triangles": 60
+      },
+      "creature-fire": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.15,
+        "level": "",
+        "of": "model",
+        "pixels": 30,
+        "reads": "A ball of fire",
+        "sockets": [],
+        "states": [],
+        "triangles": 90
+      },
+      "drowned-soldier": {
+        "asset": "",
+        "facings": 0,
+        "height": 4.3,
+        "level": "",
+        "of": "model",
+        "pixels": 60,
+        "reads": "Green bones hung with weed, whose bow burns with a cold light",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 1300
+      },
+      "falling-rock": {
+        "asset": "",
+        "facings": 0,
+        "height": 4.2,
+        "level": "",
+        "of": "model",
+        "pixels": 110,
+        "reads": "A great rock that burns as it falls",
+        "sockets": [],
+        "states": [],
+        "triangles": 340
+      },
+      "fire-rock": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.7,
+        "level": "",
+        "of": "model",
+        "pixels": 40,
+        "reads": "A rock with fire in its cracks",
+        "sockets": [],
+        "states": [],
+        "triangles": 90
+      },
+      "glimmer-fish": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.18,
+        "level": "",
+        "of": "model",
+        "pixels": 30,
+        "reads": "A golden fish with wings of fin",
+        "sockets": [],
+        "states": [
+          "idle"
+        ],
+        "triangles": 420
+      },
+      "gulls": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.9,
+        "level": "",
+        "of": "model",
+        "pixels": 60,
+        "reads": "Four white gulls that wheel together",
+        "sockets": [],
+        "states": [
+          "idle"
+        ],
+        "triangles": 1400
+      },
+      "harbour-maw": {
+        "asset": "",
+        "facings": 0,
+        "height": 12.8,
+        "level": "",
+        "of": "model",
+        "pixels": 220,
+        "reads": "A mouth full of teeth in a ring of arms. They rise before it strikes",
+        "sockets": [],
+        "states": [
+          "idle",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 7000
+      },
+      "hoarder": {
+        "asset": "",
+        "facings": 0,
+        "height": 3.4,
+        "level": "",
+        "of": "model",
+        "pixels": 110,
+        "reads": "A crab with a hoard of gold on its back, and heavy claws held in front",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 3800
+      },
+      "hoarder-egg": {
+        "asset": "",
+        "facings": 0,
+        "height": 2.4,
+        "level": "",
+        "of": "model",
+        "pixels": 40,
+        "reads": "A spotted egg, which rocks: something in it wants to come out",
+        "sockets": [],
+        "states": [
+          "idle",
+          "hurt"
+        ],
+        "triangles": 320
+      },
+      "keepstone": {
+        "asset": "",
+        "facings": 0,
+        "height": 10.2,
+        "level": "",
+        "of": "model",
+        "pixels": 200,
+        "reads": "The first block of a castle, with a blue star on each side, falling out of the sky",
+        "sockets": [],
+        "states": [],
+        "triangles": 420
+      },
+      "mirage": {
+        "asset": "",
+        "facings": 0,
+        "height": 6.4,
+        "level": "",
+        "of": "model",
+        "pixels": 150,
+        "reads": "A jinn of blue smoke in a turban. When it drains you, both its arms reach for you",
+        "sockets": [],
+        "states": [
+          "idle",
+          "drain",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 4200
+      },
+      "mountain-sleeper": {
+        "asset": "",
+        "facings": 0,
+        "height": 8.7,
+        "level": "",
+        "of": "model",
+        "pixels": 280,
+        "reads": "An old and heavy dragon the colour of its mountain, with a belly of gold",
+        "sockets": [],
+        "states": [
+          "idle",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 7500
+      },
+      "raised-soldier": {
+        "asset": "",
+        "facings": 0,
+        "height": 4.3,
+        "level": "",
+        "of": "model",
+        "pixels": 60,
+        "reads": "Bones in a pointed helmet, with a burning bow and a banner",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 1100
+      },
+      "ridge-warden": {
+        "asset": "",
+        "facings": 0,
+        "height": 5.5,
+        "level": "",
+        "of": "model",
+        "pixels": 130,
+        "reads": "Half eagle, half lion, in a gold collar: at rest its wings are folded, in anger they are spread",
+        "sockets": [],
+        "states": [
+          "idle",
+          "walk",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 4200
+      },
+      "sleeper-fire": {
+        "asset": "",
+        "facings": 0,
+        "height": 2.1,
+        "level": "",
+        "of": "model",
+        "pixels": 60,
+        "reads": "A great ball of fire",
+        "sockets": [],
+        "states": [],
+        "triangles": 90
+      },
+      "soldier-fire": {
+        "asset": "",
+        "facings": 0,
+        "height": 0.55,
+        "level": "",
+        "of": "model",
+        "pixels": 14,
+        "reads": "A spark of fire",
+        "sockets": [],
+        "states": [],
+        "triangles": 30
+      },
+      "spark-bolt": {
+        "asset": "",
+        "facings": 0,
+        "height": 0.84,
+        "level": "",
+        "of": "model",
+        "pixels": 14,
+        "reads": "A dart of orange light with eight points",
+        "sockets": [],
+        "states": [],
+        "triangles": 60
+      },
+      "squall-storm": {
+        "asset": "",
+        "facings": 0,
+        "height": 11,
+        "level": "",
+        "of": "model",
+        "pixels": 200,
+        "reads": "A dark storm cloud",
+        "sockets": [],
+        "states": [],
+        "triangles": 4200
+      },
+      "stinger": {
+        "asset": "",
+        "facings": 0,
+        "height": 1.42,
+        "level": "",
+        "of": "model",
+        "pixels": 30,
+        "reads": "A wasp: its stripes show, and its sting comes forward when it strikes",
+        "sockets": [],
+        "states": [
+          "idle",
+          "attack",
+          "hurt"
+        ],
+        "triangles": 640
       }
     },
     "budget": {
@@ -388,6 +734,408 @@
         "weight": 7
       }
     },
+    "cloud": {
+      "squall-storm": {
+        "base": "#34384a",
+        "puffs": 22,
+        "seed": 5,
+        "size": 42,
+        "top": "#9aa0b8"
+      }
+    },
+    "crab": {
+      "hoarder": {
+        "claw": "#d9694a",
+        "eye": "#fff3cf",
+        "glass": "#46c7bd",
+        "gold": "#f2b93c",
+        "limb": "#c9573c",
+        "lumps": 26,
+        "shell": "#b8452f"
+      }
+    },
+    "cue": {
+      "alarm": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.01,
+            "cutoff": 2600,
+            "decay": 0.05,
+            "gap": 0.12,
+            "hold": 0.18,
+            "pitch": 620,
+            "repeat": 3,
+            "vibrato": 0.04,
+            "vibratoRate": 9,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.45
+      },
+      "chime": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.6,
+            "pitch": 880,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.55,
+            "delay": 0.09,
+            "pitch": 1320,
+            "volume": 0.6,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "explosion": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 2,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "decay": 0.9,
+            "hold": 0.05,
+            "pitch": 60,
+            "slide": -35,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.25,
+            "pitch": 600,
+            "slide": -500,
+            "volume": 0.5,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 400,
+            "slide": -300,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 1200,
+            "decay": 0.09,
+            "pitch": 140,
+            "slide": -80,
+            "volume": 0.5,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "hum": {
+        "bus": "music",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 110.6,
+            "volume": 0.7,
+            "wave": "sine"
+          },
+          {
+            "attack": 1,
+            "decay": 1,
+            "hold": 2,
+            "pitch": 220,
+            "vibrato": 0.004,
+            "vibratoRate": 0.5,
+            "volume": 0.15,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "jump": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.005,
+            "cutoff": 2400,
+            "decay": 0.14,
+            "pitch": 220,
+            "slide": 380,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "land": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.16,
+            "pitch": 90,
+            "slide": -40,
+            "wave": "noise"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "pitch": 70,
+            "slide": -30,
+            "volume": 0.8,
+            "wave": "sine"
+          }
+        ],
+        "vary": {
+          "pitch": 0.08,
+          "volume": 0.15
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "laser": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 5000,
+            "decay": 0.18,
+            "pitch": 1400,
+            "slide": -1100,
+            "wave": "saw"
+          }
+        ],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 4,
+        "volume": 0.35
+      },
+      "pickup": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.07,
+            "pitch": 880,
+            "wave": "square"
+          },
+          {
+            "attack": 0.002,
+            "cutoff": 4000,
+            "decay": 0.12,
+            "delay": 0.06,
+            "pitch": 1320,
+            "wave": "square"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "step": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": true,
+        "synth": [
+          {
+            "attack": 0.002,
+            "cutoff": 1800,
+            "decay": 0.06,
+            "pitch": 160,
+            "wave": "noise"
+          }
+        ],
+        "vary": {
+          "pitch": 0.15,
+          "volume": 0.25
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.06,
+            "pitch": 660,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.002,
+            "decay": 0.09,
+            "delay": 0.05,
+            "pitch": 990,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-back": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "pitch": 660,
+            "slide": -260,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "",
+        "spatial": false,
+        "synth": [
+          {
+            "attack": 0.002,
+            "decay": 0.05,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.25
+      }
+    },
+    "dart": {
+      "claim-bolt": {
+        "core": "#f6ecff",
+        "rays": "#a97bff",
+        "size": 0.46
+      },
+      "spark-bolt": {
+        "core": "#fff0c8",
+        "rays": "#ff9a4d",
+        "size": 0.42
+      }
+    },
     "difficulty": {
       "fair": {
         "busy": 1,
@@ -418,6 +1166,55 @@
         "antialias": true,
         "internalHeight": 0,
         "maxPixelRatio": 2
+      }
+    },
+    "drake": {
+      "cinderwing": {
+        "belly": "#f0b060",
+        "fire": "#ffb84a",
+        "height": 4,
+        "hide": "#a8341e",
+        "horn": "#3a2420",
+        "legs": 2,
+        "plates": 9,
+        "span": 15,
+        "stout": 0.9,
+        "wing": "#e07a32"
+      },
+      "mountain-sleeper": {
+        "belly": "#d9ae5c",
+        "fire": "#ff9a3a",
+        "height": 9,
+        "hide": "#4c6355",
+        "horn": "#efe2c2",
+        "legs": 4,
+        "plates": 13,
+        "span": 34,
+        "stout": 1.35,
+        "wing": "#7f9478"
+      }
+    },
+    "echo": {
+      "cave": {
+        "cutoff": 2400,
+        "delay": 0.045,
+        "fade": 0.5,
+        "level": 0.5,
+        "seconds": 3.2
+      },
+      "hall": {
+        "cutoff": 4200,
+        "delay": 0.025,
+        "fade": 0.5,
+        "level": 0.35,
+        "seconds": 1.8
+      },
+      "room": {
+        "cutoff": 5000,
+        "delay": 0.008,
+        "fade": 0.5,
+        "level": 0.25,
+        "seconds": 0.6
       }
     },
     "effect": {
@@ -1020,6 +1817,12 @@
         "sprite": ""
       }
     },
+    "egg": {
+      "hoarder-egg": {
+        "shell": "#f0cfa0",
+        "spots": "#b8452f"
+      }
+    },
     "first-person-camera": {
       "eyes": {
         "eyeHeight": 2.4,
@@ -1059,6 +1862,14 @@
         "waiting": "controls-waiting"
       }
     },
+    "flying-fish": {
+      "glimmer-fish": {
+        "back": "#f2b83a",
+        "belly": "#fff6d8",
+        "fin": "#63d6cf",
+        "span": 2.6
+      }
+    },
     "game": {
       "": {
         "kits": [],
@@ -1068,6 +1879,26 @@
         "theme": "",
         "tickRate": 30,
         "title": "The Wind of Wadi Abqar"
+      }
+    },
+    "griffin": {
+      "ridge-warden": {
+        "beak": "#e8a930",
+        "coat": "#8a7f74",
+        "collar": "#e2aa3c",
+        "eye": "#ffcf4a",
+        "plume": "#ece7da",
+        "span": 11,
+        "wing": "#7d8896"
+      }
+    },
+    "gull-flock": {
+      "gulls": {
+        "beak": "#f0a830",
+        "body": "#f6f6f0",
+        "span": 3.6,
+        "tip": "#3a4048",
+        "wing": "#cfd6d8"
       }
     },
     "hud": {
@@ -1091,6 +1922,51 @@
         "active": true,
         "blocks": false,
         "pointerLock": true
+      }
+    },
+    "intensity": {
+      "calm": {
+        "fade": 4,
+        "level": 0
+      },
+      "explore": {
+        "fade": 3,
+        "level": 1
+      },
+      "fight": {
+        "fade": 0.6,
+        "level": 2
+      }
+    },
+    "jinn": {
+      "mirage": {
+        "broad": 1,
+        "cloth": "#f2ead8",
+        "eye": "#ffe27a",
+        "gold": "#efb845",
+        "sash": "#8a2f5c",
+        "skin": "#4f86cc",
+        "smoke": "#bfe0ff"
+      }
+    },
+    "keystone": {
+      "keepstone": {
+        "band": "#35b4bf",
+        "earth": "#9a7558",
+        "size": 5.6,
+        "stone": "#e0bd8c"
+      }
+    },
+    "kraken": {
+      "harbour-maw": {
+        "arms": 8,
+        "eye": "#ffe36a",
+        "mouth": "#2a1420",
+        "reach": 8.5,
+        "skin": "#5b3f82",
+        "spots": "#b06fae",
+        "tooth": "#f4ead0",
+        "under": "#e9c6d6"
       }
     },
     "land-rules": {
@@ -15535,6 +16411,53 @@
         ]
       }
     },
+    "lump": {
+      "creature-fire": {
+        "burns": 1,
+        "cuts": 1,
+        "fire": "#ff9a3a",
+        "rock": "#6a2a1a",
+        "rough": 0.3,
+        "seed": 3,
+        "size": 1.3
+      },
+      "falling-rock": {
+        "burns": 0.4,
+        "cuts": 2,
+        "fire": "#ff7a30",
+        "rock": "#4a3430",
+        "rough": 0.28,
+        "seed": 14,
+        "size": 4.8
+      },
+      "fire-rock": {
+        "burns": 0.45,
+        "cuts": 1,
+        "fire": "#ff7a30",
+        "rock": "#4a2f2a",
+        "rough": 0.3,
+        "seed": 11,
+        "size": 2
+      },
+      "sleeper-fire": {
+        "burns": 1,
+        "cuts": 1,
+        "fire": "#ffb648",
+        "rock": "#7a2a14",
+        "rough": 0.34,
+        "seed": 8,
+        "size": 2.4
+      },
+      "soldier-fire": {
+        "burns": 1,
+        "cuts": 0,
+        "fire": "#ffa23a",
+        "rock": "#6a3a1a",
+        "rough": 0.3,
+        "seed": 5,
+        "size": 0.7
+      }
+    },
     "mind": {
       "builder": {
         "alarm": 0.88,
@@ -15727,6 +16650,676 @@
         "steals": 0,
         "villages": 0,
         "wobble": 0.10471975511965977
+      }
+    },
+    "model": {
+      "arrow": {
+        "bounds": {
+          "max": [
+            0.13856,
+            0.27,
+            1.1
+          ],
+          "min": [
+            -0.13856,
+            0,
+            -1.1
+          ]
+        },
+        "clips": [],
+        "file": "made/arrow.glb",
+        "height": 0.27,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "burrower": {
+        "bounds": {
+          "max": [
+            1.65162,
+            11.02858,
+            3.93334
+          ],
+          "min": [
+            -1.65162,
+            0,
+            -2.3811
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2.4,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.7,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.45,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/burrower.glb",
+        "height": 11.02858,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "cinderwing": {
+        "bounds": {
+          "max": [
+            7.52845,
+            3.83885,
+            5.19281
+          ],
+          "min": [
+            -7.5298,
+            0,
+            -6.5
+          ]
+        },
+        "clips": [
+          {
+            "duration": 0.95,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1.1,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/cinderwing.glb",
+        "height": 3.83885,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "claim-bolt": {
+        "bounds": {
+          "max": [
+            0.46,
+            0.92,
+            0.69
+          ],
+          "min": [
+            -0.46,
+            0,
+            -0.69
+          ]
+        },
+        "clips": [],
+        "file": "made/claim-bolt.glb",
+        "height": 0.92,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "creature-fire": {
+        "bounds": {
+          "max": [
+            0.5255,
+            1.17617,
+            0.54376
+          ],
+          "min": [
+            -0.53826,
+            0,
+            -0.5441
+          ]
+        },
+        "clips": [],
+        "file": "made/creature-fire.glb",
+        "height": 1.17617,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "drowned-soldier": {
+        "bounds": {
+          "max": [
+            1.5,
+            4.30136,
+            1.57266
+          ],
+          "min": [
+            -0.91719,
+            0,
+            -0.51165
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.6,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.35,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/drowned-soldier.glb",
+        "height": 4.30136,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "falling-rock": {
+        "bounds": {
+          "max": [
+            2.04809,
+            4.34496,
+            2.19094
+          ],
+          "min": [
+            -2.03733,
+            0,
+            -2.09975
+          ]
+        },
+        "clips": [],
+        "file": "made/falling-rock.glb",
+        "height": 4.34496,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "fire-rock": {
+        "bounds": {
+          "max": [
+            0.85385,
+            1.85015,
+            0.7675
+          ],
+          "min": [
+            -0.85425,
+            0,
+            -0.91128
+          ]
+        },
+        "clips": [],
+        "file": "made/fire-rock.glb",
+        "height": 1.85015,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "glimmer-fish": {
+        "bounds": {
+          "max": [
+            1.3,
+            1.18,
+            1.15409
+          ],
+          "min": [
+            -1.3,
+            0,
+            -1.5
+          ]
+        },
+        "clips": [
+          {
+            "duration": 0.7,
+            "loop": true,
+            "state": "idle"
+          }
+        ],
+        "file": "made/glimmer-fish.glb",
+        "height": 1.18,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "gulls": {
+        "bounds": {
+          "max": [
+            5.8,
+            1.89828,
+            4.02
+          ],
+          "min": [
+            -6,
+            0,
+            -4.05
+          ]
+        },
+        "clips": [
+          {
+            "duration": 1.1,
+            "loop": true,
+            "state": "idle"
+          }
+        ],
+        "file": "made/gulls.glb",
+        "height": 1.89828,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "harbour-maw": {
+        "bounds": {
+          "max": [
+            8.43437,
+            12.84888,
+            5.68214
+          ],
+          "min": [
+            -7.31748,
+            0,
+            -8.32635
+          ]
+        },
+        "clips": [
+          {
+            "duration": 3.2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1.3,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/harbour-maw.glb",
+        "height": 12.84888,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "hoarder": {
+        "bounds": {
+          "max": [
+            3.06888,
+            3.39917,
+            3.70644
+          ],
+          "min": [
+            -3.06888,
+            0,
+            -2
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2.4,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.6,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.6,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.4,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/hoarder.glb",
+        "height": 3.39917,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "hoarder-egg": {
+        "bounds": {
+          "max": [
+            0.96738,
+            2.4,
+            0.96738
+          ],
+          "min": [
+            -0.96738,
+            0,
+            -0.96738
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2.6,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.3,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/hoarder-egg.glb",
+        "height": 2.4,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "keepstone": {
+        "bounds": {
+          "max": [
+            3.136,
+            10.22283,
+            3.136
+          ],
+          "min": [
+            -3.136,
+            0,
+            -3.136
+          ]
+        },
+        "clips": [],
+        "file": "made/keepstone.glb",
+        "height": 10.22283,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "mirage": {
+        "bounds": {
+          "max": [
+            1.78737,
+            6.42459,
+            1.27
+          ],
+          "min": [
+            -1.78737,
+            0,
+            -0.75949
+          ]
+        },
+        "clips": [
+          {
+            "duration": 3,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1,
+            "loop": true,
+            "state": "drain"
+          },
+          {
+            "duration": 0.6,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.45,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/mirage.glb",
+        "height": 6.42459,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "mountain-sleeper": {
+        "bounds": {
+          "max": [
+            17.06336,
+            8.6374,
+            11.68383
+          ],
+          "min": [
+            -17.06685,
+            0,
+            -14.625
+          ]
+        },
+        "clips": [
+          {
+            "duration": 1.7,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1.1,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.5,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/mountain-sleeper.glb",
+        "height": 8.6374,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "raised-soldier": {
+        "bounds": {
+          "max": [
+            1.5,
+            4.30136,
+            1.57266
+          ],
+          "min": [
+            -0.91719,
+            0,
+            -0.51165
+          ]
+        },
+        "clips": [
+          {
+            "duration": 2,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 1,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.6,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.35,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/raised-soldier.glb",
+        "height": 4.30136,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "ridge-warden": {
+        "bounds": {
+          "max": [
+            5.53905,
+            5.49,
+            3.43778
+          ],
+          "min": [
+            -5.5401,
+            0,
+            -4.725
+          ]
+        },
+        "clips": [
+          {
+            "duration": 4,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.9,
+            "loop": true,
+            "state": "walk"
+          },
+          {
+            "duration": 0.7,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.45,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/ridge-warden.glb",
+        "height": 5.49,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
+      },
+      "sleeper-fire": {
+        "bounds": {
+          "max": [
+            0.96689,
+            2.01649,
+            1.10445
+          ],
+          "min": [
+            -1.05154,
+            0,
+            -1.00601
+          ]
+        },
+        "clips": [],
+        "file": "made/sleeper-fire.glb",
+        "height": 2.01649,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "soldier-fire": {
+        "bounds": {
+          "max": [
+            0.28432,
+            0.5138,
+            0.28954
+          ],
+          "min": [
+            -0.28242,
+            0,
+            -0.25103
+          ]
+        },
+        "clips": [],
+        "file": "made/soldier-fire.glb",
+        "height": 0.5138,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "spark-bolt": {
+        "bounds": {
+          "max": [
+            0.42,
+            0.84,
+            0.63
+          ],
+          "min": [
+            -0.42,
+            0,
+            -0.63
+          ]
+        },
+        "clips": [],
+        "file": "made/spark-bolt.glb",
+        "height": 0.84,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "squall-storm": {
+        "bounds": {
+          "max": [
+            19.49719,
+            11.0018,
+            17.05867
+          ],
+          "min": [
+            -18.09112,
+            0,
+            -15.9841
+          ]
+        },
+        "clips": [],
+        "file": "made/squall-storm.glb",
+        "height": 11.0018,
+        "lods": [],
+        "rigged": false,
+        "variants": 0
+      },
+      "stinger": {
+        "bounds": {
+          "max": [
+            1.55,
+            1.42,
+            1.25
+          ],
+          "min": [
+            -1.55,
+            0,
+            -1.42578
+          ]
+        },
+        "clips": [
+          {
+            "duration": 0.24,
+            "loop": true,
+            "state": "idle"
+          },
+          {
+            "duration": 0.36,
+            "loop": false,
+            "state": "attack"
+          },
+          {
+            "duration": 0.24,
+            "loop": false,
+            "state": "hurt"
+          }
+        ],
+        "file": "made/stinger.glb",
+        "height": 1.42,
+        "lods": [],
+        "rigged": true,
+        "variants": 0
       }
     },
     "particles": {
@@ -21231,6 +22824,24 @@
         "starLasts": 0.9
       }
     },
+    "skeleton": {
+      "drowned-soldier": {
+        "banner": "#1f6a55",
+        "bone": "#9fdcc2",
+        "glow": "#7fe3e0",
+        "mail": "#4f7f7a",
+        "rags": "#1f6a55",
+        "weed": 7
+      },
+      "raised-soldier": {
+        "banner": "#a8324a",
+        "bone": "#e8e0c8",
+        "glow": "#ffb04a",
+        "mail": "#8f8a80",
+        "rags": "#6b4a3a",
+        "weed": 0
+      }
+    },
     "spell": {
       "arc": {
         "amount": 0,
@@ -22102,10 +23713,29 @@
         "prefab": "raised-soldier"
       }
     },
+    "wasp": {
+      "stinger": {
+        "band": "#f0b429",
+        "dark": "#33222a",
+        "eye": "#d8402a",
+        "wing": "#dff2f2"
+      }
+    },
     "water-rules": {
       "default": {
         "ashore": 60,
         "speed": 4
+      }
+    },
+    "worm": {
+      "burrower": {
+        "belly": "#e6b78c",
+        "girth": 1.7,
+        "gullet": "#7a1f1c",
+        "height": 10,
+        "hide": "#b0694a",
+        "rings": 13,
+        "tooth": "#fff0d2"
       }
     }
   },

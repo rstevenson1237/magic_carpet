@@ -536,6 +536,185 @@ Written `flow "<id>"`.
 | `sound-accept` | text | "" | config | property |
 | `sound-back` | text | "" | config | property |
 
+### `cue`
+
+Written `cue "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bus` | one of "effects", "music", "interface" | "effects" | config | property |
+| `volume` | a number | 1 | config | property |
+| `spatial` | #true or #false | #false | config | property |
+| `near` | a number | 1 | config | property |
+| `far` | a number | 30 | config | property |
+| `voices` | a whole number | 4 | config | property |
+| `caption` | the id of a text | "" | config | property |
+| `synth` | a list of a child node | (empty) | config | one `synth` child node per item |
+| `synth › wave` | one of "sine", "square", "triangle", "saw", "noise" | "sine" | config | property |
+| `synth › pitch` | a number | 440 | config | property |
+| `synth › slide` | a number | 0 | config | property |
+| `synth › delay` | a number | 0 | config | property |
+| `synth › attack` | a number | 0.01 | config | property |
+| `synth › hold` | a number | 0 | config | property |
+| `synth › decay` | a number | 0.2 | config | property |
+| `synth › volume` | a number | 1 | config | property |
+| `synth › cutoff` | a number | 0 | config | property |
+| `synth › vibrato` | a number | 0 | config | property |
+| `synth › vibrato-rate` | a number | 6 | config | property |
+| `synth › repeat` | a whole number | 1 | config | property |
+| `synth › gap` | a number | 0 | config | property |
+| `sound` | the id of a sound | "" | config | property |
+| `vary` | a child node | (see fields) | config | child node |
+| `vary › pitch` | a number | 0 | config | property |
+| `vary › volume` | a number | 0 | config | property |
+
+### `music`
+
+Written `music "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property |
+| `tune` | the id of a tune | "" | config | property |
+| `file` | text | "" | config | property |
+| `volume` | a number | 1 | config | property |
+| `loop` | #true or #false | #true | config | property |
+| `fade` | a number | 1.5 | config | property |
+
+### `echo`
+
+Written `echo "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `seconds` | a number | 1.5 | config | property |
+| `delay` | a number | 0.02 | config | property |
+| `level` | a number | 0.35 | config | property |
+| `cutoff` | a number | 4000 | config | property |
+| `fade` | a number | 0.5 | config | property |
+
+### `audio-settings`
+
+Written `audio-settings "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `voices` | a whole number | 24 | config | property |
+| `loops` | a whole number | 8 | config | property |
+| `sample-rate` | a whole number | 44100 | config | property |
+| `caption-time` | a number | 2.5 | config | property |
+
+### `sound`
+
+Written `sound "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `style` | the id of a sound-style | "" | config | property |
+| `variants` | a whole number | 1 | config | property |
+| `loop` | a number | 0 | config | property |
+| `level` | a number | -14 | config | property |
+| `strike` | a list of a child node | (empty) | config | one `strike` child node per item |
+| `strike › delay` | a number | 0 | config | property |
+| `strike › gain` | a number | 1 | config | property |
+| `strike › vary` | a number | 0.3 | config | property |
+| `strike › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `strike › size` | a number | 1 | config | property |
+| `strike › pitch` | a number | 0 | config | property |
+| `strike › force` | a number | 1 | config | property |
+| `strike › damp` | a number | 1 | config | property |
+| `scatter` | a list of a child node | (empty) | config | one `scatter` child node per item |
+| `scatter › delay` | a number | 0 | config | property |
+| `scatter › gain` | a number | 1 | config | property |
+| `scatter › vary` | a number | 0.3 | config | property |
+| `scatter › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `scatter › count` | a whole number | 30 | config | property |
+| `scatter › over` | a number | 0.3 | config | property |
+| `scatter › size` | a number | 0.1 | config | property |
+| `scatter › spread` | a number | 0.5 | config | property |
+| `scatter › force` | a number | 0.5 | config | property |
+| `scatter › fall` | a number | 0.5 | config | property |
+| `scrape` | a list of a child node | (empty) | config | one `scrape` child node per item |
+| `scrape › delay` | a number | 0 | config | property |
+| `scrape › gain` | a number | 1 | config | property |
+| `scrape › vary` | a number | 0.3 | config | property |
+| `scrape › material` | one of "metal", "wood", "stone", "glass", "bone", "ice", "cloth", "flesh", "dirt" or #null | #null | config | property, or argument 1 |
+| `scrape › length` | a number | 1 | config | property |
+| `scrape › size` | a number | 0.4 | config | property |
+| `scrape › rate` | a number | 40 | config | property |
+| `scrape › peak` | a number | 110 | config | property |
+| `scrape › force` | a number | 0.5 | config | property |
+| `flow` | a list of a child node | (empty) | config | one `flow` child node per item |
+| `flow › delay` | a number | 0 | config | property |
+| `flow › gain` | a number | 1 | config | property |
+| `flow › vary` | a number | 0.3 | config | property |
+| `flow › length` | a number | 1 | config | property |
+| `flow › low` | a number | 200 | config | property |
+| `flow › high` | a number | 800 | config | property |
+| `flow › sway` | a number | 0.5 | config | property |
+| `flow › sway-rate` | a number | 0.3 | config | property |
+| `flow › attack` | a number | 0.05 | config | property |
+| `flow › decay` | a number | 0.3 | config | property |
+| `tone` | a list of a child node | (empty) | config | one `tone` child node per item |
+| `tone › delay` | a number | 0 | config | property |
+| `tone › gain` | a number | 1 | config | property |
+| `tone › vary` | a number | 0.3 | config | property |
+| `tone › wave` | one of "sine", "square", "triangle", "saw", "noise" | "sine" | config | property |
+| `tone › pitch` | a number | 440 | config | property |
+| `tone › slide` | a number | 0 | config | property |
+| `tone › attack` | a number | 0.01 | config | property |
+| `tone › hold` | a number | 0 | config | property |
+| `tone › decay` | a number | 0.2 | config | property |
+| `tone › cutoff` | a number | 0 | config | property |
+| `tone › vibrato` | a number | 0 | config | property |
+| `tone › vibrato-rate` | a number | 6 | config | property |
+| `tone › repeat` | a whole number | 1 | config | property |
+| `tone › gap` | a number | 0 | config | property |
+
+### `sound-style`
+
+Written `sound-style "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `brightness` | a number | 0.5 | config | property |
+| `roughness` | a number | 0.3 | config | property |
+| `ring` | a number | 1 | config | property |
+| `key` | text | "C" | config | property |
+| `scale` | one of "major", "minor", "dorian", "phrygian", "lydian", "mixolydian", "harmonic-minor", "minor-pentatonic", "major-pentatonic" | "major" | config | property |
+| `echo` | a number | 0.3 | config | property |
+
+### `tune`
+
+Written `tune "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `style` | the id of a sound-style | "" | config | property |
+| `tempo` | a number | 90 | config | property |
+| `beats` | a whole number | 4 | config | property |
+| `bars` | a whole number | 8 | config | property |
+| `chords` | text | "I" | config | property |
+| `level` | a number | -18 | config | property |
+| `layers` | a list of a child node | (empty) | config | one `layer` child node per item |
+| `layer › id` | text | "" | config | property, or argument 1 |
+| `layer › from` | the id of a intensity | "" | config | property |
+| `layer › instrument` | one of "pad", "pluck", "bass", "bell", "lead", "drone", "drum", "shaker" or #null | #null | config | property |
+| `layer › pattern` | text | "x" | config | property |
+| `layer › notes` | text | "chord" | config | property |
+| `layer › octave` | a whole number | 4 | config | property |
+| `layer › gain` | a number | 1 | config | property |
+| `layer › pan` | a number | 0 | config | property |
+
+### `intensity`
+
+Written `intensity "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `level` | a number | 0 | config | property |
+| `fade` | a number | 1 | config | property |
+
 ### `land-rules`
 
 Written `land-rules "<id>"`.
@@ -782,6 +961,208 @@ Written `signs "<id>"`.
 | `castle-shakes` | a number | 120 | config | property |
 | `rock-shakes` | a number | 35 | config | property |
 
+### `worm`
+
+Written `worm "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `hide` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `belly` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `gullet` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `tooth` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `height` | a number | 10 | config | property |
+| `girth` | a number | 1.7 | config | property |
+| `rings` | a whole number | 13 | config | property |
+
+### `crab`
+
+Written `crab "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shell` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `limb` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `claw` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `eye` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `gold` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `glass` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `lumps` | a whole number | 16 | config | property |
+
+### `egg`
+
+Written `egg "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shell` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `spots` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+
+### `jinn`
+
+Written `jinn "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `skin` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `smoke` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `cloth` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `sash` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `gold` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `eye` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `broad` | a number | 1 | config | property |
+
+### `griffin`
+
+Written `griffin "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `coat` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `plume` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `wing` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `beak` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `collar` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `eye` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `span` | a number | 11 | config | property |
+
+### `drake`
+
+Written `drake "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `hide` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `belly` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `wing` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `horn` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `fire` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `span` | a number | 15 | config | property |
+| `height` | a number | 4 | config | property |
+| `stout` | a number | 1 | config | property |
+| `legs` | a whole number | 2 | config | property |
+| `plates` | a whole number | 9 | config | property |
+
+### `kraken`
+
+Written `kraken "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `skin` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `spots` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `under` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `mouth` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `eye` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `tooth` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `arms` | a whole number | 8 | config | property |
+| `reach` | a number | 8.5 | config | property |
+
+### `flying-fish`
+
+Written `flying-fish "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `back` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `belly` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `fin` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `span` | a number | 2.6 | config | property |
+
+### `wasp`
+
+Written `wasp "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `band` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `dark` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `wing` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `eye` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+
+### `gull-flock`
+
+Written `gull-flock "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `body` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `wing` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `tip` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `beak` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `span` | a number | 3.6 | config | property |
+
+### `skeleton`
+
+Written `skeleton "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `bone` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `rags` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `mail` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `glow` | a colour of the theme by name, or "#rrggbb" | "focus" | config | property |
+| `banner` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `weed` | a whole number | 0 | config | property |
+
+### `arrow`
+
+Written `arrow "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `shaft` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `head` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `fletch` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `long` | a number | 2 | config | property |
+
+### `dart`
+
+Written `dart "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `core` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `rays` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `size` | a number | 0.5 | config | property |
+
+### `lump`
+
+Written `lump "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rock` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `fire` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `size` | a number | 2 | config | property |
+| `rough` | a number | 0.25 | config | property |
+| `burns` | a number | 0.5 | config | property |
+| `cuts` | a whole number | 2 | config | property |
+| `seed` | a whole number | 1 | config | property |
+
+### `keystone`
+
+Written `keystone "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `stone` | a colour of the theme by name, or "#rrggbb" | "text" | config | property |
+| `band` | a colour of the theme by name, or "#rrggbb" | "accent" | config | property |
+| `earth` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `size` | a number | 6 | config | property |
+
+### `cloud`
+
+Written `cloud "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `top` | a colour of the theme by name, or "#rrggbb" | "muted" | config | property |
+| `base` | a colour of the theme by name, or "#rrggbb" | "background" | config | property |
+| `size` | a number | 42 | config | property |
+| `puffs` | a whole number | 22 | config | property |
+| `seed` | a whole number | 5 | config | property |
+
 ## Components
 
 ### `transform` (Transform)
@@ -945,6 +1326,31 @@ No fields.
 | `on › field` | text | "" | config | property |
 | `on › at` | text | "" | config | property |
 | `always` | a list of the id of a effect | (empty) | config | one `always` child node per item |
+
+### `sound-on` (SoundOn)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property, or argument 1 |
+| `cue` | the id of a cue | "" | config | property |
+
+### `sounds` (Sounds)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `on` | a list of a child node | (empty) | config | one `on` child node per item |
+| `on › event` | text | "" | config | property, or argument 1 |
+| `on › cue` | the id of a cue | "" | config | property, or argument 2 |
+| `on › field` | text | "" | config | property |
+| `on › at` | text | "" | config | property |
+| `loop` | a list of the id of a cue | (empty) | config | one `loop` child node per item |
+
+### `echo-zone` (EchoZone)
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `echo` | the id of a echo | "" | config | property, or argument 1 |
+| `size` | 3 numbers | 0 0 0 | config | child node |
 
 ### `land` (Land)
 
@@ -1793,6 +2199,27 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `entity` | an entity's name | (none) | state | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
+### `sound-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property |
+| `entity` | an entity's name | (none) | state | property |
+
+### `music-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | text | "" | config | property |
+| `fade` | a number | -1 | config | property |
+
+### `intensity-requested`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `intensity` | the id of a intensity | "" | config | property |
+| `fade` | a number | -1 | config | property |
+
 ### `land-shaped`
 
 | Name | Type | Default | Kind | Written as |
@@ -2236,3 +2663,30 @@ Actions go in the body of an `on` rule. An entity is a level name, or `@field` f
 | `effect` | the id of a effect | "" | config | property, or argument 1 |
 | `entity` | an entity's name | (none) | state | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `play-sound`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `cue` | the id of a cue | "" | config | property, or argument 1 |
+| `entity` | an entity's name | (none) | state | property |
+
+### `play-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `track` | the id of a music | "" | config | property, or argument 1 |
+| `fade` | a number | -1 | config | property |
+
+### `stop-music`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `fade` | a number | -1 | config | property |
+
+### `music-intensity`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `intensity` | the id of a intensity | "" | config | property, or argument 1 |
+| `fade` | a number | -1 | config | property |

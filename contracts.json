@@ -1,0 +1,9 @@
+{
+  "model": {
+    "version": 1,
+    "text": "8dd8574cde44bcc3",
+    "module": "src/model.ts",
+    "test": "src/model.contract.test.ts",
+    "exceptions": {}
+  }
+}

@@ -32,6 +32,16 @@ export const Actions = {
 } as const;
 export type ActionId = keyof typeof Actions;
 
+export const Arrows = {
+  "arrow": "arrow",
+} as const;
+export type ArrowId = keyof typeof Arrows;
+
+export const AudioSettings = {
+  "default": "default",
+} as const;
+export type AudioSettingsId = keyof typeof AudioSettings;
+
 export const Axes = {
   "right-spell": "right-spell",
 } as const;
@@ -42,6 +52,33 @@ export const Axis2s = {
   "move": "move",
 } as const;
 export type Axis2Id = keyof typeof Axis2s;
+
+export const Briefs = {
+  "arrow": "arrow",
+  "burrower": "burrower",
+  "cinderwing": "cinderwing",
+  "claim-bolt": "claim-bolt",
+  "creature-fire": "creature-fire",
+  "drowned-soldier": "drowned-soldier",
+  "falling-rock": "falling-rock",
+  "fire-rock": "fire-rock",
+  "glimmer-fish": "glimmer-fish",
+  "gulls": "gulls",
+  "harbour-maw": "harbour-maw",
+  "hoarder": "hoarder",
+  "hoarder-egg": "hoarder-egg",
+  "keepstone": "keepstone",
+  "mirage": "mirage",
+  "mountain-sleeper": "mountain-sleeper",
+  "raised-soldier": "raised-soldier",
+  "ridge-warden": "ridge-warden",
+  "sleeper-fire": "sleeper-fire",
+  "soldier-fire": "soldier-fire",
+  "spark-bolt": "spark-bolt",
+  "squall-storm": "squall-storm",
+  "stinger": "stinger",
+} as const;
+export type BriefId = keyof typeof Briefs;
 
 export const Budgets = {
   "default": "default",
@@ -87,6 +124,39 @@ export const Cloths = {
 } as const;
 export type ClothId = keyof typeof Cloths;
 
+export const Clouds = {
+  "squall-storm": "squall-storm",
+} as const;
+export type CloudId = keyof typeof Clouds;
+
+export const Crabs = {
+  "hoarder": "hoarder",
+} as const;
+export type CrabId = keyof typeof Crabs;
+
+export const Cues = {
+  "alarm": "alarm",
+  "chime": "chime",
+  "explosion": "explosion",
+  "hit": "hit",
+  "hum": "hum",
+  "jump": "jump",
+  "land": "land",
+  "laser": "laser",
+  "pickup": "pickup",
+  "step": "step",
+  "ui-accept": "ui-accept",
+  "ui-back": "ui-back",
+  "ui-move": "ui-move",
+} as const;
+export type CueId = keyof typeof Cues;
+
+export const Darts = {
+  "claim-bolt": "claim-bolt",
+  "spark-bolt": "spark-bolt",
+} as const;
+export type DartId = keyof typeof Darts;
+
 export const Difficulties = {
   "fair": "fair",
   "gentle": "gentle",
@@ -99,6 +169,19 @@ export const Displays = {
   "smooth": "smooth",
 } as const;
 export type DisplayId = keyof typeof Displays;
+
+export const Drakes = {
+  "cinderwing": "cinderwing",
+  "mountain-sleeper": "mountain-sleeper",
+} as const;
+export type DrakeId = keyof typeof Drakes;
+
+export const Echos = {
+  "cave": "cave",
+  "hall": "hall",
+  "room": "room",
+} as const;
+export type EchoId = keyof typeof Echos;
 
 export const Effects = {
   "arc-hit": "arc-hit",
@@ -150,6 +233,11 @@ export const Effects = {
 } as const;
 export type EffectId = keyof typeof Effects;
 
+export const Eggs = {
+  "hoarder-egg": "hoarder-egg",
+} as const;
+export type EggId = keyof typeof Eggs;
+
 export const FirstPersonCameras = {
   "eyes": "eyes",
 } as const;
@@ -159,6 +247,21 @@ export const Flows = {
   "default": "default",
 } as const;
 export type FlowId = keyof typeof Flows;
+
+export const FlyingFishs = {
+  "glimmer-fish": "glimmer-fish",
+} as const;
+export type FlyingFishId = keyof typeof FlyingFishs;
+
+export const Griffins = {
+  "ridge-warden": "ridge-warden",
+} as const;
+export type GriffinId = keyof typeof Griffins;
+
+export const GullFlocks = {
+  "gulls": "gulls",
+} as const;
+export type GullFlockId = keyof typeof GullFlocks;
 
 export const Huds = {
   "play": "play",
@@ -170,6 +273,28 @@ export const InputContexts = {
   "play": "play",
 } as const;
 export type InputContextId = keyof typeof InputContexts;
+
+export const Intensities = {
+  "calm": "calm",
+  "explore": "explore",
+  "fight": "fight",
+} as const;
+export type IntensityId = keyof typeof Intensities;
+
+export const Jinns = {
+  "mirage": "mirage",
+} as const;
+export type JinnId = keyof typeof Jinns;
+
+export const Keystones = {
+  "keepstone": "keepstone",
+} as const;
+export type KeystoneId = keyof typeof Keystones;
+
+export const Krakens = {
+  "harbour-maw": "harbour-maw",
+} as const;
+export type KrakenId = keyof typeof Krakens;
 
 export const LandRules = {
   "default": "default",
@@ -211,6 +336,15 @@ export const Levels = {
 } as const;
 export type LevelId = keyof typeof Levels;
 
+export const Lumps = {
+  "creature-fire": "creature-fire",
+  "falling-rock": "falling-rock",
+  "fire-rock": "fire-rock",
+  "sleeper-fire": "sleeper-fire",
+  "soldier-fire": "soldier-fire",
+} as const;
+export type LumpId = keyof typeof Lumps;
+
 export const Minds = {
   "builder": "builder",
   "duelist": "duelist",
@@ -222,6 +356,33 @@ export const Minds = {
   "sparring": "sparring",
 } as const;
 export type MindId = keyof typeof Minds;
+
+export const Models = {
+  "arrow": "arrow",
+  "burrower": "burrower",
+  "cinderwing": "cinderwing",
+  "claim-bolt": "claim-bolt",
+  "creature-fire": "creature-fire",
+  "drowned-soldier": "drowned-soldier",
+  "falling-rock": "falling-rock",
+  "fire-rock": "fire-rock",
+  "glimmer-fish": "glimmer-fish",
+  "gulls": "gulls",
+  "harbour-maw": "harbour-maw",
+  "hoarder": "hoarder",
+  "hoarder-egg": "hoarder-egg",
+  "keepstone": "keepstone",
+  "mirage": "mirage",
+  "mountain-sleeper": "mountain-sleeper",
+  "raised-soldier": "raised-soldier",
+  "ridge-warden": "ridge-warden",
+  "sleeper-fire": "sleeper-fire",
+  "soldier-fire": "soldier-fire",
+  "spark-bolt": "spark-bolt",
+  "squall-storm": "squall-storm",
+  "stinger": "stinger",
+} as const;
+export type ModelId = keyof typeof Models;
 
 export const Particles = {
   "arrow-hit": "arrow-hit",
@@ -401,6 +562,12 @@ export const Signs = {
 } as const;
 export type SignsId = keyof typeof Signs;
 
+export const Skeletons = {
+  "drowned-soldier": "drowned-soldier",
+  "raised-soldier": "raised-soldier",
+} as const;
+export type SkeletonId = keyof typeof Skeletons;
+
 export const Spells = {
   "arc": "arc",
   "claim": "claim",
@@ -458,10 +625,20 @@ export const Undeads = {
 } as const;
 export type UndeadId = keyof typeof Undeads;
 
+export const Wasps = {
+  "stinger": "stinger",
+} as const;
+export type WaspId = keyof typeof Wasps;
+
 export const WaterRules = {
   "default": "default",
 } as const;
 export type WaterRulesId = keyof typeof WaterRules;
+
+export const Worms = {
+  "burrower": "burrower",
+} as const;
+export type WormId = keyof typeof Worms;
 
 export const Texts = {
   "action-left-hand": "action-left-hand",
