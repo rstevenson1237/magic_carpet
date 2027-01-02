@@ -73,7 +73,7 @@ export const burrowerSystem = defineSystem({
           const every = Math.max(1, Math.round(b.every / dt)), age = world.tick - b.since;
           const { range } = contentOf(world).content.get(ShotKind, b.shot);
           if (age % every === Math.floor(every / 2) && age * dt > b.rise && far(at, to) < range) {
-            fireShot(world, b.shot, NOBODY, { x: at.x, y: land.groundAt(at.x, at.z) + b.mouth, z: at.z }, target);
+            fireShot(world, b.shot, NOBODY, e, { x: at.x, y: land.groundAt(at.x, at.z) + b.mouth, z: at.z }, target);
           }
         }
         if (world.tick >= b.next) change(world, b, creature, false, b.underLeast + world.random() * (b.underMost - b.underLeast));

@@ -5,7 +5,7 @@ import { contentOf } from 'display-engine/content';
 import { Mirrored } from './bolts.ts';
 import { Castle, groundOf, halfOf } from './castle.ts';
 import { Carpet } from './flight.ts';
-import { blast, canHurt, Creature, harm, Life } from './harm.ts';
+import { blast, canHurt, Creature, harm, Life, Struck } from './harm.ts';
 import { landOf } from './land.ts';
 import { NOBODY } from './mana.ts';
 import { harmCastle } from './siege.ts';
@@ -84,12 +84,13 @@ export function leadTo(world: World, from: Vec, target: Entity, speed: number): 
   return { x: (x / far) * speed, y: (y / far) * speed, z: (z / far) * speed };
 }
 
-/** Looses a shot at a target. `until` is for a soldier's: see `Shot`. Only inside a system. */
-export function fireShot(world: World, id: string, owner: number, from: Vec, target: Entity, until = 0): void {
+/** A creature or a castle looses a shot at a target. `until` is for a soldier's: see `Shot`. Only inside a system. */
+export function fireShot(world: World, id: string, owner: number, by: Entity, from: Vec, target: Entity, until = 0): void {
   const shot = contentOf(world).content.get(ShotKind, id);
   const v = leadTo(world, from, target, shot.speed);
   const off = (): number => (world.random() * 2 - 1) * (shot.spread / 100) * shot.speed;
   throwShot(world, id, owner, from, { x: v.x + off(), y: v.y + off() * 0.5, z: v.z + off() }, 0, until);
+  world.emit(Struck, { by, at: Transform.schema.position.create().set(from.x, from.y, from.z) });
 }
 
 /** Sends a shot off with a velocity. Only inside a system. */

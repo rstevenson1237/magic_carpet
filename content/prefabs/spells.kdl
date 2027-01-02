@@ -2,95 +2,39 @@
 
 prefab "spark-bolt" {
     bolt
-    shape "icosahedron" color="#ffb066" cast-shadow=#false batch=#true {
-        size 0.5 0.5 0.5
-    }
+    figure "spark-bolt" drop=0.42 aims=#true spins=2 shadow=#false
     effects {
         always "spark-trail"
     }
 }
 prefab "claim-bolt" {
     bolt
-    shape "icosahedron" color="#d8bcff" cast-shadow=#false batch=#true {
-        size 0.6 0.6 0.6
-    }
+    figure "claim-bolt" drop=0.46 aims=#true spins=1.5 shadow=#false
     effects {
         always "claim-trail"
     }
 }
 prefab "keepstone" {
     keepstone
-    shape "box" form="keepstone"  {
-        size 6 9 6
-    }
-}
-
-shape-form "keepstone" {
-    size 6 9 6
-    part "cone" detail=6 color="#8f8272" {
-        size 6 5 6
-        at 0 5 0
-        turn 180 0 0
-    }
-    part "cylinder" detail=6 color="#b9ab93" {
-        size 6 4 6
-        at 0 5 0
-    }
-}
-shape-form "glimmer-fish" {
-    size 0.7 1 2.4
-    part "icosahedron" color="#ffd75a" {
-        size 0.6 0.8 1.6
-        at 0 0.1 0.3
-    }
-    part "cone" detail=4 color="#fff0b0" {
-        size 0.2 0.9 0.9
-        at 0 0.5 -0.6
-        turn 90 0 0
-    }
-    part "box" color="#7fe0d8" {
-        size 1.5 0.06 0.5
-        at 0 0.55 0.35
-    }
+    figure "keepstone"
 }
 
 // The burning rock of Skyfall and the cloud of Squall.
 prefab "skyfall-rock" {
     rock
-    shape "icosahedron" color="#ff7a3a" cast-shadow=#false {
-        size 4.5 4.5 4.5
-    }
+    figure "falling-rock" drop=2.1 shadow=#false
     effects {
         always "skyfall-trail"
+    }
+    sounds {
+        loop "rock-falls"
     }
 }
 prefab "squall-storm" {
     storm speed=3 every=1 climbs=6 height=34
-    shape "box" form="storm" {
-        size 40 9 40
-    }
-}
-shape-form "storm" {
-    size 40 9 40
-    part "icosahedron" color="#4a4f63" {
-        size 26 8 24
-        at 0 0.5 0
-    }
-    part "icosahedron" color="#5b6178" {
-        size 18 7 18
-        at 11 1.5 6
-    }
-    part "icosahedron" color="#3f4456" {
-        size 20 6 18
-        at -10 1 -7
-    }
-    part "icosahedron" color="#555a70" {
-        size 16 6 16
-        at -8 2 9
-    }
-    part "icosahedron" color="#474c60" {
-        size 16 6 15
-        at 9 1 -10
+    figure "squall-storm" drop=5.5
+    sounds {
+        loop "storm-winds"
     }
 }
 
@@ -132,9 +76,7 @@ prefab "firemount" {
 shot "fire-rock" prefab="fire-rock" speed=30 range=300 radius=0.8 harm=15 gravity=14 burst=7 effect="fire-rock-lands"
 prefab "fire-rock" {
     shot
-    shape "icosahedron" color="#ff7a3a" cast-shadow=#false batch=#true {
-        size 1.8 1.8 1.8
-    }
+    figure "fire-rock" drop=0.9 aims=#true spins=0.7 shadow=#false
     effects {
         always "spark-trail"
     }

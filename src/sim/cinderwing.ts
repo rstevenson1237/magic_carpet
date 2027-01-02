@@ -114,7 +114,7 @@ export const cinderwingSystem = defineSystem({
       setYaw(place.rotation, sameAtan2(to.x - at.x, to.z - at.z));
       const age = (world.tick + e) % Math.max(1, ticks(c.every)), gap = Math.max(1, ticks(c.gap));
       // A balloon drifts on, so it goes close before it breathes on one.
-      if (open && age % gap === 0 && age / gap < c.breath && (!balloon || far < c.swoops * 1.6)) fireShot(world, c.fire, NOBODY, at, c.prey);
+      if (open && age % gap === 0 && age / gap < c.breath && (!balloon || far < c.swoops * 1.6)) fireShot(world, c.fire, NOBODY, e, at, c.prey);
     }
   },
 });

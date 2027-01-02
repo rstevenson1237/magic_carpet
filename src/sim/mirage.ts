@@ -73,7 +73,7 @@ export const mirageSystem = defineSystem({
       const victim = drained(world, e), caster = world.get(victim, Caster);
       if (caster !== undefined) caster.mana = Math.max(0, caster.mana - m.takes * dt);
       const age = world.tick - m.came - Math.round(m.drains / dt), every = Math.max(1, Math.round(m.fireEvery / dt));
-      if (age >= 0 && age % every === 0 && flat(at, to) < m.senses) fireShot(world, m.fire, NOBODY, { x: at.x, y: at.y + 3, z: at.z }, m.prey);
+      if (age >= 0 && age % every === 0 && flat(at, to) < m.senses) fireShot(world, m.fire, NOBODY, e, { x: at.x, y: at.y + 3, z: at.z }, m.prey);
     }
   },
 });

@@ -183,7 +183,7 @@ function attack(world: World, h: HoarderData, e: Entity, place: DataOf<typeof Tr
   // Each of its weapons has its own beat, a little apart for each hoarder.
   const due = (every: number): boolean => (world.tick + e * 7) % Math.max(1, Math.round(every / world.dt)) === 0;
   const from = { x: at.x, y: at.y + EYES * place.scale.y, z: at.z };
-  if (due(h.fireEvery) && far < contentOf(world).content.get(ShotKind, h.fire).range) fireShot(world, h.fire, NOBODY, from, prey);
+  if (due(h.fireEvery) && far < contentOf(world).content.get(ShotKind, h.fire).range) fireShot(world, h.fire, NOBODY, e, from, prey);
   if (mana >= h.arcAt && due(h.arcEvery) && far < h.arcReach) lightning(world, e, from, prey, h.arcHarm);
   if (mana >= h.rockAt && due(h.rockEvery)) dropRock(world, h.rock, NOBODY, to);
   return true;

@@ -17,15 +17,16 @@ prefab "glimmer-fish" {
     life points=5 most=5 size=0.9
     creature hostile=#false name="creature-fish"
     fish circle=7 turn=0.7 speed=9 dart=17 grip=3 climb=4 startle=22 scatter=3
-    shape "box" form="glimmer-fish" batch=#true {
-        size 0.7 1 2.4
-    }
+    figure "glimmer-fish" drop=0.6
 }
 
 prefab "castle" {
     purse 0
     castle
     castle-look stone="#dcb684" shade="#ecd8b0" roof="#2f9aa6" door="#8a5a34" inside="#2a1a14" gold="#e8b64a"
+    sounds {
+        on "strikes" "bow" field="by" at="at"
+    }
 }
 prefab "balloon" {
     purse 0

@@ -1,0 +1,82 @@
+// The models that src/models/ makes: one record for each, and the brief that says what it must show. `npm run art:sync` writes them as files, and
+// `npm run dev` shows them at /review/, where a person approves them. Which way is forward is +z.
+
+// Creatures.
+worm "burrower" hide="#b0694a" belly="#e6b78c" gullet="#7a1f1c" tooth="#fff0d2" height=10 girth=1.7 rings=13
+brief "burrower" of="model" height=10.9 triangles=2600 pixels=160 reads="A great worm that stands out of the sand: where its open mouth points is clear" {
+    states "idle" "attack" "hurt"
+}
+crab "hoarder" shell="#b8452f" limb="#c9573c" claw="#d9694a" eye="#fff3cf" gold="#f2b93c" glass="#46c7bd" lumps=26
+brief "hoarder" of="model" height=3.4 triangles=3800 pixels=110 reads="A crab with a hoard of gold on its back, and heavy claws held in front" {
+    states "idle" "walk" "attack" "hurt"
+}
+egg "hoarder-egg" shell="#f0cfa0" spots="#b8452f"
+brief "hoarder-egg" of="model" height=2.4 triangles=320 pixels=40 reads="A spotted egg, which rocks: something in it wants to come out" {
+    states "idle" "hurt"
+}
+jinn "mirage" skin="#4f86cc" smoke="#bfe0ff" cloth="#f2ead8" sash="#8a2f5c" gold="#efb845" eye="#ffe27a"
+brief "mirage" of="model" height=6.4 triangles=4200 pixels=150 reads="A jinn of blue smoke in a turban. When it drains you, both its arms reach for you" {
+    states "idle" "drain" "attack" "hurt"
+}
+griffin "ridge-warden" coat="#8a7f74" plume="#ece7da" wing="#7d8896" beak="#e8a930" collar="#e2aa3c" eye="#ffcf4a" span=11
+brief "ridge-warden" of="model" height=5.5 triangles=4200 pixels=130 reads="Half eagle, half lion, in a gold collar: at rest its wings are folded, in anger they are spread" {
+    states "idle" "walk" "attack" "hurt"
+}
+kraken "harbour-maw" skin="#5b3f82" spots="#b06fae" under="#e9c6d6" mouth="#2a1420" eye="#ffe36a" tooth="#f4ead0" arms=8 reach=8.5
+brief "harbour-maw" of="model" height=12.8 triangles=7000 pixels=220 reads="A mouth full of teeth in a ring of arms. They rise before it strikes" {
+    states "idle" "attack" "hurt"
+}
+drake "cinderwing" hide="#a8341e" belly="#f0b060" wing="#e07a32" horn="#3a2420" fire="#ffb84a" span=15 height=4 stout=0.9 legs=2 plates=9
+brief "cinderwing" of="model" height=3.9 triangles=6000 pixels=130 reads="A lean red drake on wide wings: which way it flies is clear at once" {
+    states "idle" "attack" "hurt"
+}
+drake "mountain-sleeper" hide="#4c6355" belly="#d9ae5c" wing="#7f9478" horn="#efe2c2" fire="#ff9a3a" span=34 height=9 stout=1.35 legs=4 plates=13
+brief "mountain-sleeper" of="model" height=8.7 triangles=7500 pixels=280 reads="An old and heavy dragon the colour of its mountain, with a belly of gold" {
+    states "idle" "attack" "hurt"
+}
+flying-fish "glimmer-fish" back="#f2b83a" belly="#fff6d8" fin="#63d6cf" span=2.6
+brief "glimmer-fish" of="model" height=1.18 triangles=420 pixels=30 reads="A golden fish with wings of fin" {
+    states "idle"
+}
+wasp "stinger" band="#f0b429" dark="#33222a" wing="#dff2f2" eye="#d8402a"
+brief "stinger" of="model" height=1.42 triangles=640 pixels=30 reads="A wasp: its stripes show, and its sting comes forward when it strikes" {
+    states "idle" "attack" "hurt"
+}
+gull-flock "gulls" body="#f6f6f0" wing="#cfd6d8" tip="#3a4048" beak="#f0a830" span=3.6
+brief "gulls" of="model" height=1.9 triangles=1400 pixels=60 reads="Four white gulls that wheel together" {
+    states "idle"
+}
+
+// Undead soldiers. The game paints the banner in the colour of the wizard whom they fight for.
+skeleton "raised-soldier" bone="#e8e0c8" rags="#6b4a3a" mail="#8f8a80" glow="#ffb04a" banner="#a8324a"
+skeleton "drowned-soldier" bone="#9fdcc2" rags="#1f6a55" mail="#4f7f7a" glow="#7fe3e0" banner="#1f6a55" weed=7
+brief "raised-soldier" of="model" height=4.3 triangles=1100 pixels=60 reads="Bones in a pointed helmet, with a burning bow and a banner" {
+    states "idle" "walk" "attack" "hurt"
+}
+brief "drowned-soldier" of="model" height=4.3 triangles=1300 pixels=60 reads="Green bones hung with weed, whose bow burns with a cold light" {
+    states "idle" "walk" "attack" "hurt"
+}
+
+// What is shot and thrown.
+arrow "arrow" shaft="#d8b98a" head="#fff3cf" fletch="#c0392b" long=2.2
+brief "arrow" of="model" height=0.27 triangles=90 pixels=20 reads="An arrow, and which way it flies"
+dart "spark-bolt" core="#fff0c8" rays="#ff9a4d" size=0.42
+dart "claim-bolt" core="#f6ecff" rays="#a97bff" size=0.46
+brief "spark-bolt" of="model" height=0.84 triangles=60 pixels=14 reads="A dart of orange light with eight points"
+brief "claim-bolt" of="model" height=0.92 triangles=60 pixels=14 reads="A dart of violet light with eight points"
+lump "creature-fire" rock="#6a2a1a" fire="#ff9a3a" size=1.3 rough=0.3 burns=1 cuts=1 seed=3
+lump "sleeper-fire" rock="#7a2a14" fire="#ffb648" size=2.4 rough=0.34 burns=1 cuts=1 seed=8
+lump "soldier-fire" rock="#6a3a1a" fire="#ffa23a" size=0.7 rough=0.3 burns=1 cuts=0 seed=5
+lump "fire-rock" rock="#4a2f2a" fire="#ff7a30" size=2 rough=0.3 burns=0.45 cuts=1 seed=11
+lump "falling-rock" rock="#4a3430" fire="#ff7a30" size=4.8 rough=0.28 burns=0.4 cuts=2 seed=14
+brief "creature-fire" of="model" height=1.15 triangles=90 pixels=30 reads="A ball of fire"
+brief "sleeper-fire" of="model" height=2.1 triangles=90 pixels=60 reads="A great ball of fire"
+brief "soldier-fire" of="model" height=0.55 triangles=30 pixels=14 reads="A spark of fire"
+brief "fire-rock" of="model" height=1.7 triangles=90 pixels=40 reads="A rock with fire in its cracks"
+brief "falling-rock" of="model" height=4.2 triangles=340 pixels=110 reads="A great rock that burns as it falls"
+
+// Spells.
+keystone "keepstone" stone="#e0bd8c" band="#35b4bf" earth="#9a7558" size=5.6
+brief "keepstone" of="model" height=10.2 triangles=420 pixels=200 reads="The first block of a castle, with a blue star on each side, falling out of the sky"
+cloud "squall-storm" top="#9aa0b8" base="#34384a" size=42 puffs=22 seed=5
+brief "squall-storm" of="model" height=11 triangles=4200 pixels=200 reads="A dark storm cloud"

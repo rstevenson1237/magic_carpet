@@ -21,12 +21,12 @@ import { grovesView } from './groves.ts';
 import { happenings, type Happenings } from './happenings.ts';
 import { landView } from './land.ts';
 import { balloonView, globeView } from './owned.ts';
+import { modelViews } from './models.ts';
 import { makePanel, type Panel } from './panel.ts';
 import { seaView } from './sea.ts';
 import { stoneView } from './stones.ts';
 import { makeSigns, type Signs } from './signs.ts';
 import { Surfaces } from './surfaces.ts';
-import { soldierView } from './undead.ts';
 import { houseView } from './village.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
@@ -63,7 +63,7 @@ export interface FlightClient extends ClientPlugin {
 /** Draws the game and flies the entity named `player`. List it after `input` and before `ui`. */
 export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsPlugin): FlightClient {
   let engine: Engine | undefined;
-  const surfaces = new Surfaces(content);
+  const surfaces = new Surfaces(content), figures = modelViews();
   /** Commands to send, and the tick each is for. */
   let queue: { tick: number; wish: Wish | Choice }[] = [];
   let last = '';
@@ -147,6 +147,7 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     }
     shows?.startAfresh();
     signs?.startAfresh();
+    figures.startAfresh();
     tapped = { left: false, right: false };
     if (player() !== 0) useCamera(ThirdPersonCameras.behind, 0);
   };
@@ -182,12 +183,13 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   return {
     name: 'flight-client',
     requires: ['game', 'input'],
-    views: [landView(surfaces), grovesView(surfaces), seaView, globeView, castleView(surfaces), balloonView(surfaces), houseView(surfaces), soldierView,
+    views: [landView(surfaces), grovesView(surfaces), seaView, globeView, castleView(surfaces), balloonView(surfaces), houseView(surfaces), figures.view,
       carpetView(surfaces, (e) => inEyes() && e === player(), () => playerNumber()), stoneView(surfaces, () => player()),
       aimView(look, (e) => engine?.views.rootOf(e))],
     get waiting() { return queue.length; },
     client(e) {
       engine = e;
+      const stopListening = figures.listen(e);
       e.cameras.probe = (from, to, radius = 0) => clearance(e.world.resource(LandRef).grid === undefined ? undefined : groundOf(e.world), from, to, radius);
       return {
         frameStart() {
@@ -224,6 +226,8 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
           shows?.dispose();
           signs?.dispose();
           panel?.dispose();
+          stopListening();
+          figures.dispose();
           surfaces.dispose();
           engine = undefined;
         },

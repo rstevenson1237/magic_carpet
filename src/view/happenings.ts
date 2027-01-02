@@ -9,7 +9,7 @@ import { BoltHit, Mirrored } from '../sim/bolts.ts';
 import { Burrower, Surfaced } from '../sim/burrower.ts';
 import { Castle, CastleRaised, castleOf, Crushed, hasLevel, manaFor } from '../sim/castle.ts';
 import { CinderwingHunts, CinderwingLost } from '../sim/cinderwing.ts';
-import { BalloonLost } from '../sim/death.ts';
+import { BalloonLost, Slain } from '../sim/death.ts';
 import { ArcStruck, Grappled, Siphoned } from '../sim/duel.ts';
 import { EruptionComing } from '../sim/eruption.ts';
 import { BalanceNear, BalanceRestored, goalOf } from '../sim/goal.ts';
@@ -141,6 +141,7 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       play('crushed', at);
       if (mine(owner)) ui.caption('creature-crushed', 3);
     }),
+    e.sim.on(Slain, ({ mana, at }) => { if (mana > 0) play('slain', at); }),
     e.sim.on(Shrugged, ({ by, at }) => {
       play('shrugs', at);
       if (mine(by)) warn('warden-shrugs');

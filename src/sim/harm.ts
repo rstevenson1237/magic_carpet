@@ -42,6 +42,9 @@ export const Creature = defineComponent('Creature', {
 /** Raised when something loses life. `by` is the player who did it, or -1 for a creature. */
 export const Hurt = defineEvent('hurt', { target: t.entity(), by: t.int(), amount: t.num(), at: t.vec3() });
 
+/** Raised when a creature, or a castle's archer, strikes at something: as it looses a shot or lightning, stings, or begins to gather a stroke. */
+export const Struck = defineEvent('strikes', { by: t.entity(), at: t.vec3() });
+
 /** The player that a thing belongs to, or `NOBODY`. */
 export const sideOf = (world: World, e: Entity): number =>
   world.get(e, Wizard)?.player ?? world.get(e, Balloon)?.owner ?? world.get(e, Castle)?.owner ?? world.get(e, Soldier)?.owner ?? NOBODY;

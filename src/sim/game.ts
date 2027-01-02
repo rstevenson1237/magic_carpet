@@ -15,12 +15,12 @@ import { Carpet, Fly, flySystem, steerSystem } from './flight.ts';
 import { gatherSystem } from './gather.ts';
 import { Gulls, gullSystem } from './gulls.ts';
 import { BalanceNear, BalanceRestored, Goal, goalSystem } from './goal.ts';
-import { Creature, Hurt, Life, Shrugged } from './harm.ts';
+import { Creature, Hurt, Life, Shrugged, Struck } from './harm.ts';
 import { Eaten, Egg, EggHatched, EggsLaid, eggSystem, Hoarder, hoarderSystem } from './hoarder.ts';
 import { intakeSystem } from './intake.ts';
 import { IslandGen, Land } from './island.ts';
 import { LandEdits, LandRef, LandRulesKind } from './land.ts';
-import { BalloonLook, CarpetLook, CastleLook, ClothKind, GlobeLook, Groves, HouseLook, Sea, SignsKind, SoldierLook, StoneLook, SurfaceKind } from './looks.ts';
+import { BalloonLook, CarpetLook, CastleLook, ClothKind, GlobeLook, Groves, HouseLook, Sea, SignsKind, Figure, StoneLook, SurfaceKind } from './looks.ts';
 import { Maw, MawGathers, mawSystem } from './maw.ts';
 import { Claimed, Globe, globeSystem, Purse } from './mana.ts';
 import { MindKind, Rival, rivalSystem } from './mind.ts';
@@ -40,6 +40,7 @@ import { House, HouseClaimed, HouseLost, houseSystem, HouseWavers } from './vill
 import { Warden, wardenSystem } from './warden.ts';
 import { washSystem, WaterRulesKind } from './water.ts';
 import { Body, bodySystem, Caster, refillSystem, Refused, Wizard, WizardBack, WizardFell, WizardHome } from './wizard.ts';
+import { HearsKind, ScoreKind } from './sounds.ts';
 
 /** The game's plugin: every component, command, generator and system it adds. content.config.ts and the page both list it. */
 export const game: Plugin = {
@@ -49,16 +50,16 @@ export const game: Plugin = {
     Land, Wizard, Caster, Carpet, Hands, Purse, Globe, Life, Bolt, Keepstone, Castle, Balloon, Shoal, Fish, Goal,
     Body, Creature, Burrower, Shot, Rock, Storm, Rival, Eruption, Stone,
     Gulls, Swarm, Stinger, Hoarder, Egg, Mirage, Warden, House, Soldier, Grave, Maw, Cinderwing, Sleeper, Tide,
-    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook, SoldierLook, Groves,
+    Sea, CarpetLook, GlobeLook, CastleLook, BalloonLook, StoneLook, HouseLook, Figure, Groves,
   ],
   commands: [Fly, Choose, SetDifficulty],
   events: [LandShaped, CastleShaken, SpellCast, Refused, BoltHit, Claimed, Slain, CastleRaised, KeepstoneLost, Banked, BalanceRestored, BalanceNear,
-    Hurt, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
+    Hurt, Struck, ShotHit, CastleHurt, CastleBroken, Crushed, BalloonLost, WizardFell, WizardBack, RockLanded, StormStruck, Surfaced,
     ArcStruck, Grappled, Siphoned, Mirrored, EruptionComing, WizardHome, StoneVisited,
     Shrugged, Eaten, EggsLaid, EggHatched, MirageCame, HouseClaimed, HouseWavers, HouseLost, UndeadRose, UndeadFell,
     MawGathers, CinderwingHunts, CinderwingLost, SleeperWoke, SleeperSettled, TideRises, TideStands],
   resources: [LandRef, LandEdits, Difficulty],
-  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind, DifficultyKind, SurfaceKind, ClothKind, SignsKind],
+  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind, DifficultyKind, SurfaceKind, ClothKind, SignsKind, HearsKind, ScoreKind],
   generators: [IslandGen],
   systems: [
     difficultySystem, steerSystem, chooseSystem, rivalSystem, launchSystem,

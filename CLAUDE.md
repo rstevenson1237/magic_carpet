@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 7 and 6b (the look) are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 8 and 6b (the look) are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -77,6 +77,11 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/view/build.ts` | What buildings are made of: boxes, posts, domes, pointed arches, stars. `castle.ts` and `village.ts` build with it |
 | `content/cloth.kdl`, `src/view/cloth.ts` | The carpet and the scarf as cloth in the wind. For show only: the rules never read it |
 | `content/signs.kdl`, `src/view/signs.ts` | What the player sees when something happens: stars, hit marks, smoke over a hurt castle, camera shake |
+| `content/models.kdl`, `src/models/`, `src/model.ts` | Every creature, shot and storm: a record, and the maker in code that shapes it from `clay.ts`. Load the `model-contract` skill, and run `npm run art:sync` after a change |
+| `src/view/models.ts` | Draws those models: makes each once in the page, moves it, and draws models whose parts do not bend in batches. One that bends takes a texture and drawings of its own, so nothing that comes in crowds may bend. A prefab names its model with `figure` |
+| `content/audio/` | `sounds.kdl`: every sound, and how far it is heard. `hears.kdl`: which event plays which. `music.kdl`: the tunes, and when they grow tense. `src/sound.test.ts` measures each one |
+| `src/view/hearing.ts` | Plays what `hears.kdl` and the `score` say. What a creature itself says and hums is in `sounds` on its prefab. Whatever strikes must raise `strikes` (`fireShot` does): its attack movement and its sound wait for it |
+| `src/view/menus.ts` | The menus' gold frame and stars, and the sound of a mouse click |
 | `src/view/groves.ts` | Date palms. For show: nothing hits them |
 | `src/match.ts` | The scripted match, on several levels, that Node, Chromium and Firefox play to compare hashes |
 | `src/main.ts` | The page: engine set-up, menus, the test hook |

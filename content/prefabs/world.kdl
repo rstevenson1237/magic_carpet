@@ -17,6 +17,9 @@ prefab "land" {
 // The sea, at height 0.
 prefab "sea" {
     sea size=2400 deep="#0f5f86" shallow="#3fc0b8" foam="#fbf4e4" sky="#d8e6e4" clear=7
+    sounds {
+        loop "wind"
+    }
 }
 
 // A wizard on a carpet, flown by player 0. Their colour is the cloth's, which their castle, balloons and globes take too.
