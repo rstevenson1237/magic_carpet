@@ -13,7 +13,8 @@ test('the Stone Ring: stones teach the new spells, casting them keeps the budget
   const { info: before } = await step(page, 2);
   await expect(page.locator('.spell')).toHaveCount(10);
   let now = before;
-  for (let i = 0; i < 80 && (now.castle?.level ?? 0) < 5; i++) now = (await bot(page, 100)).info;
+  // Until its castle opens every spell and it has been to every stone.
+  for (let i = 0; i < 80 && ((now.castle?.level ?? 0) < 5 || await page.locator('.spell').count() < 20); i++) now = (await bot(page, 100)).info;
   expect(now.castle!.level).toBe(5);
   await expect(page.locator('.spell')).toHaveCount(20);
   await step(page, 300);
