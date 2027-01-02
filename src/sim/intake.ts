@@ -1,9 +1,9 @@
 // Castles draw in their owner's mana. A globe that a wizard has claimed, lying near the walls of their castle, rolls to it over land or
-// water, and the castle takes it in at the wall. Balloons bring home the rest (docs/PLAN.md, "The castle").
+// water, and the castle takes it in at the wall. At a full castle it waits there until the castle grows. Balloons bring home the rest (docs/PLAN.md, "The castle").
 
 import { defineSystem, Transform } from 'display-engine/core';
 import { Banked } from './balloons.ts';
-import { castleOf, castleRules, halfOf } from './castle.ts';
+import { castleOf, castleRules, halfOf, roomIn } from './castle.ts';
 import { Globe, NOBODY, Purse, takeMana } from './mana.ts';
 
 export const intakeSystem = defineSystem({
@@ -32,10 +32,11 @@ export const intakeSystem = defineSystem({
         at.z += (z / far) * step;
         continue;
       }
-      const mana = takeMana(world, e, Infinity);
+      const mana = takeMana(world, e, roomIn(world, home.e));
+      if (mana === 0) continue;
       world.need(home.e, Purse).mana += mana;
       world.emit(Banked, { owner: globe.owner, mana, by: 'castle', at: at.clone() });
-      world.despawn(e);
+      if (world.need(e, Purse).mana === 0) world.despawn(e);
     }
   },
 });

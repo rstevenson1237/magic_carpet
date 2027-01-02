@@ -1,5 +1,6 @@
 // Level 2, Slack Water: shape land with trenches and ridges, and crush burrowers (docs/PLAN.md, "The 8 levels"). The flat ground lies back from the sea, and most of
-// the mana is over water, where balloons fetch it. It holds 1,420 mana: 14 shoals of 80, 6 burrowers of 40 and six loose globes.
+// the mana is over water, where balloons fetch it. It holds 2,540 mana: 18 shoals, most of which come as the castle grows, 6 burrowers of 40 and six loose globes.
+// Each castle level takes 2 to 5 minutes (src/balance.pace.test.ts), and a castle of level 5 wins.
 // Three standing stones teach its spells, and the player starts with what level 1 taught.
 level "slack-water" {
     environment background="#ecdfc8" {
@@ -21,7 +22,7 @@ level "slack-water" {
         }
     }
     spawn "balance" {
-        goal 800
+        goal 1300 first=120
     }
     spawn "spell-stone" {
         at 100 0 300
@@ -43,19 +44,80 @@ level "slack-water" {
     spawn "globe" { at 104 0 366; }
     spawn "glimmer-shoal" { at 90 0 400; }
     spawn "glimmer-shoal" { at 220 0 410; }
-    spawn "glimmer-shoal" { at -20 0 370; }
-    spawn "glimmer-shoal" { at 360 0 330; }
-    spawn "glimmer-shoal" { at -140 0 350; }
-    spawn "glimmer-shoal" { at 400 0 200; }
-    spawn "glimmer-shoal" { at 330 0 60; }
-    spawn "glimmer-shoal" { at 270 0 -20; }
-    spawn "glimmer-shoal" { at 340 0 -60; }
-    spawn "glimmer-shoal" { at -300 0 320; }
-    spawn "glimmer-shoal" { at -60 0 440; }
-    spawn "glimmer-shoal" { at -420 0 120; }
-    spawn "glimmer-shoal" { at -260 0 -90; }
-    spawn "glimmer-shoal" { at 380 0 -200; }
-    spawn "burrower" { at 200 0 220; }
+    spawn "glimmer-shoal" {
+        at -20 0 370
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at 360 0 330
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at -140 0 350
+        shoal castle=2
+    }
+    spawn "glimmer-shoal" {
+        at 400 0 200
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at 330 0 60
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at -60 0 440
+        shoal castle=3
+    }
+    spawn "glimmer-shoal" {
+        at 270 0 -20
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 270 0 270
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at -190 0 300
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at 230 0 430
+        purse 160
+        shoal castle=4
+    }
+    spawn "glimmer-shoal" {
+        at -420 0 120
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at -260 0 -90
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 380 0 -200
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 60 0 420
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at 390 0 280
+        purse 160
+        shoal castle=5
+    }
+    spawn "glimmer-shoal" {
+        at -200 0 380
+        purse 160
+        shoal castle=5
+    }
     spawn "burrower" { at 90 0 190; }
     spawn "burrower" { at 0 0 60; }
     spawn "burrower" { at -120 0 0; }

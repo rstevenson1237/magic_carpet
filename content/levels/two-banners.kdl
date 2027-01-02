@@ -24,7 +24,7 @@ level "two-banners" {
         at 40 12 -430
     }
     spawn "balance" {
-        goal 720
+        goal 720 first=29
     }
     spawn "spell-stone" {
         at -100 0 0

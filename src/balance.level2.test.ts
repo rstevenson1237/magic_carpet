@@ -11,12 +11,12 @@ import { goalOf } from './sim/goal.ts';
 const RUNS = Number(process.env['BALANCE_RUNS'] ?? 4);
 const MINUTE = 60 * content.game.tickRate;
 
-it(`level 2 is won within 10 minutes in each of ${RUNS} runs, and balloons bring most of the mana`, { timeout: 600_000 }, async () => {
+it(`level 2 is won within 20 minutes in each of ${RUNS} runs, and balloons bring most of the mana`, { timeout: 600_000 }, async () => {
   const sum = { balloon: 0, castle: 0 }, minutes: number[] = [];
   for (let seed = 1; seed <= RUNS; seed++) {
     const sim = await headlessGame('slack-water', seed);
     sim.on(Banked, ({ by, mana }) => { sum[by] += mana / RUNS; });
-    while (goalOf(sim.world).winner < 0 && sim.world.tick < 10 * MINUTE) {
+    while (goalOf(sim.world).winner < 0 && sim.world.tick < 20 * MINUTE) {
       playAsBot(sim);
       sim.tick();
     }
