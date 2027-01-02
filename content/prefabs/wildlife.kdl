@@ -4,6 +4,9 @@
 prefab "gulls" {
     gulls speed=14 senses=220 circle=12 turn=0.7 height=20 climb=6
     figure "gulls" drop=1
+    sounds {
+        loop "gulls-far"
+    }
 }
 
 // Six stingers of 5 mana each. They leave the swarm's own purse as the level starts.
@@ -17,6 +20,10 @@ prefab "stinger" {
     creature hostile=#true name="creature-stinger"
     stinger speed=46 lag=2.5 grip=5 circle=4 harm=3 every=1.5 reach=3 veers=9
     figure "stinger" drop=0.8
+    sounds {
+        on "strikes" "sting" field="by" at="at"
+        loop "stingers"
+    }
 }
 
 // A crab of 20 mana, and more with every globe it eats.
@@ -28,6 +35,11 @@ prefab "hoarder" {
         arc-at=40 arc-every=3 arc-harm=10 arc-reach=45 rock-at=80 rock="meteor" rock-every=6 \
         eggs-at=120 eggs=2 egg="hoarder-egg" egg-mana=20 most=12 health=30 health-per-mana=1 girth=0.7 girth-per-mana=0.01
     figure "hoarder" strike-at=0.12
+    sounds {
+        on "hurt" "shell-hurt" field="target" at="at"
+        on "strikes" "fire-loosed" field="by" at="at"
+        loop "crab-clacks"
+    }
 }
 prefab "hoarder-egg" {
     purse 0
@@ -45,6 +57,11 @@ prefab "mirage" {
     creature hostile=#true crushable=#true name="creature-mirage"
     mirage senses=85 roams=200 first=1 every=8 near=22 drains=4 takes=5 reach=45 fire="mirage-fire" fire-every=1.2 floats=3.4
     figure "mirage" drop=3 strike-at=0.12
+    sounds {
+        on "hurt" "jinn-hurt" field="target" at="at"
+        on "strikes" "fire-loosed" field="by" at="at"
+        loop "mirage-hums"
+    }
 }
 shot "mirage-fire" prefab="burrower-fire" speed=40 range=85 radius=0.8 harm=6 spread=4 effect="fire-hit"
 
@@ -55,6 +72,10 @@ prefab "ridge-warden" {
     creature hostile=#false stony=#true name="creature-warden"
     warden nests=130 looks=5 speed=26 sits=2 flies=14 circle=30 harm=10 every=1.6 reach=55 rage=20 chases=260
     figure "ridge-warden" drop=2 strike-at=0.14
+    sounds {
+        on "hurt" "eagle-cries" field="target" at="at"
+        on "strikes" "lightning" field="by" at="at"
+    }
 }
 
 // A village house of 40 mana. Claimed, it gives 2 of it each minute.

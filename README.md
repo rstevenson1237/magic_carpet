@@ -3,7 +3,7 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 7 are built. A practice
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 8 are built. A practice
 island has land to dig and raise, the Stone Ring is a place to try every spell, the Wild Shore has the land creatures and villages,
 the Drowned Coast has the undead, the Smoking Isle has the great creatures,
 and there are eight levels:
@@ -19,7 +19,7 @@ and there are eight levels:
 
 You can save at any moment from the pause menu, and the game saves by itself every two minutes. Settings has three difficulties: gentle, fair and hard.
 
-There is no sound yet: that is phase 8.
+Every model, sound and tune is made by code in this repository: none is a recording or a file from elsewhere. Settings has a volume for the music, the world and the menus.
 
 A browser game on [display-engine](https://github.com/rstevenson1237/display_engine) 0.4.0.
 

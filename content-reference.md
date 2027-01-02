@@ -961,6 +961,37 @@ Written `signs "<id>"`.
 | `castle-shakes` | a number | 120 | config | property |
 | `rock-shakes` | a number | 35 | config | property |
 
+### `hears`
+
+Written `hears "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `event` | text | "" | config | property |
+| `field` | text | "" | config | property |
+| `is` | text | "" | config | property |
+| `not` | text | "" | config | property |
+| `by` | text | "player" | config | property |
+| `whose` | one of "any", "mine", "others" | "any" | config | property |
+| `at` | text | "at" | config | property |
+| `gap` | a number | 0 | config | property |
+| `cue` | the id of a cue | "" | config | property |
+
+### `score`
+
+Written `score "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `menu` | the id of a music | "" | config | property |
+| `level` | the id of a music | "" | config | property |
+| `rivals` | the id of a music | "" | config | property |
+| `raid` | the id of a cue | "" | config | property |
+| `again` | a number | 30 | config | property |
+| `uneasy` | a number | 200 | config | property |
+| `near` | a number | 80 | config | property |
+| `holds` | a number | 8 | config | property |
+
 ### `worm`
 
 Written `worm "<id>"`.

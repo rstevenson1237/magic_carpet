@@ -466,7 +466,8 @@ describe('a lone wizard with full mana, who fires Spark and land spells at the w
       console.log(`level ${level}, ${name} at ${place.x} ${place.z}: ${Math.min(...times).toFixed(1)} s at the quickest`);
       expect(Math.min(...times), name).toBeGreaterThanOrEqual(30);
     }
-  });
+    // The most sieges of any test: level 6 alone takes a slow computer longer than the usual 30 seconds.
+  }, 120_000);
 });
 
 it('every spell that a wizard can learn is tried here', () => {

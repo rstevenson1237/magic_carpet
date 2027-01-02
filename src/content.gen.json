@@ -208,9 +208,9 @@
     "audio-settings": {
       "default": {
         "captionTime": 2.5,
-        "loops": 8,
+        "loops": 10,
         "sampleRate": 44100,
-        "voices": 24
+        "voices": 28
       }
     },
     "axis": {
@@ -783,6 +783,153 @@
         "voices": 1,
         "volume": 0.45
       },
+      "arrow-hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 100,
+        "near": 12,
+        "sound": "arrow-hit",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12,
+          "volume": 0.2
+        },
+        "voices": 3,
+        "volume": 0.25
+      },
+      "balloon-lost": {
+        "bus": "effects",
+        "caption": "",
+        "far": 360,
+        "near": 30,
+        "sound": "balloon-lost",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "beast-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 240,
+        "near": 25,
+        "sound": "beast-hurt",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 2,
+        "volume": 0.55
+      },
+      "bones-fall": {
+        "bus": "effects",
+        "caption": "",
+        "far": 140,
+        "near": 14,
+        "sound": "bones-fall",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12
+        },
+        "voices": 3,
+        "volume": 0.45
+      },
+      "bow": {
+        "bus": "effects",
+        "caption": "",
+        "far": 130,
+        "near": 14,
+        "sound": "bow",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.2
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "breath": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 25,
+        "sound": "breath",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 3,
+        "volume": 0.55
+      },
+      "burrower-digs": {
+        "bus": "effects",
+        "caption": "",
+        "far": 85,
+        "near": 12,
+        "sound": "burrower-digs",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "burrower-up": {
+        "bus": "effects",
+        "caption": "",
+        "far": 240,
+        "near": 25,
+        "sound": "burrower-up",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.75
+      },
+      "castle-falls": {
+        "bus": "effects",
+        "caption": "",
+        "far": 700,
+        "near": 60,
+        "sound": "castle-falls",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 1
+      },
+      "castle-grows": {
+        "bus": "effects",
+        "caption": "",
+        "far": 480,
+        "near": 45,
+        "sound": "castle-grows",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.9
+      },
       "chime": {
         "bus": "effects",
         "caption": "",
@@ -806,6 +953,152 @@
             "wave": "sine"
           }
         ],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "claim-cast": {
+        "bus": "effects",
+        "caption": "",
+        "far": 130,
+        "near": 16,
+        "sound": "claim-cast",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.04
+        },
+        "voices": 3,
+        "volume": 0.3
+      },
+      "claim-hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 140,
+        "near": 14,
+        "sound": "claim-hit",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.05
+        },
+        "voices": 3,
+        "volume": 0.3
+      },
+      "crab-clacks": {
+        "bus": "effects",
+        "caption": "",
+        "far": 80,
+        "near": 10,
+        "sound": "crab-clacks",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "danger": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "danger",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.6
+      },
+      "dead-rise": {
+        "bus": "effects",
+        "caption": "",
+        "far": 280,
+        "near": 25,
+        "sound": "dead-rise",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.65
+      },
+      "drake-cries": {
+        "bus": "effects",
+        "caption": "",
+        "far": 380,
+        "near": 35,
+        "sound": "drake-cries",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "drake-wings": {
+        "bus": "effects",
+        "caption": "",
+        "far": 130,
+        "near": 16,
+        "sound": "drake-wings",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "eagle-cries": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 25,
+        "sound": "eagle-cries",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "earth-moves": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 25,
+        "sound": "earth-moves",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08
+        },
+        "voices": 3,
+        "volume": 0.7
+      },
+      "egg-cracks": {
+        "bus": "effects",
+        "caption": "",
+        "far": 150,
+        "near": 16,
+        "sound": "egg-cracks",
+        "spatial": true,
+        "synth": [],
         "vary": {
           "pitch": 0,
           "volume": 0
@@ -845,6 +1138,109 @@
         "voices": 3,
         "volume": 0.9
       },
+      "fanfare": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "fanfare",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "fire-hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 16,
+        "sound": "fire-hit",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12
+        },
+        "voices": 4,
+        "volume": 0.45
+      },
+      "fire-loosed": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 18,
+        "sound": "fire-loosed",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 4,
+        "volume": 0.5
+      },
+      "gathers": {
+        "bus": "effects",
+        "caption": "",
+        "far": 130,
+        "near": 18,
+        "sound": "gathers",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.45
+      },
+      "gulls-far": {
+        "bus": "effects",
+        "caption": "",
+        "far": 140,
+        "near": 15,
+        "sound": "gulls-far",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.3
+      },
+      "gulp": {
+        "bus": "effects",
+        "caption": "",
+        "far": 140,
+        "near": 16,
+        "sound": "gulp",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "gust": {
+        "bus": "effects",
+        "caption": "",
+        "far": 160,
+        "near": 16,
+        "sound": "gust",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.55
+      },
       "hit": {
         "bus": "effects",
         "caption": "",
@@ -876,6 +1272,66 @@
         },
         "voices": 4,
         "volume": 0.6
+      },
+      "homeward": {
+        "bus": "effects",
+        "caption": "",
+        "far": 150,
+        "near": 18,
+        "sound": "homeward",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "horn": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "horn",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "house-burns": {
+        "bus": "effects",
+        "caption": "",
+        "far": 320,
+        "near": 30,
+        "sound": "house-burns",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.7
+      },
+      "house-claimed": {
+        "bus": "effects",
+        "caption": "",
+        "far": 220,
+        "near": 35,
+        "sound": "house-claimed",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
       },
       "hum": {
         "bus": "music",
@@ -916,6 +1372,20 @@
           "volume": 0
         },
         "voices": 1,
+        "volume": 0.5
+      },
+      "jinn-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 190,
+        "near": 20,
+        "sound": "jinn-hurt",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 2,
         "volume": 0.5
       },
       "jump": {
@@ -995,6 +1465,170 @@
         "voices": 4,
         "volume": 0.35
       },
+      "lightning": {
+        "bus": "effects",
+        "caption": "",
+        "far": 320,
+        "near": 25,
+        "sound": "lightning",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.1
+        },
+        "voices": 4,
+        "volume": 0.6
+      },
+      "lost": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "lost",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.7
+      },
+      "mana-banked": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "mana-banked",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0.06
+        },
+        "voices": 2,
+        "volume": 0.3
+      },
+      "mana-claimed": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "mana-claimed",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.42
+      },
+      "maw-gathers": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 30,
+        "sound": "maw-gathers",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.65
+      },
+      "maw-rumbles": {
+        "bus": "effects",
+        "caption": "",
+        "far": 160,
+        "near": 25,
+        "sound": "maw-rumbles",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
+      },
+      "mended": {
+        "bus": "effects",
+        "caption": "",
+        "far": 110,
+        "near": 16,
+        "sound": "mended",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.42
+      },
+      "mirage-comes": {
+        "bus": "effects",
+        "caption": "",
+        "far": 220,
+        "near": 25,
+        "sound": "mirage-comes",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.6
+      },
+      "mirage-hums": {
+        "bus": "effects",
+        "caption": "",
+        "far": 80,
+        "near": 10,
+        "sound": "mirage-hums",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.35
+      },
+      "mirrored": {
+        "bus": "effects",
+        "caption": "",
+        "far": 200,
+        "near": 20,
+        "sound": "mirrored",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.55
+      },
+      "mountain-stirs": {
+        "bus": "effects",
+        "caption": "",
+        "far": 420,
+        "near": 35,
+        "sound": "mountain-stirs",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.8
+      },
       "pickup": {
         "bus": "effects",
         "caption": "",
@@ -1026,6 +1660,214 @@
         "voices": 2,
         "volume": 0.4
       },
+      "refused": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "refused",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.35
+      },
+      "rock-falls": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 20,
+        "sound": "rock-falls",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.5
+      },
+      "rock-lands": {
+        "bus": "effects",
+        "caption": "",
+        "far": 420,
+        "near": 40,
+        "sound": "rock-lands",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08
+        },
+        "voices": 3,
+        "volume": 0.9
+      },
+      "shell-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 190,
+        "near": 20,
+        "sound": "shell-hurt",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "shielded": {
+        "bus": "effects",
+        "caption": "",
+        "far": 130,
+        "near": 16,
+        "sound": "shielded",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.45
+      },
+      "sight": {
+        "bus": "effects",
+        "caption": "",
+        "far": 90,
+        "near": 16,
+        "sound": "sight",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "siphons": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 20,
+        "sound": "siphons",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "sky-opens": {
+        "bus": "effects",
+        "caption": "",
+        "far": 360,
+        "near": 30,
+        "sound": "sky-opens",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.65
+      },
+      "slain": {
+        "bus": "effects",
+        "caption": "",
+        "far": 280,
+        "near": 30,
+        "sound": "slain",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 3,
+        "volume": 0.6
+      },
+      "sleeper-breathes": {
+        "bus": "effects",
+        "caption": "",
+        "far": 230,
+        "near": 50,
+        "sound": "sleeper-breathes",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.6
+      },
+      "sleeper-roars": {
+        "bus": "effects",
+        "caption": "",
+        "far": 900,
+        "near": 90,
+        "sound": "sleeper-roars",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 1
+      },
+      "snares": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 20,
+        "sound": "snares",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.55
+      },
+      "spark-cast": {
+        "bus": "effects",
+        "caption": "",
+        "far": 150,
+        "near": 16,
+        "sound": "spark-cast",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.06,
+          "volume": 0.1
+        },
+        "voices": 4,
+        "volume": 0.34
+      },
+      "spark-hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 170,
+        "near": 14,
+        "sound": "spark-hit",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.1,
+          "volume": 0.15
+        },
+        "voices": 5,
+        "volume": 0.36
+      },
       "step": {
         "bus": "effects",
         "caption": "",
@@ -1049,51 +1891,162 @@
         "voices": 4,
         "volume": 0.3
       },
-      "ui-accept": {
-        "bus": "interface",
+      "sting": {
+        "bus": "effects",
         "caption": "",
-        "far": 30,
-        "near": 1,
-        "sound": "",
-        "spatial": false,
-        "synth": [
-          {
-            "attack": 0.002,
-            "decay": 0.06,
-            "pitch": 660,
-            "wave": "triangle"
-          },
-          {
-            "attack": 0.002,
-            "decay": 0.09,
-            "delay": 0.05,
-            "pitch": 990,
-            "wave": "triangle"
-          }
-        ],
+        "far": 110,
+        "near": 16,
+        "sound": "sting",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12
+        },
+        "voices": 3,
+        "volume": 0.45
+      },
+      "stingers": {
+        "bus": "effects",
+        "caption": "",
+        "far": 60,
+        "near": 5,
+        "sound": "stingers",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12
+        },
+        "voices": 3,
+        "volume": 0.34
+      },
+      "stone-called": {
+        "bus": "effects",
+        "caption": "",
+        "far": 260,
+        "near": 20,
+        "sound": "stone-called",
+        "spatial": true,
+        "synth": [],
         "vary": {
           "pitch": 0,
           "volume": 0
         },
         "voices": 2,
-        "volume": 0.3
+        "volume": 0.6
+      },
+      "stone-hums": {
+        "bus": "effects",
+        "caption": "",
+        "far": 90,
+        "near": 10,
+        "sound": "stone-hums",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
+      },
+      "stone-wakes": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "stone-wakes",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.6
+      },
+      "storm-comes": {
+        "bus": "effects",
+        "caption": "",
+        "far": 360,
+        "near": 30,
+        "sound": "storm-comes",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.65
+      },
+      "storm-winds": {
+        "bus": "effects",
+        "caption": "",
+        "far": 240,
+        "near": 25,
+        "sound": "storm-winds",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "tide": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "waters",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.6
+      },
+      "ui-accept": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "menu-accept",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.4
       },
       "ui-back": {
         "bus": "interface",
         "caption": "",
         "far": 30,
         "near": 1,
-        "sound": "",
+        "sound": "menu-back",
         "spatial": false,
-        "synth": [
-          {
-            "attack": 0.002,
-            "decay": 0.1,
-            "pitch": 660,
-            "slide": -260,
-            "wave": "triangle"
-          }
-        ],
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.38
+      },
+      "ui-move": {
+        "bus": "interface",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "menu-move",
+        "spatial": false,
+        "synth": [],
         "vary": {
           "pitch": 0,
           "volume": 0
@@ -1101,27 +2054,153 @@
         "voices": 2,
         "volume": 0.3
       },
-      "ui-move": {
-        "bus": "interface",
+      "vanishes": {
+        "bus": "effects",
         "caption": "",
-        "far": 30,
-        "near": 1,
-        "sound": "",
-        "spatial": false,
-        "synth": [
-          {
-            "attack": 0.002,
-            "decay": 0.05,
-            "pitch": 660,
-            "wave": "triangle"
-          }
-        ],
+        "far": 90,
+        "near": 16,
+        "sound": "vanishes",
+        "spatial": true,
+        "synth": [],
         "vary": {
           "pitch": 0,
           "volume": 0
         },
         "voices": 2,
-        "volume": 0.25
+        "volume": 0.4
+      },
+      "wall-hit": {
+        "bus": "effects",
+        "caption": "",
+        "far": 300,
+        "near": 35,
+        "sound": "wall-hit",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12,
+          "volume": 0.15
+        },
+        "voices": 3,
+        "volume": 0.5
+      },
+      "waters": {
+        "bus": "effects",
+        "caption": "",
+        "far": 360,
+        "near": 35,
+        "sound": "waters",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.65
+      },
+      "wind": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "wind",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 4,
+        "volume": 0.3
+      },
+      "wizard-falls": {
+        "bus": "effects",
+        "caption": "",
+        "far": 320,
+        "near": 25,
+        "sound": "you-fall",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "won": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "won",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.75
+      },
+      "worm-hurt": {
+        "bus": "effects",
+        "caption": "",
+        "far": 190,
+        "near": 20,
+        "sound": "worm-hurt",
+        "spatial": true,
+        "synth": [],
+        "vary": {
+          "pitch": 0.12
+        },
+        "voices": 2,
+        "volume": 0.5
+      },
+      "wound": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "wound",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0.08
+        },
+        "voices": 2,
+        "volume": 0.55
+      },
+      "you-fall": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "you-fall",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.65
+      },
+      "you-return": {
+        "bus": "effects",
+        "caption": "",
+        "far": 30,
+        "near": 1,
+        "sound": "you-return",
+        "spatial": false,
+        "synth": [],
+        "vary": {
+          "pitch": 0,
+          "volume": 0
+        },
+        "voices": 1,
+        "volume": 0.5
       }
     },
     "dart": {
@@ -1647,6 +2726,19 @@
         "scale": 1,
         "sprite": ""
       },
+      "slain": {
+        "anchor": "",
+        "every": 0,
+        "loop": false,
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "particles": "slain",
+        "scale": 1,
+        "sprite": ""
+      },
       "sleeper-fire-hit": {
         "anchor": "",
         "every": 0,
@@ -1855,9 +2947,9 @@
         "pauseAction": "pause",
         "play": "",
         "right": "ui-right",
-        "soundAccept": "",
-        "soundBack": "",
-        "soundMove": "",
+        "soundAccept": "ui-accept",
+        "soundBack": "ui-back",
+        "soundMove": "ui-move",
         "up": "ui-up",
         "waiting": "controls-waiting"
       }
@@ -1899,6 +2991,778 @@
         "span": 3.6,
         "tip": "#3a4048",
         "wing": "#cfd6d8"
+      }
+    },
+    "hears": {
+      "arc": {
+        "at": "from",
+        "by": "player",
+        "cue": "lightning",
+        "event": "arc-struck",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "arrow-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "arrow-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0.05,
+        "is": "arrow",
+        "not": "",
+        "whose": "any"
+      },
+      "balloon-lost": {
+        "at": "at",
+        "by": "player",
+        "cue": "balloon-lost",
+        "event": "balloon-lost",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "banked": {
+        "at": "at",
+        "by": "owner",
+        "cue": "mana-banked",
+        "event": "mana-banked",
+        "field": "",
+        "gap": 0.5,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "bones-fall": {
+        "at": "at",
+        "by": "player",
+        "cue": "bones-fall",
+        "event": "undead-fell",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "burrower-fire-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "fire-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0,
+        "is": "burrower-fire",
+        "not": "",
+        "whose": "any"
+      },
+      "burrower-up": {
+        "at": "at",
+        "by": "player",
+        "cue": "burrower-up",
+        "event": "burrower-surfaced",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "castle-alarm": {
+        "at": "at",
+        "by": "owner",
+        "cue": "horn",
+        "event": "castle-hurt",
+        "field": "",
+        "gap": 30,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "castle-falls": {
+        "at": "at",
+        "by": "player",
+        "cue": "castle-falls",
+        "event": "castle-broken",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "castle-grows": {
+        "at": "at",
+        "by": "player",
+        "cue": "castle-grows",
+        "event": "castle-raised",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "castle-hurt": {
+        "at": "at",
+        "by": "player",
+        "cue": "wall-hit",
+        "event": "castle-hurt",
+        "field": "",
+        "gap": 0.15,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "castle-mine": {
+        "at": "at",
+        "by": "owner",
+        "cue": "fanfare",
+        "event": "castle-raised",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "casts-claim": {
+        "at": "at",
+        "by": "player",
+        "cue": "claim-cast",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "claim",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-cloak": {
+        "at": "at",
+        "by": "player",
+        "cue": "vanishes",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "cloak",
+        "not": "",
+        "whose": "mine"
+      },
+      "casts-firemount": {
+        "at": "at",
+        "by": "player",
+        "cue": "mountain-stirs",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "firemount",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-gather": {
+        "at": "at",
+        "by": "player",
+        "cue": "gathers",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "gather",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-keepstone": {
+        "at": "at",
+        "by": "player",
+        "cue": "stone-called",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "keepstone",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-lookout": {
+        "at": "at",
+        "by": "player",
+        "cue": "sight",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "lookout",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-mend": {
+        "at": "at",
+        "by": "player",
+        "cue": "mended",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "mend",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-mirror": {
+        "at": "at",
+        "by": "player",
+        "cue": "shielded",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "mirror",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-skyfall": {
+        "at": "at",
+        "by": "player",
+        "cue": "sky-opens",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "skyfall",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-spark": {
+        "at": "at",
+        "by": "player",
+        "cue": "spark-cast",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "spark",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-squall": {
+        "at": "at",
+        "by": "player",
+        "cue": "storm-comes",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "squall",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-tailwind": {
+        "at": "at",
+        "by": "player",
+        "cue": "gust",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "tailwind",
+        "not": "",
+        "whose": "any"
+      },
+      "casts-ward": {
+        "at": "at",
+        "by": "player",
+        "cue": "shielded",
+        "event": "spell-cast",
+        "field": "spell",
+        "gap": 0,
+        "is": "ward",
+        "not": "",
+        "whose": "any"
+      },
+      "cinder-fire-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "fire-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0,
+        "is": "cinder-fire",
+        "not": "",
+        "whose": "any"
+      },
+      "cinderwing-hunts": {
+        "at": "at",
+        "by": "player",
+        "cue": "drake-cries",
+        "event": "cinderwing-hunts",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "claim-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "claim-hit",
+        "event": "bolt-hit",
+        "field": "spell",
+        "gap": 0,
+        "is": "claim",
+        "not": "",
+        "whose": "any"
+      },
+      "claimed": {
+        "at": "at",
+        "by": "player",
+        "cue": "mana-claimed",
+        "event": "mana-claimed",
+        "field": "",
+        "gap": 0.15,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "crushed": {
+        "at": "at",
+        "by": "player",
+        "cue": "slain",
+        "event": "creature-crushed",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "dead-rise": {
+        "at": "at",
+        "by": "player",
+        "cue": "dead-rise",
+        "event": "undead-rose",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "drowned-arrow-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "arrow-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0.05,
+        "is": "drowned-arrow",
+        "not": "",
+        "whose": "any"
+      },
+      "eats": {
+        "at": "at",
+        "by": "player",
+        "cue": "gulp",
+        "event": "mana-eaten",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "fire-rock-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "rock-lands",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0.2,
+        "is": "fire-rock",
+        "not": "",
+        "whose": "any"
+      },
+      "goes-home": {
+        "at": "from",
+        "by": "player",
+        "cue": "homeward",
+        "event": "wizard-home",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "grapples": {
+        "at": "at",
+        "by": "player",
+        "cue": "snares",
+        "event": "wizard-grappled",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "hatches": {
+        "at": "at",
+        "by": "player",
+        "cue": "egg-cracks",
+        "event": "egg-hatched",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "hoarder-fire-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "fire-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0,
+        "is": "hoarder-fire",
+        "not": "",
+        "whose": "any"
+      },
+      "house-burns": {
+        "at": "at",
+        "by": "player",
+        "cue": "house-burns",
+        "event": "house-lost",
+        "field": "flooded",
+        "gap": 0,
+        "is": "false",
+        "not": "",
+        "whose": "any"
+      },
+      "house-claimed": {
+        "at": "at",
+        "by": "player",
+        "cue": "house-claimed",
+        "event": "house-claimed",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "house-drowns": {
+        "at": "at",
+        "by": "player",
+        "cue": "waters",
+        "event": "house-lost",
+        "field": "flooded",
+        "gap": 0,
+        "is": "true",
+        "not": "",
+        "whose": "any"
+      },
+      "keepstone-lost": {
+        "at": "at",
+        "by": "owner",
+        "cue": "refused",
+        "event": "keepstone-lost",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "lays": {
+        "at": "at",
+        "by": "player",
+        "cue": "egg-cracks",
+        "event": "eggs-laid",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "lost": {
+        "at": "at",
+        "by": "player",
+        "cue": "lost",
+        "event": "balance-restored",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "others"
+      },
+      "mirage-comes": {
+        "at": "at",
+        "by": "player",
+        "cue": "mirage-comes",
+        "event": "mirage-came",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "mirage-fire-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "fire-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0,
+        "is": "mirage-fire",
+        "not": "",
+        "whose": "any"
+      },
+      "mirrored": {
+        "at": "at",
+        "by": "player",
+        "cue": "mirrored",
+        "event": "shot-mirrored",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "near": {
+        "at": "at",
+        "by": "player",
+        "cue": "danger",
+        "event": "balance-near",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "others"
+      },
+      "others-fall": {
+        "at": "at",
+        "by": "player",
+        "cue": "wizard-falls",
+        "event": "wizard-fell",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "others"
+      },
+      "raised-arrow-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "arrow-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0.05,
+        "is": "raised-arrow",
+        "not": "",
+        "whose": "any"
+      },
+      "refused": {
+        "at": "at",
+        "by": "player",
+        "cue": "refused",
+        "event": "spell-refused",
+        "field": "",
+        "gap": 0.6,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "rock-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "rock-lands",
+        "event": "rock-landed",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "shakes-castle": {
+        "at": "at",
+        "by": "player",
+        "cue": "wall-hit",
+        "event": "castle-shaken",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "shaped": {
+        "at": "at",
+        "by": "player",
+        "cue": "earth-moves",
+        "event": "land-shaped",
+        "field": "tool",
+        "gap": 0.12,
+        "is": "",
+        "not": "tunnel",
+        "whose": "any"
+      },
+      "shrugs": {
+        "at": "at",
+        "by": "player",
+        "cue": "mirrored",
+        "event": "creature-shrugged",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "siphons": {
+        "at": "at",
+        "by": "player",
+        "cue": "siphons",
+        "event": "mana-siphoned",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "slain": {
+        "at": "at",
+        "by": "player",
+        "cue": "slain",
+        "event": "creature-slain",
+        "field": "mana",
+        "gap": 0,
+        "is": "",
+        "not": "0",
+        "whose": "any"
+      },
+      "sleeper-fire-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "fire-hit",
+        "event": "shot-hit",
+        "field": "shot",
+        "gap": 0,
+        "is": "sleeper-fire",
+        "not": "",
+        "whose": "any"
+      },
+      "sleeper-settles": {
+        "at": "at",
+        "by": "player",
+        "cue": "mountain-stirs",
+        "event": "sleeper-settled",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "sleeper-wakes": {
+        "at": "at",
+        "by": "player",
+        "cue": "sleeper-roars",
+        "event": "sleeper-woke",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "spark-lands": {
+        "at": "at",
+        "by": "player",
+        "cue": "spark-hit",
+        "event": "bolt-hit",
+        "field": "spell",
+        "gap": 0,
+        "is": "spark",
+        "not": "",
+        "whose": "any"
+      },
+      "stone-ambush": {
+        "at": "at",
+        "by": "player",
+        "cue": "danger",
+        "event": "stone-visited",
+        "field": "gives",
+        "gap": 0,
+        "is": "ambush",
+        "not": "",
+        "whose": "mine"
+      },
+      "stone-meteors": {
+        "at": "at",
+        "by": "player",
+        "cue": "danger",
+        "event": "stone-visited",
+        "field": "gives",
+        "gap": 0,
+        "is": "meteors",
+        "not": "",
+        "whose": "mine"
+      },
+      "stone-teaches": {
+        "at": "at",
+        "by": "player",
+        "cue": "stone-wakes",
+        "event": "stone-visited",
+        "field": "gives",
+        "gap": 0,
+        "is": "spell",
+        "not": "",
+        "whose": "mine"
+      },
+      "storm-strikes": {
+        "at": "at",
+        "by": "player",
+        "cue": "lightning",
+        "event": "storm-struck",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "tide": {
+        "at": "at",
+        "by": "player",
+        "cue": "tide",
+        "event": "tide-rises",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "any"
+      },
+      "won": {
+        "at": "at",
+        "by": "player",
+        "cue": "won",
+        "event": "balance-restored",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "wound": {
+        "at": "at",
+        "by": "target",
+        "cue": "wound",
+        "event": "hurt",
+        "field": "",
+        "gap": 0.2,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "you-fall": {
+        "at": "at",
+        "by": "player",
+        "cue": "you-fall",
+        "event": "wizard-fell",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "mine"
+      },
+      "you-return": {
+        "at": "at",
+        "by": "player",
+        "cue": "you-return",
+        "event": "wizard-back",
+        "field": "",
+        "gap": 0,
+        "is": "",
+        "not": "",
+        "whose": "mine"
       }
     },
     "hud": {
@@ -17322,6 +19186,32 @@
         "variants": 0
       }
     },
+    "music": {
+      "banners": {
+        "cue": "",
+        "fade": 3,
+        "file": "",
+        "loop": true,
+        "tune": "banners",
+        "volume": 0.5
+      },
+      "dunes": {
+        "cue": "",
+        "fade": 3,
+        "file": "",
+        "loop": true,
+        "tune": "dunes",
+        "volume": 0.5
+      },
+      "gardens": {
+        "cue": "",
+        "fade": 2,
+        "file": "",
+        "loop": true,
+        "tune": "gardens",
+        "volume": 0.6
+      }
+    },
     "particles": {
       "arrow-hit": {
         "blend": "normal",
@@ -18005,6 +19895,28 @@
         "speedSpread": 0.3,
         "spread": 3.141592653589793
       },
+      "slain": {
+        "blend": "add",
+        "color": 16771496,
+        "colorEnd": 14191132,
+        "count": 70,
+        "direction": [
+          0,
+          1,
+          0
+        ],
+        "gravity": 4,
+        "life": 1.3,
+        "lifeSpread": 0.25,
+        "max": 1024,
+        "opacity": 1,
+        "radius": 1.5,
+        "size": 0.9,
+        "sizeEnd": 0.05,
+        "speed": 9,
+        "speedSpread": 0.3,
+        "spread": 3.141592653589793
+      },
       "sleeper-fire-hit": {
         "blend": "add",
         "color": 16769184,
@@ -18331,6 +20243,25 @@
           },
           "Purse": {
             "mana": 0
+          },
+          "Sounds": {
+            "loop": [
+              "burrower-digs"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "worm-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "fire-loosed",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18339,6 +20270,11 @@
         "components": {
           "Purse": {
             "mana": 80
+          },
+          "Sounds": {
+            "loop": [
+              "stone-hums"
+            ]
           },
           "Stone": {
             "count": 2,
@@ -18511,6 +20447,25 @@
           },
           "Purse": {
             "mana": 40
+          },
+          "Sounds": {
+            "loop": [
+              "burrower-digs"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "worm-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "fire-loosed",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18607,6 +20562,16 @@
           },
           "Purse": {
             "mana": 0
+          },
+          "Sounds": {
+            "on": [
+              {
+                "at": "at",
+                "cue": "bow",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18645,6 +20610,25 @@
           },
           "Purse": {
             "mana": 150
+          },
+          "Sounds": {
+            "loop": [
+              "drake-wings"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "beast-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "breath",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18709,6 +20693,16 @@
             "shot": "drowned-arrow",
             "speed": 3,
             "wades": 1
+          },
+          "Sounds": {
+            "on": [
+              {
+                "at": "at",
+                "cue": "bow",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18835,6 +20829,11 @@
             "senses": 220,
             "speed": 14,
             "turn": 0.7
+          },
+          "Sounds": {
+            "loop": [
+              "gulls-far"
+            ]
           }
         }
       },
@@ -18873,6 +20872,25 @@
           },
           "Purse": {
             "mana": 200
+          },
+          "Sounds": {
+            "loop": [
+              "maw-rumbles"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "beast-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "maw-gathers",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -18920,6 +20938,25 @@
           },
           "Purse": {
             "mana": 20
+          },
+          "Sounds": {
+            "loop": [
+              "crab-clacks"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "shell-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "fire-loosed",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -19127,6 +21164,11 @@
               "stone-smoke"
             ]
           },
+          "Sounds": {
+            "loop": [
+              "stone-hums"
+            ]
+          },
           "Stone": {
             "every": 0.4,
             "gives": "meteors",
@@ -19175,6 +21217,25 @@
           },
           "Purse": {
             "mana": 30
+          },
+          "Sounds": {
+            "loop": [
+              "mirage-hums"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "jinn-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "fire-loosed",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -19215,6 +21276,25 @@
             "roams": 240,
             "sees": 140,
             "speed": 24
+          },
+          "Sounds": {
+            "loop": [
+              "sleeper-breathes"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "beast-hurt",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "breath",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -19362,6 +21442,16 @@
             "shot": "raised-arrow",
             "speed": 3,
             "wades": 1
+          },
+          "Sounds": {
+            "on": [
+              {
+                "at": "at",
+                "cue": "bow",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           }
         }
       },
@@ -19385,6 +21475,22 @@
           },
           "Purse": {
             "mana": 60
+          },
+          "Sounds": {
+            "on": [
+              {
+                "at": "at",
+                "cue": "eagle-cries",
+                "event": "hurt",
+                "field": "target"
+              },
+              {
+                "at": "at",
+                "cue": "lightning",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           },
           "Warden": {
             "chases": 260,
@@ -19481,6 +21587,11 @@
             "shallow": 4178104,
             "size": 2400,
             "sky": 14214884
+          },
+          "Sounds": {
+            "loop": [
+              "wind"
+            ]
           }
         }
       },
@@ -19497,7 +21608,12 @@
             "model": "falling-rock",
             "shadow": false
           },
-          "Rock": {}
+          "Rock": {},
+          "Sounds": {
+            "loop": [
+              "rock-falls"
+            ]
+          }
         }
       },
       "sleeper-fire": {
@@ -19631,6 +21747,11 @@
       "spell-stone": {
         "children": [],
         "components": {
+          "Sounds": {
+            "loop": [
+              "stone-hums"
+            ]
+          },
           "Stone": {
             "gives": "spell",
             "reach": 30
@@ -19647,6 +21768,11 @@
           "Figure": {
             "drop": 5.5,
             "model": "squall-storm"
+          },
+          "Sounds": {
+            "loop": [
+              "storm-winds"
+            ]
           },
           "Storm": {
             "climbs": 6,
@@ -19674,6 +21800,19 @@
           },
           "Purse": {
             "mana": 0
+          },
+          "Sounds": {
+            "loop": [
+              "stingers"
+            ],
+            "on": [
+              {
+                "at": "at",
+                "cue": "sting",
+                "event": "strikes",
+                "field": "by"
+              }
+            ]
           },
           "Stinger": {
             "circle": 4,
@@ -19821,6 +21960,18 @@
       "default": {
         "quality": "medium",
         "snapDistance": 2
+      }
+    },
+    "score": {
+      "default": {
+        "again": 30,
+        "holds": 8,
+        "level": "dunes",
+        "menu": "gardens",
+        "near": 80,
+        "raid": "horn",
+        "rivals": "banners",
+        "uneasy": 200
       }
     },
     "screen": {
@@ -20193,6 +22344,22 @@
           },
           {
             "target": "quality",
+            "type": "setting"
+          },
+          {
+            "target": "volume-master",
+            "type": "setting"
+          },
+          {
+            "target": "volume-music",
+            "type": "setting"
+          },
+          {
+            "target": "volume-effects",
+            "type": "setting"
+          },
+          {
+            "target": "volume-interface",
             "type": "setting"
           },
           {
@@ -20624,6 +22791,58 @@
         "text": "setting-delay",
         "type": "choice",
         "value": 0
+      },
+      "volume-effects": {
+        "actions": [],
+        "bus": "effects",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-effects",
+        "type": "range",
+        "value": 1
+      },
+      "volume-interface": {
+        "actions": [],
+        "bus": "interface",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-interface",
+        "type": "range",
+        "value": 0.8
+      },
+      "volume-master": {
+        "actions": [],
+        "bus": "master",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-volume",
+        "type": "range",
+        "value": 0.8
+      },
+      "volume-music": {
+        "actions": [],
+        "bus": "music",
+        "choice": "",
+        "effect": "volume",
+        "max": 1,
+        "min": 0,
+        "options": [],
+        "step": 0.1,
+        "text": "setting-music",
+        "type": "range",
+        "value": 0.7
       }
     },
     "shot": {
@@ -20787,6 +23006,2793 @@
         "mail": "#8f8a80",
         "rags": "#6b4a3a",
         "weed": 0
+      }
+    },
+    "sound": {
+      "arrow-hit": {
+        "flow": [],
+        "level": -21,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 6,
+            "force": 0.4,
+            "gain": 0.5,
+            "material": "dirt",
+            "over": 0.08,
+            "size": 0.1
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.8,
+            "force": 0.6,
+            "gain": 0.9,
+            "material": "wood",
+            "size": 0.18
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 4
+      },
+      "balloon-lost": {
+        "flow": [
+          {
+            "attack": 0.005,
+            "decay": 1.1,
+            "gain": 0.7,
+            "high": 2200,
+            "length": 1.4,
+            "low": 300,
+            "sway": 0.9,
+            "sway-rate": 6
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 1,
+            "gain": 1,
+            "material": "cloth",
+            "size": 1.6
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "decay": 1.1,
+            "gain": 0.3,
+            "pitch": 520,
+            "slide": -400,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "beast-hurt": {
+        "flow": [],
+        "level": -13,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.9,
+            "gain": 0.7,
+            "material": "flesh",
+            "size": 2
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "cutoff": 720,
+            "decay": 0.6,
+            "gain": 1,
+            "hold": 0.15,
+            "pitch": 105,
+            "slide": -42,
+            "vibrato": 0.09,
+            "vibrato-rate": 21,
+            "wave": "saw"
+          }
+        ],
+        "variants": 3
+      },
+      "bones-fall": {
+        "flow": [],
+        "level": -18,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 16,
+            "fall": 0.5,
+            "force": 0.6,
+            "gain": 1,
+            "material": "bone",
+            "over": 0.5,
+            "size": 0.25
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 4
+      },
+      "bow": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 0.14,
+            "delay": 0.02,
+            "gain": 0.5,
+            "high": 3600,
+            "length": 0.18,
+            "low": 1200
+          }
+        ],
+        "level": -20,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.8,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "wood",
+            "size": 0.35
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.002,
+            "decay": 0.1,
+            "gain": 0.6,
+            "pitch": 150,
+            "slide": -40,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 4
+      },
+      "breath": {
+        "flow": [
+          {
+            "attack": 0.03,
+            "decay": 0.6,
+            "gain": 1,
+            "high": 900,
+            "length": 0.9,
+            "low": 80
+          },
+          {
+            "attack": 0.05,
+            "decay": 0.5,
+            "gain": 0.3,
+            "high": 3600,
+            "length": 0.8,
+            "low": 1200
+          }
+        ],
+        "level": -13,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "burrower-digs": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 170,
+            "length": 3,
+            "low": 40,
+            "sway": 0.6,
+            "sway-rate": 0.66
+          }
+        ],
+        "level": -20,
+        "loop": 3,
+        "scatter": [],
+        "scrape": [
+          {
+            "force": 0.5,
+            "gain": 0.8,
+            "length": 3,
+            "material": "dirt",
+            "peak": 38,
+            "rate": 22,
+            "size": 0.9
+          }
+        ],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "burrower-up": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 1,
+            "gain": 0.9,
+            "high": 420,
+            "length": 1.3,
+            "low": 50
+          }
+        ],
+        "level": -11,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 90,
+            "fall": 0.6,
+            "force": 0.8,
+            "gain": 1,
+            "material": "dirt",
+            "over": 1,
+            "size": 0.6
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.05,
+            "cutoff": 650,
+            "decay": 0.7,
+            "gain": 0.8,
+            "hold": 0.3,
+            "pitch": 86,
+            "slide": 50,
+            "vibrato": 0.1,
+            "vibrato-rate": 17,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "castle-falls": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 2.8,
+            "gain": 1,
+            "high": 240,
+            "length": 3.6,
+            "low": 28,
+            "sway": 0.5
+          }
+        ],
+        "level": -8,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 130,
+            "fall": 0.5,
+            "force": 0.8,
+            "gain": 1,
+            "material": "stone",
+            "over": 3.2,
+            "size": 1
+          },
+          {
+            "count": 24,
+            "delay": 0.2,
+            "force": 0.7,
+            "gain": 0.5,
+            "material": "wood",
+            "over": 2.2,
+            "size": 0.7
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.8,
+            "force": 1,
+            "gain": 1,
+            "material": "stone",
+            "size": 3
+          },
+          {
+            "damp": 0.9,
+            "delay": 0.4,
+            "force": 0.9,
+            "gain": 0.9,
+            "material": "stone",
+            "size": 2.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "castle-grows": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 1.8,
+            "gain": 0.9,
+            "high": 170,
+            "length": 2.4,
+            "low": 32
+          }
+        ],
+        "level": -9,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 60,
+            "delay": 0.1,
+            "fall": 0.3,
+            "force": 0.6,
+            "gain": 0.8,
+            "material": "stone",
+            "over": 2.2,
+            "size": 0.8
+          }
+        ],
+        "scrape": [
+          {
+            "delay": 0.1,
+            "force": 0.7,
+            "gain": 0.6,
+            "length": 1.9,
+            "material": "stone",
+            "peak": 46,
+            "rate": 18,
+            "size": 2
+          }
+        ],
+        "strike": [
+          {
+            "damp": 1,
+            "force": 1,
+            "gain": 1,
+            "material": "stone",
+            "size": 3
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "claim-cast": {
+        "flow": [],
+        "level": -18,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.2,
+            "force": 0.4,
+            "gain": 0.6,
+            "material": "glass",
+            "pitch": 1320,
+            "size": 0.14
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.006,
+            "decay": 0.2,
+            "gain": 0.9,
+            "pitch": 587,
+            "slide": 590,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.006,
+            "decay": 0.18,
+            "delay": 0.03,
+            "gain": 0.45,
+            "pitch": 880,
+            "slide": 880,
+            "wave": "sine"
+          }
+        ],
+        "variants": 4
+      },
+      "claim-hit": {
+        "flow": [],
+        "level": -18,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.8,
+            "force": 0.35,
+            "gain": 0.7,
+            "material": "glass",
+            "pitch": 1175,
+            "size": 0.2
+          },
+          {
+            "damp": 0.8,
+            "delay": 0.05,
+            "force": 0.3,
+            "gain": 0.5,
+            "material": "glass",
+            "pitch": 1568,
+            "size": 0.16
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "crab-clacks": {
+        "flow": [],
+        "level": -22,
+        "loop": 1.8,
+        "scatter": [
+          {
+            "count": 13,
+            "fall": 0,
+            "force": 0.5,
+            "gain": 1,
+            "material": "bone",
+            "over": 1.7,
+            "size": 0.3
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "danger": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.3,
+            "force": 0.9,
+            "gain": 1,
+            "material": "metal",
+            "pitch": 78,
+            "size": 2.6
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.05,
+            "cutoff": 600,
+            "decay": 0.9,
+            "gain": 0.5,
+            "hold": 0.4,
+            "pitch": 155,
+            "vibrato": 0.03,
+            "vibrato-rate": 11,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "dead-rise": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 46,
+            "fall": 0.2,
+            "force": 0.6,
+            "gain": 0.9,
+            "material": "bone",
+            "over": 1.6,
+            "size": 0.35
+          },
+          {
+            "count": 40,
+            "force": 0.5,
+            "gain": 0.6,
+            "material": "dirt",
+            "over": 1.4,
+            "size": 0.4
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.4,
+            "cutoff": 480,
+            "decay": 1.1,
+            "gain": 0.7,
+            "hold": 0.5,
+            "pitch": 98,
+            "slide": -30,
+            "vibrato": 0.04,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "drake-cries": {
+        "flow": [
+          {
+            "attack": 0.03,
+            "decay": 0.8,
+            "gain": 0.6,
+            "high": 1700,
+            "length": 1.1,
+            "low": 200
+          }
+        ],
+        "level": -13,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.05,
+            "cutoff": 1700,
+            "decay": 0.7,
+            "gain": 1,
+            "hold": 0.3,
+            "pitch": 390,
+            "slide": -190,
+            "vibrato": 0.06,
+            "vibrato-rate": 24,
+            "wave": "saw"
+          }
+        ],
+        "variants": 2
+      },
+      "drake-wings": {
+        "flow": [
+          {
+            "gain": 0.9,
+            "high": 600,
+            "length": 1.9,
+            "low": 90,
+            "sway": 1,
+            "sway-rate": 1.05
+          }
+        ],
+        "level": -19,
+        "loop": 1.9,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.7,
+            "gain": 0.9,
+            "material": "cloth",
+            "size": 1.6
+          },
+          {
+            "delay": 0.95,
+            "force": 0.7,
+            "gain": 0.8,
+            "material": "cloth",
+            "size": 1.6
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "eagle-cries": {
+        "flow": [
+          {
+            "attack": 0.02,
+            "decay": 0.4,
+            "gain": 0.2,
+            "high": 4000,
+            "length": 0.6,
+            "low": 1500
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.03,
+            "cutoff": 3600,
+            "decay": 0.5,
+            "gain": 0.9,
+            "hold": 0.18,
+            "pitch": 1500,
+            "slide": -720,
+            "vibrato": 0.04,
+            "vibrato-rate": 17,
+            "wave": "saw"
+          }
+        ],
+        "variants": 3
+      },
+      "earth-moves": {
+        "flow": [
+          {
+            "attack": 0.03,
+            "decay": 1,
+            "gain": 1,
+            "high": 190,
+            "length": 1.4,
+            "low": 45
+          }
+        ],
+        "level": -13,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 70,
+            "fall": 0.6,
+            "force": 0.7,
+            "gain": 0.9,
+            "material": "dirt",
+            "over": 1.1,
+            "size": 0.5
+          },
+          {
+            "count": 18,
+            "delay": 0.1,
+            "force": 0.5,
+            "gain": 0.6,
+            "material": "stone",
+            "over": 1.2,
+            "size": 0.7
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "egg-cracks": {
+        "flow": [],
+        "level": -16,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 22,
+            "delay": 0.08,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "bone",
+            "over": 0.5,
+            "size": 0.1
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.2,
+            "force": 0.8,
+            "gain": 1,
+            "material": "bone",
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "fanfare": {
+        "flow": [],
+        "level": -17,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.5,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 294,
+            "size": 0.6
+          },
+          {
+            "damp": 0.5,
+            "delay": 0.16,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 370,
+            "size": 0.5
+          },
+          {
+            "damp": 0.5,
+            "delay": 0.32,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 440,
+            "size": 0.5
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.48,
+            "force": 0.6,
+            "gain": 0.9,
+            "material": "metal",
+            "pitch": 587,
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "fire-hit": {
+        "flow": [
+          {
+            "attack": 0.002,
+            "decay": 0.4,
+            "gain": 1,
+            "high": 1100,
+            "length": 0.5,
+            "low": 90
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 16,
+            "force": 0.5,
+            "gain": 0.5,
+            "material": "wood",
+            "over": 0.4,
+            "size": 0.12
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 4
+      },
+      "fire-loosed": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 0.35,
+            "gain": 1,
+            "high": 900,
+            "length": 0.5,
+            "low": 120
+          },
+          {
+            "attack": 0.005,
+            "decay": 0.25,
+            "gain": 0.3,
+            "high": 4200,
+            "length": 0.35,
+            "low": 1500
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.005,
+            "decay": 0.2,
+            "gain": 0.6,
+            "pitch": 190,
+            "slide": -110,
+            "wave": "sine"
+          }
+        ],
+        "variants": 4
+      },
+      "gathers": {
+        "flow": [],
+        "level": -18,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 34,
+            "fall": 0.3,
+            "force": 0.3,
+            "gain": 0.6,
+            "material": "metal",
+            "over": 1.5,
+            "size": 0.05
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.3,
+            "decay": 0.7,
+            "gain": 0.7,
+            "hold": 0.6,
+            "pitch": 392,
+            "slide": 390,
+            "vibrato": 0.015,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "gulls-far": {
+        "flow": [
+          {
+            "gain": 0.06,
+            "high": 900,
+            "length": 11,
+            "low": 300,
+            "sway": 0.9,
+            "sway-rate": 0.27
+          }
+        ],
+        "level": -26,
+        "loop": 11,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.03,
+            "cutoff": 3200,
+            "decay": 0.18,
+            "delay": 0.6,
+            "gain": 1,
+            "gap": 0.14,
+            "hold": 0.08,
+            "pitch": 1250,
+            "repeat": 3,
+            "slide": -420,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.03,
+            "cutoff": 3000,
+            "decay": 0.2,
+            "delay": 4.9,
+            "gain": 0.7,
+            "gap": 0.12,
+            "hold": 0.05,
+            "pitch": 1420,
+            "repeat": 4,
+            "slide": -510,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.04,
+            "cutoff": 2800,
+            "decay": 0.25,
+            "delay": 8.3,
+            "gain": 0.8,
+            "gap": 0.2,
+            "hold": 0.12,
+            "pitch": 1130,
+            "repeat": 2,
+            "slide": -330,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "gulp": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 12,
+            "delay": 0.1,
+            "force": 0.4,
+            "gain": 0.6,
+            "material": "metal",
+            "over": 0.4,
+            "size": 0.07
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.6,
+            "gain": 0.8,
+            "material": "flesh",
+            "size": 0.8
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.22,
+            "gain": 0.9,
+            "pitch": 210,
+            "slide": -130,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "gust": {
+        "flow": [
+          {
+            "attack": 0.05,
+            "decay": 1,
+            "gain": 1,
+            "high": 2600,
+            "length": 1.5,
+            "low": 260,
+            "sway": 0.6,
+            "sway-rate": 1.3
+          },
+          {
+            "attack": 0.02,
+            "decay": 0.7,
+            "gain": 0.6,
+            "high": 300,
+            "length": 0.9,
+            "low": 90
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "homeward": {
+        "flow": [
+          {
+            "attack": 0.3,
+            "decay": 0.4,
+            "gain": 0.7,
+            "high": 4200,
+            "length": 0.8,
+            "low": 400,
+            "sway": 0.9,
+            "sway-rate": 2
+          }
+        ],
+        "level": -16,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.7,
+            "delay": 0.35,
+            "force": 0.4,
+            "gain": 0.5,
+            "material": "glass",
+            "pitch": 880,
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.3,
+            "decay": 0.5,
+            "gain": 0.8,
+            "hold": 0.05,
+            "pitch": 220,
+            "slide": 900,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "horn": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.08,
+            "cutoff": 900,
+            "decay": 0.5,
+            "gain": 0.8,
+            "hold": 0.9,
+            "pitch": 147,
+            "vibrato": 0.006,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.08,
+            "cutoff": 700,
+            "decay": 0.5,
+            "gain": 0.6,
+            "hold": 0.9,
+            "pitch": 147.9,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.08,
+            "cutoff": 1100,
+            "decay": 0.6,
+            "delay": 0.5,
+            "gain": 0.7,
+            "hold": 0.5,
+            "pitch": 220,
+            "vibrato": 0.008,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "house-burns": {
+        "flow": [
+          {
+            "attack": 0.05,
+            "decay": 1.8,
+            "gain": 1,
+            "high": 800,
+            "length": 2.6,
+            "low": 70,
+            "sway": 0.5,
+            "sway-rate": 3
+          }
+        ],
+        "level": -12,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 60,
+            "fall": 0.3,
+            "force": 0.6,
+            "gain": 0.8,
+            "material": "wood",
+            "over": 2.2,
+            "size": 0.4
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.9,
+            "gain": 0.9,
+            "material": "wood",
+            "size": 2
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "house-claimed": {
+        "flow": [],
+        "level": -17,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.2,
+            "force": 0.6,
+            "gain": 0.6,
+            "material": "wood",
+            "size": 0.6
+          },
+          {
+            "damp": 0.5,
+            "delay": 0.08,
+            "force": 0.4,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 587,
+            "size": 0.35
+          },
+          {
+            "damp": 0.5,
+            "delay": 0.2,
+            "force": 0.4,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 880,
+            "size": 0.3
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "jinn-hurt": {
+        "flow": [
+          {
+            "attack": 0.005,
+            "decay": 0.4,
+            "gain": 0.6,
+            "high": 2000,
+            "length": 0.5,
+            "low": 300
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.45,
+            "gain": 1,
+            "hold": 0.05,
+            "pitch": 330,
+            "slide": -170,
+            "vibrato": 0.08,
+            "vibrato-rate": 10,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 3
+      },
+      "lightning": {
+        "flow": [
+          {
+            "attack": 0.001,
+            "decay": 0.3,
+            "gain": 1,
+            "high": 7000,
+            "length": 0.5,
+            "low": 1400
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.9,
+            "delay": 0.03,
+            "gain": 0.8,
+            "high": 420,
+            "length": 1.1,
+            "low": 60
+          }
+        ],
+        "level": -12,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 36,
+            "fall": 0.8,
+            "force": 0.9,
+            "gain": 0.8,
+            "material": "ice",
+            "over": 0.16,
+            "size": 0.3
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.001,
+            "cutoff": 6000,
+            "decay": 0.16,
+            "gain": 0.35,
+            "pitch": 2100,
+            "slide": -1900,
+            "wave": "saw"
+          }
+        ],
+        "variants": 4
+      },
+      "lost": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.3,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 220,
+            "size": 1.6
+          },
+          {
+            "damp": 0.3,
+            "delay": 0.5,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 185,
+            "size": 1.8
+          },
+          {
+            "damp": 0.3,
+            "delay": 1,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 156,
+            "size": 2
+          },
+          {
+            "damp": 0.2,
+            "delay": 1.6,
+            "force": 0.6,
+            "gain": 1,
+            "material": "metal",
+            "pitch": 147,
+            "size": 2.6
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "mana-banked": {
+        "flow": [],
+        "level": -20,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 11,
+            "fall": 0.3,
+            "force": 0.4,
+            "gain": 0.9,
+            "material": "metal",
+            "over": 0.3,
+            "size": 0.07
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "mana-claimed": {
+        "flow": [],
+        "level": -16,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.6,
+            "force": 0.35,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 880,
+            "size": 0.22
+          },
+          {
+            "damp": 0.6,
+            "delay": 0.07,
+            "force": 0.35,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 1175,
+            "size": 0.18
+          },
+          {
+            "damp": 0.6,
+            "delay": 0.14,
+            "force": 0.3,
+            "gain": 0.6,
+            "material": "metal",
+            "pitch": 1480,
+            "size": 0.15
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "maw-gathers": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 36,
+            "fall": 0,
+            "force": 0.5,
+            "gain": 0.5,
+            "material": "ice",
+            "over": 0.8,
+            "size": 0.12
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.3,
+            "cutoff": 800,
+            "decay": 0.3,
+            "gain": 1,
+            "hold": 0.3,
+            "pitch": 70,
+            "slide": 150,
+            "vibrato": 0.1,
+            "vibrato-rate": 14,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "maw-rumbles": {
+        "flow": [
+          {
+            "gain": 0.9,
+            "high": 420,
+            "length": 5,
+            "low": 60,
+            "sway": 0.8,
+            "sway-rate": 0.6
+          }
+        ],
+        "level": -19,
+        "loop": 5,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "cutoff": 260,
+            "decay": 0.01,
+            "gain": 0.7,
+            "hold": 4.98,
+            "pitch": 55,
+            "vibrato": 0.05,
+            "vibrato-rate": 2,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "mended": {
+        "flow": [],
+        "level": -18,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.8,
+            "force": 0.25,
+            "gain": 0.5,
+            "material": "metal",
+            "pitch": 587,
+            "size": 0.3
+          },
+          {
+            "damp": 0.8,
+            "delay": 0.11,
+            "force": 0.25,
+            "gain": 0.5,
+            "material": "metal",
+            "pitch": 740,
+            "size": 0.3
+          },
+          {
+            "damp": 0.8,
+            "delay": 0.22,
+            "force": 0.25,
+            "gain": 0.5,
+            "material": "metal",
+            "pitch": 880,
+            "size": 0.3
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.25,
+            "decay": 0.9,
+            "gain": 0.5,
+            "hold": 0.5,
+            "pitch": 294,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "menu-accept": {
+        "flow": [],
+        "level": -21,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.6,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "wood",
+            "size": 0.15
+          },
+          {
+            "damp": 0.7,
+            "delay": 0.03,
+            "force": 0.3,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 1175,
+            "size": 0.2
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "menu-back": {
+        "flow": [],
+        "level": -22,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.6,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "wood",
+            "size": 0.2
+          },
+          {
+            "damp": 0.9,
+            "delay": 0.03,
+            "force": 0.25,
+            "gain": 0.6,
+            "material": "metal",
+            "pitch": 784,
+            "size": 0.25
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "menu-move": {
+        "flow": [],
+        "level": -24,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.8,
+            "force": 0.35,
+            "material": "wood",
+            "size": 0.12
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "mirage-comes": {
+        "flow": [
+          {
+            "attack": 0.02,
+            "decay": 0.9,
+            "gain": 0.8,
+            "high": 3200,
+            "length": 1.1,
+            "low": 250,
+            "sway": 0.9,
+            "sway-rate": 2
+          }
+        ],
+        "level": -15,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 24,
+            "force": 0.4,
+            "gain": 0.4,
+            "material": "glass",
+            "over": 0.7,
+            "size": 0.1
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "decay": 0.8,
+            "gain": 0.8,
+            "hold": 0.1,
+            "pitch": 147,
+            "slide": 150,
+            "vibrato": 0.05,
+            "vibrato-rate": 8,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "mirage-hums": {
+        "flow": [],
+        "level": -22,
+        "loop": 4,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.8,
+            "hold": 3.98,
+            "pitch": 147,
+            "vibrato": 0.02,
+            "vibrato-rate": 3,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.5,
+            "hold": 3.98,
+            "pitch": 155.5,
+            "vibrato": 0.015,
+            "vibrato-rate": 2,
+            "wave": "triangle"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.35,
+            "hold": 3.98,
+            "pitch": 294,
+            "vibrato": 0.03,
+            "vibrato-rate": 4,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "mirrored": {
+        "flow": [],
+        "level": -16,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.5,
+            "force": 0.7,
+            "gain": 0.9,
+            "material": "metal",
+            "pitch": 932,
+            "size": 0.5
+          },
+          {
+            "damp": 0.7,
+            "delay": 0.02,
+            "force": 0.5,
+            "gain": 0.6,
+            "material": "glass",
+            "pitch": 1864,
+            "size": 0.3
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 2
+      },
+      "mountain-stirs": {
+        "flow": [
+          {
+            "attack": 0.5,
+            "decay": 1.5,
+            "gain": 1,
+            "high": 150,
+            "length": 3,
+            "low": 30,
+            "sway": 0.7,
+            "sway-rate": 2.2
+          }
+        ],
+        "level": -13,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 40,
+            "fall": 0.2,
+            "force": 0.6,
+            "gain": 0.7,
+            "material": "stone",
+            "over": 2.4,
+            "size": 1
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.4,
+            "decay": 1.2,
+            "gain": 0.8,
+            "hold": 1.4,
+            "pitch": 42,
+            "vibrato": 0.06,
+            "vibrato-rate": 6,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "refused": {
+        "flow": [],
+        "level": -22,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.6,
+            "force": 0.4,
+            "gain": 0.8,
+            "material": "wood",
+            "size": 0.25
+          },
+          {
+            "damp": 1.6,
+            "delay": 0.09,
+            "force": 0.4,
+            "gain": 0.8,
+            "material": "wood",
+            "size": 0.3
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "rock-falls": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 900,
+            "length": 2,
+            "low": 90,
+            "sway": 0.4,
+            "sway-rate": 3
+          },
+          {
+            "gain": 0.25,
+            "high": 4200,
+            "length": 2,
+            "low": 1500,
+            "sway": 0.5,
+            "sway-rate": 5
+          }
+        ],
+        "level": -16,
+        "loop": 2,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "rock-lands": {
+        "flow": [
+          {
+            "attack": 0.004,
+            "decay": 1.6,
+            "gain": 1,
+            "high": 260,
+            "length": 1.9,
+            "low": 30
+          }
+        ],
+        "level": -9,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 40,
+            "delay": 0.05,
+            "force": 0.7,
+            "gain": 0.8,
+            "material": "stone",
+            "over": 1.3,
+            "size": 0.6
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.2,
+            "force": 1,
+            "gain": 1,
+            "material": "stone",
+            "size": 3
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.003,
+            "decay": 0.9,
+            "gain": 1,
+            "pitch": 62,
+            "slide": -34,
+            "wave": "sine"
+          }
+        ],
+        "variants": 3
+      },
+      "shell-hurt": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 8,
+            "force": 0.4,
+            "gain": 0.5,
+            "material": "metal",
+            "over": 0.3,
+            "size": 0.08
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.2,
+            "force": 0.9,
+            "gain": 1,
+            "material": "bone",
+            "size": 1.1
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 3
+      },
+      "shielded": {
+        "flow": [],
+        "level": -17,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.6,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "glass",
+            "pitch": 440,
+            "size": 0.8
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.04,
+            "decay": 0.7,
+            "gain": 0.8,
+            "hold": 0.2,
+            "pitch": 220,
+            "slide": 220,
+            "vibrato": 0.01,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.08,
+            "decay": 0.6,
+            "gain": 0.3,
+            "hold": 0.15,
+            "pitch": 660,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "sight": {
+        "flow": [],
+        "level": -20,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.5,
+            "force": 0.2,
+            "gain": 0.6,
+            "material": "metal",
+            "pitch": 1175,
+            "size": 0.25
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.15,
+            "decay": 1,
+            "gain": 0.8,
+            "hold": 0.4,
+            "pitch": 587,
+            "vibrato": 0.01,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.2,
+            "decay": 1,
+            "delay": 0.15,
+            "gain": 0.4,
+            "hold": 0.3,
+            "pitch": 880,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "siphons": {
+        "flow": [],
+        "level": -17,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 26,
+            "force": 0.35,
+            "gain": 0.4,
+            "material": "glass",
+            "over": 0.8,
+            "size": 0.08
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "decay": 0.7,
+            "gain": 0.9,
+            "hold": 0.2,
+            "pitch": 990,
+            "slide": -760,
+            "vibrato": 0.05,
+            "vibrato-rate": 9,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "sky-opens": {
+        "flow": [
+          {
+            "attack": 1.4,
+            "decay": 0.7,
+            "gain": 1,
+            "high": 700,
+            "length": 2.2,
+            "low": 70,
+            "sway": 0.3
+          }
+        ],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.9,
+            "cutoff": 1200,
+            "decay": 0.6,
+            "gain": 0.35,
+            "hold": 0.5,
+            "pitch": 420,
+            "slide": -330,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "slain": {
+        "flow": [
+          {
+            "attack": 0.01,
+            "decay": 0.8,
+            "gain": 0.7,
+            "high": 1200,
+            "length": 1,
+            "low": 100
+          }
+        ],
+        "level": -14,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 26,
+            "delay": 0.1,
+            "force": 0.5,
+            "gain": 0.7,
+            "material": "metal",
+            "over": 0.9,
+            "size": 0.08
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.7,
+            "gain": 0.6,
+            "pitch": 294,
+            "slide": -180,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 2
+      },
+      "sleeper-breathes": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 300,
+            "length": 7,
+            "low": 40,
+            "sway": 1,
+            "sway-rate": 0.143
+          }
+        ],
+        "level": -19,
+        "loop": 7,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.6,
+            "hold": 6.98,
+            "pitch": 46,
+            "vibrato": 0.08,
+            "vibrato-rate": 0.43,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "sleeper-roars": {
+        "flow": [
+          {
+            "attack": 0.05,
+            "decay": 2.4,
+            "gain": 1,
+            "high": 300,
+            "length": 3.6,
+            "low": 30,
+            "sway": 0.6
+          }
+        ],
+        "level": -8,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 90,
+            "fall": 0.4,
+            "force": 0.8,
+            "gain": 0.7,
+            "material": "stone",
+            "over": 3,
+            "size": 1
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.3,
+            "cutoff": 620,
+            "decay": 1.5,
+            "delay": 0.5,
+            "gain": 1,
+            "hold": 1,
+            "pitch": 66,
+            "slide": 26,
+            "vibrato": 0.08,
+            "vibrato-rate": 16,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.3,
+            "cutoff": 900,
+            "decay": 1.4,
+            "delay": 0.6,
+            "gain": 0.6,
+            "hold": 0.9,
+            "pitch": 99,
+            "slide": 34,
+            "vibrato": 0.08,
+            "vibrato-rate": 19,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "snares": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [
+          {
+            "force": 0.5,
+            "gain": 0.5,
+            "length": 0.6,
+            "material": "wood",
+            "peak": 150,
+            "rate": 60,
+            "size": 0.3
+          }
+        ],
+        "strike": [
+          {
+            "force": 0.9,
+            "gain": 0.8,
+            "material": "cloth",
+            "size": 0.8
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.005,
+            "cutoff": 900,
+            "decay": 0.5,
+            "gain": 0.5,
+            "pitch": 180,
+            "slide": -90,
+            "vibrato": 0.06,
+            "vibrato-rate": 13,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "spark-cast": {
+        "flow": [
+          {
+            "attack": 0.004,
+            "decay": 0.12,
+            "gain": 0.6,
+            "high": 3800,
+            "length": 0.16,
+            "low": 900
+          }
+        ],
+        "level": -17,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 7,
+            "force": 0.5,
+            "gain": 0.5,
+            "material": "glass",
+            "over": 0.07,
+            "size": 0.06
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.002,
+            "decay": 0.12,
+            "gain": 0.8,
+            "pitch": 1250,
+            "slide": -850,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 4
+      },
+      "spark-hit": {
+        "flow": [
+          {
+            "attack": 0.002,
+            "decay": 0.2,
+            "gain": 0.9,
+            "high": 2400,
+            "length": 0.25,
+            "low": 300
+          }
+        ],
+        "level": -16,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 12,
+            "force": 0.6,
+            "gain": 0.7,
+            "material": "stone",
+            "over": 0.18,
+            "size": 0.12
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 4
+      },
+      "sting": {
+        "flow": [],
+        "level": -16,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.8,
+            "gain": 0.8,
+            "material": "flesh",
+            "size": 0.3
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.003,
+            "cutoff": 2600,
+            "decay": 0.14,
+            "gain": 0.7,
+            "pitch": 520,
+            "slide": -280,
+            "wave": "saw"
+          }
+        ],
+        "variants": 3
+      },
+      "stingers": {
+        "flow": [
+          {
+            "gain": 0.1,
+            "high": 1600,
+            "length": 2.4,
+            "low": 700,
+            "sway": 0.3
+          }
+        ],
+        "level": -20,
+        "loop": 2.4,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "cutoff": 1400,
+            "decay": 0.01,
+            "gain": 0.7,
+            "hold": 2.38,
+            "pitch": 172.5,
+            "vibrato": 0.035,
+            "vibrato-rate": 7.5,
+            "wave": "saw"
+          },
+          {
+            "attack": 0.01,
+            "cutoff": 1100,
+            "decay": 0.01,
+            "gain": 0.5,
+            "hold": 2.38,
+            "pitch": 190,
+            "vibrato": 0.05,
+            "vibrato-rate": 5,
+            "wave": "saw"
+          }
+        ],
+        "variants": 1
+      },
+      "stone-called": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [
+          {
+            "force": 0.6,
+            "gain": 0.6,
+            "length": 1.1,
+            "material": "stone",
+            "peak": 70,
+            "rate": 26,
+            "size": 1.6
+          }
+        ],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.1,
+            "decay": 0.7,
+            "gain": 1,
+            "hold": 0.5,
+            "pitch": 74,
+            "slide": 50,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.15,
+            "decay": 0.6,
+            "gain": 0.25,
+            "hold": 0.5,
+            "pitch": 294,
+            "slide": -150,
+            "vibrato": 0.02,
+            "vibrato-rate": 7,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "stone-hums": {
+        "flow": [],
+        "level": -23,
+        "loop": 6,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.9,
+            "hold": 5.98,
+            "pitch": 110,
+            "vibrato": 0.01,
+            "vibrato-rate": 0.5,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.5,
+            "hold": 5.98,
+            "pitch": 165,
+            "vibrato": 0.012,
+            "vibrato-rate": 0.67,
+            "wave": "sine"
+          },
+          {
+            "attack": 0.01,
+            "decay": 0.01,
+            "gain": 0.25,
+            "hold": 5.98,
+            "pitch": 220.5,
+            "vibrato": 0.008,
+            "vibrato-rate": 0.33,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "stone-wakes": {
+        "flow": [],
+        "level": -15,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.5,
+            "force": 0.6,
+            "gain": 0.8,
+            "material": "stone",
+            "pitch": 147,
+            "size": 2
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.25,
+            "force": 0.4,
+            "gain": 0.6,
+            "material": "glass",
+            "pitch": 587,
+            "size": 0.5
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.45,
+            "force": 0.4,
+            "gain": 0.6,
+            "material": "glass",
+            "pitch": 740,
+            "size": 0.4
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.65,
+            "force": 0.4,
+            "gain": 0.7,
+            "material": "glass",
+            "pitch": 880,
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "storm-comes": {
+        "flow": [
+          {
+            "attack": 0.3,
+            "decay": 1.8,
+            "gain": 1,
+            "high": 260,
+            "length": 3,
+            "low": 40,
+            "sway": 0.9,
+            "sway-rate": 0.9
+          },
+          {
+            "attack": 0.6,
+            "decay": 1.5,
+            "gain": 0.3,
+            "high": 1600,
+            "length": 2.4,
+            "low": 500,
+            "sway": 0.8,
+            "sway-rate": 0.7
+          }
+        ],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "storm-winds": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 380,
+            "length": 6,
+            "low": 60,
+            "sway": 0.9,
+            "sway-rate": 0.5
+          },
+          {
+            "gain": 0.3,
+            "high": 2600,
+            "length": 6,
+            "low": 700,
+            "sway": 0.9,
+            "sway-rate": 0.83
+          }
+        ],
+        "level": -17,
+        "loop": 6,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "vanishes": {
+        "flow": [
+          {
+            "attack": 0.1,
+            "decay": 1,
+            "gain": 0.8,
+            "high": 3000,
+            "length": 1.3,
+            "low": 500,
+            "sway": 0.8,
+            "sway-rate": 1.2
+          }
+        ],
+        "level": -20,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.1,
+            "decay": 1.1,
+            "gain": 0.6,
+            "pitch": 660,
+            "slide": -500,
+            "vibrato": 0.03,
+            "wave": "sine"
+          }
+        ],
+        "variants": 1
+      },
+      "wall-hit": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 14,
+            "delay": 0.03,
+            "force": 0.5,
+            "gain": 0.6,
+            "material": "stone",
+            "over": 0.5,
+            "size": 0.25
+          }
+        ],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 1.4,
+            "force": 0.8,
+            "gain": 1,
+            "material": "stone",
+            "size": 1.3
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 4
+      },
+      "waters": {
+        "flow": [
+          {
+            "attack": 0.4,
+            "decay": 2,
+            "gain": 1,
+            "high": 900,
+            "length": 3.4,
+            "low": 120,
+            "sway": 0.7,
+            "sway-rate": 0.8
+          },
+          {
+            "attack": 0.6,
+            "decay": 1.8,
+            "delay": 0.3,
+            "gain": 0.4,
+            "high": 5000,
+            "length": 3,
+            "low": 1500,
+            "sway": 0.9,
+            "sway-rate": 1.1
+          }
+        ],
+        "level": -14,
+        "loop": 0,
+        "scatter": [
+          {
+            "count": 30,
+            "force": 0.2,
+            "gain": 0.15,
+            "material": "glass",
+            "over": 2,
+            "size": 0.3
+          }
+        ],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "wind": {
+        "flow": [
+          {
+            "gain": 1,
+            "high": 520,
+            "length": 9,
+            "low": 140,
+            "sway": 0.7,
+            "sway-rate": 0.22
+          },
+          {
+            "gain": 0.18,
+            "high": 2200,
+            "length": 9,
+            "low": 900,
+            "sway": 0.8,
+            "sway-rate": 0.33
+          }
+        ],
+        "level": -24,
+        "loop": 9,
+        "scatter": [],
+        "scrape": [],
+        "strike": [],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      },
+      "won": {
+        "flow": [],
+        "level": -13,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.4,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 294,
+            "size": 0.7
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.2,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 370,
+            "size": 0.6
+          },
+          {
+            "damp": 0.4,
+            "delay": 0.4,
+            "force": 0.5,
+            "gain": 0.8,
+            "material": "metal",
+            "pitch": 440,
+            "size": 0.6
+          },
+          {
+            "damp": 0.35,
+            "delay": 0.6,
+            "force": 0.5,
+            "gain": 0.9,
+            "material": "metal",
+            "pitch": 587,
+            "size": 0.5
+          },
+          {
+            "damp": 0.3,
+            "delay": 0.9,
+            "force": 0.55,
+            "gain": 0.9,
+            "material": "metal",
+            "pitch": 740,
+            "size": 0.45
+          },
+          {
+            "damp": 0.25,
+            "delay": 1.2,
+            "force": 0.6,
+            "gain": 1,
+            "material": "metal",
+            "pitch": 880,
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.5,
+            "decay": 1.6,
+            "gain": 0.5,
+            "hold": 1.2,
+            "pitch": 147,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "worm-hurt": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.9,
+            "gain": 0.8,
+            "material": "flesh",
+            "size": 1.4
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.01,
+            "cutoff": 900,
+            "decay": 0.4,
+            "gain": 0.9,
+            "hold": 0.08,
+            "pitch": 170,
+            "slide": -90,
+            "vibrato": 0.12,
+            "vibrato-rate": 19,
+            "wave": "saw"
+          }
+        ],
+        "variants": 3
+      },
+      "wound": {
+        "flow": [],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "force": 0.8,
+            "gain": 1,
+            "material": "flesh",
+            "size": 0.9
+          },
+          {
+            "delay": 0.01,
+            "force": 0.8,
+            "gain": 0.6,
+            "material": "cloth",
+            "size": 0.7
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.002,
+            "decay": 0.18,
+            "gain": 0.8,
+            "pitch": 130,
+            "slide": -70,
+            "wave": "sine"
+          }
+        ],
+        "variants": 4
+      },
+      "you-fall": {
+        "flow": [
+          {
+            "attack": 0.1,
+            "decay": 1.5,
+            "gain": 0.5,
+            "high": 700,
+            "length": 1.8,
+            "low": 80,
+            "sway": 0.5
+          }
+        ],
+        "level": -14,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.4,
+            "force": 0.5,
+            "gain": 0.9,
+            "material": "metal",
+            "pitch": 147,
+            "size": 2
+          }
+        ],
+        "style": "",
+        "tone": [
+          {
+            "attack": 0.02,
+            "decay": 1.3,
+            "gain": 0.6,
+            "hold": 0.2,
+            "pitch": 440,
+            "slide": -340,
+            "vibrato": 0.03,
+            "wave": "triangle"
+          }
+        ],
+        "variants": 1
+      },
+      "you-return": {
+        "flow": [
+          {
+            "attack": 0.3,
+            "decay": 0.8,
+            "gain": 0.4,
+            "high": 2400,
+            "length": 1.2,
+            "low": 300,
+            "sway": 0.7
+          }
+        ],
+        "level": -16,
+        "loop": 0,
+        "scatter": [],
+        "scrape": [],
+        "strike": [
+          {
+            "damp": 0.5,
+            "force": 0.4,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 440,
+            "size": 0.5
+          },
+          {
+            "damp": 0.5,
+            "delay": 0.14,
+            "force": 0.4,
+            "gain": 0.7,
+            "material": "metal",
+            "pitch": 587,
+            "size": 0.4
+          }
+        ],
+        "style": "",
+        "tone": [],
+        "variants": 1
+      }
+    },
+    "sound-style": {
+      "default": {
+        "brightness": 0.5,
+        "echo": 0.35,
+        "key": "G",
+        "ring": 1,
+        "roughness": 0.35,
+        "scale": "harmonic-minor"
       }
     },
     "spell": {
@@ -21646,6 +26652,178 @@
         "zoomStep": 1
       }
     },
+    "tune": {
+      "banners": {
+        "bars": 16,
+        "beats": 4,
+        "chords": "V V VI V iv iv V V V VI iv V i iv V V",
+        "layers": [
+          {
+            "gain": 0.45,
+            "id": "drone",
+            "instrument": "drone",
+            "notes": "5",
+            "octave": 2
+          },
+          {
+            "gain": 0.85,
+            "id": "oud",
+            "instrument": "pluck",
+            "notes": "5 5 6 7 6 5 7 7 8 9 8 7 10 10 9 8 9 10 9 . 8 7 . 5 8 8 9 11 10 9 8 . 9 8 7 6 7 7 6 5 6 7 5 . . 5 . 5 12 12 11 10 11 12 13 . 12 10 11 10 11 11 10 9 10 8 9 . 10 9 8 7 8 8 9 10 9 8 11 . 9 8 9 8 7 8 7 6 7 6 5 . 5 5 . .",
+            "octave": 3,
+            "pan": -0.15,
+            "pattern": "X.xxx.xx"
+          },
+          {
+            "from": "explore",
+            "gain": 0.6,
+            "id": "darbuka",
+            "instrument": "drum",
+            "pattern": "X.xxX.x."
+          },
+          {
+            "from": "fight",
+            "gain": 0.8,
+            "id": "doum",
+            "instrument": "drum",
+            "pattern": "X.X.x.XxX.X.xxxx"
+          },
+          {
+            "from": "fight",
+            "gain": 0.7,
+            "id": "bass",
+            "instrument": "bass",
+            "notes": "5 5 5 9 5 7 5 5 5 9 5 7 6 6 6 10 6 8 5 5 5 9 5 7 4 4 4 8 4 6 4 4 4 8 4 6 5 5 5 9 5 7 5 5 5 9 5 7 5 5 5 9 5 7 6 6 6 10 6 8 4 4 4 8 4 6 5 5 5 9 5 7 8 8 8 5 8 7 4 4 4 8 4 6 5 5 5 9 5 7 5 5 5 9 5 7",
+            "octave": 1,
+            "pattern": "X.xxX.xx"
+          },
+          {
+            "from": "fight",
+            "gain": 0.35,
+            "id": "reed",
+            "instrument": "lead",
+            "notes": "12 . 9 12 13 12 13 . 10 12 . 9 11 . 8 11 12 11 9 10 9 9 . . 14 13 12 13 . 10 11 10 8 9 . 12 10 11 12 11 . 8 9 8 7 5 . .",
+            "octave": 3,
+            "pan": 0.1,
+            "pattern": "X..x..x."
+          }
+        ],
+        "level": -21,
+        "style": "",
+        "tempo": 108
+      },
+      "dunes": {
+        "bars": 16,
+        "beats": 4,
+        "chords": "V V iv V V VI iv V i i iv V VI iv V V",
+        "layers": [
+          {
+            "gain": 0.45,
+            "id": "drone",
+            "instrument": "drone",
+            "notes": "5",
+            "octave": 2
+          },
+          {
+            "gain": 0.95,
+            "id": "oud",
+            "instrument": "pluck",
+            "notes": "5 . 6 7 5 7 8 7 6 5 8 9 8 7 6 5 . . 5 . 9 . 8 9 7 10 11 10 9 8 8 9 8 7 6 7 . 6 5 . 12 . 11 10 12 10 11 10 9 8 11 . 10 9 8 9 10 9 8 7 10 . 9 8 10 8 9 8 7 6 7 6 7 8 6 5 . . . .",
+            "octave": 3,
+            "pan": -0.15,
+            "pattern": "x.xxx.x."
+          },
+          {
+            "from": "explore",
+            "gain": 0.35,
+            "id": "riqq",
+            "instrument": "shaker",
+            "pan": 0.25,
+            "pattern": "X.xxX.xx"
+          },
+          {
+            "from": "explore",
+            "gain": 0.65,
+            "id": "darbuka",
+            "instrument": "drum",
+            "pattern": "X.xxX.x."
+          },
+          {
+            "from": "fight",
+            "gain": 0.7,
+            "id": "bass",
+            "instrument": "bass",
+            "notes": "5 5 5 9 5 5 5 5 9 5 4 4 4 8 4 5 5 5 9 5 5 5 5 9 5 6 6 6 10 6 4 4 4 8 4 5 5 5 9 5 8 8 8 5 8 8 8 8 5 8 4 4 4 8 4 5 5 5 9 5 6 6 6 10 6 4 4 4 8 4 5 5 5 9 5 5 5 5 9 5",
+            "octave": 1,
+            "pattern": "X.xxX.x."
+          },
+          {
+            "from": "fight",
+            "gain": 0.35,
+            "id": "reed",
+            "instrument": "lead",
+            "notes": "12 11 10 9 10 9 8 . 11 9 . . 12 13 12 13 12 10 11 10 8 9 . 7 12 . 10 12 13 12 11 . 8 9 10 9 10 . 8 11 10 8 9 8 7 5 . .",
+            "octave": 3,
+            "pan": 0.1,
+            "pattern": "X...x.x."
+          }
+        ],
+        "level": -21,
+        "style": "",
+        "tempo": 88
+      },
+      "gardens": {
+        "bars": 8,
+        "beats": 4,
+        "chords": "V V iv V V VI iv V",
+        "layers": [
+          {
+            "gain": 0.45,
+            "id": "drone",
+            "instrument": "drone",
+            "notes": "5",
+            "octave": 2
+          },
+          {
+            "gain": 0.3,
+            "id": "strings",
+            "instrument": "pad",
+            "notes": "chord",
+            "octave": 3
+          },
+          {
+            "gain": 1,
+            "id": "oud",
+            "instrument": "pluck",
+            "notes": "5 . 7 8 9 9 8 7 6 7 8 . 9 8 6 5 . . . 5 9 . 10 11 12 13 . 12 10 11 11 10 9 8 6 5 . . . .",
+            "octave": 3,
+            "pan": -0.15,
+            "pattern": "x.x.xxX."
+          },
+          {
+            "gain": 0.6,
+            "id": "low-oud",
+            "instrument": "pluck",
+            "notes": "5 9 5 7 4 8 5 9 5 7 6 10 4 8 5 5",
+            "octave": 2,
+            "pan": 0.2,
+            "pattern": "X...x..."
+          },
+          {
+            "gain": 0.25,
+            "id": "bell",
+            "instrument": "bell",
+            "notes": "9 . 8 . 12 . 11 7",
+            "octave": 4,
+            "pan": 0.3,
+            "pattern": "......x."
+          }
+        ],
+        "level": -20,
+        "style": "",
+        "tempo": 72
+      }
+    },
     "undead": {
       "drowned": {
         "mana": 10,
@@ -21868,9 +27046,13 @@
       "save-failed": "Not saved: {reason}",
       "setting-delay": "Steering delay, to try how two-player will feel",
       "setting-difficulty": "Difficulty",
+      "setting-effects": "Sounds of the world",
+      "setting-interface": "Sounds of the menus",
+      "setting-music": "Music",
       "setting-quality": "Graphics quality",
       "setting-reduced-motion": "Reduce motion",
       "setting-scale": "Interface size",
+      "setting-volume": "Volume",
       "settings-title": "Settings",
       "sleeper-near": "This mountain smokes. Something huge sleeps in it: do not dig, raise or build near it.",
       "sleeper-settles": "The mountain sleeper has gone back to sleep.",

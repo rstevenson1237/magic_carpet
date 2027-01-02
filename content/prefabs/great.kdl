@@ -7,6 +7,11 @@ prefab "harbour-maw" {
     creature name="creature-maw"
     maw speed=7 crawls=0.8 needs=2.5 roams=90 senses=95 near=20 grip=38 holds=3 pull=14 grip-every=10 every=2 gathers=0.8 wide=6 harm=14 rides=1.5 eyes=6
     figure "harbour-maw" drop=3.2
+    sounds {
+        on "hurt" "beast-hurt" field="target" at="at"
+        on "strikes" "maw-gathers" field="by" at="at"
+        loop "maw-rumbles"
+    }
 }
 
 // 150 mana in the air. It shoots down balloons, and loses prey that gets behind a ridge.
@@ -16,6 +21,11 @@ prefab "cinderwing" {
     creature name="creature-cinderwing"
     cinderwing speed=30 flies=14 circle=32 swoops=13 roams=300 hunts=240 sees=60 rests=25 fire="cinder-fire" breath=3 gap=0.25 every=2.4 reach=55 loses=0.8 searches=6
     figure "cinderwing" drop=2.6 strike-at=0.12
+    sounds {
+        on "hurt" "beast-hurt" field="target" at="at"
+        on "strikes" "breath" field="by" at="at"
+        loop "drake-wings"
+    }
 }
 
 // 400 mana inside a mountain. A change of the land near it wakes it.
@@ -25,6 +35,11 @@ prefab "mountain-sleeper" {
     creature hidden=#true name="creature-sleeper"
     sleeper dens=100 depth=14 hears=90 rises=4 speed=24 flies=20 circle=38 sees=140 roams=240 anger=8 calms=12 fire="sleeper-fire" breath=5 gap=0.15 every=3 reach=75
     figure "mountain-sleeper" drop=6 strike-at=0.12
+    sounds {
+        on "hurt" "beast-hurt" field="target" at="at"
+        on "strikes" "breath" field="by" at="at"
+        loop "sleeper-breathes"
+    }
 }
 
 shot "cinder-fire" prefab="burrower-fire" speed=46 range=80 radius=0.9 harm=6 house-harm=3 spread=4 effect="fire-hit"

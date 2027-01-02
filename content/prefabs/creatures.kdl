@@ -7,6 +7,11 @@ prefab "burrower" {
     creature hostile=#true crushable=#true grounded=#true hidden=#true name="creature-burrower"
     burrower speed=7 depth=9 roams=110 senses=80 under-least=4 under-most=8 up=4 rise=0.5 shot="burrower-fire" every=1 mouth=5 tunnel="tunnel" tunnel-every=8
     figure "burrower" drop=3.9 strike-at=0.1
+    sounds {
+        on "hurt" "worm-hurt" field="target" at="at"
+        on "strikes" "fire-loosed" field="by" at="at"
+        loop "burrower-digs"
+    }
 }
 
 shot "arrow" prefab="arrow" speed=45 range=110 radius=0.4 harm=2 spread=3 effect="arrow-hit"
@@ -27,6 +32,9 @@ effect "arrow-hit" particles="arrow-hit"
 effect "fire-hit" particles="fire-hit"
 effect "burrower-dust" particles="burrower-dust"
 effect "burrower-surfaces" particles="burrower-surfaces"
+// A slain creature comes apart into the gold that it held.
+effect "slain" particles="slain"
+particles "slain" count=70 life=1.3 speed=9 spread=180 radius=1.5 gravity=4 size=0.9 size-end=0.05 color="#ffe9a8" color-end="#d88a1c" blend="add"
 effect "crushed" particles="keepstone-lands"
 particles "arrow-hit" count=6 life=0.3 speed=4 spread=180 gravity=-6 size=0.3 size-end=0.05 color="#fff3cf" color-end="#a89a78" blend="normal"
 particles "fire-hit" count=24 life=0.6 speed=9 spread=180 gravity=-10 size=0.8 size-end=0.1 color="#ffd08a" color-end="#d8401a" blend="add"

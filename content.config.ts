@@ -15,6 +15,7 @@ export default defineContentConfig({
   layers: [ENGINE_CONTENT, AUDIO_CONTENT, 'content', 'art.gen'],
   plugins: [scenePlugin, procgenContent, effectsContent, inputContent, uiContent, audioContent, game],
   makers: models,
+  review: true,
   pictures: './src/pictures.ts',
   art: { exportDir: 'public/assets' },
 });

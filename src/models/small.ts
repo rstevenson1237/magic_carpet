@@ -22,9 +22,10 @@ export const flyingFish = defineModelMaker({
     const c = new Clay(), back = shades(look, r.back), belly = shades(look, r.belly), fin = shades(look, r.fin);
     const shine = c.surface('shine', { rough: 0.35, glow: back[0] });
     c.bone('body', [0, 0.7, 0]);
-    c.bone('tail', [0, 0.7, -0.45], 'body');
+    // The body is stiff, so that a hundred fish are drawn in one batch for each of their bones.
+    c.bone('tail', [0, 0.7, -0.8], 'body');
     c.tube(along([[0, 0.7, -0.95], [0, 0.72, -0.3], [0, 0.7, 0.5], [0, 0.66, 1.15]], 9, (k) => [0.05 + 0.24 * pow(sin(Math.PI * pow(k, 0.8)), 0.8), 0.06 + 0.33 * pow(sin(Math.PI * pow(k, 0.75)), 0.8)]), 8,
-      (k, a) => mix(backAndBelly(back[2], belly[4])(k, a), back[0], sin(k * 40) > 0.55 && sin(a) > 0 ? 0.4 : 0), ['tail', 'body'], shine);
+      (k, a) => mix(backAndBelly(back[2], belly[4])(k, a), back[0], sin(k * 40) > 0.55 && sin(a) > 0 ? 0.4 : 0), 'body', shine);
     c.sail([[0, 0.72, -0.8], [0, 1.0, -1.15], [0, 1.32, -1.45]], [[0, 0.68, -0.85], [0, 0.5, -1.2], [0, 0.14, -1.5]], 0.05, (out) => fin[3 - Math.round(out)]!, 'tail', 2, shine);
     c.sail([[0, 0.95, 0.25], [0, 1.2, -0.05], [0, 1.3, -0.4]], [[0, 0.95, -0.35], [0, 1.05, -0.4], [0, 1.15, -0.5]], 0.05, () => fin[2], 'body', 1, shine);
     for (const [side, x] of SIDES) {
@@ -35,7 +36,7 @@ export const flyingFish = defineModelMaker({
       c.ball([x * 0.19, 0.79, 0.86], [0.1, 0.15, 0.15], look.line, 'body', shine, 0);
     }
     const beat = (by: number): Record<string, Swing[]> => ({
-      tail: [{ axis: 'y', by: 0.45, times: 2 }], body: [{ axis: 'y', by: 0.08, times: 2, from: 0.5 }],
+      tail: [{ axis: 'y', by: 0.6, times: 2 }], body: [{ axis: 'y', by: 0.14, times: 2, from: 0.5 }],
       'fin-left': [{ axis: 'z', by, about: 0.15 }], 'fin-right': [{ axis: 'z', by: -by, about: -0.15 }],
     });
     c.loop('idle', 0.7, beat(0.4));

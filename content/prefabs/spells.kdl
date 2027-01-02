@@ -26,10 +26,16 @@ prefab "skyfall-rock" {
     effects {
         always "skyfall-trail"
     }
+    sounds {
+        loop "rock-falls"
+    }
 }
 prefab "squall-storm" {
     storm speed=3 every=1 climbs=6 height=34
     figure "squall-storm" drop=5.5
+    sounds {
+        loop "storm-winds"
+    }
 }
 
 effect "spark-trail" particles="spark-trail" every=0.03

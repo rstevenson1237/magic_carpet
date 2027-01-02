@@ -6,6 +6,7 @@
 import { ENGINE_VERSION, type ReplayBundle, Transform } from 'display-engine/core';
 import { type CompiledContent, findByName, reloadContent } from 'display-engine/content';
 import { scenePlugin } from 'display-engine/scene';
+import { audioPlugin } from 'display-engine/audio';
 import { budgetOverlay, replayPanel } from 'display-engine/debug';
 import { createEngine, type Engine } from 'display-engine/render';
 import { effectsPlugin } from 'display-engine/effects';
@@ -27,6 +28,8 @@ import { Purse, totalMana } from './sim/mana.ts';
 import { Hands } from './sim/spells.ts';
 import { chosenDifficulty, savedGames } from './view/games.ts';
 import { flightClient } from './view/flight.ts';
+import { hearing } from './view/hearing.ts';
+import { menus as menuDress } from './view/menus.ts';
 
 /** What browser checks read (see CLAUDE.md, "Checks"). */
 interface TestHook {
@@ -60,6 +63,7 @@ const flight = flightClient(input, ui, effects);
 const procgen = procgenPlugin({
   worker: () => new Worker(new URL('./worker.ts', import.meta.url), { type: 'module', name: 'generate' }),
 });
+const audio = audioPlugin({ ui, procgen });
 const budgets = budgetOverlay();
 const panel = replayPanel({ game: HEADLESS.id });
 
@@ -93,6 +97,7 @@ function report(engine: Engine): void {
     waiting: flight.waiting,
     generated: procgen.last?.stats() ?? null,
     stats: engine.stats(),
+    sound: { ...audio.stats(), track: audio.track, enabled: audio.enabled },
     budget: budgets.state ?? null,
   };
 }
@@ -102,8 +107,8 @@ async function start(): Promise<void> {
   const engine = await createEngine({
     canvas: document.querySelector<HTMLElement>('#view')!,
     content,
-    // Order matters: input before what reads it, and flight before the ui, whose HUD shows its values.
-    plugins: [scenePlugin, budgets, panel, saves, procgen, effects, game, input, flight, chosenDifficulty(ui), ui, savedGames(ui, saves), artgenPlugin()],
+    // Order matters: input before what reads it, and flight before the ui, whose HUD shows its values. The sound comes after the ui, whose settings it reads.
+    plugins: [scenePlugin, budgets, panel, saves, procgen, effects, game, input, flight, chosenDifficulty(ui), ui, audio, hearing(ui, audio), menuDress(ui, audio), savedGames(ui, saves), artgenPlugin()],
     seed: HEADLESS.seed,
     loop: manual ? 'manual' : 'auto',
     assetBase: `${import.meta.env.BASE_URL}assets/`,

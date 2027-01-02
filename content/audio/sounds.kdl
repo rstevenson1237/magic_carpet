@@ -1,0 +1,455 @@
+// Every sound of the game, generated from these numbers: nothing is a recording. A `sound` is built of blocks, and the `cue` after it plays it: how
+// loud, and from how near to how far it is heard, in metres from the camera. What plays when is in hears.kdl, and on prefabs in `sounds`.
+// A person judges them on the review page (/review/ in `npm run dev`).
+
+sound-style "default" key="G" scale="harmonic-minor" brightness=0.5 roughness=0.35 ring=1 echo=0.35
+audio-settings "default" voices=28 loops=10 sample-rate=44100 caption-time=2.5
+
+// The air, always there: wind over sand, which rises and falls. Surf, from the sea's side, is part of it.
+sound "wind" loop=9 level=-24 {
+    flow length=9 low=140 high=520 sway=0.7 sway-rate=0.22 gain=1
+    flow length=9 low=900 high=2200 sway=0.8 sway-rate=0.33 gain=0.18
+}
+cue "wind" volume=0.3 sound="wind"
+
+// Spells of the hands.
+sound "spark-cast" variants=4 level=-17 {
+    scatter "glass" count=7 over=0.07 size=0.06 force=0.5 gain=0.5
+    flow length=0.16 low=900 high=3800 attack=0.004 decay=0.12 gain=0.6
+    tone wave="triangle" pitch=1250 slide=-850 attack=0.002 decay=0.12 gain=0.8
+}
+cue "spark-cast" volume=0.34 spatial=#true near=16 far=150 voices=4 sound="spark-cast" { vary pitch=0.06 volume=0.1; }
+sound "claim-cast" variants=4 level=-18 {
+    strike "glass" size=0.14 pitch=1320 force=0.4 damp=1.2 gain=0.6
+    tone wave="sine" pitch=587 slide=590 attack=0.006 decay=0.2 gain=0.9
+    tone wave="sine" pitch=880 slide=880 delay=0.03 attack=0.006 decay=0.18 gain=0.45
+}
+cue "claim-cast" volume=0.3 spatial=#true near=16 far=130 voices=3 sound="claim-cast" { vary pitch=0.04; }
+sound "stone-called" level=-15 {
+    scrape "stone" length=1.1 size=1.6 rate=26 peak=70 force=0.6 gain=0.6
+    tone wave="sine" pitch=74 slide=50 attack=0.1 hold=0.5 decay=0.7 gain=1
+    tone wave="triangle" pitch=294 slide=-150 attack=0.15 hold=0.5 decay=0.6 vibrato=0.02 vibrato-rate=7 gain=0.25
+}
+cue "stone-called" volume=0.6 spatial=#true near=20 far=260 voices=2 sound="stone-called"
+sound "gust" level=-15 {
+    flow length=1.5 low=260 high=2600 sway=0.6 sway-rate=1.3 attack=0.05 decay=1 gain=1
+    flow length=0.9 low=90 high=300 attack=0.02 decay=0.7 gain=0.6
+}
+cue "gust" volume=0.55 spatial=#true near=16 far=160 voices=2 sound="gust"
+sound "mended" level=-18 {
+    strike "metal" size=0.3 pitch=587 force=0.25 damp=0.8 gain=0.5
+    strike "metal" size=0.3 pitch=740 force=0.25 damp=0.8 delay=0.11 gain=0.5
+    strike "metal" size=0.3 pitch=880 force=0.25 damp=0.8 delay=0.22 gain=0.5
+    tone wave="sine" pitch=294 attack=0.25 hold=0.5 decay=0.9 gain=0.5
+}
+cue "mended" volume=0.42 spatial=#true near=16 far=110 voices=2 sound="mended"
+sound "shielded" level=-17 {
+    strike "glass" size=0.8 pitch=440 force=0.5 damp=0.6 gain=0.7
+    tone wave="sine" pitch=220 slide=220 attack=0.04 hold=0.2 decay=0.7 vibrato=0.01 gain=0.8
+    tone wave="triangle" pitch=660 attack=0.08 hold=0.15 decay=0.6 gain=0.3
+}
+cue "shielded" volume=0.45 spatial=#true near=16 far=130 voices=2 sound="shielded"
+sound "earth-moves" variants=3 level=-13 {
+    scatter "dirt" count=70 over=1.1 size=0.5 force=0.7 fall=0.6 gain=0.9
+    scatter "stone" count=18 over=1.2 size=0.7 force=0.5 delay=0.1 gain=0.6
+    flow length=1.4 low=45 high=190 attack=0.03 decay=1 gain=1
+}
+cue "earth-moves" volume=0.7 spatial=#true near=25 far=260 voices=3 sound="earth-moves" { vary pitch=0.08; }
+sound "lightning" variants=4 level=-12 {
+    scatter "ice" count=36 over=0.16 size=0.3 force=0.9 fall=0.8 gain=0.8
+    flow length=0.5 low=1400 high=7000 attack=0.001 decay=0.3 gain=1
+    flow length=1.1 low=60 high=420 delay=0.03 attack=0.01 decay=0.9 gain=0.8
+    tone wave="saw" pitch=2100 slide=-1900 attack=0.001 decay=0.16 cutoff=6000 gain=0.35
+}
+cue "lightning" volume=0.6 spatial=#true near=25 far=320 voices=4 sound="lightning" { vary pitch=0.1 volume=0.1; }
+sound "gathers" level=-18 {
+    scatter "metal" count=34 over=1.5 size=0.05 force=0.3 fall=0.3 gain=0.6
+    tone wave="sine" pitch=392 slide=390 attack=0.3 hold=0.6 decay=0.7 vibrato=0.015 gain=0.7
+}
+cue "gathers" volume=0.45 spatial=#true near=18 far=130 voices=2 sound="gathers"
+sound "homeward" level=-16 {
+    strike "glass" size=0.4 pitch=880 force=0.4 damp=0.7 delay=0.35 gain=0.5
+    flow length=0.8 low=400 high=4200 sway=0.9 sway-rate=2 attack=0.3 decay=0.4 gain=0.7
+    tone wave="sine" pitch=220 slide=900 attack=0.3 hold=0.05 decay=0.5 gain=0.8
+}
+cue "homeward" volume=0.5 spatial=#true near=18 far=150 voices=2 sound="homeward"
+sound "sight" level=-20 {
+    strike "metal" size=0.25 pitch=1175 force=0.2 damp=0.5 gain=0.6
+    tone wave="sine" pitch=587 attack=0.15 hold=0.4 decay=1 vibrato=0.01 gain=0.8
+    tone wave="sine" pitch=880 delay=0.15 attack=0.2 hold=0.3 decay=1 gain=0.4
+}
+cue "sight" volume=0.4 spatial=#true near=16 far=90 voices=2 sound="sight"
+sound "vanishes" level=-20 {
+    flow length=1.3 low=500 high=3000 sway=0.8 sway-rate=1.2 attack=0.1 decay=1 gain=0.8
+    tone wave="sine" pitch=660 slide=-500 attack=0.1 decay=1.1 vibrato=0.03 gain=0.6
+}
+cue "vanishes" volume=0.4 spatial=#true near=16 far=90 voices=2 sound="vanishes"
+sound "snares" level=-15 {
+    strike "cloth" size=0.8 force=0.9 gain=0.8
+    scrape "wood" length=0.6 size=0.3 rate=60 peak=150 force=0.5 gain=0.5
+    tone wave="saw" pitch=180 slide=-90 attack=0.005 decay=0.5 cutoff=900 vibrato=0.06 vibrato-rate=13 gain=0.5
+}
+cue "snares" volume=0.55 spatial=#true near=20 far=170 voices=2 sound="snares"
+sound "siphons" level=-17 {
+    scatter "glass" count=26 over=0.8 size=0.08 force=0.35 gain=0.4
+    tone wave="sine" pitch=990 slide=-760 attack=0.02 hold=0.2 decay=0.7 vibrato=0.05 vibrato-rate=9 gain=0.9
+}
+cue "siphons" volume=0.5 spatial=#true near=20 far=170 voices=2 sound="siphons"
+sound "mirrored" variants=2 level=-16 {
+    strike "metal" size=0.5 pitch=932 force=0.7 damp=0.5 gain=0.9
+    strike "glass" size=0.3 pitch=1864 force=0.5 damp=0.7 delay=0.02 gain=0.6
+}
+cue "mirrored" volume=0.55 spatial=#true near=20 far=200 voices=3 sound="mirrored"
+sound "dead-rise" level=-15 {
+    scatter "bone" count=46 over=1.6 size=0.35 force=0.6 fall=0.2 gain=0.9
+    scatter "dirt" count=40 over=1.4 size=0.4 force=0.5 gain=0.6
+    tone wave="saw" pitch=98 slide=-30 attack=0.4 hold=0.5 decay=1.1 cutoff=480 vibrato=0.04 vibrato-rate=5 gain=0.7
+}
+cue "dead-rise" volume=0.65 spatial=#true near=25 far=280 voices=2 sound="dead-rise"
+sound "sky-opens" level=-14 {
+    flow length=2.2 low=70 high=700 sway=0.3 attack=1.4 decay=0.7 gain=1
+    tone wave="saw" pitch=420 slide=-330 attack=0.9 hold=0.5 decay=0.6 cutoff=1200 gain=0.35
+}
+cue "sky-opens" volume=0.65 spatial=#true near=30 far=360 voices=3 sound="sky-opens"
+sound "storm-comes" level=-14 {
+    flow length=3 low=40 high=260 sway=0.9 sway-rate=0.9 attack=0.3 decay=1.8 gain=1
+    flow length=2.4 low=500 high=1600 sway=0.8 sway-rate=0.7 attack=0.6 decay=1.5 gain=0.3
+}
+cue "storm-comes" volume=0.65 spatial=#true near=30 far=360 voices=2 sound="storm-comes"
+sound "storm-winds" loop=6 level=-17 {
+    flow length=6 low=60 high=380 sway=0.9 sway-rate=0.5 gain=1
+    flow length=6 low=700 high=2600 sway=0.9 sway-rate=0.83 gain=0.3
+}
+cue "storm-winds" volume=0.5 spatial=#true near=25 far=240 voices=2 sound="storm-winds"
+sound "rock-falls" loop=2 level=-16 {
+    flow length=2 low=90 high=900 sway=0.4 sway-rate=3 gain=1
+    flow length=2 low=1500 high=4200 sway=0.5 sway-rate=5 gain=0.25
+}
+cue "rock-falls" volume=0.5 spatial=#true near=20 far=260 voices=3 sound="rock-falls"
+sound "mountain-stirs" level=-13 {
+    scatter "stone" count=40 over=2.4 size=1 force=0.6 fall=0.2 gain=0.7
+    flow length=3 low=30 high=150 sway=0.7 sway-rate=2.2 attack=0.5 decay=1.5 gain=1
+    tone wave="sine" pitch=42 attack=0.4 hold=1.4 decay=1.2 vibrato=0.06 vibrato-rate=6 gain=0.8
+}
+cue "mountain-stirs" volume=0.8 spatial=#true near=35 far=420 voices=2 sound="mountain-stirs"
+sound "refused" level=-22 {
+    strike "wood" size=0.25 force=0.4 damp=1.6 gain=0.8
+    strike "wood" size=0.3 force=0.4 damp=1.6 delay=0.09 gain=0.8
+}
+cue "refused" bus="interface" volume=0.35 voices=1 sound="refused"
+
+// Where things land.
+sound "spark-hit" variants=4 level=-16 {
+    scatter "stone" count=12 over=0.18 size=0.12 force=0.6 gain=0.7
+    flow length=0.25 low=300 high=2400 attack=0.002 decay=0.2 gain=0.9
+}
+cue "spark-hit" volume=0.36 spatial=#true near=14 far=170 voices=5 sound="spark-hit" { vary pitch=0.1 volume=0.15; }
+sound "claim-hit" variants=3 level=-18 {
+    strike "glass" size=0.2 pitch=1175 force=0.35 damp=0.8 gain=0.7
+    strike "glass" size=0.16 pitch=1568 force=0.3 damp=0.8 delay=0.05 gain=0.5
+}
+cue "claim-hit" volume=0.3 spatial=#true near=14 far=140 voices=3 sound="claim-hit" { vary pitch=0.05; }
+sound "mana-claimed" variants=3 level=-16 {
+    strike "metal" size=0.22 pitch=880 force=0.35 damp=0.6 gain=0.8
+    strike "metal" size=0.18 pitch=1175 force=0.35 damp=0.6 delay=0.07 gain=0.8
+    strike "metal" size=0.15 pitch=1480 force=0.3 damp=0.6 delay=0.14 gain=0.6
+}
+cue "mana-claimed" volume=0.42 voices=2 sound="mana-claimed"
+sound "mana-banked" variants=3 level=-20 {
+    scatter "metal" count=11 over=0.3 size=0.07 force=0.4 fall=0.3 gain=0.9
+}
+cue "mana-banked" volume=0.3 voices=2 sound="mana-banked" { vary pitch=0.06; }
+sound "fire-loosed" variants=4 level=-15 {
+    flow length=0.5 low=120 high=900 attack=0.01 decay=0.35 gain=1
+    flow length=0.35 low=1500 high=4200 attack=0.005 decay=0.25 gain=0.3
+    tone wave="sine" pitch=190 slide=-110 attack=0.005 decay=0.2 gain=0.6
+}
+cue "fire-loosed" volume=0.5 spatial=#true near=18 far=170 voices=4 sound="fire-loosed" { vary pitch=0.1; }
+sound "fire-hit" variants=4 level=-15 {
+    scatter "wood" count=16 over=0.4 size=0.12 force=0.5 gain=0.5
+    flow length=0.5 low=90 high=1100 attack=0.002 decay=0.4 gain=1
+}
+cue "fire-hit" volume=0.45 spatial=#true near=16 far=170 voices=4 sound="fire-hit" { vary pitch=0.12; }
+sound "rock-lands" variants=3 level=-9 {
+    strike "stone" size=3 force=1 damp=1.2 gain=1
+    scatter "stone" count=40 over=1.3 size=0.6 force=0.7 delay=0.05 gain=0.8
+    flow length=1.9 low=30 high=260 attack=0.004 decay=1.6 gain=1
+    tone wave="sine" pitch=62 slide=-34 attack=0.003 decay=0.9 gain=1
+}
+cue "rock-lands" volume=0.9 spatial=#true near=40 far=420 voices=3 sound="rock-lands" { vary pitch=0.08; }
+sound "bow" variants=4 level=-20 {
+    strike "wood" size=0.35 force=0.5 damp=1.8 gain=0.8
+    flow length=0.18 low=1200 high=3600 delay=0.02 attack=0.01 decay=0.14 gain=0.5
+    tone wave="triangle" pitch=150 slide=-40 attack=0.002 decay=0.1 gain=0.6
+}
+cue "bow" volume=0.3 spatial=#true near=14 far=130 voices=4 sound="bow" { vary pitch=0.1 volume=0.2; }
+sound "arrow-hit" variants=4 level=-21 {
+    strike "wood" size=0.18 force=0.6 damp=1.8 gain=0.9
+    scatter "dirt" count=6 over=0.08 size=0.1 force=0.4 gain=0.5
+}
+cue "arrow-hit" volume=0.25 spatial=#true near=12 far=100 voices=3 sound="arrow-hit" { vary pitch=0.12 volume=0.2; }
+
+// The player.
+sound "wound" variants=4 level=-14 {
+    strike "flesh" size=0.9 force=0.8 gain=1
+    strike "cloth" size=0.7 force=0.8 delay=0.01 gain=0.6
+    tone wave="sine" pitch=130 slide=-70 attack=0.002 decay=0.18 gain=0.8
+}
+cue "wound" volume=0.55 voices=2 sound="wound" { vary pitch=0.08; }
+sound "you-fall" level=-14 {
+    strike "metal" size=2 pitch=147 force=0.5 damp=0.4 gain=0.9
+    flow length=1.8 low=80 high=700 sway=0.5 attack=0.1 decay=1.5 gain=0.5
+    tone wave="triangle" pitch=440 slide=-340 attack=0.02 hold=0.2 decay=1.3 vibrato=0.03 gain=0.6
+}
+cue "you-fall" volume=0.65 voices=1 sound="you-fall"
+cue "wizard-falls" volume=0.5 spatial=#true near=25 far=320 voices=2 sound="you-fall"
+sound "you-return" level=-16 {
+    strike "metal" size=0.5 pitch=440 force=0.4 damp=0.5 gain=0.7
+    strike "metal" size=0.4 pitch=587 force=0.4 damp=0.5 delay=0.14 gain=0.7
+    flow length=1.2 low=300 high=2400 sway=0.7 attack=0.3 decay=0.8 gain=0.4
+}
+cue "you-return" volume=0.5 voices=1 sound="you-return"
+
+// Castles, balloons and houses.
+sound "castle-grows" level=-9 {
+    strike "stone" size=3 force=1 damp=1 gain=1
+    scatter "stone" count=60 over=2.2 size=0.8 force=0.6 fall=0.3 delay=0.1 gain=0.8
+    scrape "stone" length=1.9 size=2 rate=18 peak=46 force=0.7 delay=0.1 gain=0.6
+    flow length=2.4 low=32 high=170 attack=0.01 decay=1.8 gain=0.9
+}
+cue "castle-grows" volume=0.9 spatial=#true near=45 far=480 voices=2 sound="castle-grows"
+sound "fanfare" level=-17 {
+    strike "metal" size=0.6 pitch=294 force=0.5 damp=0.5 gain=0.7
+    strike "metal" size=0.5 pitch=370 force=0.5 damp=0.5 delay=0.16 gain=0.7
+    strike "metal" size=0.5 pitch=440 force=0.5 damp=0.5 delay=0.32 gain=0.7
+    strike "metal" size=0.4 pitch=587 force=0.6 damp=0.4 delay=0.48 gain=0.9
+}
+cue "fanfare" volume=0.5 voices=1 sound="fanfare"
+sound "wall-hit" variants=4 level=-14 {
+    strike "stone" size=1.3 force=0.8 damp=1.4 gain=1
+    scatter "stone" count=14 over=0.5 size=0.25 force=0.5 delay=0.03 gain=0.6
+}
+cue "wall-hit" volume=0.5 spatial=#true near=35 far=300 voices=3 sound="wall-hit" { vary pitch=0.12 volume=0.15; }
+sound "castle-falls" level=-8 {
+    strike "stone" size=3 force=1 damp=0.8 gain=1
+    strike "stone" size=2.4 force=0.9 damp=0.9 delay=0.4 gain=0.9
+    scatter "stone" count=130 over=3.2 size=1 force=0.8 fall=0.5 gain=1
+    scatter "wood" count=24 over=2.2 size=0.7 force=0.7 delay=0.2 gain=0.5
+    flow length=3.6 low=28 high=240 sway=0.5 attack=0.01 decay=2.8 gain=1
+}
+cue "castle-falls" volume=1 spatial=#true near=60 far=700 voices=2 sound="castle-falls"
+sound "horn" level=-15 {
+    tone wave="saw" pitch=147 attack=0.08 hold=0.9 decay=0.5 cutoff=900 vibrato=0.006 vibrato-rate=5 gain=0.8
+    tone wave="saw" pitch=147.9 attack=0.08 hold=0.9 decay=0.5 cutoff=700 gain=0.6
+    tone wave="saw" pitch=220 delay=0.5 attack=0.08 hold=0.5 decay=0.6 cutoff=1100 vibrato=0.008 gain=0.7
+}
+cue "horn" volume=0.5 voices=1 sound="horn"
+sound "balloon-lost" level=-15 {
+    strike "cloth" size=1.6 force=1 gain=1
+    flow length=1.4 low=300 high=2200 sway=0.9 sway-rate=6 attack=0.005 decay=1.1 gain=0.7
+    tone wave="triangle" pitch=520 slide=-400 attack=0.02 decay=1.1 gain=0.3
+}
+cue "balloon-lost" volume=0.6 spatial=#true near=30 far=360 voices=2 sound="balloon-lost"
+sound "house-claimed" level=-17 {
+    strike "wood" size=0.6 force=0.6 damp=1.2 gain=0.6
+    strike "metal" size=0.35 pitch=587 force=0.4 damp=0.5 delay=0.08 gain=0.8
+    strike "metal" size=0.3 pitch=880 force=0.4 damp=0.5 delay=0.2 gain=0.8
+}
+cue "house-claimed" volume=0.5 spatial=#true near=35 far=220 voices=2 sound="house-claimed"
+sound "house-burns" level=-12 {
+    strike "wood" size=2 force=0.9 gain=0.9
+    scatter "wood" count=60 over=2.2 size=0.4 force=0.6 fall=0.3 gain=0.8
+    flow length=2.6 low=70 high=800 sway=0.5 sway-rate=3 attack=0.05 decay=1.8 gain=1
+}
+cue "house-burns" volume=0.7 spatial=#true near=30 far=320 voices=2 sound="house-burns"
+sound "waters" level=-14 {
+    scatter "glass" count=30 over=2 size=0.3 force=0.2 gain=0.15
+    flow length=3.4 low=120 high=900 sway=0.7 sway-rate=0.8 attack=0.4 decay=2 gain=1
+    flow length=3 low=1500 high=5000 sway=0.9 sway-rate=1.1 delay=0.3 attack=0.6 decay=1.8 gain=0.4
+}
+cue "waters" volume=0.65 spatial=#true near=35 far=360 voices=2 sound="waters"
+cue "tide" volume=0.6 voices=1 sound="waters"
+
+// Creatures.
+sound "burrower-up" level=-11 {
+    scatter "dirt" count=90 over=1 size=0.6 force=0.8 fall=0.6 gain=1
+    flow length=1.3 low=50 high=420 attack=0.01 decay=1 gain=0.9
+    tone wave="saw" pitch=86 slide=50 attack=0.05 hold=0.3 decay=0.7 cutoff=650 vibrato=0.1 vibrato-rate=17 gain=0.8
+}
+cue "burrower-up" volume=0.75 spatial=#true near=25 far=240 voices=2 sound="burrower-up"
+sound "burrower-digs" loop=3 level=-20 {
+    scrape "dirt" length=3 size=0.9 rate=22 peak=38 force=0.5 gain=0.8
+    flow length=3 low=40 high=170 sway=0.6 sway-rate=0.66 gain=1
+}
+cue "burrower-digs" volume=0.4 spatial=#true near=12 far=85 voices=2 sound="burrower-digs"
+sound "worm-hurt" variants=3 level=-14 {
+    strike "flesh" size=1.4 force=0.9 gain=0.8
+    tone wave="saw" pitch=170 slide=-90 attack=0.01 hold=0.08 decay=0.4 cutoff=900 vibrato=0.12 vibrato-rate=19 gain=0.9
+}
+cue "worm-hurt" volume=0.5 spatial=#true near=20 far=190 voices=2 sound="worm-hurt" { vary pitch=0.12; }
+sound "crab-clacks" loop=1.8 level=-22 {
+    scatter "bone" count=13 over=1.7 size=0.3 force=0.5 fall=0 gain=1
+}
+cue "crab-clacks" volume=0.4 spatial=#true near=10 far=80 voices=2 sound="crab-clacks"
+sound "shell-hurt" variants=3 level=-15 {
+    strike "bone" size=1.1 force=0.9 damp=1.2 gain=1
+    scatter "metal" count=8 over=0.3 size=0.08 force=0.4 gain=0.5
+}
+cue "shell-hurt" volume=0.5 spatial=#true near=20 far=190 voices=2 sound="shell-hurt" { vary pitch=0.1; }
+sound "gulp" level=-15 {
+    strike "flesh" size=0.8 force=0.6 gain=0.8
+    scatter "metal" count=12 over=0.4 size=0.07 force=0.4 delay=0.1 gain=0.6
+    tone wave="sine" pitch=210 slide=-130 attack=0.01 decay=0.22 gain=0.9
+}
+cue "gulp" volume=0.5 spatial=#true near=16 far=140 voices=2 sound="gulp"
+sound "egg-cracks" level=-16 {
+    strike "bone" size=0.4 force=0.8 damp=1.2 gain=1
+    scatter "bone" count=22 over=0.5 size=0.1 force=0.5 delay=0.08 gain=0.7
+}
+cue "egg-cracks" volume=0.5 spatial=#true near=16 far=150 voices=2 sound="egg-cracks"
+sound "stingers" loop=2.4 level=-20 {
+    flow length=2.4 low=700 high=1600 sway=0.3 gain=0.1
+    tone wave="saw" pitch=172.5 hold=2.38 attack=0.01 decay=0.01 cutoff=1400 vibrato=0.035 vibrato-rate=7.5 gain=0.7
+    tone wave="saw" pitch=190 hold=2.38 attack=0.01 decay=0.01 cutoff=1100 vibrato=0.05 vibrato-rate=5 gain=0.5
+}
+cue "stingers" volume=0.34 spatial=#true near=5 far=60 voices=3 sound="stingers" { vary pitch=0.12; }
+sound "sting" variants=3 level=-16 {
+    strike "flesh" size=0.3 force=0.8 gain=0.8
+    tone wave="saw" pitch=520 slide=-280 attack=0.003 decay=0.14 cutoff=2600 gain=0.7
+}
+cue "sting" volume=0.45 spatial=#true near=16 far=110 voices=3 sound="sting" { vary pitch=0.12; }
+sound "mirage-comes" level=-15 {
+    scatter "glass" count=24 over=0.7 size=0.1 force=0.4 gain=0.4
+    flow length=1.1 low=250 high=3200 sway=0.9 sway-rate=2 attack=0.02 decay=0.9 gain=0.8
+    tone wave="triangle" pitch=147 slide=150 attack=0.02 hold=0.1 decay=0.8 vibrato=0.05 vibrato-rate=8 gain=0.8
+}
+cue "mirage-comes" volume=0.6 spatial=#true near=25 far=220 voices=2 sound="mirage-comes"
+sound "mirage-hums" loop=4 level=-22 {
+    tone wave="triangle" pitch=147 hold=3.98 attack=0.01 decay=0.01 vibrato=0.02 vibrato-rate=3 gain=0.8
+    tone wave="triangle" pitch=155.5 hold=3.98 attack=0.01 decay=0.01 vibrato=0.015 vibrato-rate=2 gain=0.5
+    tone wave="sine" pitch=294 hold=3.98 attack=0.01 decay=0.01 vibrato=0.03 vibrato-rate=4 gain=0.35
+}
+cue "mirage-hums" volume=0.35 spatial=#true near=10 far=80 voices=2 sound="mirage-hums"
+sound "jinn-hurt" variants=3 level=-15 {
+    flow length=0.5 low=300 high=2000 attack=0.005 decay=0.4 gain=0.6
+    tone wave="triangle" pitch=330 slide=-170 attack=0.01 hold=0.05 decay=0.45 vibrato=0.08 vibrato-rate=10 gain=1
+}
+cue "jinn-hurt" volume=0.5 spatial=#true near=20 far=190 voices=2 sound="jinn-hurt" { vary pitch=0.1; }
+sound "eagle-cries" variants=3 level=-15 {
+    flow length=0.6 low=1500 high=4000 attack=0.02 decay=0.4 gain=0.2
+    tone wave="saw" pitch=1500 slide=-720 attack=0.03 hold=0.18 decay=0.5 cutoff=3600 vibrato=0.04 vibrato-rate=17 gain=0.9
+}
+cue "eagle-cries" volume=0.5 spatial=#true near=25 far=260 voices=2 sound="eagle-cries" { vary pitch=0.08; }
+sound "maw-rumbles" loop=5 level=-19 {
+    flow length=5 low=60 high=420 sway=0.8 sway-rate=0.6 gain=0.9
+    tone wave="saw" pitch=55 hold=4.98 attack=0.01 decay=0.01 cutoff=260 vibrato=0.05 vibrato-rate=2 gain=0.7
+}
+cue "maw-rumbles" volume=0.5 spatial=#true near=25 far=160 voices=1 sound="maw-rumbles"
+sound "maw-gathers" level=-14 {
+    scatter "ice" count=36 over=0.8 size=0.12 force=0.5 fall=0 gain=0.5
+    tone wave="saw" pitch=70 slide=150 attack=0.3 hold=0.3 decay=0.3 cutoff=800 vibrato=0.1 vibrato-rate=14 gain=1
+}
+cue "maw-gathers" volume=0.65 spatial=#true near=30 far=260 voices=2 sound="maw-gathers"
+sound "beast-hurt" variants=3 level=-13 {
+    strike "flesh" size=2 force=0.9 gain=0.7
+    tone wave="saw" pitch=105 slide=-42 attack=0.02 hold=0.15 decay=0.6 cutoff=720 vibrato=0.09 vibrato-rate=21 gain=1
+}
+cue "beast-hurt" volume=0.55 spatial=#true near=25 far=240 voices=2 sound="beast-hurt" { vary pitch=0.1; }
+sound "drake-wings" loop=1.9 level=-19 {
+    strike "cloth" size=1.6 force=0.7 gain=0.9
+    strike "cloth" size=1.6 force=0.7 delay=0.95 gain=0.8
+    flow length=1.9 low=90 high=600 sway=1 sway-rate=1.05 gain=0.9
+}
+cue "drake-wings" volume=0.5 spatial=#true near=16 far=130 voices=2 sound="drake-wings"
+sound "drake-cries" variants=2 level=-13 {
+    flow length=1.1 low=200 high=1700 attack=0.03 decay=0.8 gain=0.6
+    tone wave="saw" pitch=390 slide=-190 attack=0.05 hold=0.3 decay=0.7 cutoff=1700 vibrato=0.06 vibrato-rate=24 gain=1
+}
+cue "drake-cries" volume=0.6 spatial=#true near=35 far=380 voices=2 sound="drake-cries"
+sound "breath" variants=3 level=-13 {
+    flow length=0.9 low=80 high=900 attack=0.03 decay=0.6 gain=1
+    flow length=0.8 low=1200 high=3600 attack=0.05 decay=0.5 gain=0.3
+}
+cue "breath" volume=0.55 spatial=#true near=25 far=260 voices=3 sound="breath" { vary pitch=0.1; }
+sound "sleeper-breathes" loop=7 level=-19 {
+    flow length=7 low=40 high=300 sway=1 sway-rate=0.143 gain=1
+    tone wave="sine" pitch=46 hold=6.98 attack=0.01 decay=0.01 vibrato=0.08 vibrato-rate=0.43 gain=0.6
+}
+cue "sleeper-breathes" volume=0.6 spatial=#true near=50 far=230 voices=1 sound="sleeper-breathes"
+sound "sleeper-roars" level=-8 {
+    scatter "stone" count=90 over=3 size=1 force=0.8 fall=0.4 gain=0.7
+    flow length=3.6 low=30 high=300 sway=0.6 attack=0.05 decay=2.4 gain=1
+    tone wave="saw" pitch=66 slide=26 delay=0.5 attack=0.3 hold=1 decay=1.5 cutoff=620 vibrato=0.08 vibrato-rate=16 gain=1
+    tone wave="saw" pitch=99 slide=34 delay=0.6 attack=0.3 hold=0.9 decay=1.4 cutoff=900 vibrato=0.08 vibrato-rate=19 gain=0.6
+}
+cue "sleeper-roars" volume=1 spatial=#true near=90 far=900 voices=1 sound="sleeper-roars"
+sound "slain" variants=2 level=-14 {
+    scatter "metal" count=26 over=0.9 size=0.08 force=0.5 delay=0.1 gain=0.7
+    flow length=1 low=100 high=1200 attack=0.01 decay=0.8 gain=0.7
+    tone wave="triangle" pitch=294 slide=-180 attack=0.01 decay=0.7 gain=0.6
+}
+cue "slain" volume=0.6 spatial=#true near=30 far=280 voices=3 sound="slain"
+sound "bones-fall" variants=4 level=-18 {
+    scatter "bone" count=16 over=0.5 size=0.25 force=0.6 fall=0.5 gain=1
+}
+cue "bones-fall" volume=0.45 spatial=#true near=14 far=140 voices=3 sound="bones-fall" { vary pitch=0.12; }
+sound "gulls-far" loop=11 level=-26 {
+    flow length=11 low=300 high=900 sway=0.9 sway-rate=0.27 gain=0.06
+    tone wave="saw" pitch=1250 slide=-420 delay=0.6 attack=0.03 hold=0.08 decay=0.18 cutoff=3200 repeat=3 gap=0.14 gain=1
+    tone wave="saw" pitch=1420 slide=-510 delay=4.9 attack=0.03 hold=0.05 decay=0.2 cutoff=3000 repeat=4 gap=0.12 gain=0.7
+    tone wave="saw" pitch=1130 slide=-330 delay=8.3 attack=0.04 hold=0.12 decay=0.25 cutoff=2800 repeat=2 gap=0.2 gain=0.8
+}
+cue "gulls-far" volume=0.3 spatial=#true near=15 far=140 voices=1 sound="gulls-far"
+
+// Standing stones.
+sound "stone-hums" loop=6 level=-23 {
+    tone wave="sine" pitch=110 hold=5.98 attack=0.01 decay=0.01 vibrato=0.01 vibrato-rate=0.5 gain=0.9
+    tone wave="sine" pitch=165 hold=5.98 attack=0.01 decay=0.01 vibrato=0.012 vibrato-rate=0.67 gain=0.5
+    tone wave="triangle" pitch=220.5 hold=5.98 attack=0.01 decay=0.01 vibrato=0.008 vibrato-rate=0.33 gain=0.25
+}
+cue "stone-hums" volume=0.4 spatial=#true near=10 far=90 voices=2 sound="stone-hums"
+sound "stone-wakes" level=-15 {
+    strike "stone" size=2 pitch=147 force=0.6 damp=0.5 gain=0.8
+    strike "glass" size=0.5 pitch=587 force=0.4 damp=0.4 delay=0.25 gain=0.6
+    strike "glass" size=0.4 pitch=740 force=0.4 damp=0.4 delay=0.45 gain=0.6
+    strike "glass" size=0.4 pitch=880 force=0.4 damp=0.4 delay=0.65 gain=0.7
+}
+cue "stone-wakes" volume=0.6 voices=1 sound="stone-wakes"
+sound "danger" level=-14 {
+    strike "metal" size=2.6 pitch=78 force=0.9 damp=0.3 gain=1
+    tone wave="saw" pitch=155 attack=0.05 hold=0.4 decay=0.9 cutoff=600 vibrato=0.03 vibrato-rate=11 gain=0.5
+}
+cue "danger" volume=0.6 voices=1 sound="danger"
+
+// The end of a match.
+sound "won" level=-13 {
+    strike "metal" size=0.7 pitch=294 force=0.5 damp=0.4 gain=0.8
+    strike "metal" size=0.6 pitch=370 force=0.5 damp=0.4 delay=0.2 gain=0.8
+    strike "metal" size=0.6 pitch=440 force=0.5 damp=0.4 delay=0.4 gain=0.8
+    strike "metal" size=0.5 pitch=587 force=0.5 damp=0.35 delay=0.6 gain=0.9
+    strike "metal" size=0.45 pitch=740 force=0.55 damp=0.3 delay=0.9 gain=0.9
+    strike "metal" size=0.4 pitch=880 force=0.6 damp=0.25 delay=1.2 gain=1
+    tone wave="triangle" pitch=147 attack=0.5 hold=1.2 decay=1.6 gain=0.5
+}
+cue "won" volume=0.75 voices=1 sound="won"
+sound "lost" level=-14 {
+    strike "metal" size=1.6 pitch=220 force=0.5 damp=0.3 gain=0.8
+    strike "metal" size=1.8 pitch=185 force=0.5 damp=0.3 delay=0.5 gain=0.8
+    strike "metal" size=2 pitch=156 force=0.5 damp=0.3 delay=1 gain=0.8
+    strike "metal" size=2.6 pitch=147 force=0.6 damp=0.2 delay=1.6 gain=1
+}
+cue "lost" volume=0.7 voices=1 sound="lost"
+
+// Menus: a fingertip on wood, a small bell, and the same going back.
+sound "menu-move" variants=3 level=-24 { strike "wood" size=0.12 force=0.35 damp=1.8; }
+cue "ui-move" bus="interface" volume=0.3 voices=2 sound="menu-move"
+sound "menu-accept" level=-21 {
+    strike "wood" size=0.15 force=0.5 damp=1.6 gain=0.7
+    strike "metal" size=0.2 pitch=1175 force=0.3 damp=0.7 delay=0.03 gain=0.7
+}
+cue "ui-accept" bus="interface" volume=0.4 voices=2 sound="menu-accept"
+sound "menu-back" level=-22 {
+    strike "wood" size=0.2 force=0.5 damp=1.6 gain=0.8
+    strike "metal" size=0.25 pitch=784 force=0.25 damp=0.9 delay=0.03 gain=0.6
+}
+cue "ui-back" bus="interface" volume=0.38 voices=2 sound="menu-back"

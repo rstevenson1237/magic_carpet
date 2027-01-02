@@ -40,6 +40,7 @@ import { House, HouseClaimed, HouseLost, houseSystem, HouseWavers } from './vill
 import { Warden, wardenSystem } from './warden.ts';
 import { washSystem, WaterRulesKind } from './water.ts';
 import { Body, bodySystem, Caster, refillSystem, Refused, Wizard, WizardBack, WizardFell, WizardHome } from './wizard.ts';
+import { HearsKind, ScoreKind } from './sounds.ts';
 
 /** The game's plugin: every component, command, generator and system it adds. content.config.ts and the page both list it. */
 export const game: Plugin = {
@@ -58,7 +59,7 @@ export const game: Plugin = {
     Shrugged, Eaten, EggsLaid, EggHatched, MirageCame, HouseClaimed, HouseWavers, HouseLost, UndeadRose, UndeadFell,
     MawGathers, CinderwingHunts, CinderwingLost, SleeperWoke, SleeperSettled, TideRises, TideStands],
   resources: [LandRef, LandEdits, Difficulty],
-  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind, DifficultyKind, SurfaceKind, ClothKind, SignsKind],
+  kinds: [LandRulesKind, LandToolKind, SpellKind, CastleRulesKind, CastleLevelKind, CastleRingKind, ShotKind, WaterRulesKind, MindKind, UndeadKind, DifficultyKind, SurfaceKind, ClothKind, SignsKind, HearsKind, ScoreKind],
   generators: [IslandGen],
   systems: [
     difficultySystem, steerSystem, chooseSystem, rivalSystem, launchSystem,

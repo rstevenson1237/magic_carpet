@@ -11,6 +11,7 @@ export interface Hook {
   info: {
     level: string; tick: number; hash?: string; middle: number; edited: number; view: string; player: [number, number, number] | null;
     mana: number; health: number | null; castle: { level: number; banked: number } | null; winner: number; hands: [string, string] | null;
+    sound: { enabled: boolean; track: string | null; intensity: string; recent: string[]; failed: number };
     ui: { state: string }; generated: { generated: number; failed: number };
     stats: { geometries: number; textures: number; views: number; calls: number; triangles: number };
   };

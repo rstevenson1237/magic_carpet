@@ -24,6 +24,9 @@ prefab "castle" {
     purse 0
     castle
     castle-look stone="#dcb684" shade="#ecd8b0" roof="#2f9aa6" door="#8a5a34" inside="#2a1a14" gold="#e8b64a"
+    sounds {
+        on "strikes" "bow" field="by" at="at"
+    }
 }
 prefab "balloon" {
     purse 0
