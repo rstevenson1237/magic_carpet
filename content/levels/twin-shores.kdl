@@ -1,0 +1,101 @@
+// Twin Shores: an island for two people (docs/PLAN.md, "Two players"). Each wizard has a half of it, and the two halves are the same, turned half way round.
+// Only the stones of Cloak and Lookout differ, one on each side, as far from both. Its mana: 6 houses of 40, 12 shoals of 80, 4 burrowers of 40, 2 hoarders of 20,
+// 2 mirages of 30 and 12 loose globes of 10.
+level "twin-shores" {
+    environment background="#f2cfa6" {
+        fog "#f2cfa6" near=250 far=500
+        ambient "#bdb6c6" intensity=1.2
+        sky top="#47749e" horizon="#f2cfa6" bottom="#f2cfa6" sun-size=4
+        sun "#ffd69c" intensity=2.1 {
+            direction 0.5 -0.6 0.3
+        }
+    }
+    generate "island" seed=24 radius=250 ragged=0.5 height=38 depth=11 feature=160 parts=2
+    spawn "land"
+    spawn "sea"
+    spawn "carpet" name="player" {
+        at 0 12 430
+        facing 180
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall" "firemount"
+        }
+    }
+    spawn "friend-carpet" name="friend" {
+        at 0 12 -430
+        facing 0
+        hands left="spark" right="claim" {
+            knows "spark" "claim" "keepstone" "tailwind" "mend" "ward" "arc" "furrow" "upheave" "skyfall" "squall" "firemount"
+        }
+    }
+    spawn "balance" {
+        goal 780 first=31
+    }
+    spawn "spell-stone" {
+        at -150 0 40
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 150 0 -40
+        stone spell="gather"
+    }
+    spawn "spell-stone" {
+        at 60 0 210
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at -60 0 -210
+        stone spell="homeward"
+    }
+    spawn "spell-stone" {
+        at 0 0 0
+        stone spell="siphon"
+    }
+    spawn "spell-stone" {
+        at 230 0 0
+        stone spell="cloak"
+    }
+    spawn "spell-stone" {
+        at -230 0 0
+        stone spell="lookout"
+    }
+    spawn "house" { at -96 0 200; }
+    spawn "house" { at -82 0 214; }
+    spawn "house" { at -104 0 220; }
+    spawn "house" { at 96 0 -200; }
+    spawn "house" { at 82 0 -214; }
+    spawn "house" { at 104 0 -220; }
+    spawn "globe" { at -20 0 310; }
+    spawn "globe" { at 4 0 320; }
+    spawn "globe" { at 24 0 306; }
+    spawn "globe" { at -8 0 290; }
+    spawn "globe" { at 40 0 322; }
+    spawn "globe" { at 14 0 280; }
+    spawn "globe" { at 20 0 -310; }
+    spawn "globe" { at -4 0 -320; }
+    spawn "globe" { at -24 0 -306; }
+    spawn "globe" { at 8 0 -290; }
+    spawn "globe" { at -40 0 -322; }
+    spawn "globe" { at -14 0 -280; }
+    spawn "glimmer-shoal" { at -110 0 250; }
+    spawn "glimmer-shoal" { at 100 0 290; }
+    spawn "glimmer-shoal" { at 70 0 140; }
+    spawn "glimmer-shoal" { at -170 0 120; }
+    spawn "glimmer-shoal" { at 150 0 180; }
+    spawn "glimmer-shoal" { at 0 0 370; }
+    spawn "glimmer-shoal" { at 110 0 -250; }
+    spawn "glimmer-shoal" { at -100 0 -290; }
+    spawn "glimmer-shoal" { at -70 0 -140; }
+    spawn "glimmer-shoal" { at 170 0 -120; }
+    spawn "glimmer-shoal" { at -150 0 -180; }
+    spawn "glimmer-shoal" { at 0 0 -370; }
+    spawn "burrower" { at -60 0 150; }
+    spawn "burrower" { at 110 0 110; }
+    spawn "burrower" { at 60 0 -150; }
+    spawn "burrower" { at -110 0 -110; }
+    spawn "hoarder" { at 190 0 90; }
+    spawn "hoarder" { at -190 0 -90; }
+    spawn "mirage" { at 30 0 90; }
+    spawn "mirage" { at -30 0 -90; }
+    spawn "gulls" { at 60 0 360; }
+    spawn "gulls" { at -60 0 -360; }
+}

@@ -2,6 +2,7 @@
 
 import { defineComponent, defineEvent, defineSystem, t, type DataOf, type World } from 'display-engine/core';
 import { Castle } from './castle.ts';
+import { levelTick } from './clock.ts';
 import { Purse } from './mana.ts';
 
 export const Goal = defineComponent('Goal', {
@@ -9,7 +10,7 @@ export const Goal = defineComponent('Goal', {
   target: t.int(100),
   /** The mana a castle must hold to grow to level 2. Each level after that needs twice as much, so this sets how high a castle must grow to hold the target. */
   first: t.int(4),
-  /** The player who won, and the tick in which they did. -1 until then. */
+  /** The player who won, and the level's tick in which they did. -1 until then. */
   winner: t.int(-1).state(),
   wonAt: t.int(-1).state(),
   /** The share of the target at which everyone is warned about a castle, and the players it was given for. */
@@ -46,7 +47,7 @@ export const goalSystem = defineSystem({
         }
         if (mana < goal.target) continue;
         goal.winner = world.need(c, Castle).owner;
-        goal.wonAt = world.tick;
+        goal.wonAt = levelTick(world);
         world.emit(BalanceRestored, { player: goal.winner, mana });
         break;
       }

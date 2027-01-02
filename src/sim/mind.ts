@@ -10,6 +10,7 @@ import { hash2 } from 'display-engine/procgen/gen';
 import { Balloon } from './balloons.ts';
 import { findTarget } from './bolts.ts';
 import { castleOf, Castle, groundOf, halfOf, hasLevel, keepstoneAt, manaFor, siteAt, type CastleData } from './castle.ts';
+import { levelTime } from './clock.ts';
 import { difficultyOf } from './difficulty.ts';
 import { Carpet, type Fly } from './flight.ts';
 import { goalOf } from './goal.ts';
@@ -209,7 +210,7 @@ function planFor(world: World, e: Entity, player: number, at: Vec, mind: Mind): 
   if (stone !== undefined) return stone;
 
   // Each stretch of 15 seconds is for hunting or for rest.
-  if (home !== undefined && world.tick * world.dt < mind.hurries && hash2(world.seed + 7 * player, Math.floor((world.tick * world.dt) / 15), 4) >= mind.busy) {
+  if (home !== undefined && levelTime(world) < mind.hurries && hash2(world.seed + 7 * player, Math.floor((world.tick * world.dt) / 15), 4) >= mind.busy) {
     return { to: over(home.at), spell: undefined, within: 0, circle: 45 };
   }
 
@@ -354,7 +355,7 @@ function attackerOf(world: World, player: number, castle: CastleData, at: Vec): 
 
 /** The castle that a wizard means to raid now, or 0: in its time for raids one that it likes, and at any time one that is close to winning. */
 export function raidTarget(world: World, player: number, at: { x: number; z: number }, mind: Mind, castle: CastleData | undefined): Entity {
-  const now = world.tick * world.dt, since = now - mind.raidAfter;
+  const now = levelTime(world), since = now - mind.raidAfter;
   if (castle === undefined || castle.level < mind.raidLevel) return 0;
   const others = world.query(Castle, Purse).entities().filter((c) => {
     const other = world.need(c, Castle);

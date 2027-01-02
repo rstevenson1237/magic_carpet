@@ -1,0 +1,4 @@
+// Two players over the internet (src/net/, src/view/friend.ts). `rooms` is where two players meet: a copy of the server in rooms/, whose README
+// says how to set one up. While it is empty, the menu says that two-player is not set up yet.
+friend "default" rooms="" site="https://rstevenson1237.github.io/magic_carpet/" stun="stun:stun.cloudflare.com:3478" stand-in="duelist" stand-in-name="rival-stand-in" {
+}

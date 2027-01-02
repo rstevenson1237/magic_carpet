@@ -3,6 +3,7 @@
 
 import { defineComponent, defineGenerator, sameAtan2, sameCos, sameSin, t } from 'display-engine/core';
 import { fbm } from 'display-engine/procgen/gen';
+import { startClock } from './clock.ts';
 import { LandEdits, LandGrid, LandRef, type LandResult } from './land.ts';
 
 /** Draws the level's land: its colours by height. The heights are in `LandRef`, which `generate "island"` fills. */
@@ -69,6 +70,7 @@ export const IslandGen = defineGenerator('island', {
   // Runs when a level starts, not when a save is loaded: the land starts as generated.
   place(world) {
     Object.assign(world.resource(LandEdits), { sea: 0, chunks: [] });
+    startClock(world);
   },
   // Runs for both: after a restore, `LandEdits` already holds the save's chunks.
   publish(world, result) {

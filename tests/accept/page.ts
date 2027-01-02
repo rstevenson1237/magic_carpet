@@ -12,11 +12,13 @@ export interface Hook {
     level: string; tick: number; hash?: string; middle: number; edited: number; view: string; player: [number, number, number] | null;
     mana: number; health: number | null; castle: { level: number; banked: number } | null; winner: number; hands: [string, string] | null;
     sound: { enabled: boolean; track: string | null; intensity: string; recent: string[]; failed: number };
+    friend: { code: string; seat: number; started: boolean; way: string; notice: string; agreed: number; mended: number; alone: boolean; delay: number };
     ui: { state: string }; generated: { generated: number; failed: number };
     stats: { geometries: number; textures: number; views: number; calls: number; triangles: number };
   };
   step(ticks: number): void;
   bot(ticks: number, mind?: string): void;
+  autopilot(mind: string, undrawn?: boolean): void;
   bundle(): ReplayBundle;
   match(): Promise<string[]>;
   restart(): Promise<void>;

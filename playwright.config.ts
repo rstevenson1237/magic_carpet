@@ -34,10 +34,20 @@ export default defineConfig({
     ...(withFirefox ? [{ name: 'firefox', testMatch: 'match.spec.ts', use: { browserName: 'firefox' as const } }] : []),
   ],
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.01, threshold: 0.2, animations: 'disabled', stylePath: 'tests/accept/picture.css' } },
-  webServer: {
-    command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    // The room server as Cloudflare runs it, for the match between two browsers. It needs `npm ci --prefix rooms` once.
+    {
+      command: 'npm --prefix rooms run dev',
+      url: 'http://localhost:8787/',
+      reuseExistingServer: false,
+      timeout: 60_000,
+      env: { WRANGLER_SEND_METRICS: 'false', CI: '1' },
+    },
+  ],
 });

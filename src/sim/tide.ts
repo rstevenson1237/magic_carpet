@@ -3,6 +3,7 @@
 
 import { defineComponent, defineEvent, defineSystem, t, Transform, type World } from 'display-engine/core';
 import { Castle, castleRules, siteAt } from './castle.ts';
+import { levelTick, levelTime } from './clock.ts';
 import { landOf, LandRef, type Square } from './land.ts';
 import { NOBODY } from './mana.ts';
 import { harmCastle } from './siege.ts';
@@ -30,7 +31,7 @@ export const tideTop = (world: World): number => risesOf(world).reduce((top, r) 
 
 /** The rise that goes on now, or the next one, with the seconds until it starts: 0 or less while it goes on. */
 export function nextRise(world: World): { to: number; starts: number } | undefined {
-  const now = world.tick * world.dt, rise = risesOf(world).find((r) => now < r.at + r.over);
+  const now = levelTime(world), rise = risesOf(world).find((r) => now < r.at + r.over);
   return rise === undefined ? undefined : { to: rise.to, starts: rise.at - now };
 }
 
@@ -58,11 +59,11 @@ export const tideSystem = defineSystem({
   run(world, dt) {
     const land = world.resource(LandRef).grid, e = world.query(Tide).first();
     if (land === undefined || e === 0) return;
-    const { rises, step, harm } = world.need(e, Tide), now = world.tick * dt;
+    const { rises, step, harm } = world.need(e, Tide), now = levelTime(world), tick = levelTick(world);
     for (const [i, r] of rises.entries()) {
       const left = rises.length - i - 1;
-      if (world.tick === Math.round(r.at / dt)) world.emit(TideRises, { to: r.to, left });
-      if (world.tick === Math.round((r.at + r.over) / dt)) world.emit(TideStands, { to: r.to, left });
+      if (tick === Math.round(r.at / dt)) world.emit(TideRises, { to: r.to, left });
+      if (tick === Math.round((r.at + r.over) / dt)) world.emit(TideStands, { to: r.to, left });
     }
     if (world.tick % Math.max(1, Math.round(step / dt)) === 0) {
       let level = 0;

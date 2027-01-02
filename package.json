@@ -16,6 +16,7 @@
     "balance": "node tools/balance.ts",
     "matches": "node tools/matches.ts",
     "levels": "node tools/levels.ts",
+    "together": "node tools/together.ts",
     "accept": "playwright test --trace off",
     "content:check": "display-engine content check && display-engine art check && display-engine contract check",
     "content:build": "display-engine content build",
@@ -26,6 +27,7 @@
   },
   "dependencies": {
     "display-engine": "https://github.com/rstevenson1237/display_engine/releases/download/v0.4.0/display-engine-0.4.0.tgz",
+    "qrcode-generator": "2.0.4",
     "three": "0.187.0"
   },
   "devDependencies": {

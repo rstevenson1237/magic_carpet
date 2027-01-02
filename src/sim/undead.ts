@@ -7,6 +7,7 @@ import {
 } from 'display-engine/core';
 import { contentOf } from 'display-engine/content';
 import { Castle, halfOf } from './castle.ts';
+import { levelTime } from './clock.ts';
 import { canHurt, Creature, isProof, Life } from './harm.ts';
 import { landOf } from './land.ts';
 import { NOBODY, Purse, takeMana } from './mana.ts';
@@ -133,7 +134,7 @@ export const riseSystem = defineSystem({
     };
     for (const e of world.query(Grave)) {
       const grave = world.need(e, Grave), { mana, most } = kindOf(world, grave.undead), purse = world.get(e, Purse);
-      if (world.tick * dt < grave.after) continue;
+      if (levelTime(world) < grave.after) continue;
       const band = mana > 0 ? Math.min(most, Math.floor((purse?.mana ?? 0) / mana)) : 0;
       // A band of the Drowned comes together: it waits under the sea until there is room for all of it, or for as many as there can ever be.
       if (band > most - soldiersOf(world, grave.undead, grave.owner).length) continue;

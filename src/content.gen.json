@@ -2962,6 +2962,22 @@
         "span": 2.6
       }
     },
+    "friend": {
+      "default": {
+        "count": 3,
+        "delay": 3,
+        "delayLeast": 2,
+        "delayMost": 6,
+        "lost": 3,
+        "rooms": "",
+        "site": "https://rstevenson1237.github.io/magic_carpet/",
+        "standIn": "duelist",
+        "standInName": "rival-stand-in",
+        "stun": "stun:stun.cloudflare.com:3478",
+        "takeover": 60,
+        "waits": 1
+      }
+    },
     "game": {
       "": {
         "kits": [],
@@ -15378,6 +15394,989 @@
           }
         ]
       },
+      "twin-shores": {
+        "anchors": [],
+        "blocks": {
+          "environment": {
+            "ambient": {
+              "color": 12433094,
+              "intensity": 1.2
+            },
+            "background": 15912870,
+            "fog": {
+              "color": 15912870,
+              "far": 500,
+              "near": 250
+            },
+            "sky": {
+              "bottom": 15912870,
+              "horizon": 15912870,
+              "sunSize": 0.06981317007977318,
+              "top": 4682910
+            },
+            "sun": {
+              "color": 16766620,
+              "direction": [
+                0.5,
+                -0.6,
+                0.3
+              ],
+              "intensity": 2.1
+            }
+          }
+        },
+        "generate": [
+          {
+            "generator": "island",
+            "settings": {
+              "depth": 11,
+              "feature": 160,
+              "height": 38,
+              "parts": 2,
+              "radius": 250,
+              "ragged": 0.5,
+              "seed": 24
+            }
+          }
+        ],
+        "rules": [],
+        "spawns": [
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "land",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {},
+            "count": 1,
+            "name": null,
+            "prefab": "sea",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "arc",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "firemount"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  430
+                ],
+                "rotation": [
+                  0,
+                  1,
+                  0,
+                  6.12323399538461e-17
+                ]
+              }
+            },
+            "count": 1,
+            "name": "player",
+            "prefab": "carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Hands": {
+                "knows": [
+                  "spark",
+                  "claim",
+                  "keepstone",
+                  "tailwind",
+                  "mend",
+                  "ward",
+                  "arc",
+                  "furrow",
+                  "upheave",
+                  "skyfall",
+                  "squall",
+                  "firemount"
+                ],
+                "left": "spark",
+                "right": "claim"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  12,
+                  -430
+                ],
+                "rotation": [
+                  0,
+                  0,
+                  0,
+                  1
+                ]
+              }
+            },
+            "count": 1,
+            "name": "friend",
+            "prefab": "friend-carpet",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Goal": {
+                "first": 31,
+                "target": 780
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "balance",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  -150,
+                  0,
+                  40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "gather"
+              },
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  -40
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "homeward"
+              },
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -210
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "siphon"
+              },
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "cloak"
+              },
+              "Transform": {
+                "position": [
+                  230,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Stone": {
+                "spell": "lookout"
+              },
+              "Transform": {
+                "position": [
+                  -230,
+                  0,
+                  0
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "spell-stone",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -96,
+                  0,
+                  200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -82,
+                  0,
+                  214
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -104,
+                  0,
+                  220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  96,
+                  0,
+                  -200
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  82,
+                  0,
+                  -214
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  104,
+                  0,
+                  -220
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "house",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -20,
+                  0,
+                  310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  4,
+                  0,
+                  320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  24,
+                  0,
+                  306
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -8,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  40,
+                  0,
+                  322
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  14,
+                  0,
+                  280
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  20,
+                  0,
+                  -310
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -4,
+                  0,
+                  -320
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -24,
+                  0,
+                  -306
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  8,
+                  0,
+                  -290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -40,
+                  0,
+                  -322
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -14,
+                  0,
+                  -280
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "globe",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  100,
+                  0,
+                  290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  70,
+                  0,
+                  140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -170,
+                  0,
+                  120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  150,
+                  0,
+                  180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  370
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  -250
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -100,
+                  0,
+                  -290
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -70,
+                  0,
+                  -140
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  170,
+                  0,
+                  -120
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -150,
+                  0,
+                  -180
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  0,
+                  0,
+                  -370
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "glimmer-shoal",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  110,
+                  0,
+                  110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  -150
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -110,
+                  0,
+                  -110
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "burrower",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  190,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -190,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "hoarder",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  30,
+                  0,
+                  90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -30,
+                  0,
+                  -90
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "mirage",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  60,
+                  0,
+                  360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          },
+          {
+            "anchor": null,
+            "columns": 0,
+            "components": {
+              "Transform": {
+                "position": [
+                  -60,
+                  0,
+                  -360
+                ]
+              }
+            },
+            "count": 1,
+            "name": null,
+            "prefab": "gulls",
+            "spacing": 0
+          }
+        ]
+      },
       "two-banners": {
         "anchors": [],
         "blocks": {
@@ -20743,6 +21742,67 @@
           }
         }
       },
+      "friend-carpet": {
+        "children": [],
+        "components": {
+          "Body": {
+            "back": 5,
+            "healAtHome": 10
+          },
+          "Carpet": {
+            "ahead": 1.2,
+            "climbRate": 20,
+            "eye": 2.4,
+            "follow": 3,
+            "grip": 2.2,
+            "highest": 70,
+            "lean": 0.5585053606381855,
+            "lowest": 3,
+            "margin": 24,
+            "reverse": 12,
+            "rise": 45,
+            "sink": 28,
+            "slide": 16,
+            "speed": 37,
+            "tip": 0.3839724354387525,
+            "turnEase": 5,
+            "turnRate": 2.792526803190927
+          },
+          "CarpetLook": {
+            "cloth": 3112912,
+            "length": 4,
+            "ripple": 0.16,
+            "robe": 3817292,
+            "trim": 14673646,
+            "width": 2.6
+          },
+          "Caster": {
+            "mana": 100,
+            "most": 100,
+            "mostPerLevel": 20,
+            "refill": 2,
+            "refillAtHome": 8,
+            "refillPerLevel": 1
+          },
+          "Hands": {
+            "knows": [
+              "spark",
+              "claim",
+              "keepstone"
+            ],
+            "left": "spark",
+            "right": "claim"
+          },
+          "Life": {
+            "most": 100,
+            "points": 100,
+            "size": 1.6
+          },
+          "Wizard": {
+            "player": 1
+          }
+        }
+      },
       "glimmer-fish": {
         "children": [],
         "components": {
@@ -22031,6 +23091,217 @@
         "layer": "menu",
         "title": "controls-title"
       },
+      "friend": {
+        "items": [
+          {
+            "text": "friend-story",
+            "type": "label"
+          },
+          {
+            "target": "friend-island",
+            "type": "setting"
+          },
+          {
+            "do": "event",
+            "target": "friend-open",
+            "text": "friend-open",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "friend-join",
+            "text": "friend-type",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-title"
+      },
+      "friend-invited": {
+        "items": [
+          {
+            "text": "friend-invited-story",
+            "type": "label"
+          },
+          {
+            "do": "event",
+            "target": "friend-accept",
+            "text": "friend-join",
+            "type": "button"
+          },
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-invited-title"
+      },
+      "friend-join": {
+        "items": [
+          {
+            "text": "friend-join-story",
+            "type": "label"
+          },
+          {
+            "do": "event",
+            "target": "friend-join",
+            "text": "friend-join",
+            "type": "button"
+          },
+          {
+            "do": "back",
+            "text": "common-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-join-title"
+      },
+      "friend-joining": {
+        "items": [
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-leave",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-join-title"
+      },
+      "friend-lost": {
+        "items": [
+          {
+            "text": "friend-lost-story",
+            "type": "label"
+          },
+          {
+            "text": "friend-time",
+            "type": "label"
+          },
+          {
+            "do": "event",
+            "target": "friend-again",
+            "text": "friend-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-leave",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-lost-title"
+      },
+      "friend-pause": {
+        "items": [
+          {
+            "do": "resume",
+            "text": "pause-resume",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "settings",
+            "text": "main-settings",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "controls",
+            "text": "main-controls",
+            "type": "button"
+          },
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-leave",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-pause-title"
+      },
+      "friend-room": {
+        "items": [
+          {
+            "text": "friend-room-story",
+            "type": "label"
+          },
+          {
+            "do": "event",
+            "target": "friend-copy",
+            "text": "friend-copy",
+            "type": "button"
+          },
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-leave",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-room-title"
+      },
+      "friend-trouble": {
+        "items": [
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-back",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-trouble-title"
+      },
+      "friend-won": {
+        "items": [
+          {
+            "text": "friend-won-story",
+            "type": "label"
+          },
+          {
+            "text": "friend-time",
+            "type": "label"
+          },
+          {
+            "do": "event",
+            "target": "friend-again",
+            "text": "friend-again",
+            "type": "button"
+          },
+          {
+            "do": "resume",
+            "text": "won-stay",
+            "type": "button"
+          },
+          {
+            "do": "event",
+            "target": "friend-leave",
+            "text": "friend-leave",
+            "type": "button"
+          }
+        ],
+        "layer": "menu",
+        "title": "friend-won-title"
+      },
       "islands": {
         "items": [
           {
@@ -22228,6 +23499,12 @@
             "do": "open",
             "target": "levels",
             "text": "main-levels",
+            "type": "button"
+          },
+          {
+            "do": "open",
+            "target": "friend",
+            "text": "main-friend",
             "type": "button"
           },
           {
@@ -22711,6 +23988,32 @@
         ],
         "step": 0.1,
         "text": "setting-difficulty",
+        "type": "choice",
+        "value": 0
+      },
+      "friend-island": {
+        "actions": [],
+        "bus": "",
+        "choice": "twin-shores",
+        "effect": "none",
+        "max": 1,
+        "min": 0,
+        "options": [
+          {
+            "id": "twin-shores",
+            "text": "island-twin-shores"
+          },
+          {
+            "id": "two-banners",
+            "text": "island-two-banners"
+          },
+          {
+            "id": "three-banners",
+            "text": "island-three-banners"
+          }
+        ],
+        "step": 0.1,
+        "text": "friend-island",
         "type": "choice",
         "value": 0
       },
@@ -26916,6 +28219,58 @@
       "drowned-multiply": "The Drowned burned a house, and more of them rise from it.",
       "drowned-rise": "The Drowned are walking out of the sea! They burn houses and castles.",
       "firemount-coming": "The ground shakes under your castle!",
+      "friend-again": "Play again",
+      "friend-again-asks": "Your friend wants to play again.",
+      "friend-again-waits": "You are ready. Play starts again when your friend is too.",
+      "friend-back": "Back to the main menu",
+      "friend-bad-code": "A code has six letters.",
+      "friend-broken": "The two games could not be made the same. Open a new room.",
+      "friend-closed": "The room has closed. Open a new one.",
+      "friend-code": "Code",
+      "friend-copied": "Copied. Send it to your friend.",
+      "friend-copy": "Copy the link",
+      "friend-copy-failed": "The browser did not allow that. Select the link and copy it.",
+      "friend-full": "That room already has two players.",
+      "friend-invited-story": "They are waiting for you on their island.",
+      "friend-invited-title": "A friend invites you",
+      "friend-island": "Island",
+      "friend-join": "Join",
+      "friend-join-story": "Type the six letters that your friend sees.",
+      "friend-join-title": "Join a friend",
+      "friend-leave": "Leave",
+      "friend-lost-story": "Their castle holds the mana, and the tide answers to them.",
+      "friend-lost-title": "{winner} restored the balance",
+      "friend-no-room": "There is no room with that code. Rooms close 10 minutes after nobody uses them.",
+      "friend-no-server": "Two-player is not set up yet: this copy of the game does not know a room server.",
+      "friend-notice-alone": "The computer flies for your friend until they are back",
+      "friend-notice-count": "Play starts in {seconds}",
+      "friend-notice-hidden": "Your friend is in another window. The computer takes over in {seconds} s",
+      "friend-notice-left": "Your friend has left. The computer flies their carpet",
+      "friend-notice-lost": "The link to your friend is lost. The computer takes over in {seconds} s",
+      "friend-notice-menu": "Your friend has paused",
+      "friend-notice-rejoining": "Going back to your friend",
+      "friend-notice-starting": "Preparing the island for both of you",
+      "friend-notice-waiting": "Waiting for your friend's computer",
+      "friend-open": "Open a room",
+      "friend-pause-title": "Paused for both of you",
+      "friend-phone": "This game needs a computer with a mouse. Send yourself this link, open it there, and you join your friend.",
+      "friend-phone-share": "Send the link",
+      "friend-room-story": "Your friend scans this, opens the link, or chooses Join with a code and types it. They need a computer to play on.",
+      "friend-room-title": "Your room",
+      "friend-status-joining": "Looking for your friend's room",
+      "friend-status-meeting": "In the room. Waiting for your friend's computer",
+      "friend-status-opening": "Opening a room",
+      "friend-status-starting": "Your friend is here. Preparing the island",
+      "friend-status-waiting": "Waiting for your friend to join",
+      "friend-story": "Two wizards, two computers, one island. One of you opens a room, and the other joins it.",
+      "friend-time": "The match took {minutes} min {seconds} s.",
+      "friend-title": "Play with a friend",
+      "friend-trouble-title": "That did not work",
+      "friend-type": "Join with a code",
+      "friend-unreachable": "The room server does not answer. Check your connection and try again.",
+      "friend-version": "You and your friend have different versions of the game. Both of you, load the page again.",
+      "friend-won-story": "Your castle holds {banked} mana. Your friend sees you win.",
+      "friend-won-title": "You restored the balance",
       "games-load": "Load a game",
       "games-save": "Save the game",
       "hand-left": "L",
@@ -26953,6 +28308,9 @@
       "hud-health": "Health",
       "hud-mana": "Spell mana",
       "hud-of": "{now} of {most}",
+      "island-three-banners": "Three Banners: with a computer hunter",
+      "island-twin-shores": "Twin Shores: the same land for both",
+      "island-two-banners": "Two Banners: small and quick",
       "key-once": "{key}",
       "key-twice": "{key}, pressed twice",
       "level-drowned-coast": "The Drowned Coast",
@@ -26977,6 +28335,7 @@
       "main-continue": "Continue: {slot-auto}",
       "main-controls": "Controls",
       "main-drowned": "The Drowned Coast: undead soldiers",
+      "main-friend": "Play with a friend",
       "main-islands": "Try-out islands",
       "main-level-1": "1. First Flight: hunt, claim, build",
       "main-level-2": "2. Slack Water: trenches, ridges and burrowers",
@@ -27041,6 +28400,7 @@
       "rival-near": "{rival} holds {mana} of the {target} mana needed to win! Raid their castle.",
       "rival-raider": "The blue raider",
       "rival-sparring": "The green wizard",
+      "rival-stand-in": "The computer",
       "rival-wild": "The violet wizard",
       "save-done": "Saved.",
       "save-failed": "Not saved: {reason}",
@@ -27118,6 +28478,7 @@
       "way-rival": "{rival} {metres} m {arrow}",
       "way-rivals": "Rival castles:",
       "way-stone": "Stone {metres} m {arrow}",
+      "who-friend": "Your friend",
       "who-other": "A rival",
       "won-next-2": "Next: Slack Water",
       "won-next-3": "Next: Two Banners",

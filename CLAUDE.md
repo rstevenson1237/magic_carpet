@@ -4,7 +4,7 @@ A browser game on [display-engine](https://github.com/rstevenson1237/display_eng
 a fixed-tick simulation that runs the same in Node, and content in KDL. For how to add anything (a system, a prefab, a
 level, a menu, a kit, art), load the `game-development` skill.
 
-The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 8 and 6b (the look) are built. Read the phase before building it: it is
+The game is built phase by phase from [docs/PLAN.md](docs/PLAN.md). Phases 0 to 9 and 6b (the look) are built. Read the phase before building it: it is
 done when its "done when" test passes.
 
 ## Checks
@@ -18,13 +18,15 @@ npm run content:check   # every KDL file, the generated files, and the copies of
 npm run accept          # opens the built game in headless Chromium: every level is played, one to a win and one to a loss, and it matches the same game in Node
 ```
 
-`npm run accept` needs browsers once: `npx playwright install chromium firefox`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
+`npm run accept` needs browsers and the room server's tools once: `npx playwright install chromium firefox` and `npm ci --prefix rooms`. Without Firefox, it leaves out Firefox's turn at the scripted match and says so. After a change that is meant to alter the picture, run it with
 `-- --update-snapshots=all`, then look at the new picture in `tests/accept/__screenshots__/` before committing it.
 
 After a change to a level's numbers, a spell or `content/minds.kdl`, also run `npm run balance`: 20 matches against the rival and 20 runs each of
 levels 1 and 2, with how long each castle level takes. After a change to the three temperaments (`hunter`, `raider`, `builder`) or to what any computer wizard can do, run `npm run matches`:
 300 three-way matches on every processor, checked against the plan's limits (`npm run matches -- 24` plays 24). After a change to levels 4 to 8, run `npm run levels`:
 the scripted player plays each level several times, also with balloons alone. `npm test` plays only a few of each.
+
+After a change to `src/net/`, build and run `npm run together`: a match between two browsers over a poor connection, in real time (`npm run together -- 2` plays 2 minutes).
 
 `npm run dev` serves the game with content reload: save a `.kdl` file and the running game takes it. Let the checks
 find mistakes instead of re-reading files. After a failure, re-run only what failed.
@@ -65,6 +67,12 @@ find mistakes instead of re-reading files. After a failure, re-run only what fai
 | `src/sim/intake.ts` | How a castle draws in its owner's globes near its walls |
 | `src/sim/tide.ts` | The rising tide of Spring Tide, and `willFlood`: whether the tide will reach a place. Water stands at different heights on one map: ask the land for `waterAt` or `depthAt`, never compare a height with 0 |
 | `src/sim/difficulty.ts` | Gentle, fair and hard, from `content/difficulty.kdl`. The page sets it with a command, so replays hold it. `fair` must change nothing |
+| `src/sim/clock.ts` | `levelTime`: how long this level has been played. `world.tick` goes on from level to level, so whatever a level does at a time of its own must ask here |
+| `src/sim/seats.ts` | `TakeSeat`: a person or the computer flies a wizard. In a match between two, the computer takes the seat of one who is gone |
+| `src/net/` | Two players, knowing nothing of the page: `lockstep.ts` (which ticks may run), `session.ts` (who waits for whom, and making two games the same), `wire.ts` (what is sent; list a new player command in `SENT`), `internet.ts` (the real link), `pair.ts` (two computers in memory, for tests) |
+| `src/view/friend.ts`, `content/friend.kdl` | The screens and notices of a match with a friend, and its numbers and server addresses. During a match, commands go to its `outbox`, never to `sim.send` |
+| `src/view/me.ts` | `myWizard`: the wizard of the person at this computer. Never look for the entity named `player`: in a match it may be the other one |
+| `rooms/` | The room server, a Cloudflare Worker with its own `package.json` |
 | `src/sim/water.ts` | Globes at sea washing ashore |
 | `src/sim/mind.ts` | How a computer wizard decides. It keeps no state, so that saves repeat; `content/minds.kdl` sets how well it plays |
 | `src/rivals.ts`, `tools/matches.ts` | Three-way matches between the temperaments on Three Banners, and what they show |

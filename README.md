@@ -3,7 +3,7 @@
 You are a wizard on a flying carpet. Build a castle, hunt creatures for their mana and bring it home until the balance is restored.
 A modern take on the 1994 game Magic Carpet, with its own art, sound, code and levels.
 
-The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 8 are built. A practice
+The design and the build order are in [docs/PLAN.md](docs/PLAN.md). Phases 0 to 9 are built. A practice
 island has land to dig and raise, the Stone Ring is a place to try every spell, the Wild Shore has the land creatures and villages,
 the Drowned Coast has the undead, the Smoking Isle has the great creatures,
 and there are eight levels:
@@ -16,6 +16,9 @@ and there are eight levels:
 6. **High Nest.** Cinderwings and ridge wardens among the peaks, and two rivals.
 7. **Spring Tide.** The sea rises three times. Build high, or hold it back with a ridge.
 8. **Old Mountain.** Three rivals and every creature, round a mountain that should not be woken.
+
+**Play with a friend** in the main menu is for two people on two computers, over the internet. One opens a room and sends the link, the QR code or the six-letter code, and the other joins. It needs the
+room server in [rooms/](rooms/README.md), which is set up once.
 
 You can save at any moment from the pause menu, and the game saves by itself every two minutes. Settings has three difficulties: gentle, fair and hard.
 
@@ -39,7 +42,8 @@ npm run dev        # the game at http://localhost:5173 with content reload
 | `npm run balance` | Plays 20 matches against the rival and 20 runs each of levels 1 and 2, and prints the figures (about 3 minutes) |
 | `npm run matches` | Plays 300 matches between the three kinds of rival on every processor, and checks them against the plan (about 20 minutes; `npm run matches -- 24` plays 24) |
 | `npm run levels` | The scripted player plays every level 4 times, and 4 times with balloons alone |
-| `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox`) |
+| `npm run together` | Plays a whole match between two browsers over a poor connection, at a real match's pace (20 minutes; `npm run together -- 2` plays 2). Build first |
+| `npm run accept` | Opens the built game in headless Chromium and checks it (once first: `npx playwright install chromium firefox` and `npm ci --prefix rooms`) |
 | `npm run content:check` | Checks every KDL file, that the generated files are current, and the copies of the engine's contracts |
 | `npm run content:build` | Writes the generated content files |
 | `npm run art:sync` | Runs artgen's export (when installed) and writes the generated art layer |
@@ -91,7 +95,7 @@ starts you with what earlier levels teach. Some stones hide an ambush, and hum. 
 
 `content/minds.kdl` sets how the rival plays, and each level's file in `content/levels/` sets its mana, its target and its creatures. On the practice island, the left hand digs and the right hand raises land.
 
-Settings has a steering delay of 0, 3 or 6 ticks, to feel how two-player will fly.
+Settings has a steering delay of 0, 3 or 6 ticks, to feel how two-player flies.
 
 Add `?debug=1` to the address for the frame budget and the replay panel.
 
