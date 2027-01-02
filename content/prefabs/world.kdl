@@ -35,6 +35,19 @@ prefab "carpet" {
     carpet-look width=2.6 length=4 cloth="#a8324a" trim="#e8c169" robe="#2f4a8a" ripple=0.16
 }
 
+// The second person of a match between two: the same wizard, in the blue of the rival.
+prefab "friend-carpet" {
+    wizard player=1
+    caster most=100 most-per-level=20 refill=2 refill-per-level=1 refill-at-home=8 mana=100
+    life points=100 most=100 size=1.6
+    body heal-at-home=10 back=5
+    carpet speed=37 reverse=12 slide=16 grip=2.2 turn-ease=5 turn-rate=160 lowest=3 highest=70 climb-rate=20 follow=3 rise=45 sink=28 ahead=1.2 lean=32 tip=22 margin=24 eye=2.4
+    hands left="spark" right="claim" {
+        knows "spark" "claim" "keepstone"
+    }
+    carpet-look width=2.6 length=4 cloth="#2f7fd0" trim="#dfe6ee" robe="#3a3f4c" ripple=0.16
+}
+
 // The rival of level 3: the same wizard, flown by the computer. How it plays is in content/minds.kdl.
 // It gets no help with aiming up close (`aim-help`), or none of its shots at a player would stray.
 prefab "rival-carpet" {

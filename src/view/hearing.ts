@@ -3,7 +3,6 @@
 
 import { Vector3 } from 'three';
 import { Transform, type Entity } from 'display-engine/core';
-import { findByName } from 'display-engine/content';
 import { type AudioPlugin } from 'display-engine/audio';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { type UiPlugin } from 'display-engine/ui';
@@ -12,6 +11,7 @@ import { NOBODY } from '../sim/mana.ts';
 import { CastleHurt } from '../sim/siege.ts';
 import { HearsKind, ScoreKind } from '../sim/sounds.ts';
 import { Body, isUnseen, Wizard } from '../sim/wizard.ts';
+import { myWizard } from './me.ts';
 import { raidersAt } from './panel.ts';
 
 /** Ticks between two looks for danger. */
@@ -24,7 +24,7 @@ export function hearing(ui: UiPlugin, audio: AudioPlugin): ClientPlugin {
     requires: ['game', audio.name],
     client(e: Engine) {
       const { world } = e;
-      const player = (): Entity => findByName(world, 'player');
+      const player = (): Entity => myWizard(world);
       const number = (): number => world.get(player(), Wizard)?.player ?? NOBODY;
       const wizardOf = (who: number): Entity | undefined => world.query(Wizard).entities().find((w) => world.need(w, Wizard).player === who);
 

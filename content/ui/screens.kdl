@@ -8,6 +8,7 @@ screen "main" title="main-title" {
     item "label" text="main-story"
     item "button" text="main-continue" do="load" target="auto"
     item "button" text="main-levels" do="open" target="levels"
+    item "button" text="main-friend" do="open" target="friend"
     item "button" text="games-load" do="open" target="load"
     item "button" text="main-islands" do="open" target="islands"
     item "setting" target="difficulty"
@@ -167,4 +168,55 @@ screen "controls" title="controls-title" {
     item "binding" text="action-pause" target="pause"
     item "button" text="controls-reset" do="reset-bindings"
     item "button" text="common-back" do="back"
+}
+
+// Two players over the internet. src/view/friend.ts adds the QR code, the link, the field for a code and the lines that say how it goes.
+screen "friend" title="friend-title" {
+    item "label" text="friend-story"
+    item "setting" target="friend-island"
+    item "button" text="friend-open" do="event" target="friend-open"
+    item "button" text="friend-type" do="open" target="friend-join"
+    item "button" text="common-back" do="back"
+}
+screen "friend-room" title="friend-room-title" {
+    item "label" text="friend-room-story"
+    item "button" text="friend-copy" do="event" target="friend-copy"
+    item "button" text="friend-leave" do="event" target="friend-leave"
+}
+screen "friend-join" title="friend-join-title" {
+    item "label" text="friend-join-story"
+    item "button" text="friend-join" do="event" target="friend-join"
+    item "button" text="common-back" do="back"
+}
+// For whoever opens the link: the click that it asks for lets the browser play sound and hold the mouse.
+screen "friend-invited" title="friend-invited-title" {
+    item "label" text="friend-invited-story"
+    item "button" text="friend-join" do="event" target="friend-accept"
+    item "button" text="friend-back" do="event" target="friend-leave"
+}
+screen "friend-joining" title="friend-join-title" {
+    item "button" text="friend-leave" do="event" target="friend-leave"
+}
+screen "friend-trouble" title="friend-trouble-title" {
+    item "button" text="friend-back" do="event" target="friend-leave"
+}
+screen "friend-pause" title="friend-pause-title" {
+    item "button" text="pause-resume" do="resume"
+    item "button" text="main-settings" do="open" target="settings"
+    item "button" text="main-controls" do="open" target="controls"
+    item "button" text="friend-leave" do="event" target="friend-leave"
+}
+screen "friend-won" title="friend-won-title" {
+    item "label" text="friend-won-story"
+    item "label" text="friend-time"
+    item "button" text="friend-again" do="event" target="friend-again"
+    item "button" text="won-stay" do="resume"
+    item "button" text="friend-leave" do="event" target="friend-leave"
+}
+screen "friend-lost" title="friend-lost-title" {
+    item "label" text="friend-lost-story"
+    item "label" text="friend-time"
+    item "button" text="friend-again" do="event" target="friend-again"
+    item "button" text="won-stay" do="resume"
+    item "button" text="friend-leave" do="event" target="friend-leave"
 }

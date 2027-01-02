@@ -992,6 +992,25 @@ Written `score "<id>"`.
 | `near` | a number | 80 | config | property |
 | `holds` | a number | 8 | config | property |
 
+### `friend`
+
+Written `friend "<id>"`.
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `rooms` | text | "" | config | property |
+| `site` | text | "" | config | property |
+| `stun` | text | "" | config | property |
+| `delay` | a whole number | 3 | config | property |
+| `delay-least` | a whole number | 2 | config | property |
+| `delay-most` | a whole number | 6 | config | property |
+| `waits` | a number | 1 | config | property |
+| `lost` | a number | 3 | config | property |
+| `takeover` | a number | 60 | config | property |
+| `count` | a number | 3 | config | property |
+| `stand-in` | the id of a mind | "" | config | property |
+| `stand-in-name` | the id of a text | "" | config | property |
+
 ### `worm`
 
 Written `worm "<id>"`.

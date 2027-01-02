@@ -16,8 +16,14 @@ setting "volume-effects" type="range" effect="volume" bus="effects" value=1 min=
 setting "volume-interface" type="range" effect="volume" bus="interface" value=0.8 min=0 max=1 step=0.1 text="setting-interface"
 setting "interface-scale" type="range" effect="interface-scale" value=1 min=0.75 max=1.5 step=0.25 text="setting-scale"
 setting "reduced-motion" type="toggle" effect="reduced-motion" text="setting-reduced-motion"
-// Two-player will run each command a few ticks late, so that both computers have it in time. This lets one player feel that
-// delay now (docs/PLAN.md, phase 1). The option's id is the number of ticks.
+// The level of a match between two people, which the one who opens the room chooses. An option's id is the level's.
+setting "friend-island" type="choice" choice="twin-shores" text="friend-island" {
+    option "twin-shores" text="island-twin-shores"
+    option "two-banners" text="island-two-banners"
+    option "three-banners" text="island-three-banners"
+}
+// Two-player runs each command a few ticks late, so that both computers have it in time, and sets that by itself. This lets one player alone feel it.
+// The option's id is the number of ticks.
 setting "steering-delay" type="choice" choice="0" text="setting-delay" {
     option "0" text="delay-0"
     option "3" text="delay-3"

@@ -395,10 +395,10 @@ Each computer runs the whole game and sends only its player’s commands. This s
 1. The first player chooses **Play with a friend**. A small server opens a room.
 2. The screen shows a QR code, a link and a 6-letter code.
 3. The second player scans, opens the link or types the code.
-4. The two browsers connect directly. If a home network blocks that, traffic goes through a relay.
+4. The two browsers connect directly. If a home network blocks that, the match goes through the room.
 5. Both check that they run the same game and content version, then start.
 
-The QR code holds a link with a random room key after the `#`, so the key is not sent in web requests. A room takes two players, and an unused one closes after 10 minutes.
+The QR code holds a link with the room’s code after the `#`, so the code is not sent to the site. The code is the only key: there are 191 million, and a longer one in the link would add nothing while six letters also open the room. A room takes two players, and an unused one closes after 10 minutes.
 
 ### The phone question
 
@@ -418,16 +418,27 @@ A QR code is normally scanned by a phone, but the engine leaves out phones and t
 - **If the delay feels bad in a real match:** draw your own carpet ahead of the simulation and ease it back into place. Hits still use the shared position.
 - **Waiting:** a tick runs only when both players’ commands for it have arrived. After 1 second of silence, a “waiting” notice shows.
 - **Hidden tab:** browsers stop a hidden game. The tab tells the other player as it hides, and the match pauses for both with a notice. It restarts with a 3-second count. After 60 seconds hidden, a computer wizard takes over that side.
-- **Lost messages:** each message repeats the last 8 ticks of commands, so one loss needs no resend.
+- **Menu:** the pause menu pauses for both too, for as long as it is open.
+- **Lost messages:** each message repeats all commands that the other computer has not confirmed, so a loss needs no resend, however long.
+- **Running ahead:** each computer says how early the other’s commands come. The one that runs ahead lets a tick’s time go by now and then, and the delay follows.
 - **Checking:** both compare a state hash every 2 seconds. On a mismatch, the room’s creator sends the full state and the waiting commands, and play goes on.
-- **Leaving:** the other player has 60 seconds to return, then a computer wizard takes over.
+- **Leaving:** a computer wizard takes over at once. After a lost connection, it does so after 60 seconds. Either way the same link leads back into the match: whoever returns gets the whole state and their wizard.
+- **Whose game counts:** when both went on alone, the one of the player who opened the room.
+- **Rules:** difficulty is always `fair`, and a match is not saved.
+
+### Islands for two
+
+The player who opens the room chooses. **Twin Shores** is made for this: each half is the other turned half way round, with 1,580 mana and a target of 780. **Two Banners** and **Three Banners** seat the second person in place of the first rival; on the latter, the computer’s hunter plays too.
 
 ### Services and cost
 
 Cloudflare fits, though any host with the same parts would do.
 
 - **Rooms:** a Durable Object for each room. [The free plan](https://developers.cloudflare.com/durable-objects/platform/pricing/) allows 100,000 requests a day.
-- **Relay:** [the first 1,000 GB is free, then $0.05 per GB](https://developers.cloudflare.com/realtime/turn/faq/). At an estimated 40 MB for a relayed hour, that is about 25,000 hours of play.
+- **Relay:** the room itself, so that there is no second service and no secret key. 20 messages to a room count as one request, so a relayed match of 20 minutes uses about 3,600, and about 27 fit in a day. Should that not be enough, [a relay server of its own](https://developers.cloudflare.com/realtime/turn/faq/) can come later.
+- **Traffic:** about 13 MB an hour each way, measured with two scripted players.
+
+The server is in `rooms/`, and its README says how to set it up.
 
 ### Done when
 

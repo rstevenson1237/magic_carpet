@@ -2,12 +2,12 @@
 // game. It never changes the game itself.
 
 import { wrapAngle, type DataOf } from 'display-engine/core';
-import { findByName } from 'display-engine/content';
 import { type EffectsPlugin } from 'display-engine/effects';
 import { type InputPlugin } from 'display-engine/input';
 import { type ClientPlugin, type Engine } from 'display-engine/render';
 import { ThirdPersonCameraKind } from 'display-engine/scene';
 import { type UiPlugin } from 'display-engine/ui';
+import { type Send } from '../bot.ts';
 import { content, FirstPersonCameras, ThirdPersonCameras } from '../content.gen.ts';
 import { groundOf, type Ground } from '../sim/castle.ts';
 import { Fly } from '../sim/flight.ts';
@@ -27,6 +27,7 @@ import { seaView } from './sea.ts';
 import { stoneView } from './stones.ts';
 import { makeSigns, type Signs } from './signs.ts';
 import { Surfaces } from './surfaces.ts';
+import { myWizard } from './me.ts';
 import { houseView } from './village.ts';
 
 type Wish = DataOf<typeof Fly.schema>;
@@ -60,8 +61,15 @@ export interface FlightClient extends ClientPlugin {
   readonly waiting: number;
 }
 
-/** Draws the game and flies the entity named `player`. List it after `input` and before `ui`. */
-export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsPlugin): FlightClient {
+/** Where commands go instead of straight to the game, in a match between two people. */
+export interface Outbox {
+  /** Ticks until a command takes effect. */
+  readonly delay: number;
+  readonly give: Send;
+}
+
+/** Draws the game and flies this player's wizard. `outbox` gives the match's, while there is one. List it after `input` and before `ui`. */
+export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsPlugin, outbox: () => Outbox | undefined): FlightClient {
   let engine: Engine | undefined;
   const surfaces = new Surfaces(content), figures = modelViews();
   /** Commands to send, and the tick each is for. */
@@ -79,9 +87,10 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
   let shows: Happenings | undefined;
   let signs: Signs | undefined;
 
-  const player = (): number => (engine === undefined ? 0 : findByName(engine.world, 'player'));
+  const player = (): number => (engine === undefined ? 0 : myWizard(engine.world));
   const inEyes = (): boolean => engine?.cameras.kind === 'first-person';
-  const delay = (): number => Number(ui.settings.get('steering-delay'));
+  /** The ticks that this page itself holds commands back. */
+  const delay = (): number => (outbox() === undefined ? Number(ui.settings.get('steering-delay')) : 0);
 
   /** The way the camera looks. A camera at yaw 0 looks along -z, and a carpet at yaw 0 faces +z. */
   const look = (): Look => {
@@ -142,7 +151,7 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
     // Made with the first level: the ui, which it draws in, starts after this plugin.
     if (engine !== undefined && panel === undefined) {
       panel = makePanel(engine, ui);
-      shows = happenings(engine, ui, effects, panel, playerNumber);
+      shows = happenings(engine, ui, effects, panel, playerNumber, () => (outbox() === undefined ? undefined : { won: 'friend-won', lost: 'friend-lost' }));
       signs = makeSigns(engine, ui, effects, player);
     }
     shows?.startAfresh();
@@ -211,12 +220,14 @@ export function flightClient(input: InputPlugin, ui: UiPlugin, effects: EffectsP
           }
           while (queue.length > 0 && queue[0]!.tick <= tick) {
             const { wish: next } = queue.shift()!;
-            if ('spell' in next) e.sim.send(Choose, next);
-            else e.sim.send(Fly, next);
+            const match = outbox();
+            if ('spell' in next) { if (match === undefined) e.sim.send(Choose, next); else match.give(Choose, next); }
+            else if (match === undefined) e.sim.send(Fly, next);
+            else match.give(Fly, next);
           }
         },
         frameEnd() {
-          if (player() !== 0) panel?.fill(player(), look(), delay());
+          if (player() !== 0) panel?.fill(player(), look(), outbox()?.delay ?? delay());
           shows?.frame();
           signs?.frame(look());
         },

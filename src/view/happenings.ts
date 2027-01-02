@@ -47,7 +47,7 @@ export interface Happenings {
   dispose(): void;
 }
 
-export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, panel: Panel, playerNumber: () => number): Happenings {
+export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, panel: Panel, playerNumber: () => number, endings: () => { won: string; lost: string } | undefined): Happenings {
   /** The screen to open at the end of the frame, once the last tick is drawn. */
   let ending = '';
   let warned: Record<string, number> = {};
@@ -232,7 +232,8 @@ export function happenings(e: Engine, ui: UiPlugin, effects: EffectsPlugin, pane
       ui.values.set('minutes', Math.floor(seconds / 60));
       ui.values.set('seconds', seconds % 60);
       ui.values.set('winner', rival(player));
-      const own = `won-${e.level}`;
+      const own = `won-${e.level}`, screens = endings();
+      if (screens !== undefined) { ending = mine(player) ? screens.won : screens.lost; return; }
       ending = !mine(player) ? 'lost' : e.content.has(ScreenKind, own) ? own : 'won';
     }),
   ];

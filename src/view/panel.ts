@@ -105,18 +105,18 @@ function nearest(world: World, from: Place, among: Iterable<Entity>): Entity {
   return best;
 }
 
-/** The rival wizards who are near a player's castle. */
+/** The other wizards who are near a player's castle. */
 export function raidersAt(world: World, player: number): Entity[] {
   const home = castleOf(world, player);
   if (home === undefined) return [];
-  return world.query(Wizard, Rival).entities().filter((e) =>
+  return world.query(Wizard).entities().filter((e) =>
     world.need(e, Wizard).player !== player && !isUnseen(world, e, player) && far(world.need(e, Transform).position, home.at) < RAID);
 }
 
 /** The text id of what to call a wizard: `who-other` for one that no computer plays. */
 export function nameOf(world: World, player: number): string {
   const rival = world.query(Wizard, Rival).entities().find((e) => world.need(e, Wizard).player === player);
-  return rival === undefined ? 'who-other' : world.need(rival, Rival).name;
+  return rival === undefined ? 'who-friend' : world.need(rival, Rival).name;
 }
 
 /** The player that a creature fights for, or -1. */
