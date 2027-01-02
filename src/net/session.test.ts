@@ -58,6 +58,23 @@ it('makes two games that came apart the same again within 3 seconds', async () =
   expect(a.session.mended).toBe(1);
 });
 
+it('ends for both at the same tick, whoever of them gets there first', async () => {
+  for (const first of [0, 1] as const) {
+    const pair = await Pair.open(LEVEL), { [first]: a, [1 - first]: b } = pair.sides as [Side, Side] & Record<number, Side>;
+    await pair.run(20);
+    // The other computer is slow for a moment, and the one who is ahead opens the end screen, as a menu.
+    b!.awake = false;
+    await pair.run(0.3);
+    b!.awake = true;
+    const { tick } = a!.sim.world;
+    expect(tick).toBeGreaterThan(b!.sim.world.tick);
+    a!.mood = 'menu';
+    await pair.run(0.5, () => b!.sim.world.tick >= tick);
+    await pair.run(1);
+    expect(b!.sim.world.tick).toBe(a!.sim.world.tick);
+  }
+});
+
 it('waits while one is in a menu, counts, and goes on', async () => {
   const pair = await Pair.open(LEVEL), [a, b] = pair.sides;
   await pair.run(10);
@@ -165,7 +182,7 @@ it('does not play with another version of the game', async () => {
 });
 
 it('drops what is no packet, and carries one over whole', () => {
-  const packet: Packet = { epoch: 3, mood: 'menu', alone: false, loading: 0, from: 12, orders: [[], [toOrder(Fly, { yaw: 1.23456789, leftHand: true })]], have: 9, spare: 2, check: [60, 'ab'] };
+  const packet: Packet = { epoch: 3, mood: 'menu', alone: false, loading: 0, from: 12, orders: [[], [toOrder(Fly, { yaw: 1.23456789, leftHand: true })]], have: 9, spare: 2, check: [60, 'ab'], at: 14 };
   const text = writePacket(packet);
   expect(readPacket(JSON.parse(text))).toEqual(packet);
   for (const bad of ['[]', '[1,2,3]', text.replace('"ab"', '5'), text.replace('1.2346', '"x"'), text.replace('[0,1.2346', '[7,1.2346'), text.replace('1.2346', 'null')]) {

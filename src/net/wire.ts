@@ -77,22 +77,24 @@ export interface Packet {
   spare: number;
   /** The last check: its tick and the hash of the game there. */
   check: readonly [number, string];
+  /** The tick that this player's game has reached. */
+  at: number;
 }
 
 export const writePacket = (p: Packet): string =>
-  JSON.stringify([p.epoch, MOODS.indexOf(p.mood), Number(p.alone), p.loading, p.from, p.orders, p.have, p.spare, p.check]);
+  JSON.stringify([p.epoch, MOODS.indexOf(p.mood), Number(p.alone), p.loading, p.from, p.orders, p.have, p.spare, p.check, p.at]);
 
 /** The most ticks that one packet may hold. */
 export const MOST_TICKS = 240;
 
 export function readPacket(given: unknown): Packet | undefined {
-  if (!Array.isArray(given) || given.length !== 9) return undefined;
-  const [epoch, mood, alone, loading, from, orders, have, spare, check] = given as unknown[];
-  if (![epoch, mood, loading, from, have, spare].every(isWhole) || MOODS[mood as number] === undefined) return undefined;
+  if (!Array.isArray(given) || given.length !== 10) return undefined;
+  const [epoch, mood, alone, loading, from, orders, have, spare, check, at] = given as unknown[];
+  if (![epoch, mood, loading, from, have, spare, at].every(isWhole) || MOODS[mood as number] === undefined) return undefined;
   if (!Array.isArray(orders) || orders.length > MOST_TICKS || !orders.every((o) => Array.isArray(o) && o.length < 32 && o.every(isOrder))) return undefined;
   if (!Array.isArray(check) || !isWhole(check[0]) || typeof check[1] !== 'string') return undefined;
   return {
     epoch: epoch as number, mood: MOODS[mood as number]!, alone: alone === 1, loading: loading as number, from: from as number,
-    orders: orders as Order[][], have: have as number, spare: spare as number, check: [check[0], check[1]],
+    orders: orders as Order[][], have: have as number, spare: spare as number, check: [check[0], check[1]], at: at as number,
   };
 }

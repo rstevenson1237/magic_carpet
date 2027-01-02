@@ -57,6 +57,8 @@ export class Session {
   #theirEpoch = 0;
   #mood: Mood = 'play';
   #theirMood: Mood = 'play';
+  /** The tick that the other player's game has reached, as last told. */
+  #theirTick = -1;
   /** Whether the other goes on without this player, and whether they said that they leave. */
   #theyGoOn = false;
   #theyLeft = false;
@@ -185,11 +187,13 @@ export class Session {
       return false;
     };
     if (this.#theyGoOn) return stand('rejoining');
+    // Whoever stops may be a few ticks ahead. This computer still plays those, so that both stop at the same moment, and both see the end of a match.
+    const behind = open > tick && tick < this.#theirTick;
     if (!this.#steps.alone) {
       if (this.#theirEpoch !== this.#epoch && this.#sent !== undefined && silent < lost * 1000) return stand('starting');
       if (silent > lost * 1000) return stand('lost', left(silent));
-      if (this.#theirMood === 'hidden') return stand('hidden', left(now - Math.max(0, this.#hiddenAt)));
-      if (this.#theirMood !== 'play') return stand('menu');
+      if (this.#theirMood === 'hidden') return stand('hidden', left(now - Math.max(0, this.#hiddenAt))) || (behind && this.#mood === 'play');
+      if (this.#theirMood !== 'play') return stand('menu') || (behind && this.#mood === 'play');
     }
     if (this.#mood !== 'play') return stand('menu');
     if (this.#stood && !this.#steps.alone) {
@@ -220,7 +224,7 @@ export class Session {
     if (last === this.#toldTo && this.#now - this.#told < REPEAT) return;
     this.#toldTo = last;
     this.#told = this.#now;
-    this.#link.sendFast(writePacket({ epoch: this.#epoch, mood: this.#mood, alone: this.#steps.alone, loading: this.#loading, ...told }));
+    this.#link.sendFast(writePacket({ epoch: this.#epoch, mood: this.#mood, alone: this.#steps.alone, loading: this.#loading, at: this.#table.sim.world.tick, ...told }));
   }
 
   #hear(text: string): void {
@@ -253,6 +257,7 @@ export class Session {
     this.#theyGoOn = packet.alone;
     if (packet.epoch !== this.#epoch || packet.alone) return;
     this.#theirMood = packet.mood;
+    this.#theirTick = Math.max(this.#theirTick, packet.at);
     this.#steps.hear(packet);
   }
 
@@ -292,6 +297,7 @@ export class Session {
     this.#epoch = Math.max(this.#epoch, this.#theirEpoch) + 1;
     this.#differ = false;
     this.#theirMood = 'play';
+    this.#theirTick = -1;
     this.#theyLeft = false;
     this.#hiddenAt = -1;
     this.#steps.begin();
@@ -334,6 +340,7 @@ export class Session {
       this.#epoch = this.#theirEpoch = epoch;
       this.#theyGoOn = this.#theyLeft = this.#differ = false;
       this.#theirMood = 'play';
+      this.#theirTick = -1;
       this.#sent = undefined;
       this.#stood = !goesOn;
       if (!goesOn) this.#steps.forget();
