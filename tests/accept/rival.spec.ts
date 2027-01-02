@@ -13,7 +13,8 @@ test('level 2: the scripted player grows a castle, and the screen shows a level 
   await expect(page.locator('.spell')).toHaveCount(4);
   await expect(page.locator('.spell.locked', { hasText: 'Tailwind' })).toBeVisible();
   let now = before;
-  for (let i = 0; i < 18; i++) {
+  // Four minutes: a castle level takes about two on this island.
+  for (let i = 0; i < 24; i++) {
     now = (await bot(page, 300)).info;
     expect(now.mana).toBe(before.mana);
     expect(now.stats.calls).toBeLessThan(limit.calls);
