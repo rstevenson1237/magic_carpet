@@ -6,7 +6,7 @@ import {
 } from 'display-engine/core';
 import { groundOf } from './castle.ts';
 import { lightning } from './duel.ts';
-import { Creature, Hurt, Life } from './harm.ts';
+import { Creature, Hurt, Life, Struck } from './harm.ts';
 import { landOf } from './land.ts';
 import { flat, flyTo, highestGround, isPrey, onCastle } from './seek.ts';
 import { Wizard } from './wizard.ts';
@@ -80,6 +80,7 @@ export const wardenSystem = defineSystem({
       setYaw(place.rotation, sameAtan2(foe.x - at.x, foe.z - at.z));
       if ((world.tick + e) % Math.max(1, Math.round(w.every / dt)) === 0 && flat(at, foe) < w.reach) {
         lightning(world, e, { x: at.x, y: at.y + 2.5, z: at.z }, w.foe, w.harm);
+        world.emit(Struck, { by: e, at: at.clone() });
       }
     }
   },

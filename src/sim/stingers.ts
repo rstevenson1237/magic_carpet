@@ -6,7 +6,7 @@ import {
 } from 'display-engine/core';
 import { groundOf } from './castle.ts';
 import { Carpet } from './flight.ts';
-import { harm, Life } from './harm.ts';
+import { harm, Life, Struck } from './harm.ts';
 import { NOBODY, Purse, takeMana } from './mana.ts';
 import { flat, isPrey, moveTo, nearestPrey } from './seek.ts';
 
@@ -136,5 +136,6 @@ function sting(world: World, e: Entity, prey: Entity): void {
   const x = to.x - at.x, y = to.y - at.y, z = to.z - at.z;
   if (Math.sqrt(x * x + y * y + z * z) > s.reach + world.need(prey, Life).size) return;
   harm(world, prey, s.harm, NOBODY);
+  world.emit(Struck, { by: e, at: at.clone() });
   s.ready = world.tick + Math.round(s.every / world.dt);
 }

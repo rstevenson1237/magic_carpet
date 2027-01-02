@@ -6,43 +6,7 @@ prefab "burrower" {
     life points=30 most=30 size=3
     creature hostile=#true crushable=#true grounded=#true hidden=#true name="creature-burrower"
     burrower speed=7 depth=9 roams=110 senses=80 under-least=4 under-most=8 up=4 rise=0.5 shot="burrower-fire" every=1 mouth=5 tunnel="tunnel" tunnel-every=8
-    shape "box" form="burrower" {
-        size 3.6 7 3.6
-    }
-}
-shape-form "burrower" {
-    size 3.6 7 3.6
-    part "cylinder" detail=8 color="#a8674a" {
-        size 3.4 2.6 3.4
-        at 0 -2.4 0
-    }
-    part "cylinder" detail=8 color="#c07a55" {
-        size 3 2.4 3
-        at 0 -0.4 0.1
-    }
-    part "cylinder" detail=8 color="#a8674a" {
-        size 2.6 2 2.6
-        at 0 1.4 0.4
-    }
-    part "icosahedron" color="#d08a60" {
-        size 3 2.4 3.2
-        at 0 2.6 0.9
-    }
-    part "cylinder" detail=8 color="#3a1512" {
-        size 1.5 0.5 1.5
-        at 0 2.6 2.3
-        turn 90 0 0
-    }
-    part "cone" detail=5 color="#f0dcc0" {
-        size 0.4 1.1 0.4
-        at 0.9 2.9 2.2
-        turn 70 0 0
-    }
-    part "cone" detail=5 color="#f0dcc0" {
-        size 0.4 1.1 0.4
-        at -0.9 2.9 2.2
-        turn 70 0 0
-    }
+    figure "burrower" drop=3.9 strike-at=0.1
 }
 
 shot "arrow" prefab="arrow" speed=45 range=110 radius=0.4 harm=2 spread=3 effect="arrow-hit"
@@ -50,15 +14,11 @@ shot "burrower-fire" prefab="burrower-fire" speed=38 range=75 radius=0.8 harm=8 
 
 prefab "arrow" {
     shot
-    shape "icosahedron" color="#fff3cf" cast-shadow=#false batch=#true {
-        size 0.4 0.4 0.4
-    }
+    figure "arrow" drop=0.14 aims=#true shadow=#false
 }
 prefab "burrower-fire" {
     shot
-    shape "icosahedron" color="#ff8a4a" cast-shadow=#false batch=#true {
-        size 1.2 1.2 1.2
-    }
+    figure "creature-fire" drop=0.59 aims=#true spins=1.2 shadow=#false
     effects {
         always "spark-trail"
     }

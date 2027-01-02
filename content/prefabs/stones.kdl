@@ -16,9 +16,7 @@ prefab "ambush-burrower" {
     life points=30 most=30 size=3
     creature hostile=#true crushable=#true grounded=#true hidden=#true name="creature-burrower"
     burrower speed=7 depth=9 roams=110 senses=80 first=1 under-least=4 under-most=8 up=4 rise=0.5 shot="burrower-fire" every=1 mouth=5 tunnel="tunnel" tunnel-every=8
-    shape "box" form="burrower" {
-        size 3.6 7 3.6
-    }
+    figure "burrower" drop=3.9 strike-at=0.1
 }
 
 prefab "meteor-stone" {

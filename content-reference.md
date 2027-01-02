@@ -2046,13 +2046,16 @@ No fields.
 | `free` | a colour written "#rrggbb" | "#e9e4d6" | config | property |
 | `height` | a number | 9.5 | config | property |
 
-### `soldier-look` (SoldierLook)
+### `figure` (Figure)
 
 | Name | Type | Default | Kind | Written as |
 |---|---|---|---|---|
-| `bone` | a colour written "#rrggbb" | "#e8e0c8" | config | property |
-| `rags` | a colour written "#rrggbb" | "#5a4a42" | config | property |
-| `glow` | a colour written "#rrggbb" | "#ffb04a" | config | property |
+| `model` | the id of a model | "" | config | property, or argument 1 |
+| `drop` | a number | 0 | config | property |
+| `aims` | #true or #false | #false | config | property |
+| `spins` | a number | 0 | config | property |
+| `strike-at` | a number | 0 | config | property |
+| `shadow` | #true or #false | #true | config | property |
 
 ### `groves` (Groves)
 
@@ -2322,6 +2325,13 @@ A rule `on "<event>"` may filter on any single-valued field. An entity field is 
 | `target` | an entity's name | (none) | state | property |
 | `by` | a whole number | 0 | config | property |
 | `amount` | a number | 0 | config | property |
+| `at` | 3 numbers | 0 0 0 | config | child node |
+
+### `strikes`
+
+| Name | Type | Default | Kind | Written as |
+|---|---|---|---|---|
+| `by` | an entity's name | (none) | state | property |
 | `at` | 3 numbers | 0 0 0 | config | child node |
 
 ### `shot-hit`

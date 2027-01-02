@@ -92,7 +92,7 @@ export const archerSystem = defineSystem({
         // From the height of their heads.
         const from = { x: at.x + post.x, y: at.y + post.y + 1.5, z: at.z + post.z };
         const target = nearestFoe(world, castle.owner, from, archerReach);
-        if (target !== 0) fireShot(world, archerShot, castle.owner, from, target);
+        if (target !== 0) fireShot(world, archerShot, castle.owner, c, from, target);
       }
     }
   },

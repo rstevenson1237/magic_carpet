@@ -73,14 +73,18 @@ export const HouseLook = defineComponent('HouseLook', {
   height: t.num(9.5),
 });
 
-/** Draws an undead soldier, with a banner in the colour of the wizard it fights for. One that fights for nobody has none. */
-export const SoldierLook = defineComponent('SoldierLook', {
-  bone: t.color('#e8e0c8'),
-  /** What is left of its clothes: rags, or weed from the sea. */
-  rags: t.color('#5a4a42'),
-  /** Its eyes, and the fire on its bow. */
-  glow: t.color('#ffb04a'),
-});
+/** Draws a model that the game makes (src/models/), such as a creature or a shot, and moves it as the thing moves, strikes and is hurt. */
+export const Figure = defineComponent('Figure', {
+  model: t.ref('model'),
+  /** Metres from the thing's own place down to the model's foot. Most things are where their middle is, and a model stands on the ground. */
+  drop: t.num(0),
+  /** True for what points the way that it flies, and the turns a second that it makes as it does. */
+  aims: t.bool(false),
+  spins: t.num(0),
+  /** Seconds into its `attack` at which the blow falls. What raises `strikes` begins it there, so that the picture is not behind the shot. */
+  strikeAt: t.num(0),
+  shadow: t.bool(true),
+}, { args: ['model'] });
 
 /** Draws a ring of standing stones, and over one that teaches a jar in its spell's colour, until the player has learned it. */
 export const StoneLook = defineComponent('StoneLook', {

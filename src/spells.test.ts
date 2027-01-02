@@ -253,7 +253,7 @@ describe('Mirror', () => {
     castAt(sim, 'arc', 1);
     expect([life(sim, 0).points, life(sim, 1).points]).toEqual([100, 100 - spell('spark').harm - spell('arc').harm]);
     const p = at(sim, wizard(sim, 1));
-    fireShot(world, 'arrow', 1, { x: p.x, y: p.y, z: p.z + 10 }, wizard(sim));
+    fireShot(world, 'arrow', 1, wizard(sim, 1), { x: p.x, y: p.y, z: p.z + 10 }, wizard(sim));
     sim.tick(20);
     expect(turned).toBe(2);
     expect(world.query(Shot).entities().every((s) => world.need(s, Shot).owner === 0)).toBe(true);

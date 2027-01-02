@@ -11,7 +11,7 @@ prefab "raised-soldier" {
     life points=10 most=10 size=1.4
     creature hostile=#true grounded=#true name="creature-raised"
     soldier speed=3 reach=35 shot="raised-arrow" every=2.5 wades=1 climbs=1 rises=1.5 apart=2.4 middle=1.4
-    soldier-look bone="#e8e0c8" rags="#5a4a42" glow="#ffb04a"
+    figure "raised-soldier" drop=1.4
 }
 
 // A band that waits under the sea until its time comes. Its purse says how many they are: each takes 10.
@@ -24,7 +24,7 @@ prefab "drowned-soldier" {
     life points=10 most=10 size=1.4
     creature hostile=#true grounded=#true name="creature-drowned"
     soldier speed=3 reach=35 shot="drowned-arrow" every=2.5 wades=1 climbs=1 rises=1.5 apart=2.4 middle=1.4
-    soldier-look bone="#8fd8bc" rags="#1f5a4c" glow="#7fe3e0"
+    figure "drowned-soldier" drop=1.4
 }
 
 // Burning arrows. One does 1 damage to a castle for every 5 seconds of shooting: soldiers draw an archer's fire, and do not break walls.
@@ -32,9 +32,7 @@ shot "raised-arrow" prefab="soldier-arrow" speed=32 range=60 radius=0.4 harm=3 c
 shot "drowned-arrow" prefab="soldier-arrow" speed=32 range=60 radius=0.4 harm=3 castle-harm=0.5 house-harm=3 raises="drowned" spread=3 effect="soldier-arrow-hit"
 prefab "soldier-arrow" {
     shot
-    shape "icosahedron" color="#ff8a2a" cast-shadow=#false batch=#true {
-        size 0.6 0.6 0.6
-    }
+    figure "soldier-fire" drop=0.25 aims=#true spins=1.5 shadow=#false
     effects {
         always "spark-trail"
     }

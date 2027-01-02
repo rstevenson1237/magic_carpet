@@ -528,22 +528,6 @@ export const Settings = {
 } as const;
 export type SettingId = keyof typeof Settings;
 
-export const ShapeForms = {
-  "burrower": "burrower",
-  "cinderwing": "cinderwing",
-  "glimmer-fish": "glimmer-fish",
-  "gulls": "gulls",
-  "harbour-maw": "harbour-maw",
-  "hoarder": "hoarder",
-  "keepstone": "keepstone",
-  "mirage": "mirage",
-  "mountain-sleeper": "mountain-sleeper",
-  "ridge-warden": "ridge-warden",
-  "stinger": "stinger",
-  "storm": "storm",
-} as const;
-export type ShapeFormId = keyof typeof ShapeForms;
-
 export const Shots = {
   "arrow": "arrow",
   "burrower-fire": "burrower-fire",

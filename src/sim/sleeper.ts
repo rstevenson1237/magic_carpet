@@ -125,7 +125,7 @@ export const sleeperSystem = defineSystem({
       setYaw(place.rotation, yaw);
       const age = (world.tick + e) % Math.max(1, ticks(s.every)), gap = Math.max(1, ticks(s.gap));
       // From its mouth.
-      if (age % gap === 0 && age / gap < s.breath) fireShot(world, s.fire, NOBODY, { x: at.x + sameSin(yaw) * 7, y: at.y + 1, z: at.z + sameCos(yaw) * 7 }, s.prey);
+      if (age % gap === 0 && age / gap < s.breath) fireShot(world, s.fire, NOBODY, e, { x: at.x + sameSin(yaw) * 7, y: at.y + 1, z: at.z + sameCos(yaw) * 7 }, s.prey);
     }
   },
 });

@@ -5,7 +5,7 @@ import {
   defineComponent, defineEvent, defineSystem, sameAtan2, sameCos, sameSin, setYaw, t, Transform, type DataOf, type Entity, type World,
 } from 'display-engine/core';
 import { lightning, seize, strikeAt } from './duel.ts';
-import { Creature, Life } from './harm.ts';
+import { Creature, Life, Struck } from './harm.ts';
 import { landOf, type LandGrid } from './land.ts';
 import { flat, type Flat, isPrey, moveTo, nearestPrey, onCastle } from './seek.ts';
 import { Body, isHeld } from './wizard.ts';
@@ -153,5 +153,6 @@ function attack(world: World, m: MawData, e: Entity, at: { x: number; y: number;
   m.gatherAt = world.tick + ticks(m.every);
   m.strikeAt = world.tick + ticks(m.gathers);
   m.aim.copy(prey);
+  world.emit(Struck, { by: e, at: m.aim.clone().set(from.x, from.y, from.z) });
   world.emit(MawGathers, { from: m.aim.clone().set(from.x, from.y, from.z), at: m.aim.clone() });
 }

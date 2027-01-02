@@ -18319,6 +18319,11 @@
             "hostile": true,
             "name": "creature-burrower"
           },
+          "Figure": {
+            "drop": 3.9,
+            "model": "burrower",
+            "strikeAt": 0.1
+          },
           "Life": {
             "most": 30,
             "points": 30,
@@ -18326,15 +18331,6 @@
           },
           "Purse": {
             "mana": 0
-          },
-          "Shape": {
-            "form": "burrower",
-            "kind": "box",
-            "size": [
-              3.6,
-              7,
-              3.6
-            ]
           }
         }
       },
@@ -18360,16 +18356,11 @@
       "arrow": {
         "children": [],
         "components": {
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16774095,
-            "kind": "icosahedron",
-            "size": [
-              0.4,
-              0.4,
-              0.4
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.14,
+            "model": "arrow",
+            "shadow": false
           },
           "Shot": {}
         }
@@ -18508,6 +18499,11 @@
             "hostile": true,
             "name": "creature-burrower"
           },
+          "Figure": {
+            "drop": 3.9,
+            "model": "burrower",
+            "strikeAt": 0.1
+          },
           "Life": {
             "most": 30,
             "points": 30,
@@ -18515,15 +18511,6 @@
           },
           "Purse": {
             "mana": 40
-          },
-          "Shape": {
-            "form": "burrower",
-            "kind": "box",
-            "size": [
-              3.6,
-              7,
-              3.6
-            ]
           }
         }
       },
@@ -18535,16 +18522,12 @@
               "spark-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16747082,
-            "kind": "icosahedron",
-            "size": [
-              1.2,
-              1.2,
-              1.2
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.59,
+            "model": "creature-fire",
+            "shadow": false,
+            "spins": 1.2
           },
           "Shot": {}
         }
@@ -18650,6 +18633,11 @@
           "Creature": {
             "name": "creature-cinderwing"
           },
+          "Figure": {
+            "drop": 2.6,
+            "model": "cinderwing",
+            "strikeAt": 0.12
+          },
           "Life": {
             "most": 200,
             "points": 200,
@@ -18657,15 +18645,6 @@
           },
           "Purse": {
             "mana": 150
-          },
-          "Shape": {
-            "form": "cinderwing",
-            "kind": "box",
-            "size": [
-              14,
-              4,
-              11
-            ]
           }
         }
       },
@@ -18678,16 +18657,12 @@
               "claim-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 14204159,
-            "kind": "icosahedron",
-            "size": [
-              0.6,
-              0.6,
-              0.6
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.46,
+            "model": "claim-bolt",
+            "shadow": false,
+            "spins": 1.5
           }
         }
       },
@@ -18712,6 +18687,10 @@
             "hostile": true,
             "name": "creature-drowned"
           },
+          "Figure": {
+            "drop": 1.4,
+            "model": "drowned-soldier"
+          },
           "Life": {
             "most": 10,
             "points": 10,
@@ -18730,11 +18709,6 @@
             "shot": "drowned-arrow",
             "speed": 3,
             "wades": 1
-          },
-          "SoldierLook": {
-            "bone": 9427132,
-            "glow": 8381408,
-            "rags": 2054732
           }
         }
       },
@@ -18746,16 +18720,12 @@
               "spark-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16742970,
-            "kind": "icosahedron",
-            "size": [
-              1.8,
-              1.8,
-              1.8
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.9,
+            "model": "fire-rock",
+            "shadow": false,
+            "spins": 0.7
           },
           "Shot": {}
         }
@@ -18786,6 +18756,10 @@
             "hostile": false,
             "name": "creature-fish"
           },
+          "Figure": {
+            "drop": 0.6,
+            "model": "glimmer-fish"
+          },
           "Fish": {
             "circle": 7,
             "climb": 4,
@@ -18803,16 +18777,6 @@
           },
           "Purse": {
             "mana": 0
-          },
-          "Shape": {
-            "batch": true,
-            "form": "glimmer-fish",
-            "kind": "box",
-            "size": [
-              0.7,
-              1,
-              2.4
-            ]
           }
         }
       },
@@ -18860,6 +18824,10 @@
       "gulls": {
         "children": [],
         "components": {
+          "Figure": {
+            "drop": 1,
+            "model": "gulls"
+          },
           "Gulls": {
             "circle": 12,
             "climb": 6,
@@ -18867,16 +18835,6 @@
             "senses": 220,
             "speed": 14,
             "turn": 0.7
-          },
-          "Shape": {
-            "batch": true,
-            "form": "gulls",
-            "kind": "box",
-            "size": [
-              12,
-              2,
-              9
-            ]
           }
         }
       },
@@ -18885,6 +18843,10 @@
         "components": {
           "Creature": {
             "name": "creature-maw"
+          },
+          "Figure": {
+            "drop": 3.2,
+            "model": "harbour-maw"
           },
           "Life": {
             "most": 300,
@@ -18911,15 +18873,6 @@
           },
           "Purse": {
             "mana": 200
-          },
-          "Shape": {
-            "form": "harbour-maw",
-            "kind": "box",
-            "size": [
-              16,
-              12,
-              16
-            ]
           }
         }
       },
@@ -18930,6 +18883,10 @@
             "grounded": true,
             "hostile": true,
             "name": "creature-hoarder"
+          },
+          "Figure": {
+            "model": "hoarder",
+            "strikeAt": 0.12
           },
           "Hoarder": {
             "arcAt": 40,
@@ -18963,15 +18920,6 @@
           },
           "Purse": {
             "mana": 20
-          },
-          "Shape": {
-            "form": "hoarder",
-            "kind": "box",
-            "size": [
-              6,
-              3.4,
-              4.4
-            ]
           }
         }
       },
@@ -18987,6 +18935,10 @@
             "creature": "hoarder",
             "hatches": 60
           },
+          "Figure": {
+            "drop": 0.25,
+            "model": "hoarder-egg"
+          },
           "Life": {
             "most": 15,
             "points": 15,
@@ -18994,16 +18946,6 @@
           },
           "Purse": {
             "mana": 0
-          },
-          "Shape": {
-            "batch": true,
-            "color": 15781792,
-            "kind": "icosahedron",
-            "size": [
-              1.8,
-              2.4,
-              1.8
-            ]
           }
         }
       },
@@ -19117,16 +19059,10 @@
       "keepstone": {
         "children": [],
         "components": {
-          "Keepstone": {},
-          "Shape": {
-            "form": "keepstone",
-            "kind": "box",
-            "size": [
-              6,
-              9,
-              6
-            ]
-          }
+          "Figure": {
+            "model": "keepstone"
+          },
+          "Keepstone": {}
         }
       },
       "land": {
@@ -19214,6 +19150,11 @@
             "hostile": true,
             "name": "creature-mirage"
           },
+          "Figure": {
+            "drop": 3,
+            "model": "mirage",
+            "strikeAt": 0.12
+          },
           "Life": {
             "most": 120,
             "points": 120,
@@ -19234,15 +19175,6 @@
           },
           "Purse": {
             "mana": 30
-          },
-          "Shape": {
-            "form": "mirage",
-            "kind": "box",
-            "size": [
-              3.4,
-              6,
-              3
-            ]
           }
         }
       },
@@ -19253,6 +19185,11 @@
             "hidden": true,
             "name": "creature-sleeper"
           },
+          "Figure": {
+            "drop": 6,
+            "model": "mountain-sleeper",
+            "strikeAt": 0.12
+          },
           "Life": {
             "most": 800,
             "points": 800,
@@ -19260,15 +19197,6 @@
           },
           "Purse": {
             "mana": 400
-          },
-          "Shape": {
-            "form": "mountain-sleeper",
-            "kind": "box",
-            "size": [
-              32,
-              9,
-              26
-            ]
           },
           "Sleeper": {
             "anger": 8,
@@ -19415,6 +19343,10 @@
             "hostile": true,
             "name": "creature-raised"
           },
+          "Figure": {
+            "drop": 1.4,
+            "model": "raised-soldier"
+          },
           "Life": {
             "most": 10,
             "points": 10,
@@ -19430,11 +19362,6 @@
             "shot": "raised-arrow",
             "speed": 3,
             "wades": 1
-          },
-          "SoldierLook": {
-            "bone": 15261896,
-            "glow": 16756810,
-            "rags": 5917250
           }
         }
       },
@@ -19446,6 +19373,11 @@
             "name": "creature-warden",
             "stony": true
           },
+          "Figure": {
+            "drop": 2,
+            "model": "ridge-warden",
+            "strikeAt": 0.14
+          },
           "Life": {
             "most": 150,
             "points": 150,
@@ -19453,15 +19385,6 @@
           },
           "Purse": {
             "mana": 60
-          },
-          "Shape": {
-            "form": "ridge-warden",
-            "kind": "box",
-            "size": [
-              9,
-              4,
-              6
-            ]
           },
           "Warden": {
             "chases": 260,
@@ -19569,17 +19492,12 @@
               "skyfall-trail"
             ]
           },
-          "Rock": {},
-          "Shape": {
-            "castShadow": false,
-            "color": 16742970,
-            "kind": "icosahedron",
-            "size": [
-              4.5,
-              4.5,
-              4.5
-            ]
-          }
+          "Figure": {
+            "drop": 2.1,
+            "model": "falling-rock",
+            "shadow": false
+          },
+          "Rock": {}
         }
       },
       "sleeper-fire": {
@@ -19590,16 +19508,12 @@
               "spark-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16756810,
-            "kind": "icosahedron",
-            "size": [
-              2.2,
-              2.2,
-              2.2
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 1,
+            "model": "sleeper-fire",
+            "shadow": false,
+            "spins": 0.8
           },
           "Shot": {}
         }
@@ -19612,16 +19526,12 @@
               "spark-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16747050,
-            "kind": "icosahedron",
-            "size": [
-              0.6,
-              0.6,
-              0.6
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.25,
+            "model": "soldier-fire",
+            "shadow": false,
+            "spins": 1.5
           },
           "Shot": {}
         }
@@ -19635,16 +19545,12 @@
               "spark-trail"
             ]
           },
-          "Shape": {
-            "batch": true,
-            "castShadow": false,
-            "color": 16756838,
-            "kind": "icosahedron",
-            "size": [
-              0.5,
-              0.5,
-              0.5
-            ]
+          "Figure": {
+            "aims": true,
+            "drop": 0.42,
+            "model": "spark-bolt",
+            "shadow": false,
+            "spins": 2
           }
         }
       },
@@ -19738,14 +19644,9 @@
       "squall-storm": {
         "children": [],
         "components": {
-          "Shape": {
-            "form": "storm",
-            "kind": "box",
-            "size": [
-              40,
-              9,
-              40
-            ]
+          "Figure": {
+            "drop": 5.5,
+            "model": "squall-storm"
           },
           "Storm": {
             "climbs": 6,
@@ -19762,6 +19663,10 @@
             "hostile": true,
             "name": "creature-stinger"
           },
+          "Figure": {
+            "drop": 0.8,
+            "model": "stinger"
+          },
           "Life": {
             "most": 10,
             "points": 10,
@@ -19769,16 +19674,6 @@
           },
           "Purse": {
             "mana": 0
-          },
-          "Shape": {
-            "batch": true,
-            "form": "stinger",
-            "kind": "box",
-            "size": [
-              2.4,
-              1.2,
-              2.6
-            ]
           },
           "Stinger": {
             "circle": 4,
@@ -20729,1954 +20624,6 @@
         "text": "setting-delay",
         "type": "choice",
         "value": 0
-      }
-    },
-    "shape-form": {
-      "burrower": {
-        "parts": [
-          {
-            "at": [
-              0,
-              -2.4,
-              0
-            ],
-            "color": 11036490,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              3.4,
-              2.6,
-              3.4
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.4,
-              0.1
-            ],
-            "color": 12614229,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              3,
-              2.4,
-              3
-            ]
-          },
-          {
-            "at": [
-              0,
-              1.4,
-              0.4
-            ],
-            "color": 11036490,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              2.6,
-              2,
-              2.6
-            ]
-          },
-          {
-            "at": [
-              0,
-              2.6,
-              0.9
-            ],
-            "color": 13666912,
-            "kind": "icosahedron",
-            "size": [
-              3,
-              2.4,
-              3.2
-            ]
-          },
-          {
-            "at": [
-              0,
-              2.6,
-              2.3
-            ],
-            "color": 3806482,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              1.5,
-              0.5,
-              1.5
-            ],
-            "turn": [
-              0.7071067811865475,
-              0,
-              0,
-              0.7071067811865476
-            ]
-          },
-          {
-            "at": [
-              0.9,
-              2.9,
-              2.2
-            ],
-            "color": 15785152,
-            "detail": 5,
-            "kind": "cone",
-            "size": [
-              0.4,
-              1.1,
-              0.4
-            ],
-            "turn": [
-              0.573576436351046,
-              0,
-              0,
-              0.8191520442889918
-            ]
-          },
-          {
-            "at": [
-              -0.9,
-              2.9,
-              2.2
-            ],
-            "color": 15785152,
-            "detail": 5,
-            "kind": "cone",
-            "size": [
-              0.4,
-              1.1,
-              0.4
-            ],
-            "turn": [
-              0.573576436351046,
-              0,
-              0,
-              0.8191520442889918
-            ]
-          }
-        ],
-        "size": [
-          3.6,
-          7,
-          3.6
-        ]
-      },
-      "cinderwing": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0,
-              0
-            ],
-            "color": 11023390,
-            "kind": "icosahedron",
-            "size": [
-              2.4,
-              2,
-              5
-            ]
-          },
-          {
-            "at": [
-              0,
-              0.1,
-              -3.6
-            ],
-            "color": 12732966,
-            "detail": 5,
-            "kind": "cone",
-            "size": [
-              1.2,
-              4.4,
-              1.2
-            ],
-            "turn": [
-              -0.7071067811865475,
-              0,
-              0,
-              0.7071067811865476
-            ]
-          },
-          {
-            "at": [
-              0,
-              0.5,
-              2.9
-            ],
-            "color": 12732966,
-            "detail": 5,
-            "kind": "cone",
-            "size": [
-              1.3,
-              2.6,
-              1.3
-            ],
-            "turn": [
-              0.573576436351046,
-              0,
-              0,
-              0.8191520442889918
-            ]
-          },
-          {
-            "at": [
-              0,
-              1,
-              4.3
-            ],
-            "color": 11023390,
-            "kind": "icosahedron",
-            "size": [
-              1.3,
-              1.2,
-              2
-            ]
-          },
-          {
-            "at": [
-              0.45,
-              1.7,
-              3.7
-            ],
-            "color": 3021336,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.3,
-              1.2,
-              0.3
-            ],
-            "turn": [
-              -0.3420201433256687,
-              0,
-              0,
-              0.9396926207859084
-            ]
-          },
-          {
-            "at": [
-              -0.45,
-              1.7,
-              3.7
-            ],
-            "color": 3021336,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.3,
-              1.2,
-              0.3
-            ],
-            "turn": [
-              -0.3420201433256687,
-              0,
-              0,
-              0.9396926207859084
-            ]
-          },
-          {
-            "at": [
-              2.5,
-              0.8,
-              0.3
-            ],
-            "color": 14711346,
-            "kind": "box",
-            "size": [
-              3.4,
-              0.2,
-              3.4
-            ],
-            "turn": [
-              0,
-              0,
-              0.15643446504023087,
-              0.9876883405951377
-            ]
-          },
-          {
-            "at": [
-              -2.5,
-              0.8,
-              0.3
-            ],
-            "color": 14711346,
-            "kind": "box",
-            "size": [
-              3.4,
-              0.2,
-              3.4
-            ],
-            "turn": [
-              0,
-              0,
-              -0.15643446504023087,
-              0.9876883405951377
-            ]
-          },
-          {
-            "at": [
-              5.4,
-              1.1,
-              0
-            ],
-            "color": 15769674,
-            "kind": "box",
-            "size": [
-              3,
-              0.2,
-              2.2
-            ],
-            "turn": [
-              0,
-              0,
-              -0.08715574274765817,
-              0.9961946980917454
-            ]
-          },
-          {
-            "at": [
-              -5.4,
-              1.1,
-              0
-            ],
-            "color": 15769674,
-            "kind": "box",
-            "size": [
-              3,
-              0.2,
-              2.2
-            ],
-            "turn": [
-              0,
-              0,
-              0.08715574274765817,
-              0.9961946980917454
-            ]
-          }
-        ],
-        "size": [
-          14,
-          4,
-          11
-        ]
-      },
-      "glimmer-fish": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0.1,
-              0.3
-            ],
-            "color": 16766810,
-            "kind": "icosahedron",
-            "size": [
-              0.6,
-              0.8,
-              1.6
-            ]
-          },
-          {
-            "at": [
-              0,
-              0.5,
-              -0.6
-            ],
-            "color": 16773296,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.2,
-              0.9,
-              0.9
-            ],
-            "turn": [
-              0.7071067811865475,
-              0,
-              0,
-              0.7071067811865476
-            ]
-          },
-          {
-            "at": [
-              0,
-              0.55,
-              0.35
-            ],
-            "color": 8380632,
-            "kind": "box",
-            "size": [
-              1.5,
-              0.06,
-              0.5
-            ]
-          }
-        ],
-        "size": [
-          0.7,
-          1,
-          2.4
-        ]
-      },
-      "gulls": {
-        "parts": [
-          {
-            "at": [
-              0,
-              -0.15,
-              3
-            ],
-            "color": 16053486,
-            "kind": "box",
-            "size": [
-              0.4,
-              0.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              0.91,
-              0.26,
-              3.1
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.15643446504023087,
-              0.9876883405951377
-            ]
-          },
-          {
-            "at": [
-              -0.91,
-              0.26,
-              3.1
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.15643446504023087,
-              0.9876883405951377
-            ]
-          },
-          {
-            "at": [
-              4,
-              0.45,
-              0
-            ],
-            "color": 16053486,
-            "kind": "box",
-            "size": [
-              0.4,
-              0.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              4.89,
-              0.56,
-              0.1
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.10452846326765347,
-              0.9945218953682734
-            ]
-          },
-          {
-            "at": [
-              3.11,
-              0.56,
-              0.1
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.10452846326765347,
-              0.9945218953682734
-            ]
-          },
-          {
-            "at": [
-              -4.2,
-              -0.55,
-              -0.6
-            ],
-            "color": 16053486,
-            "kind": "box",
-            "size": [
-              0.4,
-              0.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              -3.29,
-              -0.14,
-              -0.5
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.17364817766693033,
-              0.9848077530122081
-            ]
-          },
-          {
-            "at": [
-              -5.11,
-              -0.14,
-              -0.5
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.17364817766693033,
-              0.9848077530122081
-            ]
-          },
-          {
-            "at": [
-              1.4,
-              -0.85,
-              -3
-            ],
-            "color": 16053486,
-            "kind": "box",
-            "size": [
-              0.4,
-              0.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              2.31,
-              -0.64,
-              -2.9
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.0697564737441253,
-              0.9975640502598242
-            ]
-          },
-          {
-            "at": [
-              0.49,
-              -0.64,
-              -2.9
-            ],
-            "color": 14672866,
-            "kind": "box",
-            "size": [
-              1.7,
-              0.08,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.0697564737441253,
-              0.9975640502598242
-            ]
-          }
-        ],
-        "size": [
-          12,
-          2,
-          9
-        ]
-      },
-      "harbour-maw": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0.5,
-              -0.5
-            ],
-            "color": 5980024,
-            "kind": "icosahedron",
-            "size": [
-              8,
-              8,
-              8
-            ]
-          },
-          {
-            "at": [
-              0,
-              4.6,
-              -1.5
-            ],
-            "color": 4862820,
-            "detail": 7,
-            "kind": "cone",
-            "size": [
-              6,
-              5,
-              6
-            ],
-            "turn": [
-              -0.15643446504023087,
-              0,
-              0,
-              0.9876883405951377
-            ]
-          },
-          {
-            "at": [
-              0,
-              1,
-              3.2
-            ],
-            "color": 2757664,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              4,
-              1,
-              4
-            ],
-            "turn": [
-              0.6427876096865393,
-              0,
-              0,
-              0.7660444431189781
-            ]
-          },
-          {
-            "at": [
-              1.1,
-              2.4,
-              3.9
-            ],
-            "color": 15787724,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.8,
-              1.6,
-              0.8
-            ],
-            "turn": [
-              0.9961946980917454,
-              0,
-              0,
-              0.08715574274765812
-            ]
-          },
-          {
-            "at": [
-              -1.1,
-              2.4,
-              3.9
-            ],
-            "color": 15787724,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.8,
-              1.6,
-              0.8
-            ],
-            "turn": [
-              0.9961946980917454,
-              0,
-              0,
-              0.08715574274765812
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.3,
-              4.1
-            ],
-            "color": 15787724,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.8,
-              1.6,
-              0.8
-            ]
-          },
-          {
-            "at": [
-              2,
-              3.3,
-              2.4
-            ],
-            "color": 16769898,
-            "kind": "icosahedron",
-            "size": [
-              1.3,
-              1.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              -2,
-              3.3,
-              2.4
-            ],
-            "color": 16769898,
-            "kind": "icosahedron",
-            "size": [
-              1.3,
-              1.3,
-              1.3
-            ]
-          },
-          {
-            "at": [
-              6,
-              1,
-              3.6
-            ],
-            "color": 8017564,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.8,
-              8,
-              1.8
-            ],
-            "turn": [
-              0.12120173039057426,
-              0.012738815185578005,
-              -0.10374932395329074,
-              0.9871088799708133
-            ]
-          },
-          {
-            "at": [
-              -6,
-              1,
-              3.6
-            ],
-            "color": 8017564,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.8,
-              8,
-              1.8
-            ],
-            "turn": [
-              0.12120173039057426,
-              -0.012738815185578005,
-              0.10374932395329074,
-              0.9871088799708133
-            ]
-          },
-          {
-            "at": [
-              6.6,
-              0.2,
-              -2.5
-            ],
-            "color": 6965898,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.7,
-              7,
-              1.7
-            ],
-            "turn": [
-              -0.10351119944858336,
-              -0.014547550371549629,
-              -0.13841069615108434,
-              0.9848432766475461
-            ]
-          },
-          {
-            "at": [
-              -6.6,
-              0.2,
-              -2.5
-            ],
-            "color": 6965898,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.7,
-              7,
-              1.7
-            ],
-            "turn": [
-              -0.10351119944858336,
-              0.014547550371549629,
-              0.13841069615108434,
-              0.9848432766475461
-            ]
-          },
-          {
-            "at": [
-              2.6,
-              0,
-              -6.6
-            ],
-            "color": 8017564,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.6,
-              6,
-              1.6
-            ],
-            "turn": [
-              -0.1734101988745062,
-              -0.009088043428043403,
-              -0.051540855469358764,
-              0.9834581082132786
-            ]
-          },
-          {
-            "at": [
-              -2.6,
-              0,
-              -6.6
-            ],
-            "color": 8017564,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              1.6,
-              6,
-              1.6
-            ],
-            "turn": [
-              -0.1734101988745062,
-              0.009088043428043403,
-              0.051540855469358764,
-              0.9834581082132786
-            ]
-          }
-        ],
-        "size": [
-          16,
-          12,
-          16
-        ]
-      },
-      "hoarder": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0.6,
-              0
-            ],
-            "color": 12076335,
-            "kind": "icosahedron",
-            "size": [
-              4.4,
-              2.2,
-              3.4
-            ]
-          },
-          {
-            "at": [
-              0,
-              1.85,
-              -0.3
-            ],
-            "color": 14263361,
-            "kind": "icosahedron",
-            "size": [
-              2.6,
-              1.3,
-              2
-            ]
-          },
-          {
-            "at": [
-              2.3,
-              0.85,
-              1.9
-            ],
-            "color": 13918271,
-            "kind": "icosahedron",
-            "size": [
-              1.7,
-              1.3,
-              1.9
-            ]
-          },
-          {
-            "at": [
-              -2.3,
-              0.85,
-              1.9
-            ],
-            "color": 13918271,
-            "kind": "icosahedron",
-            "size": [
-              1.7,
-              1.3,
-              1.9
-            ]
-          },
-          {
-            "at": [
-              0.6,
-              2.35,
-              1.1
-            ],
-            "color": 9384740,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.25,
-              1.1,
-              0.25
-            ]
-          },
-          {
-            "at": [
-              -0.6,
-              2.35,
-              1.1
-            ],
-            "color": 9384740,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.25,
-              1.1,
-              0.25
-            ]
-          },
-          {
-            "at": [
-              0.6,
-              3.25,
-              1.1
-            ],
-            "color": 16774095,
-            "kind": "icosahedron",
-            "size": [
-              0.5,
-              0.5,
-              0.5
-            ]
-          },
-          {
-            "at": [
-              -0.6,
-              3.25,
-              1.1
-            ],
-            "color": 16774095,
-            "kind": "icosahedron",
-            "size": [
-              0.5,
-              0.5,
-              0.5
-            ]
-          },
-          {
-            "at": [
-              2.2,
-              0.46,
-              0.4
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              0,
-              0,
-              -0.3007057995042731,
-              0.9537169507482269
-            ]
-          },
-          {
-            "at": [
-              -2.2,
-              0.46,
-              0.4
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              0,
-              0,
-              0.3007057995042731,
-              0.9537169507482269
-            ]
-          },
-          {
-            "at": [
-              2.11,
-              0.46,
-              -0.67
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              -0.05221701409779435,
-              0.16561121050749114,
-              -0.2961374027275428,
-              0.9392278472760162
-            ]
-          },
-          {
-            "at": [
-              -2.11,
-              0.46,
-              -0.67
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              -0.05221701409779435,
-              -0.16561121050749114,
-              0.2961374027275428,
-              0.9392278472760162
-            ]
-          },
-          {
-            "at": [
-              1.72,
-              0.46,
-              -1.54
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              -0.10284744064531129,
-              0.3261904081870283,
-              -0.28257102082169233,
-              0.8962007809365465
-            ]
-          },
-          {
-            "at": [
-              -1.72,
-              0.46,
-              -1.54
-            ],
-            "color": 9384740,
-            "kind": "box",
-            "size": [
-              1.8,
-              0.35,
-              0.35
-            ],
-            "turn": [
-              -0.10284744064531129,
-              -0.3261904081870283,
-              0.28257102082169233,
-              0.8962007809365465
-            ]
-          }
-        ],
-        "size": [
-          6,
-          3.4,
-          4.4
-        ]
-      },
-      "keepstone": {
-        "parts": [
-          {
-            "at": [
-              0,
-              5,
-              0
-            ],
-            "color": 9405042,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              6,
-              5,
-              6
-            ],
-            "turn": [
-              1,
-              0,
-              0,
-              6.12323399538461e-17
-            ]
-          },
-          {
-            "at": [
-              0,
-              5,
-              0
-            ],
-            "color": 12168083,
-            "detail": 6,
-            "kind": "cylinder",
-            "size": [
-              6,
-              4,
-              6
-            ]
-          }
-        ],
-        "size": [
-          6,
-          9,
-          6
-        ]
-      },
-      "mirage": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0.2,
-              0
-            ],
-            "color": 5210056,
-            "detail": 7,
-            "kind": "cone",
-            "size": [
-              1.8,
-              3.4,
-              1.8
-            ],
-            "turn": [
-              1,
-              0,
-              0,
-              6.12323399538461e-17
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.2,
-              0
-            ],
-            "color": 7316704,
-            "kind": "icosahedron",
-            "size": [
-              2.4,
-              2.2,
-              1.6
-            ]
-          },
-          {
-            "at": [
-              0,
-              1.75,
-              0.1
-            ],
-            "color": 9421040,
-            "kind": "icosahedron",
-            "size": [
-              1.2,
-              1.3,
-              1.2
-            ]
-          },
-          {
-            "at": [
-              0,
-              2.85,
-              0
-            ],
-            "color": 15253865,
-            "detail": 5,
-            "kind": "cone",
-            "size": [
-              0.6,
-              0.9,
-              0.6
-            ]
-          },
-          {
-            "at": [
-              1.5,
-              0.4,
-              -0.17
-            ],
-            "color": 7316704,
-            "detail": 6,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              2,
-              0.6
-            ],
-            "turn": [
-              0.49999999999999994,
-              0,
-              0,
-              0.8660254037844387
-            ]
-          },
-          {
-            "at": [
-              -1.5,
-              0.4,
-              -0.17
-            ],
-            "color": 7316704,
-            "detail": 6,
-            "kind": "cylinder",
-            "size": [
-              0.6,
-              2,
-              0.6
-            ],
-            "turn": [
-              0.49999999999999994,
-              0,
-              0,
-              0.8660254037844387
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.38,
-              0
-            ],
-            "color": 15253865,
-            "detail": 8,
-            "kind": "cylinder",
-            "size": [
-              1.9,
-              0.35,
-              1.5
-            ]
-          }
-        ],
-        "size": [
-          3.4,
-          6,
-          3
-        ]
-      },
-      "mountain-sleeper": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0,
-              0
-            ],
-            "color": 5003856,
-            "kind": "icosahedron",
-            "size": [
-              7,
-              6,
-              12
-            ]
-          },
-          {
-            "at": [
-              0,
-              -1.7,
-              0.4
-            ],
-            "color": 13214298,
-            "kind": "icosahedron",
-            "size": [
-              5,
-              3.5,
-              9
-            ]
-          },
-          {
-            "at": [
-              0,
-              0,
-              -8.5
-            ],
-            "color": 5003856,
-            "detail": 6,
-            "kind": "cone",
-            "size": [
-              4,
-              11,
-              4
-            ],
-            "turn": [
-              -0.7071067811865475,
-              0,
-              0,
-              0.7071067811865476
-            ]
-          },
-          {
-            "at": [
-              0,
-              1.8,
-              6.4
-            ],
-            "color": 5925468,
-            "detail": 6,
-            "kind": "cylinder",
-            "size": [
-              3,
-              6,
-              3
-            ],
-            "turn": [
-              0.49999999999999994,
-              0,
-              0,
-              0.8660254037844387
-            ]
-          },
-          {
-            "at": [
-              0,
-              3.6,
-              9.6
-            ],
-            "color": 5003856,
-            "kind": "icosahedron",
-            "size": [
-              3.4,
-              3,
-              5
-            ]
-          },
-          {
-            "at": [
-              1.1,
-              5.4,
-              8.1
-            ],
-            "color": 15260864,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.8,
-              3,
-              0.8
-            ],
-            "turn": [
-              -0.3826834323650898,
-              0,
-              0,
-              0.9238795325112867
-            ]
-          },
-          {
-            "at": [
-              -1.1,
-              5.4,
-              8.1
-            ],
-            "color": 15260864,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.8,
-              3,
-              0.8
-            ],
-            "turn": [
-              -0.3826834323650898,
-              0,
-              0,
-              0.9238795325112867
-            ]
-          },
-          {
-            "at": [
-              1.3,
-              4.2,
-              10.8
-            ],
-            "color": 16751162,
-            "kind": "icosahedron",
-            "size": [
-              0.7,
-              0.7,
-              0.7
-            ]
-          },
-          {
-            "at": [
-              -1.3,
-              4.2,
-              10.8
-            ],
-            "color": 16751162,
-            "kind": "icosahedron",
-            "size": [
-              0.7,
-              0.7,
-              0.7
-            ]
-          },
-          {
-            "at": [
-              5.9,
-              2,
-              0.5
-            ],
-            "color": 7176044,
-            "kind": "box",
-            "size": [
-              7.5,
-              0.4,
-              8
-            ],
-            "turn": [
-              0,
-              0,
-              0.13917310096006544,
-              0.9902680687415703
-            ]
-          },
-          {
-            "at": [
-              -5.9,
-              2,
-              0.5
-            ],
-            "color": 7176044,
-            "kind": "box",
-            "size": [
-              7.5,
-              0.4,
-              8
-            ],
-            "turn": [
-              0,
-              0,
-              -0.13917310096006544,
-              0.9902680687415703
-            ]
-          },
-          {
-            "at": [
-              12.4,
-              2.6,
-              -0.2
-            ],
-            "color": 8820860,
-            "kind": "box",
-            "size": [
-              6.5,
-              0.4,
-              5.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.0697564737441253,
-              0.9975640502598242
-            ]
-          },
-          {
-            "at": [
-              -12.4,
-              2.6,
-              -0.2
-            ],
-            "color": 8820860,
-            "kind": "box",
-            "size": [
-              6.5,
-              0.4,
-              5.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.0697564737441253,
-              0.9975640502598242
-            ]
-          },
-          {
-            "at": [
-              0,
-              3.4,
-              2.4
-            ],
-            "color": 3753021,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.9,
-              2,
-              2
-            ]
-          },
-          {
-            "at": [
-              0,
-              3.4,
-              -0.6
-            ],
-            "color": 3753021,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.9,
-              2,
-              2
-            ]
-          },
-          {
-            "at": [
-              0,
-              2.8,
-              -3.4
-            ],
-            "color": 3753021,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.9,
-              1.7,
-              1.7
-            ]
-          }
-        ],
-        "size": [
-          32,
-          9,
-          26
-        ]
-      },
-      "ridge-warden": {
-        "parts": [
-          {
-            "at": [
-              0,
-              -1.1,
-              -0.2
-            ],
-            "color": 8358552,
-            "kind": "icosahedron",
-            "size": [
-              2.4,
-              2.2,
-              4
-            ]
-          },
-          {
-            "at": [
-              0,
-              0.45,
-              1.9
-            ],
-            "color": 14673130,
-            "kind": "icosahedron",
-            "size": [
-              1.6,
-              1.7,
-              1.7
-            ]
-          },
-          {
-            "at": [
-              0,
-              1.2,
-              2.46
-            ],
-            "color": 15249456,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.6,
-              1.1,
-              0.6
-            ],
-            "turn": [
-              0.766044443118978,
-              0,
-              0,
-              0.6427876096865394
-            ]
-          },
-          {
-            "at": [
-              2.64,
-              0.91,
-              0
-            ],
-            "color": 11187392,
-            "kind": "box",
-            "size": [
-              3.8,
-              0.2,
-              1.9
-            ],
-            "turn": [
-              0,
-              0,
-              0.20791169081775934,
-              0.9781476007338056
-            ]
-          },
-          {
-            "at": [
-              -2.64,
-              0.91,
-              0
-            ],
-            "color": 11187392,
-            "kind": "box",
-            "size": [
-              3.8,
-              0.2,
-              1.9
-            ],
-            "turn": [
-              0,
-              0,
-              -0.20791169081775934,
-              0.9781476007338056
-            ]
-          },
-          {
-            "at": [
-              0.7,
-              -2.1,
-              1
-            ],
-            "color": 6121076,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.5,
-              1.6,
-              0.5
-            ]
-          },
-          {
-            "at": [
-              -0.7,
-              -2.1,
-              1
-            ],
-            "color": 6121076,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.5,
-              1.6,
-              0.5
-            ]
-          },
-          {
-            "at": [
-              0.7,
-              -2.1,
-              -1.4
-            ],
-            "color": 6121076,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.5,
-              1.6,
-              0.5
-            ]
-          },
-          {
-            "at": [
-              -0.7,
-              -2.1,
-              -1.4
-            ],
-            "color": 6121076,
-            "detail": 5,
-            "kind": "cylinder",
-            "size": [
-              0.5,
-              1.6,
-              0.5
-            ]
-          }
-        ],
-        "size": [
-          9,
-          4,
-          6
-        ]
-      },
-      "stinger": {
-        "parts": [
-          {
-            "at": [
-              0,
-              -0.4,
-              0.6
-            ],
-            "color": 15249456,
-            "kind": "icosahedron",
-            "size": [
-              0.9,
-              0.8,
-              1
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.35,
-              -0.1
-            ],
-            "color": 3811882,
-            "kind": "icosahedron",
-            "size": [
-              0.8,
-              0.7,
-              0.7
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.35,
-              -0.7
-            ],
-            "color": 15249456,
-            "kind": "icosahedron",
-            "size": [
-              0.7,
-              0.6,
-              0.8
-            ]
-          },
-          {
-            "at": [
-              0,
-              -0.1,
-              -0.85
-            ],
-            "color": 2037016,
-            "detail": 4,
-            "kind": "cone",
-            "size": [
-              0.25,
-              0.9,
-              0.25
-            ],
-            "turn": [
-              -0.7071067811865475,
-              0,
-              0,
-              0.7071067811865476
-            ]
-          },
-          {
-            "at": [
-              0.81,
-              0.43,
-              0.2
-            ],
-            "color": 14676722,
-            "kind": "box",
-            "size": [
-              1.3,
-              0.05,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              0.17364817766693033,
-              0.9848077530122081
-            ]
-          },
-          {
-            "at": [
-              -0.81,
-              0.43,
-              0.2
-            ],
-            "color": 14676722,
-            "kind": "box",
-            "size": [
-              1.3,
-              0.05,
-              0.5
-            ],
-            "turn": [
-              0,
-              0,
-              -0.17364817766693033,
-              0.9848077530122081
-            ]
-          }
-        ],
-        "size": [
-          2.4,
-          1.2,
-          2.6
-        ]
-      },
-      "storm": {
-        "parts": [
-          {
-            "at": [
-              0,
-              0.5,
-              0
-            ],
-            "color": 4869987,
-            "kind": "icosahedron",
-            "size": [
-              26,
-              8,
-              24
-            ]
-          },
-          {
-            "at": [
-              11,
-              1.5,
-              6
-            ],
-            "color": 5988728,
-            "kind": "icosahedron",
-            "size": [
-              18,
-              7,
-              18
-            ]
-          },
-          {
-            "at": [
-              -10,
-              1,
-              -7
-            ],
-            "color": 4146262,
-            "kind": "icosahedron",
-            "size": [
-              20,
-              6,
-              18
-            ]
-          },
-          {
-            "at": [
-              -8,
-              2,
-              9
-            ],
-            "color": 5593712,
-            "kind": "icosahedron",
-            "size": [
-              16,
-              6,
-              16
-            ]
-          },
-          {
-            "at": [
-              9,
-              1,
-              -10
-            ],
-            "color": 4672608,
-            "kind": "icosahedron",
-            "size": [
-              16,
-              6,
-              15
-            ]
-          }
-        ],
-        "size": [
-          40,
-          9,
-          40
-        ]
       }
     },
     "shot": {

@@ -221,16 +221,16 @@ export const soldierSystem = defineSystem({
       s.landed ||= ground > 0.3 && depth === 0;
       creature.hidden = !s.landed && depth > 2 * s.middle;
       at.y = ground + s.middle - 2 * s.middle * (1 - up);
-      if (up === 1 && s.landed && (world.tick + e * 7) % Math.max(1, Math.round(s.every / dt)) === 0) shoot(world, s, at);
+      if (up === 1 && s.landed && (world.tick + e * 7) % Math.max(1, Math.round(s.every / dt)) === 0) shoot(world, e, s, at);
     }
   },
 });
 
-function shoot(world: World, s: SoldierData, at: { x: number; y: number; z: number }): void {
+function shoot(world: World, e: Entity, s: SoldierData, at: { x: number; y: number; z: number }): void {
   let target = s.foe !== 0 && world.isAlive(s.foe) && gapTo(world, at, s.foe) <= s.reach ? s.foe : 0;
   // The Drowned shoot back at who comes near while no building is.
   if (target === 0 && s.owner === NOBODY) target = nearest(world, at, livingFoes(world, NOBODY), s.reach);
-  if (target !== 0) fireShot(world, s.shot, s.owner, { x: at.x, y: at.y + 0.8, z: at.z }, target, s.until);
+  if (target !== 0) fireShot(world, s.shot, s.owner, e, { x: at.x, y: at.y + 0.8, z: at.z }, target, s.until);
 }
 
 /** One step toward its foe when it is to go on, and away from others that stand too close. */
